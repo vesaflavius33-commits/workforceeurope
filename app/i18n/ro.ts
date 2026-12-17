@@ -7,6 +7,7 @@ export const ro = {
   privacyShort: "Confidențialitate",
   termsShort: "Termeni",
   back: "Înapoi",
+  backHome: "Înapoi la pagina principală",
 
   homeTitle: "Muncitori și firme,",
   homeTitleAccent: "în același loc",
@@ -82,6 +83,9 @@ export const ro = {
   consentLink: "Politicii de confidențialitate",
   sending: "Se trimite...",
   register: "Înregistrează-mă",
+  profileCreated: "Am creat profilul tău!",
+  profileCreatedText:
+    "Vei fi contactat în scurt timp de firmele care au nevoie de muncitori ca tine.",
 
   forWorkers: "Pentru muncitori",
   forCompanies: "Pentru firme",
@@ -126,7 +130,6 @@ export const ro = {
   unlockContact: (ron: number) => `Deblochează contactul (${ron} RON)`,
 
   messages: {
-    registered: "Te-ai înregistrat cu succes! Firmele te vor contacta.",
     registerFailed: "Eroare, încearcă din nou.",
     filesInvalid:
       "Poți încărca maximum 5 fișiere PDF, JPG sau PNG, de cel mult 5 MB fiecare.",

@@ -7,6 +7,7 @@ export const en: Texts = {
   privacyShort: "Privacy",
   termsShort: "Terms",
   back: "Back",
+  backHome: "Back to the home page",
 
   homeTitle: "Workers and companies,",
   homeTitleAccent: "in one place",
@@ -82,6 +83,9 @@ export const en: Texts = {
   consentLink: "Privacy Policy",
   sending: "Sending...",
   register: "Sign me up",
+  profileCreated: "Your profile has been created!",
+  profileCreatedText:
+    "You will soon be contacted by companies that need workers like you.",
 
   forWorkers: "For workers",
   forCompanies: "For companies",
@@ -126,7 +130,6 @@ export const en: Texts = {
   unlockContact: (ron) => `Unlock contact (${ron} RON)`,
 
   messages: {
-    registered: "You have signed up successfully! Companies will contact you.",
     registerFailed: "Something went wrong, please try again.",
     filesInvalid:
       "You can upload up to 5 PDF, JPG or PNG files, 5 MB each at most.",

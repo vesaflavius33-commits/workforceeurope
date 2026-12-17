@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CATEGORIES } from "../categories";
 import {
@@ -12,7 +12,7 @@ import {
 import { useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
 import { supabase } from "../supabase";
-import { inputClass, PageShell } from "../ui";
+import { inputClass, PageShell, secondaryButton } from "../ui";
 
 // Încarcă fișierele și întoarce locul lor, sau null dacă nu a reușit.
 async function uploadCertificates(files: File[]): Promise<string[] | null> {
@@ -40,13 +40,20 @@ async function uploadCertificates(files: File[]): Promise<string[] | null> {
 export default function Inregistrare() {
   const t = useTexts();
   const [status, setStatus] = useState<Message | "">("");
-  const [ok, setOk] = useState(false);
+  const [created, setCreated] = useState(false);
   const [loading, setLoading] = useState(false);
+  const confirmation = useRef<HTMLDivElement>(null);
+
+  // Confirmarea ajunge pe ecran și este citită de cititoarele de ecran.
+  useEffect(() => {
+    if (!created) return;
+    confirmation.current?.focus({ preventScroll: true });
+    confirmation.current?.scrollIntoView({ block: "center" });
+  }, [created]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const formEl = e.currentTarget;
-    const form = new FormData(formEl);
+    const form = new FormData(e.currentTarget);
     const files = (form.getAll("certificate_files") as File[]).filter(
       (f) => f.size > 0
     );
@@ -54,7 +61,6 @@ export default function Inregistrare() {
       files.length > MAX_FILES ||
       files.some((f) => !FILE_EXTENSIONS[f.type] || f.size > MAX_FILE_MB * 1024 * 1024)
     ) {
-      setOk(false);
       setStatus("filesInvalid");
       return;
     }
@@ -65,7 +71,6 @@ export default function Inregistrare() {
     const paths = files.length > 0 ? await uploadCertificates(files) : [];
     if (!paths) {
       setLoading(false);
-      setOk(false);
       setStatus("uploadFailed");
       return;
     }
@@ -83,14 +88,31 @@ export default function Inregistrare() {
       consent_at: form.get("consent") ? new Date().toISOString() : null,
     });
     setLoading(false);
-    if (error) {
-      setOk(false);
-      setStatus("registerFailed");
-    } else {
-      setOk(true);
-      setStatus("registered");
-      formEl.reset();
-    }
+    if (error) setStatus("registerFailed");
+    else setCreated(true);
+  }
+
+  if (created) {
+    return (
+      <PageShell narrow>
+        <div
+          ref={confirmation}
+          tabIndex={-1}
+          className="rounded-3xl border border-white/10 bg-white/5 p-8 text-center shadow-2xl outline-none backdrop-blur"
+        >
+          <span className="mx-auto flex size-20 items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-500/20 text-emerald-300">
+            <svg aria-hidden viewBox="0 0 24 24" className="size-10">
+              <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+          <h1 className="mt-6 text-3xl font-bold">{t.profileCreated}</h1>
+          <p className="mt-3 text-slate-200">{t.profileCreatedText}</p>
+          <Link href="/" className={`${secondaryButton} mt-8 block`}>
+            {t.backHome}
+          </Link>
+        </div>
+      </PageShell>
+    );
   }
 
   return (
@@ -180,9 +202,7 @@ export default function Inregistrare() {
           {loading ? t.sending : t.register}
         </button>
         {status && (
-          <p className={ok ? "text-center text-emerald-300" : "text-center text-rose-300"}>
-            {t.messages[status]}
-          </p>
+          <p className="text-center text-rose-300">{t.messages[status]}</p>
         )}
       </form>
     </PageShell>
