@@ -37,15 +37,36 @@ export function Footer() {
   );
 }
 
-// Fundalul, antetul și subsolul comune paginilor publice.
+// Aceeași mărime pentru orice buton din antet, ca să nu se mute de la o pagină la alta.
+const headerButtonSize =
+  "block w-40 whitespace-nowrap rounded-full border px-3 py-2 text-center text-sm font-semibold transition";
+export const headerButton = `${headerButtonSize} border-transparent bg-gradient-to-r from-violet-500 to-sky-500 shadow-lg`;
+export const headerButtonOutline = `${headerButtonSize} border-white/20 bg-black/30 hover:bg-white/10`;
+
+// Antetul comun. `action` este butonul din dreapta.
+export function Header({ action }: { action?: React.ReactNode }) {
+  const t = useTexts();
+  return (
+    <header className="mx-auto mb-10 flex max-w-4xl flex-wrap items-center justify-between gap-3 text-white sm:justify-end">
+      <div className="sm:mr-auto"><Logo /></div>
+      <LanguageSwitcher />
+      <div className="flex w-full justify-end sm:w-auto">
+        {action ?? <Link href="/aziende" className={headerButton}>{t.navAccount}</Link>}
+      </div>
+    </header>
+  );
+}
+
+// Fundalul, antetul și subsolul comune paginilor.
 export function PageShell({
   children,
-  narrow = false,
+  width = "max-w-4xl",
+  action,
 }: {
   children: React.ReactNode;
-  narrow?: boolean;
+  width?: "max-w-md" | "max-w-2xl" | "max-w-4xl";
+  action?: React.ReactNode;
 }) {
-  const t = useTexts();
   return (
     <main
       className="min-h-screen bg-cover bg-fixed bg-center px-4 py-8 text-white"
@@ -54,19 +75,8 @@ export function PageShell({
           "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('/sfondo.jpg')",
       }}
     >
-      <div className={`mx-auto ${narrow ? "max-w-md" : "max-w-4xl"}`}>
-        <header className="mb-10 flex flex-wrap items-center justify-between sm:justify-end gap-3">
-          <div className="sm:mr-auto"><Logo /></div>
-          <LanguageSwitcher />
-          <nav className="flex w-full justify-end text-sm sm:w-auto">
-            <Link
-              href="/aziende"
-              className="rounded-full bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-2 font-semibold shadow-lg"
-            >
-              {t.navAccount}
-            </Link>
-          </nav>
-        </header>
+      <Header action={action} />
+      <div className={`mx-auto ${width}`}>
         {children}
         <Footer />
       </div>

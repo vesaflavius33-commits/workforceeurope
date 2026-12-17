@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { CONTACT_EMAIL } from "./contact";
-import { LanguageSwitcher, useTexts } from "./i18n";
+import { useTexts } from "./i18n";
 import { CONTACT_PRICE_RON, SUBSCRIPTION_PRICE_RON } from "./prices";
+import { Header } from "./ui";
 
 const linkClass = "text-violet-300 underline";
 
@@ -37,12 +38,10 @@ export function LegalPage({ page }: { page: "privacy" | "termini" }) {
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 px-4 py-12 text-slate-200">
+    <main className="min-h-screen bg-slate-950 px-4 py-8 text-slate-200">
+      <Header />
       <div className="mx-auto max-w-2xl space-y-4">
-        <div className="flex items-center justify-between gap-4">
-          <Link href="/" className={linkClass}>← {t.back}</Link>
-          <LanguageSwitcher />
-        </div>
+        <Link href="/" className={linkClass}>← {t.back}</Link>
         <h1 className="text-3xl font-bold text-white">{title}</h1>
         {t.legalNotice && <p className="text-sm text-slate-400">{t.legalNotice}</p>}
         {sections.map((section, i) => (

@@ -94,7 +94,7 @@ export default function Inregistrare() {
 
   if (created) {
     return (
-      <PageShell narrow>
+      <PageShell width="max-w-md">
         <div
           ref={confirmation}
           tabIndex={-1}
@@ -116,7 +116,7 @@ export default function Inregistrare() {
   }
 
   return (
-    <PageShell narrow>
+    <PageShell width="max-w-md">
       <div className="mb-8 text-center">
         <span className="rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1 text-sm text-violet-200">
           {t.freeForWorkers}
