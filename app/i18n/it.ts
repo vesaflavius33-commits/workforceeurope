@@ -2,7 +2,6 @@ import type { Texts } from "./ro";
 
 export const it: Texts = {
   language: "Lingua",
-  navCompanies: "Aziende",
   navAccount: "Account azienda",
   privacyShort: "Privacy",
   termsShort: "Termini",
@@ -19,17 +18,9 @@ export const it: Texts = {
   fullListInAccount: "L'elenco completo si vede dall'account azienda.",
   workerCount: (n) => `${n} ${n === 1 ? "lavoratore" : "lavoratori"}`,
   companies: "Aziende registrate",
-  companiesHiring: "Aziende che cercano personale.",
-  seeAll: "Vedi tutte",
 
-  listFailed: "Impossibile caricare l'elenco. Ricarica la pagina.",
   loading: "Caricamento...",
-  filterByHiring: "Filtra per personale cercato",
   allCategories: "Tutte le categorie",
-  noCompanyInCategory: "Al momento nessuna azienda cerca in questa categoria.",
-  noCompanies: "Non c'è ancora nessuna azienda.",
-  addCompany: "Aggiungi la tua azienda",
-  lookingFor: "Cerca:",
 
   categories: {
     constructii: {
@@ -105,7 +96,7 @@ export const it: Texts = {
   whoDoYouNeed: "Chi cerchi?",
   hiringDetails: "Dettagli (es. 3 muratori e 2 elettricisti)",
   publicNotice:
-    "Città, settore e personale cercato compaiono pubblicamente nell'elenco delle aziende. Il nome dell'azienda e l'email non vengono mostrati, quindi non scriverli nei dettagli.",
+    "I dati dell'azienda non sono pubblici. Sul sito si vede solo il numero delle aziende registrate.",
   completeProfile: "Completa il profilo dell'azienda per vedere i lavoratori",
   companyProfile: "Profilo dell'azienda",
   saving: "Salvataggio...",
@@ -136,7 +127,7 @@ export const it: Texts = {
       "Puoi caricare al massimo 5 file PDF, JPG o PNG, fino a 5 MB ciascuno.",
     uploadFailed: "Impossibile caricare gli attestati. Riprova.",
     accountCreated:
-      "Account creato. Conferma l'email ricevuta, poi accedi. L'azienda compare nell'elenco dopo il primo accesso.",
+      "Account creato. Conferma l'email ricevuta, poi accedi.",
     wrongLogin: "Email o password non corrette.",
     emailNotConfirmed: "Prima conferma l'indirizzo dall'email ricevuta.",
     accountExists: "Esiste già un account con questa email.",
@@ -153,7 +144,7 @@ export const it: Texts = {
       "Hai già un abbonamento. Usa «Gestisci l'abbonamento».",
     certificatesFailed: "Impossibile aprire gli attestati.",
     profileLoadFailed: "Impossibile caricare il profilo. Ricarica la pagina.",
-    profileSaved: "Salvato. La tua azienda compare nell'elenco pubblico.",
+    profileSaved: "Il profilo dell'azienda è stato salvato.",
     profileSaveFailed: "Il profilo non è stato salvato. Riprova.",
   },
 
@@ -179,7 +170,7 @@ export const it: Texts = {
           heading: "Perché li usiamo",
           text: [
             "Dati dei lavoratori: per metterti in contatto con aziende che cercano personale. Nella pagina principale compare pubblicamente solo il numero di lavoratori di ogni categoria. Le aziende con un account vedono solo categoria, mestiere, città ed esperienza. Vedono anche quali attestati dichiari e se sei cittadino UE o extracomunitario. Nome, telefono e file degli attestati diventano visibili solo alle aziende che pagano per sbloccare il tuo contatto o che hanno un abbonamento attivo. Se sei cittadino extracomunitario, il tuo profilo lo vedono solo le aziende con abbonamento attivo, e diamo nome, telefono e file solo alle aziende che chiedono di assumerti e con cui concordiamo un prezzo.",
-            "Dati delle aziende: per l'accesso, il pagamento e la consultazione dei contatti sbloccati. Città, settore e personale cercato compaiono nell'elenco pubblico del sito; il nome dell'azienda e l'email non vengono mostrati.",
+            "Dati delle aziende: per l'accesso, il pagamento e la consultazione dei contatti sbloccati. Sul sito compare pubblicamente solo il numero delle aziende registrate; i dati dell'azienda non vengono mostrati.",
           ],
         },
         {
@@ -229,7 +220,7 @@ export const it: Texts = {
         {
           heading: "Per le aziende",
           text: [
-            "Alla creazione dell'account l'azienda inserisce dati reali: nome, città, settore e personale cercato. Città, settore e personale cercato compaiono pubblicamente nell'elenco delle aziende finché l'account esiste. Il nome dell'azienda non viene mostrato pubblicamente.",
+            "Alla creazione dell'account l'azienda inserisce dati reali: nome, città, settore e personale cercato. Sul sito compare pubblicamente solo il numero delle aziende registrate; i dati dell'azienda non vengono mostrati.",
             "Sbloccare il contatto di un candidato costa {contact} RON, pagamento unico, tramite Stripe.",
             "L'abbonamento mensile costa {sub} RON al mese e dà accesso ai contatti di tutti i lavoratori UE disponibili finché è attivo. Si rinnova automaticamente ogni mese, tramite Stripe, finché non lo annulli dal tuo account con il pulsante «Gestisci l'abbonamento». Dopo la fine dell'abbonamento restano visibili solo i contatti sbloccati singolarmente.",
             "L'elenco dei lavoratori extracomunitari è visibile solo con un abbonamento attivo. Il loro contatto non è incluso nell'abbonamento e non si può sbloccare singolarmente. L'azienda ci scrive e il prezzo si concorda separatamente per ogni lavoratore, per iscritto, prima di qualsiasi pagamento. Si paga in tre tappe: al contratto, all'ottenimento del visto e all'assunzione.",

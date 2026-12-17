@@ -2,7 +2,6 @@ import type { Texts } from "./ro";
 
 export const de: Texts = {
   language: "Sprache",
-  navCompanies: "Firmen",
   navAccount: "Firmenkonto",
   privacyShort: "Datenschutz",
   termsShort: "AGB",
@@ -19,17 +18,9 @@ export const de: Texts = {
   fullListInAccount: "Die vollständige Liste sehen Sie im Firmenkonto.",
   workerCount: (n) => `${n} ${n === 1 ? "Arbeitskraft" : "Arbeitskräfte"}`,
   companies: "Registrierte Firmen",
-  companiesHiring: "Firmen, die Personal suchen.",
-  seeAll: "Alle ansehen",
 
-  listFailed: "Die Liste konnte nicht geladen werden. Laden Sie die Seite neu.",
   loading: "Wird geladen...",
-  filterByHiring: "Nach gesuchtem Personal filtern",
   allCategories: "Alle Kategorien",
-  noCompanyInCategory: "Derzeit sucht keine Firma in dieser Kategorie.",
-  noCompanies: "Es ist noch keine Firma eingetragen.",
-  addCompany: "Ihre Firma eintragen",
-  lookingFor: "Sucht:",
 
   categories: {
     constructii: {
@@ -106,7 +97,7 @@ export const de: Texts = {
   whoDoYouNeed: "Wen suchen Sie?",
   hiringDetails: "Details (z. B. 3 Maurer und 2 Elektriker)",
   publicNotice:
-    "Stadt, Branche und gesuchtes Personal erscheinen öffentlich in der Firmenliste. Firmenname und E-Mail werden nicht angezeigt, schreiben Sie sie daher nicht in die Details.",
+    "Die Daten der Firma sind nicht öffentlich. Auf der Website ist nur die Anzahl der registrierten Firmen zu sehen.",
   completeProfile:
     "Füllen Sie das Firmenprofil aus, um die Arbeitskräfte zu sehen",
   companyProfile: "Firmenprofil",
@@ -139,7 +130,7 @@ export const de: Texts = {
     uploadFailed:
       "Die Nachweise konnten nicht hochgeladen werden. Bitte versuchen Sie es erneut.",
     accountCreated:
-      "Konto erstellt. Bestätigen Sie die erhaltene E-Mail und melden Sie sich dann an. Die Firma erscheint nach der ersten Anmeldung in der Liste.",
+      "Konto erstellt. Bestätigen Sie die erhaltene E-Mail und melden Sie sich dann an.",
     wrongLogin: "E-Mail oder Passwort ist falsch.",
     emailNotConfirmed:
       "Bestätigen Sie zuerst Ihre Adresse über die erhaltene E-Mail.",
@@ -159,7 +150,7 @@ export const de: Texts = {
     certificatesFailed: "Die Nachweise konnten nicht geöffnet werden.",
     profileLoadFailed:
       "Das Profil konnte nicht geladen werden. Laden Sie die Seite neu.",
-    profileSaved: "Gespeichert. Ihre Firma erscheint in der öffentlichen Liste.",
+    profileSaved: "Das Firmenprofil wurde gespeichert.",
     profileSaveFailed:
       "Das Profil wurde nicht gespeichert. Bitte versuchen Sie es erneut.",
   },
@@ -186,7 +177,7 @@ export const de: Texts = {
           heading: "Wofür wir sie verwenden",
           text: [
             "Daten der Arbeitskräfte: um Sie mit Firmen in Kontakt zu bringen, die Personal suchen. Auf der Startseite ist öffentlich nur die Anzahl der Arbeitskräfte je Kategorie zu sehen. Firmen mit Konto sehen nur Ihre Kategorie, Ihren Beruf, Ihre Stadt und Ihre Erfahrung. Sie sehen auch, welche Nachweise Sie angeben und ob Sie aus der EU oder einem Drittstaat kommen. Name, Telefonnummer und die Dateien der Nachweise werden nur für Firmen sichtbar, die für die Freischaltung Ihres Kontakts bezahlen oder ein aktives Abo haben. Wenn Sie aus einem Drittstaat kommen, sehen nur Firmen mit aktivem Abo Ihr Profil. Name, Telefonnummer und Dateien geben wir nur an Firmen weiter, die Sie einstellen möchten und mit denen wir einen Preis vereinbaren.",
-            "Daten der Firmen: für Anmeldung, Zahlung und Zugang zu den freigeschalteten Kontakten. Stadt, Branche und gesuchtes Personal erscheinen in der öffentlichen Liste auf der Website; Firmenname und E-Mail werden nicht angezeigt.",
+            "Daten der Firmen: für Anmeldung, Zahlung und Zugang zu den freigeschalteten Kontakten. Auf der Website ist öffentlich nur die Anzahl der registrierten Firmen zu sehen; Firmendaten werden nicht angezeigt.",
           ],
         },
         {
@@ -236,7 +227,7 @@ export const de: Texts = {
         {
           heading: "Für Firmen",
           text: [
-            "Bei der Kontoerstellung gibt die Firma echte Daten an: Name, Stadt, Branche und gesuchtes Personal. Stadt, Branche und gesuchtes Personal erscheinen öffentlich in der Firmenliste, solange das Konto besteht. Der Firmenname wird nicht öffentlich angezeigt.",
+            "Bei der Kontoerstellung gibt die Firma echte Daten an: Name, Stadt, Branche und gesuchtes Personal. Auf der Website ist öffentlich nur die Anzahl der registrierten Firmen zu sehen; Firmendaten werden nicht angezeigt.",
             "Die Freischaltung eines Kandidatenkontakts kostet {contact} RON als einmalige Zahlung über Stripe.",
             "Das Monatsabo kostet {sub} RON pro Monat und bietet Zugang zu den Kontakten aller verfügbaren Arbeitskräfte aus der EU, solange es aktiv ist. Es verlängert sich automatisch jeden Monat über Stripe, bis Sie es in Ihrem Konto über die Schaltfläche „Abo verwalten“ kündigen. Nach dem Ende des Abos bleiben nur die einzeln freigeschalteten Kontakte sichtbar.",
             "Die Liste der Arbeitskräfte aus Drittstaaten ist nur mit aktivem Abo sichtbar. Ihre Kontaktdaten sind nicht im Abo enthalten und können nicht einzeln freigeschaltet werden. Die Firma schreibt uns, und der Preis wird für jede Arbeitskraft einzeln und vor jeder Zahlung schriftlich vereinbart. Gezahlt wird in drei Etappen: bei Vertragsabschluss, bei Erteilung des Visums und bei der Einstellung.",

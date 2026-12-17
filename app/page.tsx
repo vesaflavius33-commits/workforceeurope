@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CompanyList } from "./company-list";
+import { CompanyCount } from "./company-count";
 import { useTexts } from "./i18n";
 import { NonEuWorkers } from "./non-eu-workers";
 import { PageShell, primaryButton, secondaryButton } from "./ui";
@@ -42,18 +42,7 @@ export default function Home() {
         <NonEuWorkers />
       </section>
 
-      <section>
-        <div className="mb-5 flex items-end justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-bold">{t.companies}</h2>
-            <p className="mt-1 text-sm text-slate-300">{t.companiesHiring}</p>
-          </div>
-          <Link href="/firme" className="shrink-0 text-sm text-violet-300 underline">
-            {t.seeAll}
-          </Link>
-        </div>
-        <CompanyList limit={4} />
-      </section>
+      <CompanyCount />
     </PageShell>
   );
 }

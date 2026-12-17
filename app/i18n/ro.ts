@@ -2,7 +2,6 @@
 // În `legal`: {email}, {privacy}, {termini}, {contact} și {sub} sunt înlocuite la afișare.
 export const ro = {
   language: "Limba",
-  navCompanies: "Firme",
   navAccount: "Contul firmei",
   privacyShort: "Confidențialitate",
   termsShort: "Termeni",
@@ -19,17 +18,9 @@ export const ro = {
   fullListInAccount: "Lista completă se vede din contul firmei.",
   workerCount: (n: number) => `${n} ${n === 1 ? "muncitor" : "muncitori"}`,
   companies: "Firme înregistrate",
-  companiesHiring: "Firme care caută oameni.",
-  seeAll: "Vezi toate",
 
-  listFailed: "Lista nu s-a putut încărca. Reîncarcă pagina.",
   loading: "Se încarcă...",
-  filterByHiring: "Filtrează după oamenii căutați",
   allCategories: "Toate categoriile",
-  noCompanyInCategory: "Nicio firmă nu caută acum în această categorie.",
-  noCompanies: "Încă nu apare nicio firmă.",
-  addCompany: "Adaugă firma ta",
-  lookingFor: "Caută:",
 
   categories: {
     constructii: {
@@ -105,7 +96,7 @@ export const ro = {
   whoDoYouNeed: "Ce oameni cauți?",
   hiringDetails: "Detalii (ex: 3 zidari și 2 electricieni)",
   publicNotice:
-    "Orașul, domeniul și oamenii căutați apar public în lista firmelor. Numele firmei și e-mailul nu se afișează, deci nu le scrie la detalii.",
+    "Datele firmei nu apar public. Pe site se vede doar numărul firmelor înregistrate.",
   completeProfile: "Completează profilul firmei ca să vezi muncitorii",
   companyProfile: "Profilul firmei",
   saving: "Se salvează...",
@@ -135,7 +126,7 @@ export const ro = {
       "Poți încărca maximum 5 fișiere PDF, JPG sau PNG, de cel mult 5 MB fiecare.",
     uploadFailed: "Atestatele nu s-au putut încărca. Încearcă din nou.",
     accountCreated:
-      "Cont creat. Confirmă e-mailul primit, apoi autentifică-te. Firma apare în listă după prima autentificare.",
+      "Cont creat. Confirmă e-mailul primit, apoi autentifică-te.",
     wrongLogin: "E-mailul sau parola nu sunt corecte.",
     emailNotConfirmed: "Confirmă întâi adresa din e-mailul primit.",
     accountExists: "Există deja un cont cu acest e-mail.",
@@ -151,7 +142,7 @@ export const ro = {
       "Ai deja un abonament. Folosește „Gestionează abonamentul”.",
     certificatesFailed: "Atestatele nu s-au putut deschide.",
     profileLoadFailed: "Profilul nu s-a putut încărca. Reîncarcă pagina.",
-    profileSaved: "Salvat. Firma ta apare în lista publică.",
+    profileSaved: "Profilul firmei a fost salvat.",
     profileSaveFailed: "Profilul nu s-a salvat. Încearcă din nou.",
   },
 
@@ -176,7 +167,7 @@ export const ro = {
           heading: "De ce le folosim",
           text: [
             "Datele muncitorilor: pentru a te pune în legătură cu firme care caută angajați. Pe pagina principală apare public doar numărul muncitorilor din fiecare categorie. Firmele cu cont văd doar categoria, meseria, orașul și experiența ta. Văd și ce atestate declari și dacă ești cetățean din UE sau din afara UE. Numele, telefonul și fișierele atestatelor devin vizibile doar firmelor care plătesc pentru deblocarea contactului tău sau care au un abonament activ. Dacă ești cetățean din afara UE, profilul tău îl văd doar firmele cu abonament activ, iar numele, telefonul și fișierele le dăm doar firmelor care cer să te angajeze și cu care stabilim un preț.",
-            "Datele firmelor: pentru autentificare, plată și acces la contactele deblocate. Orașul, domeniul și oamenii căutați apar în lista publică de pe site; numele firmei și e-mailul nu se afișează.",
+            "Datele firmelor: pentru autentificare, plată și acces la contactele deblocate. Pe site apare public doar numărul firmelor înregistrate; datele firmei nu se afișează.",
           ],
         },
         {
@@ -226,7 +217,7 @@ export const ro = {
         {
           heading: "Pentru firme",
           text: [
-            "La crearea contului, firma completează date reale: nume, oraș, domeniu și oamenii căutați. Orașul, domeniul și oamenii căutați apar public în lista firmelor, cât timp contul există. Numele firmei nu se afișează public.",
+            "La crearea contului, firma completează date reale: nume, oraș, domeniu și oamenii căutați. Pe site apare public doar numărul firmelor înregistrate; datele firmei nu se afișează.",
             "Deblocarea contactului unui candidat costă {contact} RON, plată unică, prin Stripe.",
             "Abonamentul lunar costă {sub} RON pe lună și oferă acces la contactele tuturor muncitorilor disponibili din UE, cât timp este activ. Se reînnoiește automat în fiecare lună, prin Stripe, până când îl anulezi din contul tău, cu butonul „Gestionează abonamentul”. După încheierea abonamentului rămân vizibile doar contactele deblocate individual.",
             "Lista muncitorilor extracomunitari se vede doar cu abonament activ. Contactul lor nu este inclus în abonament și nu poate fi deblocat individual. Firma ne scrie, iar prețul se stabilește separat pentru fiecare muncitor, în scris, înainte de orice plată. Se plătește în trei etape: la contract, la obținerea vizei și la angajare.",

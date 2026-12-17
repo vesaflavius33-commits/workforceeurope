@@ -2,7 +2,6 @@ import type { Texts } from "./ro";
 
 export const en: Texts = {
   language: "Language",
-  navCompanies: "Companies",
   navAccount: "Company account",
   privacyShort: "Privacy",
   termsShort: "Terms",
@@ -19,17 +18,9 @@ export const en: Texts = {
   fullListInAccount: "The full list is available in the company account.",
   workerCount: (n) => `${n} ${n === 1 ? "worker" : "workers"}`,
   companies: "Registered companies",
-  companiesHiring: "Companies looking for people.",
-  seeAll: "See all",
 
-  listFailed: "The list could not be loaded. Reload the page.",
   loading: "Loading...",
-  filterByHiring: "Filter by the workers they need",
   allCategories: "All categories",
-  noCompanyInCategory: "No company is currently hiring in this category.",
-  noCompanies: "No companies are listed yet.",
-  addCompany: "Add your company",
-  lookingFor: "Looking for:",
 
   categories: {
     constructii: {
@@ -105,7 +96,7 @@ export const en: Texts = {
   whoDoYouNeed: "Who are you looking for?",
   hiringDetails: "Details (e.g. 3 bricklayers and 2 electricians)",
   publicNotice:
-    "Your city, industry and the workers you need are shown publicly in the company list. The company name and email are not shown, so don't write them in the details.",
+    "Your company's details are not public. The site shows only the number of registered companies.",
   completeProfile: "Complete the company profile to see the workers",
   companyProfile: "Company profile",
   saving: "Saving...",
@@ -135,7 +126,7 @@ export const en: Texts = {
       "You can upload up to 5 PDF, JPG or PNG files, 5 MB each at most.",
     uploadFailed: "The certificates could not be uploaded. Please try again.",
     accountCreated:
-      "Account created. Confirm the email you received, then sign in. Your company is listed after the first sign-in.",
+      "Account created. Confirm the email you received, then sign in.",
     wrongLogin: "The email or password is incorrect.",
     emailNotConfirmed: "First confirm your address using the email you received.",
     accountExists: "An account with this email already exists.",
@@ -151,7 +142,7 @@ export const en: Texts = {
       "You already have a subscription. Use “Manage subscription”.",
     certificatesFailed: "The certificates could not be opened.",
     profileLoadFailed: "The profile could not be loaded. Reload the page.",
-    profileSaved: "Saved. Your company appears in the public list.",
+    profileSaved: "The company profile has been saved.",
     profileSaveFailed: "The profile was not saved. Please try again.",
   },
 
@@ -177,7 +168,7 @@ export const en: Texts = {
           heading: "Why we use it",
           text: [
             "Workers' data: to put you in touch with companies looking for employees. The home page publicly shows only the number of workers in each category. Companies with an account see only your category, trade, city and experience. They also see which certificates you declare and whether you are an EU or non-EU citizen. Your name, phone number and certificate files become visible only to companies that pay to unlock your contact or have an active subscription. If you are a non-EU citizen, only companies with an active subscription see your profile, and we give your name, phone number and files only to companies that ask to hire you and with which we agree a price.",
-            "Companies' data: for sign-in, payment and access to unlocked contacts. The city, industry and workers needed appear in the public list on the site; the company name and email are not shown.",
+            "Companies' data: for sign-in, payment and access to unlocked contacts. The site publicly shows only the number of registered companies; company details are not shown.",
           ],
         },
         {
@@ -227,7 +218,7 @@ export const en: Texts = {
         {
           heading: "For companies",
           text: [
-            "When creating an account, the company enters real information: name, city, industry and the workers needed. The city, industry and workers needed appear publicly in the company list for as long as the account exists. The company name is not shown publicly.",
+            "When creating an account, the company enters real information: name, city, industry and the workers needed. The site publicly shows only the number of registered companies; company details are not shown.",
             "Unlocking a candidate's contact costs {contact} RON, a one-time payment through Stripe.",
             "The monthly subscription costs {sub} RON per month and gives access to the contacts of all available EU workers while it is active. It renews automatically every month, through Stripe, until you cancel it from your account using the “Manage subscription” button. After the subscription ends, only individually unlocked contacts remain visible.",
             "The list of non-EU workers is visible only with an active subscription. Their contact details are not included in the subscription and cannot be unlocked individually. The company writes to us and the price is agreed separately for each worker, in writing, before any payment. It is paid in three stages: on signing the contract, when the visa is obtained and on hiring.",

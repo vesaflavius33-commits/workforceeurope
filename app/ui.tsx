@@ -58,8 +58,7 @@ export function PageShell({
         <header className="mb-10 flex flex-wrap items-center justify-between sm:justify-end gap-3">
           <div className="sm:mr-auto"><Logo /></div>
           <LanguageSwitcher />
-          <nav className="flex w-full items-center justify-between gap-3 text-sm sm:w-auto">
-            <Link href="/firme" className="text-slate-200 hover:underline">{t.navCompanies}</Link>
+          <nav className="flex w-full justify-end text-sm sm:w-auto">
             <Link
               href="/aziende"
               className="rounded-full bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-2 font-semibold shadow-lg"
