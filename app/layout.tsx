@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import { Outfit } from "next/font/google";
 import "./globals.css";
+
+// latin-ext conține literele românești (ă, ș, ț).
+const font = Outfit({ subsets: ["latin", "latin-ext"], variable: "--font-site" });
 
 export const metadata: Metadata = {
   title: "WorkForceEurope",
@@ -12,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ro">
+    <html lang="ro" className={font.variable}>
       <body>{children}</body>
     </html>
   );

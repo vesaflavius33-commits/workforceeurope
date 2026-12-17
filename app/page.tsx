@@ -22,7 +22,7 @@ export default function Home() {
             {t.homeTitleAccent}
           </span>
         </h1>
-        <p className="mt-4 text-slate-200">{t.homeIntro}</p>
+        <p className="mt-4 whitespace-pre-line text-slate-200">{t.homeIntro}</p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <Link href="/inregistrare" className={`${heroButton} from-violet-600 to-indigo-500`}>
             {t.findJob}

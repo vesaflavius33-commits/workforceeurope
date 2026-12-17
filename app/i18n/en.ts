@@ -11,7 +11,7 @@ export const en: Texts = {
   homeTitle: "Where work finds",
   homeTitleAccent: "the right people",
   homeIntro:
-    "Looking for work? Sign up for free. Looking for people? Find workers by category.",
+    "Looking for work? Sign up for free.\nLooking for people? Find staff by category.",
   findJob: "I'm looking for a job",
   findWorkers: "Staff for your company",
   workersByCategory: "Workers by category",

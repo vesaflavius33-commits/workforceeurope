@@ -11,7 +11,7 @@ export const de: Texts = {
   homeTitle: "Arbeit findet",
   homeTitleAccent: "die richtigen Menschen",
   homeIntro:
-    "Sie suchen Arbeit? Registrieren Sie sich kostenlos. Sie suchen Personal? Finden Sie Arbeitskräfte nach Kategorie.",
+    "Sie suchen Arbeit? Kostenlos registrieren.\nSie suchen Leute? Personal nach Kategorie.",
   findJob: "Ich suche Arbeit",
   findWorkers: "Personal für Ihre Firma",
   workersByCategory: "Arbeitskräfte nach Kategorie",

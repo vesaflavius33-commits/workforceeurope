@@ -11,7 +11,7 @@ export const ro = {
   homeTitle: "Munca își găsește",
   homeTitleAccent: "oamenii potriviți",
   homeIntro:
-    "Cauți de lucru? Te înregistrezi gratuit. Cauți oameni? Găsești muncitori pe categorii.",
+    "Cauți de lucru? Te înregistrezi gratuit.\nCauți oameni? Găsești personal pe categorii.",
   findJob: "Caut un loc de muncă",
   findWorkers: "Personal pentru firma ta",
   workersByCategory: "Muncitori pe categorii",
