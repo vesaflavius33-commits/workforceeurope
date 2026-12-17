@@ -33,19 +33,11 @@ export default function Home() {
         </Link>
       </section>
 
-      <section className="mb-14">
-        <h2 className="text-2xl font-bold">{t.workersByCategory}</h2>
-        <p className="mb-5 mt-1 text-sm text-slate-300">
-          {t.fullListInAccount}
-        </p>
+      <div className="grid gap-5">
         <WorkerCategories />
-      </section>
-
-      <section className="mb-14">
         <NonEuWorkers />
-      </section>
-
-      <CompanyCount />
+        <CompanyCount />
+      </div>
     </PageShell>
   );
 }

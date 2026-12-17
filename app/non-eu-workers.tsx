@@ -24,7 +24,7 @@ export function NonEuWorkers() {
       <h2 className="text-2xl font-bold">{t.nonEuWorkers}</h2>
       <p className="mt-1 text-sm text-slate-200">{t.nonEuIntro}</p>
       <p className="mt-3 min-h-5 text-sm font-semibold text-sky-200">
-        {total !== null && t.workerCount(total)}
+        {total !== null && (total ? t.workerCount(total) : t.beFirst)}
       </p>
     </Link>
   );

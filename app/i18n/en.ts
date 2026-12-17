@@ -16,6 +16,7 @@ export const en: Texts = {
   findWorkers: "I'm looking for workers",
   workersByCategory: "Workers by category",
   fullListInAccount: "The full list is available in the company account.",
+  beFirst: "Be the first to sign up",
   workerCount: (n) => `${n} ${n === 1 ? "worker" : "workers"}`,
   companies: "Registered companies",
 

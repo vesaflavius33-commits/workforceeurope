@@ -16,6 +16,7 @@ export const ro = {
   findWorkers: "Caut muncitori",
   workersByCategory: "Muncitori pe categorii",
   fullListInAccount: "Lista completă se vede din contul firmei.",
+  beFirst: "Fii primul înscris",
   workerCount: (n: number) => `${n} ${n === 1 ? "muncitor" : "muncitori"}`,
   companies: "Firme înregistrate",
 

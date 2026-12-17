@@ -16,6 +16,7 @@ export const it: Texts = {
   findWorkers: "Cerco lavoratori",
   workersByCategory: "Lavoratori per categoria",
   fullListInAccount: "L'elenco completo si vede dall'account azienda.",
+  beFirst: "Sii il primo iscritto",
   workerCount: (n) => `${n} ${n === 1 ? "lavoratore" : "lavoratori"}`,
   companies: "Aziende registrate",
 
