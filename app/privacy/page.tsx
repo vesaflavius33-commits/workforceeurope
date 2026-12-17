@@ -14,9 +14,9 @@ export default function Privacy() {
         <p>Operator de date: WorkForceEurope, contact: <a href="mailto:vesaflavius33@gmail.com" className="text-violet-300 underline">vesaflavius33@gmail.com</a>.</p>
         <h2 className="text-xl font-semibold text-white">Ce date colectăm</h2>
         <p>De la muncitori: nume, telefon, oraș, domeniu de activitate și ani de experiență, introduse de tine în formular, plus data și ora la care ți-ai dat consimțământul.</p>
-        <p>De la firme: adresa de e-mail și parola contului, plus lista contactelor deblocate. Datele cardului sunt introduse direct la Stripe; noi nu le vedem și nu le stocăm.</p>
+        <p>De la firme: adresa de e-mail și parola contului, plus lista contactelor deblocate și starea abonamentului. Datele cardului sunt introduse direct la Stripe; noi nu le vedem și nu le stocăm.</p>
         <h2 className="text-xl font-semibold text-white">De ce le folosim</h2>
-        <p>Datele muncitorilor: pentru a te pune în legătură cu firme care caută angajați. Firmele văd doar domeniul, orașul și experiența ta. Numele și telefonul devin vizibile doar unei firme care plătește pentru deblocarea contactului tău.</p>
+        <p>Datele muncitorilor: pentru a te pune în legătură cu firme care caută angajați. Firmele văd doar domeniul, orașul și experiența ta. Numele și telefonul devin vizibile doar firmelor care plătesc pentru deblocarea contactului tău sau care au un abonament activ.</p>
         <p>Datele firmelor: pentru autentificare, plată și acces la contactele deblocate.</p>
         <h2 className="text-xl font-semibold text-white">Temei legal</h2>
         <p>Pentru muncitori: consimțământul tău, dat prin bifarea căsuței din formular. Îl poți retrage oricând.</p>

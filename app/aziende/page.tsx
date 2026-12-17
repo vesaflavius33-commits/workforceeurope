@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@supabase/supabase-js";
+import { CONTACT_PRICE_RON, SUBSCRIPTION_PRICE_RON } from "../prices";
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -17,7 +18,7 @@ type Worker = {
   available: boolean;
 };
 
-type Contact = { full_name: string; phone: string };
+type Contact = { worker_id: string; full_name: string; phone: string };
 
 const inputClass =
   "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-slate-400 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-500/40";
@@ -46,6 +47,7 @@ export default function Aziende() {
   const [workers, setWorkers] = useState<Worker[]>([]);
   const [contacts, setContacts] = useState<Record<string, Contact>>({});
   const [filter, setFilter] = useState("");
+  const [subStatus, setSubStatus] = useState<string | null>(null);
 
   async function signUp() {
     const { error } = await supabase.auth.signUp({ email, password });
@@ -64,16 +66,24 @@ export default function Aziende() {
     }
     const list = (data as Worker[]) ?? [];
     setWorkers(list);
-    const loaded: Record<string, Contact> = {};
-    for (const w of list) {
-      const { data: c } = await supabase.rpc("get_worker_contact", {
-        w_id: w.id,
-      });
-      if (c && (c as Contact[]).length > 0) {
-        loaded[w.id] = (c as Contact[])[0];
-      }
+    const [contactsRes, subRes] = await Promise.all([
+      supabase.rpc("list_contacts"),
+      supabase.rpc("my_subscription_status"),
+    ]);
+    if (contactsRes.error || subRes.error) {
+      setStatus("Eroare la încărcarea contactelor. Reîncarcă pagina.");
+      return;
     }
+    const loaded: Record<string, Contact> = {};
+    for (const c of contactsRes.data as Contact[]) loaded[c.worker_id] = c;
     setContacts(loaded);
+    setSubStatus(subRes.data);
+    const justSubscribed = new URLSearchParams(window.location.search).has(
+      "subscribed"
+    );
+    if (justSubscribed && subRes.data !== "active") {
+      setStatus("Abonamentul se activează. Reîncarcă pagina în câteva secunde.");
+    }
   }
 
   async function signIn() {
@@ -94,6 +104,7 @@ export default function Aziende() {
     setLoggedIn(false);
     setWorkers([]);
     setContacts({});
+    setSubStatus(null);
   }
 
   useEffect(() => {
@@ -106,19 +117,19 @@ export default function Aziende() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function unlock(id: string) {
+  async function openStripe(path: string, body: Record<string, string>) {
     const { data } = await supabase.auth.getSession();
     const token = data.session?.access_token;
-    const res = await fetch("/api/checkout", {
+    const res = await fetch(path, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ workerId: id, accessToken: token }),
+      body: JSON.stringify({ ...body, accessToken: token }),
     });
-    const json = await res.json();
+    const json = await res.json().catch(() => ({}));
     if (json.url) {
-      window.location.href = json.url;
+      window.location.assign(json.url);
     } else {
-      setStatus("Eroare la plată.");
+      setStatus(json.error ?? "Eroare la plată.");
     }
   }
 
@@ -195,6 +206,10 @@ export default function Aziende() {
       </main>
     );
   }
+  const subscribed = subStatus === "active" || subStatus === "trialing";
+  const hasSubscription =
+    subStatus !== null &&
+    !["canceled", "incomplete_expired"].includes(subStatus);
   const shown = workers.filter((w) =>
     w.field.toLowerCase().includes(filter.toLowerCase())
   );
@@ -225,6 +240,40 @@ export default function Aziende() {
         />
         {status && <p className="mb-4 text-rose-300">{status}</p>}
 
+        <div className="mb-6 rounded-2xl border border-violet-400/30 bg-violet-500/10 p-5 backdrop-blur">
+          {hasSubscription ? (
+            <>
+              <p className="font-semibold">
+                {subscribed
+                  ? "Abonament activ: vezi toate contactele."
+                  : "Plata abonamentului nu a reușit. Actualizează cardul."}
+              </p>
+              <button
+                onClick={() => openStripe("/api/portal", {})}
+                className="mt-3 rounded-xl border border-white/20 px-4 py-2 text-sm font-semibold transition hover:bg-white/10"
+              >
+                Gestionează abonamentul
+              </button>
+            </>
+          ) : (
+            <>
+              <p className="font-semibold">
+                Abonament lunar: {SUBSCRIPTION_PRICE_RON} RON / lună
+              </p>
+              <p className="mt-1 text-sm text-slate-300">
+                Contacte nelimitate cât timp abonamentul este activ. Se
+                reînnoiește automat în fiecare lună și îl poți anula oricând.
+              </p>
+              <button
+                onClick={() => openStripe("/api/checkout", { plan: "monthly" })}
+                className="mt-3 rounded-xl bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-2 font-semibold text-white shadow-lg transition hover:scale-[1.02]"
+              >
+                Abonează-te
+              </button>
+            </>
+          )}
+        </div>
+
         <div className="grid gap-4">
           {shown.map((w) => (
             <div
@@ -248,10 +297,10 @@ export default function Aziende() {
                   </div>
                 ) : (
                   <button
-                    onClick={() => unlock(w.id)}
+                    onClick={() => openStripe("/api/checkout", { workerId: w.id })}
                     className="rounded-xl bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-2 font-semibold text-white shadow-lg transition hover:scale-[1.02]"
                   >
-                    Deblochează contactul (50 RON)
+                    Deblochează contactul ({CONTACT_PRICE_RON} RON)
                   </button>
                 )}
               </div>

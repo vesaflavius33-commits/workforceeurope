@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CONTACT_PRICE_RON, SUBSCRIPTION_PRICE_RON } from "../prices";
 
 export const metadata: Metadata = {
   title: "Termeni și condiții | WorkForceEurope",
@@ -15,7 +16,9 @@ export default function Termini() {
         <h2 className="text-xl font-semibold text-white">Pentru muncitori</h2>
         <p>Înregistrarea este gratuită. Te angajezi să introduci date reale și actuale.</p>
         <h2 className="text-xl font-semibold text-white">Pentru firme</h2>
-        <p>Deblocarea contactului unui candidat costă 50 RON, plată unică, prin Stripe. Contactul poate fi folosit doar pentru oferte de muncă, nu pentru publicitate sau revânzare.</p>
+        <p>Deblocarea contactului unui candidat costă {CONTACT_PRICE_RON} RON, plată unică, prin Stripe.</p>
+        <p>Abonamentul lunar costă {SUBSCRIPTION_PRICE_RON} RON pe lună și oferă acces la contactele tuturor muncitorilor disponibili, cât timp este activ. Se reînnoiește automat în fiecare lună, prin Stripe, până când îl anulezi din contul tău, cu butonul „Gestionează abonamentul”. După încheierea abonamentului rămân vizibile doar contactele deblocate individual.</p>
+        <p>Contactele pot fi folosite doar pentru oferte de muncă, nu pentru publicitate sau revânzare.</p>
         <h2 className="text-xl font-semibold text-white">Rambursări</h2>
         <p>Plata pentru un contact deblocat nu se rambursează, cu excepția cazului în care datele sunt evident false. Scrie-ne la <a href="mailto:vesaflavius33@gmail.com" className="text-violet-300 underline">vesaflavius33@gmail.com</a>.</p>
         <h2 className="text-xl font-semibold text-white">Datele personale</h2>
