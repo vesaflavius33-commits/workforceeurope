@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { authMessage } from "../auth-message";
 import { CATEGORIES } from "../categories";
 import {
   CERTIFICATES_BUCKET,
@@ -40,7 +41,7 @@ async function uploadCertificates(files: File[]): Promise<string[] | null> {
 export default function Inregistrare() {
   const t = useTexts();
   const [status, setStatus] = useState<Message | "">("");
-  const [created, setCreated] = useState(false);
+  const [created, setCreated] = useState<"" | "ready" | "confirm">("");
   const [loading, setLoading] = useState(false);
   const confirmation = useRef<HTMLDivElement>(null);
 
@@ -74,7 +75,8 @@ export default function Inregistrare() {
       setStatus("uploadFailed");
       return;
     }
-    const { error } = await supabase.from("workers").insert({
+    // Profilul se creează din aceste date la prima intrare în cont.
+    const worker = {
       full_name: form.get("full_name"),
       phone: form.get("phone"),
       city: form.get("city"),
@@ -82,14 +84,30 @@ export default function Inregistrare() {
       category: form.get("category"),
       field: form.get("field"),
       experience_years: Number(form.get("experience_years")) || 0,
-      // Atestatele sunt opționale: le trimitem doar dacă există.
-      ...(certificates && { certificates }),
-      ...(paths.length > 0 && { certificate_paths: paths }),
-      consent_at: form.get("consent") ? new Date().toISOString() : null,
+      certificates,
+      certificate_paths: paths,
+    };
+    const { data, error } = await supabase.auth.signUp({
+      email: String(form.get("email")),
+      password: String(form.get("password")),
+      options: {
+        data: { worker },
+        emailRedirectTo: `${window.location.origin}/muncitor`,
+      },
     });
+    if (error) {
+      setStatus(authMessage(error));
+    } else if (data.user?.identities?.length === 0) {
+      // Așa răspunde Supabase când adresa are deja un cont.
+      setStatus("accountExists");
+    } else if (data.session) {
+      const { error: profileError } = await supabase.rpc("open_my_worker");
+      if (profileError) setStatus("registerFailed");
+      else setCreated("ready");
+    } else {
+      setCreated("confirm");
+    }
     setLoading(false);
-    if (error) setStatus("registerFailed");
-    else setCreated(true);
   }
 
   if (created) {
@@ -106,9 +124,17 @@ export default function Inregistrare() {
             </svg>
           </span>
           <h1 className="mt-6 text-3xl font-bold">{t.profileCreated}</h1>
-          <p className="mt-3 text-slate-200">{t.profileCreatedText}</p>
-          <Link href="/" className={`${secondaryButton} mt-8 block`}>
-            {t.backHome}
+          {created === "confirm" && (
+            <p className="mt-4 rounded-xl border border-amber-300/40 bg-amber-400/10 px-4 py-3 font-semibold text-amber-100">
+              {t.confirmEmail}
+            </p>
+          )}
+          <p className="mt-4 text-slate-200">{t.profileCreatedText}</p>
+          <Link
+            href={created === "ready" ? "/muncitor" : "/"}
+            className={`${secondaryButton} mt-8 block`}
+          >
+            {created === "ready" ? t.goToMyPage : t.backHome}
           </Link>
         </div>
       </PageShell>
@@ -128,12 +154,34 @@ export default function Inregistrare() {
           </span>
         </h1>
         <p className="mt-3 text-slate-300">{t.registerIntro}</p>
+        <Link href="/muncitor" className="mt-3 inline-block text-sm text-violet-300 underline">
+          {t.haveWorkerAccount}
+        </Link>
       </div>
 
       <form
         onSubmit={handleSubmit}
         className="grid gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur"
       >
+        <input
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder={t.email}
+          aria-label={t.email}
+          className={inputClass}
+        />
+        <input
+          name="password"
+          type="password"
+          required
+          minLength={6}
+          autoComplete="new-password"
+          placeholder={t.password}
+          aria-label={t.password}
+          className={inputClass}
+        />
         <input name="full_name" placeholder={t.fullName} required className={inputClass} />
         <input name="phone" placeholder={t.phone} required className={inputClass} />
         <input name="city" placeholder={t.city} required className={inputClass} />

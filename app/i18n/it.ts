@@ -121,7 +121,42 @@ export const it: Texts = {
   viewCertificates: "Vedi gli attestati",
   unlockContact: (ron) => `Sblocca il contatto (${ron} RON)`,
 
+  workerAccount: "Il mio account lavoratore",
+  noWorkerAccount: "Non hai un account? Registrati",
+  haveWorkerAccount: "Hai già un account lavoratore? Entra qui",
+  passwordShort: "Password",
+  forgotPassword: "Ho dimenticato la password",
+  resetSent:
+    "Ti abbiamo inviato un'email. Apri il link, poi scegli una nuova password nella tua pagina.",
+  confirmEmail:
+    "Ultimo passo: apri l'email ricevuta e conferma l'indirizzo. Solo dopo le aziende ti vedono.",
+  goToMyPage: "Vai alla mia pagina",
+  chooseAvailability: "Scegli qui sotto quando puoi iniziare.",
+  profileHidden: "Il tuo profilo è nascosto: le aziende non ti vedono.",
+  availability: "Disponibilità",
+  lookingForWork: "Cerco lavoro",
+  lookingForWorkHelp:
+    "Se togli la spunta, le aziende non ti vedono più nell'elenco.",
+  employedNow: "Ho attualmente un contratto di lavoro",
+  whenCanYouStart: "Quando puoi iniziare?",
+  startNow: "Subito",
+  startAfterNotice: "Dopo il preavviso al lavoro attuale",
+  startFromDate: "Da una certa data",
+  noticeDays: "Quanti giorni di preavviso?",
+  startDate: "Disponibile dal",
+  myDetails: "I miei dati",
+  saveChanges: "Salva",
+  changesSaved: "Le modifiche sono state salvate.",
+  changePassword: "Cambia password",
+  passwordChanged: "La password è stata cambiata.",
+  hasContract: "Ha attualmente un contratto di lavoro",
+  availableNow: "Disponibile subito",
+  hello: (name) => `Ciao, ${name}!`,
+  availableAfterNotice: (n) => `Disponibile dopo il preavviso: ${n} ${n === 1 ? "giorno" : "giorni"}`,
+  availableFromDate: (date) => `Disponibile da: ${date}`,
+
   messages: {
+    emailNeeded: "Prima scrivi l'indirizzo email.",
     registerFailed: "Errore, riprova.",
     filesInvalid:
       "Puoi caricare al massimo 5 file PDF, JPG o PNG, fino a 5 MB ciascuno.",
@@ -161,7 +196,7 @@ export const it: Texts = {
         {
           heading: "Quali dati raccogliamo",
           text: [
-            "Dai lavoratori: nome, telefono, città, cittadinanza (UE o extracomunitaria), categoria, mestiere e anni di esperienza, inseriti da te nel modulo, più la data e l'ora in cui hai dato il consenso. Facoltativamente, gli attestati e i certificati che carichi.",
+            "Dai lavoratori: nome, telefono, città, cittadinanza (UE o extracomunitaria), categoria, mestiere e anni di esperienza, inseriti da te nel modulo, l'indirizzo email e la password dell'account, la disponibilità che scegli (quando puoi iniziare, il preavviso e se hai attualmente un contratto di lavoro), più la data e l'ora in cui hai dato il consenso. Facoltativamente, gli attestati e i certificati che carichi.",
             "Dalle aziende: l'indirizzo email e la password dell'account, più l'elenco dei contatti sbloccati e lo stato dell'abbonamento. Alla creazione dell'account chiediamo anche il profilo dell'azienda: nome, città, settore e personale cercato. I dati della carta vengono inseriti direttamente su Stripe; noi non li vediamo e non li conserviamo.",
             "La lingua scelta viene salvata solo nel tuo browser.",
           ],
@@ -169,7 +204,7 @@ export const it: Texts = {
         {
           heading: "Perché li usiamo",
           text: [
-            "Dati dei lavoratori: per metterti in contatto con aziende che cercano personale. Nella pagina principale compare pubblicamente solo il numero di lavoratori di ogni categoria. Le aziende con un account vedono solo categoria, mestiere, città ed esperienza. Vedono anche quali attestati dichiari e se sei cittadino UE o extracomunitario. Nome, telefono e file degli attestati diventano visibili solo alle aziende che pagano per sbloccare il tuo contatto o che hanno un abbonamento attivo. Se sei cittadino extracomunitario, il tuo profilo lo vedono solo le aziende con abbonamento attivo, e diamo nome, telefono e file solo alle aziende che chiedono di assumerti e con cui concordiamo un prezzo.",
+            "Dati dei lavoratori: per metterti in contatto con aziende che cercano personale. Nella pagina principale compare pubblicamente solo il numero di lavoratori di ogni categoria. Le aziende con un account vedono solo categoria, mestiere, città, esperienza e disponibilità. Vedono anche quali attestati dichiari e se sei cittadino UE o extracomunitario. Nome, telefono e file degli attestati diventano visibili solo alle aziende che pagano per sbloccare il tuo contatto o che hanno un abbonamento attivo. Se sei cittadino extracomunitario, il tuo profilo lo vedono solo le aziende con abbonamento attivo, e diamo nome, telefono e file solo alle aziende che chiedono di assumerti e con cui concordiamo un prezzo.",
             "Dati delle aziende: per l'accesso, il pagamento e la consultazione dei contatti sbloccati. Sul sito compare pubblicamente solo il numero delle aziende registrate; i dati dell'azienda non vengono mostrati.",
           ],
         },
@@ -190,7 +225,7 @@ export const it: Texts = {
         {
           heading: "I tuoi diritti",
           text: [
-            "Puoi chiedere l'accesso, la correzione o la cancellazione dei dati scrivendo all'indirizzo di contatto qui sopra. Hai il diritto di presentare un reclamo all'autorità rumena per la protezione dei dati, ANSPDCP (dataprotection.ro).",
+            "Puoi chiedere l'accesso, la correzione o la cancellazione dei dati scrivendo all'indirizzo di contatto qui sopra. I lavoratori possono correggere i propri dati e nascondere il profilo direttamente dal loro account. Hai il diritto di presentare un reclamo all'autorità rumena per la protezione dei dati, ANSPDCP (dataprotection.ro).",
           ],
         },
         {

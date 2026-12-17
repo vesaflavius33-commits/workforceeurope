@@ -28,6 +28,9 @@ export default function Home() {
             {t.findWorkers}
           </Link>
         </div>
+        <Link href="/muncitor" className="mt-4 inline-block text-sm text-violet-200 underline">
+          {t.haveWorkerAccount}
+        </Link>
       </section>
 
       <section className="mb-14">

@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import type { AuthError } from "@supabase/supabase-js";
+import { useRouter } from "next/navigation";
+import { authMessage } from "../auth-message";
+import { availabilityText, type Availability } from "../availability";
 import { CONTACT_PRICE_RON, SUBSCRIPTION_PRICE_RON } from "../prices";
 import { CATEGORIES, NON_EU } from "../categories";
 import { CONTACT_EMAIL } from "../contact";
@@ -19,7 +21,7 @@ import {
 } from "../ui";
 import { CompanyFields, CompanyProfile, emptyProfile } from "./company-profile";
 
-type Worker = {
+type Worker = Availability & {
   id: string;
   field: string;
   city: string;
@@ -31,29 +33,10 @@ type Certificates = { worker_id: string; certificates: string; files: number };
 
 type Contact = { worker_id: string; full_name: string; phone: string };
 
-function authMessage(error: AuthError): Message {
-  switch (error.code) {
-    case "invalid_credentials":
-      return "wrongLogin";
-    case "email_not_confirmed":
-      return "emailNotConfirmed";
-    case "user_already_exists":
-    case "email_exists":
-      return "accountExists";
-    case "weak_password":
-      return "weakPassword";
-    case "over_request_rate_limit":
-    case "over_email_send_rate_limit":
-      return "tooManyAttempts";
-    default:
-      console.error("Auth error:", error.code, error.message);
-      return "authFailed";
-  }
-}
-
 export default function Aziende() {
   const t = useTexts();
   const language = useLanguage();
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [status, setStatus] = useState<Message | "">("");
@@ -135,13 +118,15 @@ export default function Aziende() {
 
   async function signIn() {
     setBusy(true);
-    const { error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
     setBusy(false);
     if (error) {
       setStatus(authMessage(error));
+    } else if (data.user.user_metadata.worker) {
+      router.replace("/muncitor");
     } else {
       setStatus("");
       setLoggedIn(true);
@@ -163,12 +148,15 @@ export default function Aziende() {
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
-      if (data.session) {
+      // Aici ajung și muncitorii, din linkul de confirmare primit pe e-mail.
+      if (data.session?.user.user_metadata.worker) {
+        router.replace("/muncitor");
+      } else if (data.session) {
         setLoggedIn(true);
         loadWorkers();
       }
     });
-  }, []);
+  }, [router]);
 
   async function openStripe(path: string, body: Record<string, string>) {
     const { data } = await supabase.auth.getSession();
@@ -382,6 +370,13 @@ export default function Aziende() {
                     · {t.yearsOfExperience(w.experience_years)}
                   </span>
                 </div>
+                {(w.start_type || w.employed) && (
+                  <p className="mt-3 text-sm text-emerald-200">
+                    {[availabilityText(t, language, w), w.employed && t.hasContract]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                )}
                 {certificates[w.id] && (
                   <div className="mt-3 text-sm text-slate-200">
                     <p className="break-words">

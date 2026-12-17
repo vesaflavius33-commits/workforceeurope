@@ -123,7 +123,42 @@ export const de: Texts = {
   viewCertificates: "Nachweise ansehen",
   unlockContact: (ron) => `Kontakt freischalten (${ron} RON)`,
 
+  workerAccount: "Mein Konto als Arbeitskraft",
+  noWorkerAccount: "Noch kein Konto? Registrieren",
+  haveWorkerAccount:
+    "Sie haben schon ein Konto als Arbeitskraft? Hier anmelden",
+  passwordShort: "Passwort",
+  forgotPassword: "Passwort vergessen",
+  resetSent:
+    "Wir haben Ihnen eine E-Mail geschickt. Öffnen Sie den Link und wählen Sie dann auf Ihrer Seite ein neues Passwort.",
+  confirmEmail:
+    "Letzter Schritt: Öffnen Sie die erhaltene E-Mail und bestätigen Sie Ihre Adresse. Erst dann sehen Firmen Sie.",
+  goToMyPage: "Zu meiner Seite",
+  chooseAvailability: "Wählen Sie unten, wann Sie anfangen können.",
+  profileHidden: "Ihr Profil ist verborgen: Firmen sehen Sie nicht.",
+  availability: "Verfügbarkeit",
+  lookingForWork: "Ich suche Arbeit",
+  lookingForWorkHelp: "Ohne Häkchen sehen Firmen Sie nicht mehr in der Liste.",
+  employedNow: "Ich habe derzeit einen Arbeitsvertrag",
+  whenCanYouStart: "Wann können Sie anfangen?",
+  startNow: "Sofort",
+  startAfterNotice: "Nach der Kündigungsfrist beim jetzigen Arbeitgeber",
+  startFromDate: "Ab einem bestimmten Datum",
+  noticeDays: "Wie viele Tage Kündigungsfrist?",
+  startDate: "Verfügbar ab",
+  myDetails: "Meine Daten",
+  saveChanges: "Speichern",
+  changesSaved: "Ihre Änderungen wurden gespeichert.",
+  changePassword: "Passwort ändern",
+  passwordChanged: "Das Passwort wurde geändert.",
+  hasContract: "Hat derzeit einen Arbeitsvertrag",
+  availableNow: "Sofort verfügbar",
+  hello: (name) => `Hallo, ${name}!`,
+  availableAfterNotice: (n) => `Verfügbar nach Kündigungsfrist: ${n} ${n === 1 ? "Tag" : "Tage"}`,
+  availableFromDate: (date) => `Verfügbar ab ${date}`,
+
   messages: {
+    emailNeeded: "Geben Sie zuerst Ihre E-Mail-Adresse ein.",
     registerFailed: "Fehler, bitte versuchen Sie es erneut.",
     filesInvalid:
       "Sie können höchstens 5 PDF-, JPG- oder PNG-Dateien mit je maximal 5 MB hochladen.",
@@ -168,7 +203,7 @@ export const de: Texts = {
         {
           heading: "Welche Daten wir erheben",
           text: [
-            "Von Arbeitskräften: Name, Telefon, Stadt, Staatsangehörigkeit (EU oder Drittstaat), Kategorie, Beruf und Jahre Berufserfahrung, die Sie im Formular angeben, sowie Datum und Uhrzeit Ihrer Einwilligung. Optional die Nachweise und Zertifikate, die Sie hochladen.",
+            "Von Arbeitskräften: Name, Telefon, Stadt, Staatsangehörigkeit (EU oder Drittstaat), Kategorie, Beruf und Jahre Berufserfahrung, die Sie im Formular angeben, E-Mail-Adresse und Passwort des Kontos, die von Ihnen gewählte Verfügbarkeit (wann Sie anfangen können, Ihre Kündigungsfrist und ob Sie derzeit einen Arbeitsvertrag haben) sowie Datum und Uhrzeit Ihrer Einwilligung. Optional die Nachweise und Zertifikate, die Sie hochladen.",
             "Von Firmen: E-Mail-Adresse und Passwort des Kontos sowie die Liste der freigeschalteten Kontakte und der Status des Abos. Bei der Kontoerstellung fragen wir auch das Firmenprofil ab: Name, Stadt, Branche und gesuchtes Personal. Kartendaten werden direkt bei Stripe eingegeben; wir sehen und speichern sie nicht.",
             "Die gewählte Sprache wird nur in Ihrem Browser gespeichert.",
           ],
@@ -176,7 +211,7 @@ export const de: Texts = {
         {
           heading: "Wofür wir sie verwenden",
           text: [
-            "Daten der Arbeitskräfte: um Sie mit Firmen in Kontakt zu bringen, die Personal suchen. Auf der Startseite ist öffentlich nur die Anzahl der Arbeitskräfte je Kategorie zu sehen. Firmen mit Konto sehen nur Ihre Kategorie, Ihren Beruf, Ihre Stadt und Ihre Erfahrung. Sie sehen auch, welche Nachweise Sie angeben und ob Sie aus der EU oder einem Drittstaat kommen. Name, Telefonnummer und die Dateien der Nachweise werden nur für Firmen sichtbar, die für die Freischaltung Ihres Kontakts bezahlen oder ein aktives Abo haben. Wenn Sie aus einem Drittstaat kommen, sehen nur Firmen mit aktivem Abo Ihr Profil. Name, Telefonnummer und Dateien geben wir nur an Firmen weiter, die Sie einstellen möchten und mit denen wir einen Preis vereinbaren.",
+            "Daten der Arbeitskräfte: um Sie mit Firmen in Kontakt zu bringen, die Personal suchen. Auf der Startseite ist öffentlich nur die Anzahl der Arbeitskräfte je Kategorie zu sehen. Firmen mit Konto sehen nur Ihre Kategorie, Ihren Beruf, Ihre Stadt, Ihre Erfahrung und Ihre Verfügbarkeit. Sie sehen auch, welche Nachweise Sie angeben und ob Sie aus der EU oder einem Drittstaat kommen. Name, Telefonnummer und die Dateien der Nachweise werden nur für Firmen sichtbar, die für die Freischaltung Ihres Kontakts bezahlen oder ein aktives Abo haben. Wenn Sie aus einem Drittstaat kommen, sehen nur Firmen mit aktivem Abo Ihr Profil. Name, Telefonnummer und Dateien geben wir nur an Firmen weiter, die Sie einstellen möchten und mit denen wir einen Preis vereinbaren.",
             "Daten der Firmen: für Anmeldung, Zahlung und Zugang zu den freigeschalteten Kontakten. Auf der Website ist öffentlich nur die Anzahl der registrierten Firmen zu sehen; Firmendaten werden nicht angezeigt.",
           ],
         },
@@ -197,7 +232,7 @@ export const de: Texts = {
         {
           heading: "Ihre Rechte",
           text: [
-            "Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, indem Sie an die oben genannte Kontaktadresse schreiben. Sie haben das Recht, eine Beschwerde bei der rumänischen Datenschutzbehörde ANSPDCP (dataprotection.ro) einzureichen.",
+            "Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, indem Sie an die oben genannte Kontaktadresse schreiben. Arbeitskräfte können ihre Daten direkt in ihrem Konto korrigieren und ihr Profil verbergen. Sie haben das Recht, eine Beschwerde bei der rumänischen Datenschutzbehörde ANSPDCP (dataprotection.ro) einzureichen.",
           ],
         },
         {

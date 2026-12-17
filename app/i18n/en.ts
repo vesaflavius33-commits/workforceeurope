@@ -120,7 +120,42 @@ export const en: Texts = {
   viewCertificates: "View certificates",
   unlockContact: (ron) => `Unlock contact (${ron} RON)`,
 
+  workerAccount: "My worker account",
+  noWorkerAccount: "No account? Sign up",
+  haveWorkerAccount: "Already have a worker account? Sign in here",
+  passwordShort: "Password",
+  forgotPassword: "I forgot my password",
+  resetSent:
+    "We have sent you an email. Open the link, then choose a new password on your page.",
+  confirmEmail:
+    "Last step: open the email you received and confirm your address. Only then can companies see you.",
+  goToMyPage: "Go to my page",
+  chooseAvailability: "Choose below when you can start.",
+  profileHidden: "Your profile is hidden: companies cannot see you.",
+  availability: "Availability",
+  lookingForWork: "I'm looking for work",
+  lookingForWorkHelp:
+    "If you untick this, companies no longer see you in the list.",
+  employedNow: "I currently have an employment contract",
+  whenCanYouStart: "When can you start?",
+  startNow: "Immediately",
+  startAfterNotice: "After giving notice at my current job",
+  startFromDate: "From a specific date",
+  noticeDays: "How many days of notice?",
+  startDate: "Available from",
+  myDetails: "My details",
+  saveChanges: "Save",
+  changesSaved: "Your changes have been saved.",
+  changePassword: "Change password",
+  passwordChanged: "The password has been changed.",
+  hasContract: "Currently has an employment contract",
+  availableNow: "Available immediately",
+  hello: (name) => `Hello, ${name}!`,
+  availableAfterNotice: (n) => `Available after notice: ${n} ${n === 1 ? "day" : "days"}`,
+  availableFromDate: (date) => `Available from ${date}`,
+
   messages: {
+    emailNeeded: "First enter your email address.",
     registerFailed: "Something went wrong, please try again.",
     filesInvalid:
       "You can upload up to 5 PDF, JPG or PNG files, 5 MB each at most.",
@@ -159,7 +194,7 @@ export const en: Texts = {
         {
           heading: "What data we collect",
           text: [
-            "From workers: name, phone, city, citizenship (EU or non-EU), category, trade and years of experience, entered by you in the form, plus the date and time you gave your consent. Optionally, the certificates and qualifications you upload.",
+            "From workers: name, phone, city, citizenship (EU or non-EU), category, trade and years of experience, entered by you in the form, the account email address and password, the availability you choose (when you can start, your notice period and whether you currently have an employment contract), plus the date and time you gave your consent. Optionally, the certificates and qualifications you upload.",
             "From companies: the account email address and password, plus the list of unlocked contacts and the subscription status. When the account is created we also ask for the company profile: name, city, industry and the workers needed. Card details are entered directly with Stripe; we do not see or store them.",
             "The language you choose is stored only in your browser.",
           ],
@@ -167,7 +202,7 @@ export const en: Texts = {
         {
           heading: "Why we use it",
           text: [
-            "Workers' data: to put you in touch with companies looking for employees. The home page publicly shows only the number of workers in each category. Companies with an account see only your category, trade, city and experience. They also see which certificates you declare and whether you are an EU or non-EU citizen. Your name, phone number and certificate files become visible only to companies that pay to unlock your contact or have an active subscription. If you are a non-EU citizen, only companies with an active subscription see your profile, and we give your name, phone number and files only to companies that ask to hire you and with which we agree a price.",
+            "Workers' data: to put you in touch with companies looking for employees. The home page publicly shows only the number of workers in each category. Companies with an account see only your category, trade, city, experience and availability. They also see which certificates you declare and whether you are an EU or non-EU citizen. Your name, phone number and certificate files become visible only to companies that pay to unlock your contact or have an active subscription. If you are a non-EU citizen, only companies with an active subscription see your profile, and we give your name, phone number and files only to companies that ask to hire you and with which we agree a price.",
             "Companies' data: for sign-in, payment and access to unlocked contacts. The site publicly shows only the number of registered companies; company details are not shown.",
           ],
         },
@@ -188,7 +223,7 @@ export const en: Texts = {
         {
           heading: "Your rights",
           text: [
-            "You can request access to, correction of or deletion of your data by writing to the contact address above. You have the right to lodge a complaint with the Romanian data protection authority, ANSPDCP (dataprotection.ro).",
+            "You can request access to, correction of or deletion of your data by writing to the contact address above. Workers can correct their data and hide their profile directly from their account. You have the right to lodge a complaint with the Romanian data protection authority, ANSPDCP (dataprotection.ro).",
           ],
         },
         {

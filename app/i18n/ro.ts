@@ -120,7 +120,41 @@ export const ro = {
   viewCertificates: "Vezi atestatele",
   unlockContact: (ron: number) => `Deblochează contactul (${ron} RON)`,
 
+  workerAccount: "Contul meu de muncitor",
+  noWorkerAccount: "Nu ai cont? Înregistrează-te",
+  haveWorkerAccount: "Ai deja cont de muncitor? Intră aici",
+  passwordShort: "Parolă",
+  forgotPassword: "Am uitat parola",
+  resetSent:
+    "Ți-am trimis un e-mail. Deschide linkul, apoi alege o parolă nouă în pagina ta.",
+  confirmEmail:
+    "Ultimul pas: deschide e-mailul primit și confirmă adresa. Abia apoi te văd firmele.",
+  goToMyPage: "Intră în pagina mea",
+  chooseAvailability: "Alege mai jos când poți începe.",
+  profileHidden: "Profilul tău este ascuns: firmele nu te văd.",
+  availability: "Disponibilitate",
+  lookingForWork: "Caut de lucru",
+  lookingForWorkHelp: "Dacă scoți bifa, firmele nu te mai văd în listă.",
+  employedNow: "Am acum un contract de muncă",
+  whenCanYouStart: "Când poți începe?",
+  startNow: "Imediat",
+  startAfterNotice: "După preaviz la locul de muncă actual",
+  startFromDate: "De la o anumită dată",
+  noticeDays: "Câte zile de preaviz?",
+  startDate: "Disponibil de la",
+  myDetails: "Datele mele",
+  saveChanges: "Salvează",
+  changesSaved: "Modificările au fost salvate.",
+  changePassword: "Schimbă parola",
+  passwordChanged: "Parola a fost schimbată.",
+  hasContract: "Are acum un contract de muncă",
+  availableNow: "Disponibil imediat",
+  hello: (name: string) => `Bună, ${name}!`,
+  availableAfterNotice: (n: number) => `Disponibil după preaviz: ${n} ${n === 1 ? "zi" : "zile"}`,
+  availableFromDate: (date: string) => `Disponibil din ${date}`,
+
   messages: {
+    emailNeeded: "Scrie întâi adresa de e-mail.",
     registerFailed: "Eroare, încearcă din nou.",
     filesInvalid:
       "Poți încărca maximum 5 fișiere PDF, JPG sau PNG, de cel mult 5 MB fiecare.",
@@ -158,7 +192,7 @@ export const ro = {
         {
           heading: "Ce date colectăm",
           text: [
-            "De la muncitori: nume, telefon, oraș, cetățenie (din UE sau din afara UE), categorie, meserie și ani de experiență, introduse de tine în formular, plus data și ora la care ți-ai dat consimțământul. Opțional, atestatele și certificatele pe care le încarci.",
+            "De la muncitori: nume, telefon, oraș, cetățenie (din UE sau din afara UE), categorie, meserie și ani de experiență, introduse de tine în formular, adresa de e-mail și parola contului, disponibilitatea pe care o alegi (când poți începe, preavizul și dacă ai acum un contract de muncă), plus data și ora la care ți-ai dat consimțământul. Opțional, atestatele și certificatele pe care le încarci.",
             "De la firme: adresa de e-mail și parola contului, plus lista contactelor deblocate și starea abonamentului. La crearea contului cerem și profilul firmei: nume, oraș, domeniu și oamenii căutați. Datele cardului sunt introduse direct la Stripe; noi nu le vedem și nu le stocăm.",
             "Limba aleasă se păstrează doar în browserul tău.",
           ],
@@ -166,7 +200,7 @@ export const ro = {
         {
           heading: "De ce le folosim",
           text: [
-            "Datele muncitorilor: pentru a te pune în legătură cu firme care caută angajați. Pe pagina principală apare public doar numărul muncitorilor din fiecare categorie. Firmele cu cont văd doar categoria, meseria, orașul și experiența ta. Văd și ce atestate declari și dacă ești cetățean din UE sau din afara UE. Numele, telefonul și fișierele atestatelor devin vizibile doar firmelor care plătesc pentru deblocarea contactului tău sau care au un abonament activ. Dacă ești cetățean din afara UE, profilul tău îl văd doar firmele cu abonament activ, iar numele, telefonul și fișierele le dăm doar firmelor care cer să te angajeze și cu care stabilim un preț.",
+            "Datele muncitorilor: pentru a te pune în legătură cu firme care caută angajați. Pe pagina principală apare public doar numărul muncitorilor din fiecare categorie. Firmele cu cont văd doar categoria, meseria, orașul, experiența și disponibilitatea ta. Văd și ce atestate declari și dacă ești cetățean din UE sau din afara UE. Numele, telefonul și fișierele atestatelor devin vizibile doar firmelor care plătesc pentru deblocarea contactului tău sau care au un abonament activ. Dacă ești cetățean din afara UE, profilul tău îl văd doar firmele cu abonament activ, iar numele, telefonul și fișierele le dăm doar firmelor care cer să te angajeze și cu care stabilim un preț.",
             "Datele firmelor: pentru autentificare, plată și acces la contactele deblocate. Pe site apare public doar numărul firmelor înregistrate; datele firmei nu se afișează.",
           ],
         },
@@ -187,7 +221,7 @@ export const ro = {
         {
           heading: "Drepturile tale",
           text: [
-            "Poți cere accesul, corectarea sau ștergerea datelor, scriind la adresa de contact de mai sus. Ai dreptul să depui o plângere la ANSPDCP (dataprotection.ro).",
+            "Poți cere accesul, corectarea sau ștergerea datelor, scriind la adresa de contact de mai sus. Muncitorii își pot corecta datele și își pot ascunde profilul direct din contul lor. Ai dreptul să depui o plângere la ANSPDCP (dataprotection.ro).",
           ],
         },
         {
