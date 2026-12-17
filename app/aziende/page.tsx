@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authMessage } from "../auth-message";
 import { availabilityText, type Availability } from "../availability";
@@ -12,7 +11,6 @@ import { categoryLabel, useLanguage, useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
 import { supabase } from "../supabase";
 import {
-  headerButton,
   headerButtonOutline,
   inputClass,
   PageShell,
@@ -191,10 +189,7 @@ export default function Aziende() {
 
   if (!loggedIn) {
     return (
-      <PageShell
-        width="max-w-md"
-        action={<Link href="/inregistrare" className={headerButton}>{t.forWorkers}</Link>}
-      >
+      <PageShell width="max-w-md">
         <div className="mb-8 text-center">
           <span className="rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1 text-sm text-violet-200">
             {t.forCompanies}

@@ -2,6 +2,7 @@ import type { Texts } from "./ro";
 
 export const it: Texts = {
   language: "Lingua",
+  navWorker: "Account lavoratore",
   navAccount: "Account azienda",
   privacyShort: "Privacy",
   termsShort: "Termini",
@@ -79,7 +80,6 @@ export const it: Texts = {
   profileCreatedText:
     "Sarai contattato a breve dalle aziende che hanno bisogno di lavoratori come te.",
 
-  forWorkers: "Per i lavoratori",
   forCompanies: "Per le aziende",
   accountTitle: "Trova i lavoratori",
   accountTitleAccent: "di cui hai bisogno",

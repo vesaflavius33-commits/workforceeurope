@@ -2,7 +2,8 @@
 // În `legal`: {email}, {privacy}, {termini}, {contact} și {sub} sunt înlocuite la afișare.
 export const ro = {
   language: "Limba",
-  navAccount: "Contul firmei",
+  navWorker: "Cont muncitor",
+  navAccount: "Cont firmă",
   privacyShort: "Confidențialitate",
   termsShort: "Termeni",
   back: "Înapoi",
@@ -79,7 +80,6 @@ export const ro = {
   profileCreatedText:
     "Vei fi contactat în scurt timp de firmele care au nevoie de muncitori ca tine.",
 
-  forWorkers: "Pentru muncitori",
   forCompanies: "Pentru firme",
   accountTitle: "Găsește muncitorii",
   accountTitleAccent: "de care ai nevoie",

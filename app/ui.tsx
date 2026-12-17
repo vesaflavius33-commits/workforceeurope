@@ -40,18 +40,28 @@ export function Footer() {
 // Aceeași mărime pentru orice buton din antet, ca să nu se mute de la o pagină la alta.
 const headerButtonSize =
   "block w-40 whitespace-nowrap rounded-full border px-3 py-2 text-center text-sm font-semibold transition";
-export const headerButton = `${headerButtonSize} border-transparent bg-gradient-to-r from-violet-500 to-sky-500 shadow-lg`;
+// Aceleași culori ca butoanele mari de pe prima pagină: mov = muncitor, verzui = firmă.
+const headerButton = `${headerButtonSize} border-transparent bg-gradient-to-r shadow-lg hover:brightness-110`;
 export const headerButtonOutline = `${headerButtonSize} border-white/20 bg-black/30 hover:bg-white/10`;
 
-// Antetul comun. `action` este butonul din dreapta.
+// Antetul comun: cele două conturi sau, dacă ești conectat, `action`.
 export function Header({ action }: { action?: React.ReactNode }) {
   const t = useTexts();
   return (
     <header className="mx-auto mb-10 flex max-w-4xl flex-wrap items-center justify-between gap-3 text-white sm:justify-end">
       <div className="sm:mr-auto"><Logo /></div>
       <LanguageSwitcher />
-      <div className="flex w-full justify-end sm:w-auto">
-        {action ?? <Link href="/aziende" className={headerButton}>{t.navAccount}</Link>}
+      <div className="flex w-full justify-end gap-3 sm:w-auto">
+        {action ?? (
+          <>
+            <Link href="/muncitor" className={`${headerButton} from-violet-600 to-indigo-500`}>
+              {t.navWorker}
+            </Link>
+            <Link href="/aziende" className={`${headerButton} from-sky-600 to-teal-600`}>
+              {t.navAccount}
+            </Link>
+          </>
+        )}
       </div>
     </header>
   );
