@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { DEFAULT_LANGUAGE, isLanguage, LANGUAGES, type Language } from "../languages";
 import { de } from "./de";
 import { en } from "./en";
@@ -57,21 +57,79 @@ export function categoryLabel(t: Texts, key: string) {
 
 export function LanguageSwitcher() {
   const language = useLanguage();
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
 
+  // Se închide la un clic în afară, la ieșirea cu Tab sau cu Escape.
+  useEffect(() => {
+    if (!open) return;
+    function closeOutside(e: Event) {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    }
+    function closeOnEscape(e: KeyboardEvent) {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open]);
+
   return (
-    <select
-      aria-label={TEXTS[language].language}
-      value={language}
-      onChange={(e) => setLanguage(e.target.value as Language)}
-      className="rounded-full border border-white/20 bg-black/30 px-3 py-2 text-sm text-white"
-    >
-      {Object.entries(LANGUAGES).map(([key, name]) => (
-        <option key={key} value={key} className="text-black">{name}</option>
-      ))}
-    </select>
+    <div ref={root} className="relative z-30 w-32 text-sm">
+      <button
+        ref={button}
+        type="button"
+        aria-label={`${TEXTS[language].language}: ${LANGUAGES[language]}`}
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        className="flex w-full items-center justify-between rounded-full border border-white/20 bg-black/30 px-4 py-2 text-white transition hover:bg-white/10"
+      >
+        {LANGUAGES[language]}
+        <svg
+          aria-hidden
+          viewBox="0 0 12 12"
+          className={`size-3 transition-transform ${open ? "rotate-180" : ""}`}
+        >
+          <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      {open && (
+        <ul className="absolute left-0 top-full mt-2 w-full space-y-1 rounded-2xl border border-white/15 bg-slate-900 p-1.5 shadow-2xl">
+          {(Object.keys(LANGUAGES) as Language[]).map((key) => (
+            <li key={key}>
+              <button
+                type="button"
+                lang={key}
+                aria-current={key === language}
+                onClick={() => {
+                  setLanguage(key);
+                  setOpen(false);
+                  button.current?.focus();
+                }}
+                className={`w-full rounded-xl px-3 py-2 text-left transition ${
+                  key === language
+                    ? "bg-gradient-to-r from-violet-500 to-sky-500 font-semibold text-white"
+                    : "text-slate-200 hover:bg-white/10"
+                }`}
+              >
+                {LANGUAGES[key]}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }

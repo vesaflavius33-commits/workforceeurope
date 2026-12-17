@@ -55,10 +55,10 @@ export function PageShell({
       }}
     >
       <div className={`mx-auto ${narrow ? "max-w-md" : "max-w-4xl"}`}>
-        <header className="mb-10 flex flex-wrap items-center justify-between gap-3">
-          <Logo />
-          <nav className="flex flex-wrap items-center gap-3 text-sm">
-            <LanguageSwitcher />
+        <header className="mb-10 flex flex-wrap items-center justify-between sm:justify-end gap-3">
+          <div className="sm:mr-auto"><Logo /></div>
+          <LanguageSwitcher />
+          <nav className="flex w-full items-center justify-between gap-3 text-sm sm:w-auto">
             <Link href="/firme" className="text-slate-200 hover:underline">{t.navCompanies}</Link>
             <Link
               href="/aziende"
