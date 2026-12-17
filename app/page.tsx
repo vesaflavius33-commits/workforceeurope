@@ -57,7 +57,7 @@ export default function Home() {
           </div>
           <a
             href="/aziende"
-            className="rounded-full border border-white/20 px-4 py-1.5 text-sm transition hover:bg-white/10"
+            className="rounded-full bg-gradient-to-r from-violet-500 to-sky-500 px-5 py-2 text-sm font-semibold text-white shadow-lg transition hover:scale-[1.03]"
           >
             Pentru firme
           </a>
