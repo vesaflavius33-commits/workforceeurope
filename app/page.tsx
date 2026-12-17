@@ -28,6 +28,7 @@ export default function Home() {
       city: form.get("city"),
       field: form.get("field"),
       experience_years: Number(form.get("experience_years")) || 0,
+      consent_at: form.get("consent") ? new Date().toISOString() : null,
     });
     setLoading(false);
     if (error) {

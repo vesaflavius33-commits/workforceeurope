@@ -11,9 +11,9 @@ export default function Privacy() {
       <div className="mx-auto max-w-2xl space-y-4">
         <Link href="/" className="text-violet-300 underline">← Înapoi</Link>
         <h1 className="text-3xl font-bold text-white">Politica de confidențialitate</h1>
-        <p>Operator de date: WorkForceEurope, contact: EMAIL-TAU@exemplu.com.</p>
+        <p>Operator de date: WorkForceEurope, contact: <a href="mailto:vesaflavius33@gmail.com" className="text-violet-300 underline">vesaflavius33@gmail.com</a>.</p>
         <h2 className="text-xl font-semibold text-white">Ce date colectăm</h2>
-        <p>De la muncitori: nume, telefon, oraș, domeniu de activitate și ani de experiență, introduse de tine în formular.</p>
+        <p>De la muncitori: nume, telefon, oraș, domeniu de activitate și ani de experiență, introduse de tine în formular, plus data și ora la care ți-ai dat consimțământul.</p>
         <p>De la firme: adresa de e-mail și parola contului, plus lista contactelor deblocate. Datele cardului sunt introduse direct la Stripe; noi nu le vedem și nu le stocăm.</p>
         <h2 className="text-xl font-semibold text-white">De ce le folosim</h2>
         <p>Datele muncitorilor: pentru a te pune în legătură cu firme care caută angajați. Firmele văd doar domeniul, orașul și experiența ta. Numele și telefonul devin vizibile doar unei firme care plătește pentru deblocarea contactului tău.</p>

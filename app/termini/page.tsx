@@ -17,7 +17,7 @@ export default function Termini() {
         <h2 className="text-xl font-semibold text-white">Pentru firme</h2>
         <p>Deblocarea contactului unui candidat costă 50 RON, plată unică, prin Stripe. Contactul poate fi folosit doar pentru oferte de muncă, nu pentru publicitate sau revânzare.</p>
         <h2 className="text-xl font-semibold text-white">Rambursări</h2>
-        <p>Plata pentru un contact deblocat nu se rambursează, cu excepția cazului în care datele sunt evident false. Scrie-ne la EMAIL-TAU@exemplu.com.</p>
+        <p>Plata pentru un contact deblocat nu se rambursează, cu excepția cazului în care datele sunt evident false. Scrie-ne la <a href="mailto:vesaflavius33@gmail.com" className="text-violet-300 underline">vesaflavius33@gmail.com</a>.</p>
         <h2 className="text-xl font-semibold text-white">Datele personale</h2>
         <p>Modul în care folosim datele este descris în <Link href="/privacy" className="text-violet-300 underline">Politica de confidențialitate</Link>.</p>
       </div>
