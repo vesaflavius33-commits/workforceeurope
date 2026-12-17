@@ -58,6 +58,16 @@ export const ro = {
   fullName: "Nume complet",
   phone: "Telefon",
   city: "Oraș",
+  citizenship: "Cetățenie",
+  chooseCitizenship: "Alege cetățenia",
+  citizenEu: "Cetățean UE, SEE sau Elveția",
+  citizenNonEu: "Cetățean din afara UE (extracomunitar)",
+  euWorkers: "Muncitori din UE",
+  nonEuWorkers: "Muncitori extracomunitari",
+  nonEuIntro:
+    "Nu intră în abonament. Se plătește un comision pentru fiecare muncitor angajat, în mai multe etape.",
+  requestWorker: "Cere acest muncitor",
+  requestSubject: "Cerere muncitor extracomunitar",
   category: "Categorie",
   chooseCategory: "Alege categoria",
   trade: "Meserie (ex: zidar, șofer)",
@@ -100,12 +110,12 @@ export const ro = {
 
   availableWorkers: "Muncitori disponibili",
   searchTrade: "Caută după meserie (ex: zidar)",
-  subscriptionActive: "Abonament activ: vezi toate contactele.",
+  subscriptionActive: "Abonament activ: vezi toate contactele muncitorilor din UE.",
   subscriptionUnpaid: "Plata abonamentului nu a reușit. Actualizează cardul.",
   manageSubscription: "Gestionează abonamentul",
   subscriptionPrice: (ron: number) => `Abonament lunar: ${ron} RON / lună`,
   subscriptionIntro:
-    "Contacte nelimitate cât timp abonamentul este activ. Se reînnoiește automat în fiecare lună și îl poți anula oricând.",
+    "Contacte nelimitate ale muncitorilor din UE, cât timp abonamentul este activ. Se reînnoiește automat în fiecare lună și îl poți anula oricând.",
   subscribe: "Abonează-te",
   noWorkers: "Niciun muncitor găsit.",
   yearsOfExperience: (n: number) => `${n} ${n === 1 ? "an" : "ani"} experiență`,
@@ -155,7 +165,7 @@ export const ro = {
         {
           heading: "Ce date colectăm",
           text: [
-            "De la muncitori: nume, telefon, oraș, categorie, meserie și ani de experiență, introduse de tine în formular, plus data și ora la care ți-ai dat consimțământul. Opțional, atestatele și certificatele pe care le încarci.",
+            "De la muncitori: nume, telefon, oraș, cetățenie (din UE sau din afara UE), categorie, meserie și ani de experiență, introduse de tine în formular, plus data și ora la care ți-ai dat consimțământul. Opțional, atestatele și certificatele pe care le încarci.",
             "De la firme: adresa de e-mail și parola contului, plus lista contactelor deblocate și starea abonamentului. La crearea contului cerem și profilul firmei: nume, oraș, domeniu și oamenii căutați. Datele cardului sunt introduse direct la Stripe; noi nu le vedem și nu le stocăm.",
             "Limba aleasă se păstrează doar în browserul tău.",
           ],
@@ -163,7 +173,7 @@ export const ro = {
         {
           heading: "De ce le folosim",
           text: [
-            "Datele muncitorilor: pentru a te pune în legătură cu firme care caută angajați. Pe pagina principală apare public doar numărul muncitorilor din fiecare categorie. Firmele cu cont văd doar categoria, meseria, orașul și experiența ta. Văd și ce atestate declari. Numele, telefonul și fișierele atestatelor devin vizibile doar firmelor care plătesc pentru deblocarea contactului tău sau care au un abonament activ.",
+            "Datele muncitorilor: pentru a te pune în legătură cu firme care caută angajați. Pe pagina principală apare public doar numărul muncitorilor din fiecare categorie. Firmele cu cont văd doar categoria, meseria, orașul și experiența ta. Văd și ce atestate declari și dacă ești cetățean din UE sau din afara UE. Numele, telefonul și fișierele atestatelor devin vizibile doar firmelor care plătesc pentru deblocarea contactului tău sau care au un abonament activ. Dacă ești cetățean din afara UE, le dăm doar firmelor care cer să te angajeze și cu care stabilim un comision.",
             "Datele firmelor: pentru autentificare, plată și acces la contactele deblocate. Orașul, domeniul și oamenii căutați apar în lista publică de pe site; numele firmei și e-mailul nu se afișează.",
           ],
         },
@@ -216,7 +226,8 @@ export const ro = {
           text: [
             "La crearea contului, firma completează date reale: nume, oraș, domeniu și oamenii căutați. Orașul, domeniul și oamenii căutați apar public în lista firmelor, cât timp contul există. Numele firmei nu se afișează public.",
             "Deblocarea contactului unui candidat costă {contact} RON, plată unică, prin Stripe.",
-            "Abonamentul lunar costă {sub} RON pe lună și oferă acces la contactele tuturor muncitorilor disponibili, cât timp este activ. Se reînnoiește automat în fiecare lună, prin Stripe, până când îl anulezi din contul tău, cu butonul „Gestionează abonamentul”. După încheierea abonamentului rămân vizibile doar contactele deblocate individual.",
+            "Abonamentul lunar costă {sub} RON pe lună și oferă acces la contactele tuturor muncitorilor disponibili din UE, cât timp este activ. Se reînnoiește automat în fiecare lună, prin Stripe, până când îl anulezi din contul tău, cu butonul „Gestionează abonamentul”. După încheierea abonamentului rămân vizibile doar contactele deblocate individual.",
+            "Muncitorii extracomunitari nu intră în abonament și nu pot fi deblocați individual. Pentru ei, firma plătește un comision pentru fiecare muncitor angajat, în mai multe etape. Suma și etapele se stabilesc în scris cu firma, înainte de orice plată.",
             "Contactele pot fi folosite doar pentru oferte de muncă, nu pentru publicitate sau revânzare.",
             "Atestatele sunt încărcate de muncitori. WorkForceEurope nu le verifică; firma trebuie să ceară originalele înainte de angajare.",
           ],

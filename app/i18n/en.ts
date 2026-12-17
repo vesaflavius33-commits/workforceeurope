@@ -58,6 +58,16 @@ export const en: Texts = {
   fullName: "Full name",
   phone: "Phone",
   city: "City",
+  citizenship: "Citizenship",
+  chooseCitizenship: "Choose your citizenship",
+  citizenEu: "EU, EEA or Swiss citizen",
+  citizenNonEu: "Non-EU citizen",
+  euWorkers: "EU workers",
+  nonEuWorkers: "Non-EU workers",
+  nonEuIntro:
+    "Not included in the subscription. A commission is paid for each worker hired, in several stages.",
+  requestWorker: "Request this worker",
+  requestSubject: "Non-EU worker request",
   category: "Category",
   chooseCategory: "Choose a category",
   trade: "Trade (e.g. bricklayer, driver)",
@@ -100,12 +110,12 @@ export const en: Texts = {
 
   availableWorkers: "Available workers",
   searchTrade: "Search by trade (e.g. bricklayer)",
-  subscriptionActive: "Subscription active: you can see all contacts.",
+  subscriptionActive: "Subscription active: you can see the contacts of all EU workers.",
   subscriptionUnpaid: "The subscription payment failed. Update your card.",
   manageSubscription: "Manage subscription",
   subscriptionPrice: (ron) => `Monthly subscription: ${ron} RON / month`,
   subscriptionIntro:
-    "Unlimited contacts while the subscription is active. It renews automatically every month and you can cancel at any time.",
+    "Unlimited contacts of EU workers while the subscription is active. It renews automatically every month and you can cancel at any time.",
   subscribe: "Subscribe",
   noWorkers: "No workers found.",
   yearsOfExperience: (n) => `${n} ${n === 1 ? "year" : "years"} of experience`,
@@ -156,7 +166,7 @@ export const en: Texts = {
         {
           heading: "What data we collect",
           text: [
-            "From workers: name, phone, city, category, trade and years of experience, entered by you in the form, plus the date and time you gave your consent. Optionally, the certificates and qualifications you upload.",
+            "From workers: name, phone, city, citizenship (EU or non-EU), category, trade and years of experience, entered by you in the form, plus the date and time you gave your consent. Optionally, the certificates and qualifications you upload.",
             "From companies: the account email address and password, plus the list of unlocked contacts and the subscription status. When the account is created we also ask for the company profile: name, city, industry and the workers needed. Card details are entered directly with Stripe; we do not see or store them.",
             "The language you choose is stored only in your browser.",
           ],
@@ -164,7 +174,7 @@ export const en: Texts = {
         {
           heading: "Why we use it",
           text: [
-            "Workers' data: to put you in touch with companies looking for employees. The home page publicly shows only the number of workers in each category. Companies with an account see only your category, trade, city and experience. They also see which certificates you declare. Your name, phone number and certificate files become visible only to companies that pay to unlock your contact or have an active subscription.",
+            "Workers' data: to put you in touch with companies looking for employees. The home page publicly shows only the number of workers in each category. Companies with an account see only your category, trade, city and experience. They also see which certificates you declare and whether you are an EU or non-EU citizen. Your name, phone number and certificate files become visible only to companies that pay to unlock your contact or have an active subscription. If you are a non-EU citizen, we give them only to companies that ask to hire you and with which we agree a commission.",
             "Companies' data: for sign-in, payment and access to unlocked contacts. The city, industry and workers needed appear in the public list on the site; the company name and email are not shown.",
           ],
         },
@@ -217,7 +227,8 @@ export const en: Texts = {
           text: [
             "When creating an account, the company enters real information: name, city, industry and the workers needed. The city, industry and workers needed appear publicly in the company list for as long as the account exists. The company name is not shown publicly.",
             "Unlocking a candidate's contact costs {contact} RON, a one-time payment through Stripe.",
-            "The monthly subscription costs {sub} RON per month and gives access to the contacts of all available workers while it is active. It renews automatically every month, through Stripe, until you cancel it from your account using the “Manage subscription” button. After the subscription ends, only individually unlocked contacts remain visible.",
+            "The monthly subscription costs {sub} RON per month and gives access to the contacts of all available EU workers while it is active. It renews automatically every month, through Stripe, until you cancel it from your account using the “Manage subscription” button. After the subscription ends, only individually unlocked contacts remain visible.",
+            "Non-EU workers are not included in the subscription and cannot be unlocked individually. For them, the company pays a commission for each worker hired, in several stages. The amount and the stages are agreed in writing with the company before any payment.",
             "Contacts may be used only for job offers, not for advertising or resale.",
             "Certificates are uploaded by workers. WorkForceEurope does not verify them; the company must ask for the originals before hiring.",
           ],

@@ -73,6 +73,7 @@ export default function Inregistrare() {
       full_name: form.get("full_name"),
       phone: form.get("phone"),
       city: form.get("city"),
+      non_eu: form.get("citizenship") === "non_eu",
       category: form.get("category"),
       field: form.get("field"),
       experience_years: Number(form.get("experience_years")) || 0,
@@ -114,6 +115,11 @@ export default function Inregistrare() {
         <input name="full_name" placeholder={t.fullName} required className={inputClass} />
         <input name="phone" placeholder={t.phone} required className={inputClass} />
         <input name="city" placeholder={t.city} required className={inputClass} />
+        <select name="citizenship" aria-label={t.citizenship} required defaultValue="" className={inputClass}>
+          <option value="" disabled className="text-black">{t.chooseCitizenship}</option>
+          <option value="eu" className="text-black">{t.citizenEu}</option>
+          <option value="non_eu" className="text-black">{t.citizenNonEu}</option>
+        </select>
         <select name="category" aria-label={t.category} required defaultValue="" className={inputClass}>
           <option value="" disabled className="text-black">{t.chooseCategory}</option>
           {CATEGORIES.map((key) => (

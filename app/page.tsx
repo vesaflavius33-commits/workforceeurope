@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { CompanyList } from "./company-list";
 import { useTexts } from "./i18n";
+import { NonEuWorkers } from "./non-eu-workers";
 import { PageShell, primaryButton, secondaryButton } from "./ui";
 import { WorkerCategories } from "./worker-categories";
 
@@ -35,6 +36,10 @@ export default function Home() {
           {t.fullListInAccount}
         </p>
         <WorkerCategories />
+      </section>
+
+      <section className="mb-14">
+        <NonEuWorkers />
       </section>
 
       <section>

@@ -58,6 +58,16 @@ export const de: Texts = {
   fullName: "Vor- und Nachname",
   phone: "Telefon",
   city: "Stadt",
+  citizenship: "Staatsangehörigkeit",
+  chooseCitizenship: "Staatsangehörigkeit wählen",
+  citizenEu: "EU, EWR oder Schweiz",
+  citizenNonEu: "Außerhalb der EU (Drittstaat)",
+  euWorkers: "Arbeitskräfte aus der EU",
+  nonEuWorkers: "Arbeitskräfte aus Drittstaaten",
+  nonEuIntro:
+    "Nicht im Abo enthalten. Für jede eingestellte Arbeitskraft wird eine Provision in mehreren Etappen gezahlt.",
+  requestWorker: "Diese Arbeitskraft anfragen",
+  requestSubject: "Anfrage Arbeitskraft aus Drittstaat",
   category: "Kategorie",
   chooseCategory: "Kategorie wählen",
   trade: "Beruf (z. B. Maurer, Fahrer)",
@@ -102,13 +112,13 @@ export const de: Texts = {
 
   availableWorkers: "Verfügbare Arbeitskräfte",
   searchTrade: "Nach Beruf suchen (z. B. Maurer)",
-  subscriptionActive: "Abo aktiv: Sie sehen alle Kontakte.",
+  subscriptionActive: "Abo aktiv: Sie sehen alle Kontakte von Arbeitskräften aus der EU.",
   subscriptionUnpaid:
     "Die Abo-Zahlung ist fehlgeschlagen. Aktualisieren Sie Ihre Karte.",
   manageSubscription: "Abo verwalten",
   subscriptionPrice: (ron) => `Monatsabo: ${ron} RON / Monat`,
   subscriptionIntro:
-    "Unbegrenzte Kontakte, solange das Abo aktiv ist. Es verlängert sich automatisch jeden Monat und ist jederzeit kündbar.",
+    "Unbegrenzte Kontakte von Arbeitskräften aus der EU, solange das Abo aktiv ist. Es verlängert sich automatisch jeden Monat und ist jederzeit kündbar.",
   subscribe: "Abonnieren",
   noWorkers: "Keine Arbeitskräfte gefunden.",
   yearsOfExperience: (n) => `${n} ${n === 1 ? "Jahr" : "Jahre"} Erfahrung`,
@@ -166,7 +176,7 @@ export const de: Texts = {
         {
           heading: "Welche Daten wir erheben",
           text: [
-            "Von Arbeitskräften: Name, Telefon, Stadt, Kategorie, Beruf und Jahre Berufserfahrung, die Sie im Formular angeben, sowie Datum und Uhrzeit Ihrer Einwilligung. Optional die Nachweise und Zertifikate, die Sie hochladen.",
+            "Von Arbeitskräften: Name, Telefon, Stadt, Staatsangehörigkeit (EU oder Drittstaat), Kategorie, Beruf und Jahre Berufserfahrung, die Sie im Formular angeben, sowie Datum und Uhrzeit Ihrer Einwilligung. Optional die Nachweise und Zertifikate, die Sie hochladen.",
             "Von Firmen: E-Mail-Adresse und Passwort des Kontos sowie die Liste der freigeschalteten Kontakte und der Status des Abos. Bei der Kontoerstellung fragen wir auch das Firmenprofil ab: Name, Stadt, Branche und gesuchtes Personal. Kartendaten werden direkt bei Stripe eingegeben; wir sehen und speichern sie nicht.",
             "Die gewählte Sprache wird nur in Ihrem Browser gespeichert.",
           ],
@@ -174,7 +184,7 @@ export const de: Texts = {
         {
           heading: "Wofür wir sie verwenden",
           text: [
-            "Daten der Arbeitskräfte: um Sie mit Firmen in Kontakt zu bringen, die Personal suchen. Auf der Startseite ist öffentlich nur die Anzahl der Arbeitskräfte je Kategorie zu sehen. Firmen mit Konto sehen nur Ihre Kategorie, Ihren Beruf, Ihre Stadt und Ihre Erfahrung. Sie sehen auch, welche Nachweise Sie angeben. Name, Telefonnummer und die Dateien der Nachweise werden nur für Firmen sichtbar, die für die Freischaltung Ihres Kontakts bezahlen oder ein aktives Abo haben.",
+            "Daten der Arbeitskräfte: um Sie mit Firmen in Kontakt zu bringen, die Personal suchen. Auf der Startseite ist öffentlich nur die Anzahl der Arbeitskräfte je Kategorie zu sehen. Firmen mit Konto sehen nur Ihre Kategorie, Ihren Beruf, Ihre Stadt und Ihre Erfahrung. Sie sehen auch, welche Nachweise Sie angeben und ob Sie aus der EU oder einem Drittstaat kommen. Name, Telefonnummer und die Dateien der Nachweise werden nur für Firmen sichtbar, die für die Freischaltung Ihres Kontakts bezahlen oder ein aktives Abo haben. Wenn Sie aus einem Drittstaat kommen, geben wir sie nur an Firmen weiter, die Sie einstellen möchten und mit denen wir eine Provision vereinbaren.",
             "Daten der Firmen: für Anmeldung, Zahlung und Zugang zu den freigeschalteten Kontakten. Stadt, Branche und gesuchtes Personal erscheinen in der öffentlichen Liste auf der Website; Firmenname und E-Mail werden nicht angezeigt.",
           ],
         },
@@ -227,7 +237,8 @@ export const de: Texts = {
           text: [
             "Bei der Kontoerstellung gibt die Firma echte Daten an: Name, Stadt, Branche und gesuchtes Personal. Stadt, Branche und gesuchtes Personal erscheinen öffentlich in der Firmenliste, solange das Konto besteht. Der Firmenname wird nicht öffentlich angezeigt.",
             "Die Freischaltung eines Kandidatenkontakts kostet {contact} RON als einmalige Zahlung über Stripe.",
-            "Das Monatsabo kostet {sub} RON pro Monat und bietet Zugang zu den Kontakten aller verfügbaren Arbeitskräfte, solange es aktiv ist. Es verlängert sich automatisch jeden Monat über Stripe, bis Sie es in Ihrem Konto über die Schaltfläche „Abo verwalten“ kündigen. Nach dem Ende des Abos bleiben nur die einzeln freigeschalteten Kontakte sichtbar.",
+            "Das Monatsabo kostet {sub} RON pro Monat und bietet Zugang zu den Kontakten aller verfügbaren Arbeitskräfte aus der EU, solange es aktiv ist. Es verlängert sich automatisch jeden Monat über Stripe, bis Sie es in Ihrem Konto über die Schaltfläche „Abo verwalten“ kündigen. Nach dem Ende des Abos bleiben nur die einzeln freigeschalteten Kontakte sichtbar.",
+            "Arbeitskräfte aus Drittstaaten sind nicht im Abo enthalten und können nicht einzeln freigeschaltet werden. Für sie zahlt die Firma eine Provision je eingestellter Arbeitskraft, in mehreren Etappen. Betrag und Etappen werden vor jeder Zahlung schriftlich mit der Firma vereinbart.",
             "Die Kontakte dürfen nur für Stellenangebote verwendet werden, nicht für Werbung oder Weiterverkauf.",
             "Die Nachweise werden von den Arbeitskräften hochgeladen. WorkForceEurope prüft sie nicht; die Firma muss vor der Einstellung die Originale verlangen.",
           ],

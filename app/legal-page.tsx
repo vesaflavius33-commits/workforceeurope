@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { CONTACT_EMAIL } from "./contact";
 import { LanguageSwitcher, useTexts } from "./i18n";
 import { CONTACT_PRICE_RON, SUBSCRIPTION_PRICE_RON } from "./prices";
 
-const EMAIL = "vesaflavius33@gmail.com";
 const linkClass = "text-violet-300 underline";
 
 export function LegalPage({ page }: { page: "privacy" | "termini" }) {
@@ -16,7 +16,7 @@ export function LegalPage({ page }: { page: "privacy" | "termini" }) {
     return text.split(/(\{\w+\})/).map((part, i) => {
       switch (part) {
         case "{email}":
-          return <a key={i} href={`mailto:${EMAIL}`} className={linkClass}>{EMAIL}</a>;
+          return <a key={i} href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>{CONTACT_EMAIL}</a>;
         case "{privacy}":
         case "{termini}": {
           const target = part === "{privacy}" ? "privacy" : "termini";

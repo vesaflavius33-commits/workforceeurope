@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { AuthError } from "@supabase/supabase-js";
 import { CONTACT_PRICE_RON, SUBSCRIPTION_PRICE_RON } from "../prices";
-import { CATEGORIES } from "../categories";
+import { CATEGORIES, NON_EU } from "../categories";
+import { CONTACT_EMAIL } from "../contact";
 import { categoryLabel, LanguageSwitcher, useLanguage, useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
 import { supabase } from "../supabase";
@@ -64,6 +65,8 @@ export default function Aziende() {
   const [filter, setFilter] = useState("");
   const [category, setCategory] = useState("");
   const [categories, setCategories] = useState<Record<string, string>>({});
+  const [nonEuIds, setNonEuIds] = useState<Set<string>>(new Set());
+  const [showNonEu, setShowNonEu] = useState(false);
   const [certificates, setCertificates] = useState<Record<string, Certificates>>({});
   const [certificateUrls, setCertificateUrls] = useState<Record<string, string[]>>({});
   const [subStatus, setSubStatus] = useState<string | null>(null);
@@ -96,21 +99,25 @@ export default function Aziende() {
       return;
     }
     const list = (data as Worker[]) ?? [];
-    setWorkers(list);
     const params = new URLSearchParams(window.location.search);
     const wanted = params.get("categorie");
     if (CATEGORIES.some((key) => key === wanted)) setCategory(wanted!);
+    if (wanted === NON_EU) setShowNonEu(true);
 
-    const [contactsRes, subRes, categoriesRes, certificatesRes] = await Promise.all([
+    const [contactsRes, subRes, categoriesRes, certificatesRes, nonEuRes] = await Promise.all([
       supabase.rpc("list_contacts"),
       supabase.rpc("my_subscription_status"),
       supabase.rpc("worker_categories"),
       supabase.rpc("worker_certificates"),
+      supabase.rpc("non_eu_workers"),
     ]);
-    if (contactsRes.error || subRes.error || categoriesRes.error) {
+    if (contactsRes.error || subRes.error || categoriesRes.error || nonEuRes.error) {
       setStatus("contactsFailed");
       return;
     }
+    // Lista apare doar după ce știm cine este extracomunitar.
+    setNonEuIds(new Set((nonEuRes.data as { worker_id: string }[]).map((r) => r.worker_id)));
+    setWorkers(list);
     const loaded: Record<string, Contact> = {};
     for (const c of contactsRes.data as Contact[]) loaded[c.worker_id] = c;
     setContacts(loaded);
@@ -283,6 +290,7 @@ export default function Aziende() {
     !["canceled", "incomplete_expired"].includes(subStatus);
   const shown = workers.filter(
     (w) =>
+      nonEuIds.has(w.id) === showNonEu &&
       w.field.toLowerCase().includes(filter.toLowerCase()) &&
       (!category || (categories[w.id] ?? "altele") === category)
   );
@@ -312,6 +320,23 @@ export default function Aziende() {
           <>
             <h1 className="mb-6 text-3xl font-bold">{t.availableWorkers}</h1>
 
+            <div className="mb-4 grid gap-2 sm:grid-cols-2">
+              {[false, true].map((nonEu) => (
+                <button
+                  key={String(nonEu)}
+                  aria-pressed={showNonEu === nonEu}
+                  onClick={() => setShowNonEu(nonEu)}
+                  className={`rounded-xl border px-4 py-3 font-semibold transition ${
+                    showNonEu === nonEu
+                      ? "border-transparent bg-gradient-to-r from-violet-500 to-sky-500"
+                      : "border-white/20 bg-black/30 hover:bg-white/10"
+                  }`}
+                >
+                  {nonEu ? t.nonEuWorkers : t.euWorkers}
+                </button>
+              ))}
+            </div>
+
             <select
               aria-label={t.category}
               value={category}
@@ -333,7 +358,9 @@ export default function Aziende() {
             {status && <p className="mb-4 text-rose-300">{t.messages[status]}</p>}
 
             <div className="mb-6 rounded-2xl border border-violet-400/30 bg-violet-500/10 p-5 backdrop-blur">
-              {hasSubscription ? (
+              {showNonEu ? (
+                <p>{t.nonEuIntro}</p>
+              ) : hasSubscription ? (
                 <>
                   <p className="font-semibold">
                     {subscribed ? t.subscriptionActive : t.subscriptionUnpaid}
@@ -416,7 +443,16 @@ export default function Aziende() {
                     </div>
                   )}
                   <div className="mt-4">
-                    {contacts[w.id] ? (
+                    {showNonEu ? (
+                      <a
+                        href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+                          `${t.requestSubject}: ${w.field}, ${w.city} (${w.id})`
+                        )}`}
+                        className="inline-block rounded-xl bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-2 font-semibold text-white shadow-lg transition hover:scale-[1.02]"
+                      >
+                        {t.requestWorker}
+                      </a>
+                    ) : contacts[w.id] ? (
                       <div className="rounded-xl bg-emerald-500/10 px-4 py-3 text-emerald-200">
                         <div className="font-semibold">{contacts[w.id].full_name}</div>
                         <div>{contacts[w.id].phone}</div>
