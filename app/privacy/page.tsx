@@ -13,11 +13,11 @@ export default function Privacy() {
         <h1 className="text-3xl font-bold text-white">Politica de confidențialitate</h1>
         <p>Operator de date: WorkForceEurope, contact: <a href="mailto:vesaflavius33@gmail.com" className="text-violet-300 underline">vesaflavius33@gmail.com</a>.</p>
         <h2 className="text-xl font-semibold text-white">Ce date colectăm</h2>
-        <p>De la muncitori: nume, telefon, oraș, domeniu de activitate și ani de experiență, introduse de tine în formular, plus data și ora la care ți-ai dat consimțământul.</p>
-        <p>De la firme: adresa de e-mail și parola contului, plus lista contactelor deblocate și starea abonamentului. Datele cardului sunt introduse direct la Stripe; noi nu le vedem și nu le stocăm.</p>
+        <p>De la muncitori: nume, telefon, oraș, categorie, meserie și ani de experiență, introduse de tine în formular, plus data și ora la care ți-ai dat consimțământul.</p>
+        <p>De la firme: adresa de e-mail și parola contului, plus lista contactelor deblocate și starea abonamentului. Opțional, profilul firmei: nume, oraș, domeniu și oamenii căutați. Datele cardului sunt introduse direct la Stripe; noi nu le vedem și nu le stocăm.</p>
         <h2 className="text-xl font-semibold text-white">De ce le folosim</h2>
-        <p>Datele muncitorilor: pentru a te pune în legătură cu firme care caută angajați. Firmele văd doar domeniul, orașul și experiența ta. Numele și telefonul devin vizibile doar firmelor care plătesc pentru deblocarea contactului tău sau care au un abonament activ.</p>
-        <p>Datele firmelor: pentru autentificare, plată și acces la contactele deblocate.</p>
+        <p>Datele muncitorilor: pentru a te pune în legătură cu firme care caută angajați. Pe pagina principală apare public doar numărul muncitorilor din fiecare categorie. Firmele cu cont văd doar categoria, meseria, orașul și experiența ta. Numele și telefonul devin vizibile doar firmelor care plătesc pentru deblocarea contactului tău sau care au un abonament activ.</p>
+        <p>Datele firmelor: pentru autentificare, plată și acces la contactele deblocate. Profilul firmei apare în lista publică doar dacă firma bifează această opțiune; e-mailul nu se afișează.</p>
         <h2 className="text-xl font-semibold text-white">Temei legal</h2>
         <p>Pentru muncitori: consimțământul tău, dat prin bifarea căsuței din formular. Îl poți retrage oricând.</p>
         <p>Pentru firme: executarea contractului, adică furnizarea serviciului cerut.</p>

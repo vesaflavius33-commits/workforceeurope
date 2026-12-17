@@ -2,13 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { createClient } from "@supabase/supabase-js";
 import { CONTACT_PRICE_RON, SUBSCRIPTION_PRICE_RON } from "../prices";
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-);
+import { CATEGORIES, categoryLabel } from "../categories";
+import { supabase } from "../supabase";
+import { inputClass, Logo } from "../ui";
+import { CompanyProfile } from "./company-profile";
 
 type Worker = {
   id: string;
@@ -20,24 +18,10 @@ type Worker = {
 
 type Contact = { worker_id: string; full_name: string; phone: string };
 
-const inputClass =
-  "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-slate-400 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-500/40";
-
 const bgStyle = {
   backgroundImage:
     "linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('/sfondo.jpg')",
 };
-
-function Logo() {
-  return (
-    <a href="/" className="text-xl font-bold tracking-tight">
-      WorkForce
-      <span className="bg-gradient-to-r from-violet-400 to-sky-400 bg-clip-text text-transparent">
-        Europe
-      </span>
-    </a>
-  );
-}
 
 export default function Aziende() {
   const [email, setEmail] = useState("");
@@ -47,6 +31,8 @@ export default function Aziende() {
   const [workers, setWorkers] = useState<Worker[]>([]);
   const [contacts, setContacts] = useState<Record<string, Contact>>({});
   const [filter, setFilter] = useState("");
+  const [category, setCategory] = useState("");
+  const [categories, setCategories] = useState<Record<string, string>>({});
   const [subStatus, setSubStatus] = useState<string | null>(null);
 
   async function signUp() {
@@ -66,11 +52,16 @@ export default function Aziende() {
     }
     const list = (data as Worker[]) ?? [];
     setWorkers(list);
-    const [contactsRes, subRes] = await Promise.all([
+    const params = new URLSearchParams(window.location.search);
+    const wanted = params.get("categorie");
+    if (CATEGORIES.some((c) => c.key === wanted)) setCategory(wanted!);
+
+    const [contactsRes, subRes, categoriesRes] = await Promise.all([
       supabase.rpc("list_contacts"),
       supabase.rpc("my_subscription_status"),
+      supabase.rpc("worker_categories"),
     ]);
-    if (contactsRes.error || subRes.error) {
+    if (contactsRes.error || subRes.error || categoriesRes.error) {
       setStatus("Eroare la încărcarea contactelor. Reîncarcă pagina.");
       return;
     }
@@ -78,10 +69,9 @@ export default function Aziende() {
     for (const c of contactsRes.data as Contact[]) loaded[c.worker_id] = c;
     setContacts(loaded);
     setSubStatus(subRes.data);
-    const justSubscribed = new URLSearchParams(window.location.search).has(
-      "subscribed"
-    );
-    if (justSubscribed && subRes.data !== "active") {
+    const rows = categoriesRes.data as { worker_id: string; category: string }[];
+    setCategories(Object.fromEntries(rows.map((r) => [r.worker_id, r.category])));
+    if (params.has("subscribed") && subRes.data !== "active") {
       setStatus("Abonamentul se activează. Reîncarcă pagina în câteva secunde.");
     }
   }
@@ -114,7 +104,6 @@ export default function Aziende() {
         loadWorkers();
       }
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function openStripe(path: string, body: Record<string, string>) {
@@ -142,12 +131,12 @@ export default function Aziende() {
         <div className="mx-auto max-w-md">
           <header className="mb-10 flex items-center justify-between">
             <Logo />
-            <a
-              href="/"
+            <Link
+              href="/inregistrare"
               className="rounded-full bg-gradient-to-r from-violet-500 to-sky-500 px-5 py-2 text-sm font-semibold text-white shadow-lg transition hover:scale-[1.03]"
             >
               Pentru muncitori
-            </a>
+            </Link>
           </header>
 
           <div className="mb-8 text-center">
@@ -210,8 +199,10 @@ export default function Aziende() {
   const hasSubscription =
     subStatus !== null &&
     !["canceled", "incomplete_expired"].includes(subStatus);
-  const shown = workers.filter((w) =>
-    w.field.toLowerCase().includes(filter.toLowerCase())
+  const shown = workers.filter(
+    (w) =>
+      w.field.toLowerCase().includes(filter.toLowerCase()) &&
+      (!category || (categories[w.id] ?? "altele") === category)
   );
 
   return (
@@ -230,10 +221,24 @@ export default function Aziende() {
           </button>
         </header>
 
+        <CompanyProfile />
+
         <h1 className="mb-6 text-3xl font-bold">Muncitori disponibili</h1>
 
+        <select
+          aria-label="Categorie"
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          className={inputClass + " mb-4"}
+        >
+          <option value="" className="text-black">Toate categoriile</option>
+          {CATEGORIES.map((c) => (
+            <option key={c.key} value={c.key} className="text-black">{c.label}</option>
+          ))}
+        </select>
+
         <input
-          placeholder="Caută după domeniu (ex: construcții)"
+          placeholder="Caută după meserie (ex: zidar)"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
           className={inputClass + " mb-6"}
@@ -275,6 +280,9 @@ export default function Aziende() {
         </div>
 
         <div className="grid gap-4">
+          {shown.length === 0 && (
+            <p className="text-slate-300">Niciun muncitor găsit.</p>
+          )}
           {shown.map((w) => (
             <div
               key={w.id}
@@ -285,6 +293,9 @@ export default function Aziende() {
                   {w.field}
                 </span>
                 <span className="text-slate-300">{w.city}</span>
+                <span className="text-slate-400">
+                  · {categoryLabel(categories[w.id] ?? "altele")}
+                </span>
                 <span className="text-slate-400">
                   · {w.experience_years} ani experiență
                 </span>
