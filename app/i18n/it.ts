@@ -64,8 +64,7 @@ export const it: Texts = {
   citizenNonEu: "Cittadino extracomunitario",
   euWorkers: "Lavoratori UE",
   nonEuWorkers: "Lavoratori extracomunitari",
-  nonEuIntro:
-    "L'elenco è visibile solo alle aziende con abbonamento. Il contatto non compare: ci scrivi e concordiamo insieme il prezzo, separatamente per ogni lavoratore.",
+  nonEuIntro: "La lista è disponibile solo per le aziende abbonate.",
   requestWorker: "Richiedi questo lavoratore",
   requestSubject: "Richiesta lavoratore extracomunitario",
   category: "Categoria",

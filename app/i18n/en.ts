@@ -64,8 +64,7 @@ export const en: Texts = {
   citizenNonEu: "Non-EU citizen",
   euWorkers: "EU workers",
   nonEuWorkers: "Non-EU workers",
-  nonEuIntro:
-    "Only companies with a subscription can see the list. Contact details are not shown: write to us and we agree the price together, separately for each worker.",
+  nonEuIntro: "The list is available only to companies with a subscription.",
   requestWorker: "Request this worker",
   requestSubject: "Non-EU worker request",
   category: "Category",

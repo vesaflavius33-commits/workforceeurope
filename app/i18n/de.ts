@@ -64,8 +64,7 @@ export const de: Texts = {
   citizenNonEu: "Außerhalb der EU (Drittstaat)",
   euWorkers: "Arbeitskräfte aus der EU",
   nonEuWorkers: "Arbeitskräfte aus Drittstaaten",
-  nonEuIntro:
-    "Die Liste sehen nur Firmen mit Abo. Kontaktdaten werden nicht angezeigt: Schreiben Sie uns, den Preis vereinbaren wir für jede Arbeitskraft einzeln.",
+  nonEuIntro: "Die Liste ist nur für Firmen mit Abo verfügbar.",
   requestWorker: "Diese Arbeitskraft anfragen",
   requestSubject: "Anfrage Arbeitskraft aus Drittstaat",
   category: "Kategorie",

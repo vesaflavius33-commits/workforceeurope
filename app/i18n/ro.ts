@@ -64,8 +64,7 @@ export const ro = {
   citizenNonEu: "Cetățean din afara UE (extracomunitar)",
   euWorkers: "Muncitori din UE",
   nonEuWorkers: "Muncitori extracomunitari",
-  nonEuIntro:
-    "Lista o văd doar firmele cu abonament. Contactul nu apare direct: ne scrii, iar prețul îl stabilim împreună, separat pentru fiecare muncitor.",
+  nonEuIntro: "Lista este disponibilă doar firmelor cu abonament.",
   requestWorker: "Cere acest muncitor",
   requestSubject: "Cerere muncitor extracomunitar",
   category: "Categorie",
