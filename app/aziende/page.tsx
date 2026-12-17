@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { createClient } from "@supabase/supabase-js";
 
 const supabase = createClient(
@@ -186,7 +187,9 @@ export default function Aziende() {
           </div>
 
           <p className="mt-8 text-center text-sm text-slate-400">
-            © WorkForceEurope
+            © WorkForceEurope ·{" "}
+            <Link href="/privacy" className="underline">Confidențialitate</Link> ·{" "}
+            <Link href="/termini" className="underline">Termeni</Link>
           </p>
         </div>
       </main>
@@ -257,7 +260,9 @@ export default function Aziende() {
         </div>
 
         <p className="mt-10 text-center text-sm text-slate-400">
-          © WorkForceEurope
+          © WorkForceEurope ·{" "}
+          <Link href="/privacy" className="underline">Confidențialitate</Link> ·{" "}
+          <Link href="/termini" className="underline">Termeni</Link>
         </p>
       </div>
     </main>

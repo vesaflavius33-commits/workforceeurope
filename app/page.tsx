@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { createClient } from "@supabase/supabase-js";
 
 const supabase = createClient(
@@ -94,6 +95,22 @@ export default function Home() {
             placeholder="Ani de experiență"
             className={inputClass}
           />
+          <label className="flex items-start gap-3 text-sm text-slate-300">
+            <input
+              name="consent"
+              type="checkbox"
+              required
+              className="mt-0.5 h-5 w-5 shrink-0 accent-violet-500"
+            />
+            <span>
+              Sunt de acord ca datele mele să fie folosite pentru a fi contactat
+              de firme, conform{" "}
+              <Link href="/privacy" target="_blank" className="text-violet-300 underline">
+                Politicii de confidențialitate
+              </Link>
+              .
+            </span>
+          </label>
           <button
             type="submit"
             disabled={loading}
@@ -109,7 +126,9 @@ export default function Home() {
         </form>
 
         <p className="mt-8 text-center text-sm text-slate-400">
-          © WorkForceEurope
+          © WorkForceEurope ·{" "}
+          <Link href="/privacy" className="underline">Confidențialitate</Link> ·{" "}
+          <Link href="/termini" className="underline">Termeni</Link>
         </p>
       </div>
     </main>
