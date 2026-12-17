@@ -88,7 +88,6 @@ export default function Aziende() {
       loadWorkers();
     }
   }
-
   async function signOut() {
     await supabase.auth.signOut();
     setLoggedIn(false);
@@ -193,7 +192,6 @@ export default function Aziende() {
       </main>
     );
   }
-
   const shown = workers.filter((w) =>
     w.field.toLowerCase().includes(filter.toLowerCase())
   );
@@ -256,4 +254,12 @@ export default function Aziende() {
               </div>
             </div>
           ))}
-        </div
+        </div>
+
+        <p className="mt-10 text-center text-sm text-slate-400">
+          © WorkForceEurope
+        </p>
+      </div>
+    </main>
+  );
+}
