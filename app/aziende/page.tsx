@@ -62,7 +62,10 @@ export default function Aziende() {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: { company } },
+      options: {
+        data: { company },
+        emailRedirectTo: `${window.location.origin}/aziende`,
+      },
     });
     setBusy(false);
     if (error) {
