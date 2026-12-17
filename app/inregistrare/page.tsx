@@ -3,8 +3,37 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CATEGORIES } from "../categories";
+import {
+  CERTIFICATES_BUCKET,
+  FILE_EXTENSIONS,
+  MAX_FILE_MB,
+  MAX_FILES,
+} from "../certificates";
 import { supabase } from "../supabase";
 import { inputClass, PageShell } from "../ui";
+
+// Încarcă fișierele și întoarce locul lor, sau null dacă nu a reușit.
+async function uploadCertificates(files: File[]): Promise<string[] | null> {
+  const res = await fetch("/api/certificates/upload", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ types: files.map((f) => f.type) }),
+  }).catch(() => null);
+  if (!res?.ok) return null;
+  const { uploads } = (await res.json()) as {
+    uploads: { path: string; token: string }[];
+  };
+  const results = await Promise.all(
+    uploads.map((u, i) =>
+      supabase.storage
+        .from(CERTIFICATES_BUCKET)
+        .uploadToSignedUrl(u.path, u.token, files[i], {
+          contentType: files[i].type,
+        })
+    )
+  );
+  return results.some((r) => r.error) ? null : uploads.map((u) => u.path);
+}
 
 export default function Inregistrare() {
   const [status, setStatus] = useState("");
@@ -15,7 +44,30 @@ export default function Inregistrare() {
     e.preventDefault();
     const formEl = e.currentTarget;
     const form = new FormData(formEl);
+    const files = (form.getAll("certificate_files") as File[]).filter(
+      (f) => f.size > 0
+    );
+    if (
+      files.length > MAX_FILES ||
+      files.some((f) => !FILE_EXTENSIONS[f.type] || f.size > MAX_FILE_MB * 1024 * 1024)
+    ) {
+      setOk(false);
+      setStatus(
+        `Poți încărca maximum ${MAX_FILES} fișiere PDF, JPG sau PNG, de cel mult ${MAX_FILE_MB} MB fiecare.`
+      );
+      return;
+    }
+
+    const certificates = String(form.get("certificates")).trim();
+    setStatus("");
     setLoading(true);
+    const paths = files.length > 0 ? await uploadCertificates(files) : [];
+    if (!paths) {
+      setLoading(false);
+      setOk(false);
+      setStatus("Atestatele nu s-au putut încărca. Încearcă din nou.");
+      return;
+    }
     const { error } = await supabase.from("workers").insert({
       full_name: form.get("full_name"),
       phone: form.get("phone"),
@@ -23,6 +75,9 @@ export default function Inregistrare() {
       category: form.get("category"),
       field: form.get("field"),
       experience_years: Number(form.get("experience_years")) || 0,
+      // Atestatele sunt opționale: le trimitem doar dacă există.
+      ...(certificates && { certificates }),
+      ...(paths.length > 0 && { certificate_paths: paths }),
       consent_at: form.get("consent") ? new Date().toISOString() : null,
     });
     setLoading(false);
@@ -75,6 +130,31 @@ export default function Inregistrare() {
           placeholder="Ani de experiență"
           className={inputClass}
         />
+        <fieldset className="grid gap-3 rounded-xl border border-white/10 p-4">
+          <legend className="px-1 text-sm font-semibold">
+            Atestate și certificate (opțional)
+          </legend>
+          <input
+            name="certificates"
+            maxLength={200}
+            placeholder="Ex: sudor, transport marfă, transport persoane"
+            aria-label="Ce atestate ai"
+            className={inputClass}
+          />
+          <input
+            name="certificate_files"
+            type="file"
+            multiple
+            accept={Object.keys(FILE_EXTENSIONS).join(",")}
+            aria-label="Încarcă atestatele"
+            className="w-full text-sm text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-violet-500 file:px-4 file:py-2 file:font-semibold file:text-white"
+          />
+          <p className="text-xs text-slate-300">
+            Maximum {MAX_FILES} fișiere PDF, JPG sau PNG, de cel mult {MAX_FILE_MB} MB
+            fiecare. Acoperă CNP-ul și seria actului de identitate, dacă apar. Le
+            pot deschide doar firmele care au acces la contactul tău.
+          </p>
+        </fieldset>
         <label className="flex items-start gap-3 text-sm text-slate-300">
           <input
             name="consent"

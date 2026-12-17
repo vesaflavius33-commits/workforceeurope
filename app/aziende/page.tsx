@@ -16,6 +16,8 @@ type Worker = {
   available: boolean;
 };
 
+type Certificates = { worker_id: string; certificates: string; files: number };
+
 type Contact = { worker_id: string; full_name: string; phone: string };
 
 const bgStyle = {
@@ -37,6 +39,8 @@ export default function Aziende() {
   const [filter, setFilter] = useState("");
   const [category, setCategory] = useState("");
   const [categories, setCategories] = useState<Record<string, string>>({});
+  const [certificates, setCertificates] = useState<Record<string, Certificates>>({});
+  const [certificateUrls, setCertificateUrls] = useState<Record<string, string[]>>({});
   const [subStatus, setSubStatus] = useState<string | null>(null);
 
   async function signUp() {
@@ -74,10 +78,11 @@ export default function Aziende() {
     const wanted = params.get("categorie");
     if (CATEGORIES.some((c) => c.key === wanted)) setCategory(wanted!);
 
-    const [contactsRes, subRes, categoriesRes] = await Promise.all([
+    const [contactsRes, subRes, categoriesRes, certificatesRes] = await Promise.all([
       supabase.rpc("list_contacts"),
       supabase.rpc("my_subscription_status"),
       supabase.rpc("worker_categories"),
+      supabase.rpc("worker_certificates"),
     ]);
     if (contactsRes.error || subRes.error || categoriesRes.error) {
       setStatus("Eroare la încărcarea contactelor. Reîncarcă pagina.");
@@ -87,6 +92,8 @@ export default function Aziende() {
     for (const c of contactsRes.data as Contact[]) loaded[c.worker_id] = c;
     setContacts(loaded);
     setSubStatus(subRes.data);
+    const certs = (certificatesRes.data as Certificates[]) ?? [];
+    setCertificates(Object.fromEntries(certs.map((c) => [c.worker_id, c])));
     const rows = categoriesRes.data as { worker_id: string; category: string }[];
     setCategories(Object.fromEntries(rows.map((r) => [r.worker_id, r.category])));
     if (params.has("subscribed") && subRes.data !== "active") {
@@ -114,6 +121,8 @@ export default function Aziende() {
     setLoggedIn(false);
     setWorkers([]);
     setContacts({});
+    setCertificates({});
+    setCertificateUrls({});
     setSubStatus(null);
     setProfileReady(false);
     setCompany(emptyProfile);
@@ -143,6 +152,18 @@ export default function Aziende() {
     } else {
       setStatus(json.error ?? "Eroare la plată.");
     }
+  }
+
+  async function showCertificates(id: string) {
+    const { data } = await supabase.auth.getSession();
+    const res = await fetch("/api/certificates", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ workerId: id, accessToken: data.session?.access_token }),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (json.urls) setCertificateUrls((all) => ({ ...all, [id]: json.urls }));
+    else setStatus(json.error ?? "Atestatele nu s-au putut deschide.");
   }
 
   if (!loggedIn) {
@@ -341,6 +362,39 @@ export default function Aziende() {
                       · {w.experience_years} ani experiență
                     </span>
                   </div>
+                  {certificates[w.id] && (
+                    <div className="mt-3 text-sm text-slate-200">
+                      <p className="break-words">
+                        <span className="font-semibold">Atestate declarate:</span>{" "}
+                        {certificates[w.id].certificates || "vezi fișierele"}
+                        {certificates[w.id].files > 0 && ` · fișiere: ${certificates[w.id].files}`}
+                      </p>
+                      {certificates[w.id].files > 0 &&
+                        contacts[w.id] &&
+                        (certificateUrls[w.id] ? (
+                          <p className="mt-2 flex flex-wrap gap-3">
+                            {certificateUrls[w.id].map((url, i) => (
+                              <a
+                                key={url}
+                                href={url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="text-violet-300 underline"
+                              >
+                                Atestat {i + 1}
+                              </a>
+                            ))}
+                          </p>
+                        ) : (
+                          <button
+                            onClick={() => showCertificates(w.id)}
+                            className="mt-2 rounded-xl border border-white/20 px-4 py-2 font-semibold transition hover:bg-white/10"
+                          >
+                            Vezi atestatele
+                          </button>
+                        ))}
+                    </div>
+                  )}
                   <div className="mt-4">
                     {contacts[w.id] ? (
                       <div className="rounded-xl bg-emerald-500/10 px-4 py-3 text-emerald-200">
@@ -370,4 +424,4 @@ export default function Aziende() {
       </div>
     </main>
   );
-}
+}
