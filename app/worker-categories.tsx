@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { CATEGORIES } from "./categories";
+import { CATEGORIES, NON_EU } from "./categories";
 import { useTexts } from "./i18n";
 import { supabase } from "./supabase";
 
@@ -12,14 +12,25 @@ export function WorkerCategories() {
   const [counts, setCounts] = useState<Record<string, number> | null>(null);
 
   useEffect(() => {
-    supabase.rpc("worker_counts").then(({ data, error }) => {
-      if (error) return; // categoriile rămân vizibile, fără numere
-      const rows = data as { category: string; total: number }[];
-      setCounts(Object.fromEntries(rows.map((r) => [r.category, Number(r.total)])));
-    });
+    // Extracomunitarii nu intră în worker_counts, deci nu se numără de două ori.
+    Promise.all([supabase.rpc("worker_counts"), supabase.rpc("non_eu_count")]).then(
+      ([byCategory, nonEu]) => {
+        // La eroare, categoriile rămân vizibile, fără numere.
+        if (byCategory.error || nonEu.error) return;
+        const rows = byCategory.data as { category: string; total: number }[];
+        setCounts({
+          ...Object.fromEntries(rows.map((r) => [r.category, Number(r.total)])),
+          [NON_EU]: Number(nonEu.data),
+        });
+      }
+    );
   }, []);
 
   const total = counts && Object.values(counts).reduce((sum, n) => sum + n, 0);
+  const rows = [
+    ...CATEGORIES.map((key) => ({ key: key as string, ...t.categories[key] })),
+    { key: NON_EU, label: t.nonEuWorkers, examples: t.nonEuIntro },
+  ];
 
   return (
     <details className="group rounded-2xl border border-white/10 bg-slate-950/50 shadow-xl backdrop-blur">
@@ -40,15 +51,15 @@ export function WorkerCategories() {
         </svg>
       </summary>
       <ul className="divide-y divide-white/10 border-t border-white/10">
-        {CATEGORIES.map((key) => (
+        {rows.map(({ key, label, examples }) => (
           <li key={key}>
             <Link
               href={`/aziende?categorie=${key}`}
               className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-white/5"
             >
               <span className="min-w-0">
-                <span className="block font-semibold">{t.categories[key].label}</span>
-                <span className="block text-sm text-slate-300">{t.categories[key].examples}</span>
+                <span className="block font-semibold">{label}</span>
+                <span className="block text-sm text-slate-300">{examples}</span>
               </span>
               <span className="max-w-[40%] shrink-0 text-right text-sm font-semibold text-violet-200">
                 {counts && (counts[key] ? t.workerCount(counts[key]) : t.beFirst)}

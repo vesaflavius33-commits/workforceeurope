@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { CompanyCount } from "./company-count";
 import { useTexts } from "./i18n";
-import { NonEuWorkers } from "./non-eu-workers";
 import { PageShell, primaryButton, secondaryButton } from "./ui";
 import { WorkerCategories } from "./worker-categories";
 
@@ -35,7 +34,6 @@ export default function Home() {
 
       <div className="grid gap-5">
         <WorkerCategories />
-        <NonEuWorkers />
         <CompanyCount />
       </div>
     </PageShell>
