@@ -5,123 +5,193 @@ import { CATEGORIES } from "../categories";
 import { supabase } from "../supabase";
 import { cardClass, inputClass, primaryButton } from "../ui";
 
-const empty = {
+export type Profile = {
+  name: string;
+  city: string;
+  field: string;
+  hiring_categories: string[];
+  hiring_details: string;
+};
+
+export const emptyProfile: Profile = {
   name: "",
   city: "",
   field: "",
-  hiring_categories: [] as string[],
+  hiring_categories: [],
   hiring_details: "",
-  visible: false,
 };
 
-export function CompanyProfile() {
-  const [profile, setProfile] = useState(empty);
-  const [loaded, setLoaded] = useState(false);
+const COLUMNS = "name, city, field, hiring_categories, hiring_details";
+
+// Orice profil salvat apare în lista publică.
+async function saveProfile(p: Profile) {
+  const { data } = await supabase.auth.getSession();
+  const { error } = await supabase.from("companies").upsert({
+    company_id: data.session?.user.id,
+    name: p.name.trim(),
+    city: p.city.trim(),
+    field: p.field.trim(),
+    hiring_categories: p.hiring_categories,
+    hiring_details: p.hiring_details.trim(),
+    visible: true,
+    updated_at: new Date().toISOString(),
+  });
+  return !error;
+}
+
+export function CompanyFields({
+  profile,
+  onChange,
+}: {
+  profile: Profile;
+  onChange: (p: Profile) => void;
+}) {
+  return (
+    <>
+      {(
+        [
+          ["name", "Numele firmei"],
+          ["city", "Oraș"],
+          ["field", "Domeniul firmei (ex: construcții)"],
+        ] as const
+      ).map(([key, label]) => (
+        <input
+          key={key}
+          required
+          minLength={2}
+          maxLength={100}
+          pattern=".*\S.*\S.*"
+          title="Minim 2 caractere"
+          placeholder={label}
+          aria-label={label}
+          value={profile[key]}
+          onChange={(e) => onChange({ ...profile, [key]: e.target.value })}
+          className={inputClass}
+        />
+      ))}
+      <fieldset className="grid gap-2 text-sm">
+        <legend className="mb-2 font-semibold">Ce oameni cauți?</legend>
+        {CATEGORIES.map((c) => (
+          <label key={c.key} className="flex items-center gap-3">
+            <input
+              type="checkbox"
+              checked={profile.hiring_categories.includes(c.key)}
+              onChange={(e) =>
+                onChange({
+                  ...profile,
+                  hiring_categories: e.target.checked
+                    ? [...profile.hiring_categories, c.key]
+                    : profile.hiring_categories.filter((k) => k !== c.key),
+                })
+              }
+              className="h-5 w-5 shrink-0 accent-violet-500"
+            />
+            {c.label}
+          </label>
+        ))}
+      </fieldset>
+      <input
+        maxLength={200}
+        placeholder="Detalii (ex: 3 zidari și 2 electricieni)"
+        aria-label="Detalii despre oamenii căutați"
+        value={profile.hiring_details}
+        onChange={(e) => onChange({ ...profile, hiring_details: e.target.value })}
+        className={inputClass}
+      />
+      <p className="text-sm text-slate-300">
+        Aceste date apar public în lista firmelor. E-mailul nu se afișează.
+      </p>
+    </>
+  );
+}
+
+// Profilul firmei conectate. Fără profil, firma nu vede lista muncitorilor.
+export function CompanyProfile({ onReady }: { onReady: () => void }) {
+  const [profile, setProfile] = useState(emptyProfile);
+  const [state, setState] = useState<"loading" | "missing" | "saved">("loading");
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    supabase
-      .from("companies")
-      .select("name, city, field, hiring_categories, hiring_details, visible")
-      .maybeSingle()
-      .then(({ data, error }) => {
-        if (error) {
-          setMessage("Profilul nu s-a putut încărca. Reîncarcă pagina.");
+    async function load() {
+      const { data, error } = await supabase
+        .from("companies")
+        .select(COLUMNS)
+        .maybeSingle();
+      if (error) {
+        setMessage("Profilul nu s-a putut încărca. Reîncarcă pagina.");
+        onReady(); // o eroare de moment nu blochează accesul la listă
+        return;
+      }
+      if (data) {
+        setProfile(data);
+        setState("saved");
+        onReady();
+        return;
+      }
+      // Prima autentificare: salvăm datele completate la crearea contului.
+      const { data: session } = await supabase.auth.getSession();
+      const signup = session.session?.user.user_metadata.company;
+      if (signup) {
+        const fromSignup: Profile = { ...emptyProfile, ...signup };
+        setProfile(fromSignup);
+        if (await saveProfile(fromSignup)) {
+          setState("saved");
+          onReady();
           return;
         }
-        if (data) setProfile(data);
-        setLoaded(true);
-      });
+      }
+      setState("missing");
+    }
+    load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function save(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
-    const { data } = await supabase.auth.getSession();
-    const { error } = await supabase.from("companies").upsert({
-      ...profile,
-      company_id: data.session?.user.id,
-      updated_at: new Date().toISOString(),
-    });
+    const ok = await saveProfile(profile);
     setSaving(false);
     setMessage(
-      error
-        ? "Profilul nu s-a salvat. Încearcă din nou."
-        : profile.visible
-          ? "Salvat. Firma ta apare în lista publică."
-          : "Salvat. Firma ta nu apare în lista publică."
+      ok
+        ? "Salvat. Firma ta apare în lista publică."
+        : "Profilul nu s-a salvat. Încearcă din nou."
     );
+    if (ok) {
+      setState("saved");
+      onReady();
+    }
   }
 
+  const form = (
+    <form onSubmit={handleSubmit} className="mt-4 grid gap-4">
+      <CompanyFields profile={profile} onChange={setProfile} />
+      <button type="submit" disabled={saving} className={primaryButton}>
+        {saving ? "Se salvează..." : "Salvează profilul"}
+      </button>
+    </form>
+  );
+
   return (
-    <details className={`${cardClass} mb-6`}>
-      <summary className="cursor-pointer font-semibold">Profilul firmei</summary>
-      {loaded && (
-        <form onSubmit={save} className="mt-4 grid gap-4">
-          {(
-            [
-              ["name", "Numele firmei"],
-              ["city", "Oraș"],
-              ["field", "Domeniul firmei (ex: construcții)"],
-            ] as const
-          ).map(([key, label]) => (
-            <input
-              key={key}
-              required
-              minLength={2}
-              maxLength={100}
-              placeholder={label}
-              aria-label={label}
-              value={profile[key]}
-              onChange={(e) => setProfile({ ...profile, [key]: e.target.value })}
-              className={inputClass}
-            />
-          ))}
-          <fieldset className="grid gap-2 text-sm">
-            <legend className="mb-2 font-semibold">Ce oameni cauți?</legend>
-            {CATEGORIES.map((c) => (
-              <label key={c.key} className="flex items-center gap-3">
-                <input
-                  type="checkbox"
-                  checked={profile.hiring_categories.includes(c.key)}
-                  onChange={(e) =>
-                    setProfile({
-                      ...profile,
-                      hiring_categories: e.target.checked
-                        ? [...profile.hiring_categories, c.key]
-                        : profile.hiring_categories.filter((k) => k !== c.key),
-                    })
-                  }
-                  className="h-5 w-5 shrink-0 accent-violet-500"
-                />
-                {c.label}
-              </label>
-            ))}
-          </fieldset>
-          <input
-            maxLength={200}
-            placeholder="Detalii (ex: 3 zidari și 2 electricieni)"
-            aria-label="Detalii despre oamenii căutați"
-            value={profile.hiring_details}
-            onChange={(e) => setProfile({ ...profile, hiring_details: e.target.value })}
-            className={inputClass}
-          />
-          <label className="flex items-start gap-3 text-sm">
-            <input
-              type="checkbox"
-              checked={profile.visible}
-              onChange={(e) => setProfile({ ...profile, visible: e.target.checked })}
-              className="mt-0.5 h-5 w-5 shrink-0 accent-violet-500"
-            />
-            Vreau ca firma mea să apară în lista publică. E-mailul nu se afișează.
-          </label>
-          <button type="submit" disabled={saving} className={primaryButton}>
-            {saving ? "Se salvează..." : "Salvează profilul"}
-          </button>
-        </form>
+    <div className={`${cardClass} mb-6`}>
+      {state === "loading" && !message && (
+        <p className="text-slate-300">Se încarcă...</p>
+      )}
+      {state === "missing" && (
+        <>
+          <p className="font-semibold">
+            Completează profilul firmei ca să vezi muncitorii
+          </p>
+          {form}
+        </>
+      )}
+      {state === "saved" && (
+        <details>
+          <summary className="cursor-pointer font-semibold">Profilul firmei</summary>
+          {form}
+        </details>
       )}
       {message && <p className="mt-3 text-sm text-slate-200">{message}</p>}
-    </details>
+    </div>
   );
 }

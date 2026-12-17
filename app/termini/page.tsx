@@ -16,6 +16,7 @@ export default function Termini() {
         <h2 className="text-xl font-semibold text-white">Pentru muncitori</h2>
         <p>Înregistrarea este gratuită. Te angajezi să introduci date reale și actuale.</p>
         <h2 className="text-xl font-semibold text-white">Pentru firme</h2>
+        <p>La crearea contului, firma completează date reale: nume, oraș, domeniu și oamenii căutați. Aceste date apar public în lista firmelor, cât timp contul există.</p>
         <p>Deblocarea contactului unui candidat costă {CONTACT_PRICE_RON} RON, plată unică, prin Stripe.</p>
         <p>Abonamentul lunar costă {SUBSCRIPTION_PRICE_RON} RON pe lună și oferă acces la contactele tuturor muncitorilor disponibili, cât timp este activ. Se reînnoiește automat în fiecare lună, prin Stripe, până când îl anulezi din contul tău, cu butonul „Gestionează abonamentul”. După încheierea abonamentului rămân vizibile doar contactele deblocate individual.</p>
         <p>Contactele pot fi folosite doar pentru oferte de muncă, nu pentru publicitate sau revânzare.</p>

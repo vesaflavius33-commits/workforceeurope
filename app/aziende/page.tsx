@@ -5,8 +5,8 @@ import Link from "next/link";
 import { CONTACT_PRICE_RON, SUBSCRIPTION_PRICE_RON } from "../prices";
 import { CATEGORIES, categoryLabel } from "../categories";
 import { supabase } from "../supabase";
-import { inputClass, Logo } from "../ui";
-import { CompanyProfile } from "./company-profile";
+import { inputClass, Logo, primaryButton, secondaryButton } from "../ui";
+import { CompanyFields, CompanyProfile, emptyProfile } from "./company-profile";
 
 type Worker = {
   id: string;
@@ -28,6 +28,10 @@ export default function Aziende() {
   const [password, setPassword] = useState("");
   const [status, setStatus] = useState("");
   const [loggedIn, setLoggedIn] = useState(false);
+  const [creating, setCreating] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [company, setCompany] = useState(emptyProfile);
+  const [profileReady, setProfileReady] = useState(false);
   const [workers, setWorkers] = useState<Worker[]>([]);
   const [contacts, setContacts] = useState<Record<string, Contact>>({});
   const [filter, setFilter] = useState("");
@@ -36,12 +40,26 @@ export default function Aziende() {
   const [subStatus, setSubStatus] = useState<string | null>(null);
 
   async function signUp() {
-    const { error } = await supabase.auth.signUp({ email, password });
-    setStatus(
-      error
-        ? "Eroare: " + error.message
-        : "Cont creat. Dacă ai primit un e-mail, confirmă-l, apoi autentifică-te."
-    );
+    setBusy(true);
+    // Profilul se salvează din aceste date la prima autentificare.
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { company } },
+    });
+    setBusy(false);
+    if (error) {
+      setStatus("Eroare: " + error.message);
+    } else if (data.session) {
+      setStatus("");
+      setLoggedIn(true);
+      loadWorkers();
+    } else {
+      setCreating(false);
+      setStatus(
+        "Cont creat. Confirmă e-mailul primit, apoi autentifică-te. Firma apare în listă după prima autentificare."
+      );
+    }
   }
 
   async function loadWorkers() {
@@ -77,10 +95,12 @@ export default function Aziende() {
   }
 
   async function signIn() {
+    setBusy(true);
     const { error } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
+    setBusy(false);
     if (error) {
       setStatus("Eroare: " + error.message);
     } else {
@@ -95,6 +115,9 @@ export default function Aziende() {
     setWorkers([]);
     setContacts({});
     setSubStatus(null);
+    setProfileReady(false);
+    setCompany(emptyProfile);
+    setPassword("");
   }
 
   useEffect(() => {
@@ -154,9 +177,18 @@ export default function Aziende() {
             </p>
           </div>
 
-          <div className="grid gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (creating) signUp();
+              else signIn();
+            }}
+            className="grid gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur"
+          >
             <input
               type="email"
+              required
+              autoComplete="email"
               placeholder="E-mail"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -164,27 +196,34 @@ export default function Aziende() {
             />
             <input
               type="password"
+              required
+              minLength={6}
+              autoComplete={creating ? "new-password" : "current-password"}
               placeholder="Parolă (minim 6 caractere)"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className={inputClass}
             />
-            <button
-              onClick={signIn}
-              className="rounded-xl bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-3 font-semibold text-white shadow-lg transition hover:scale-[1.02]"
-            >
-              Autentifică-te
+            {creating && (
+              <CompanyFields profile={company} onChange={setCompany} />
+            )}
+            <button type="submit" disabled={busy} className={primaryButton}>
+              {creating ? "Creează cont" : "Autentifică-te"}
             </button>
             <button
-              onClick={signUp}
-              className="rounded-xl border border-white/20 px-4 py-3 font-semibold text-white transition hover:bg-white/10"
+              type="button"
+              onClick={() => {
+                setCreating(!creating);
+                setStatus("");
+              }}
+              className={secondaryButton}
             >
-              Creează cont
+              {creating ? "Am deja cont" : "Creează cont"}
             </button>
             {status && (
               <p className="text-center text-sm text-rose-300">{status}</p>
             )}
-          </div>
+          </form>
 
           <p className="mt-8 text-center text-sm text-slate-400">
             © WorkForceEurope ·{" "}
@@ -221,103 +260,107 @@ export default function Aziende() {
           </button>
         </header>
 
-        <CompanyProfile />
+        <CompanyProfile onReady={() => setProfileReady(true)} />
 
-        <h1 className="mb-6 text-3xl font-bold">Muncitori disponibili</h1>
+        {profileReady && (
+          <>
+            <h1 className="mb-6 text-3xl font-bold">Muncitori disponibili</h1>
 
-        <select
-          aria-label="Categorie"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-          className={inputClass + " mb-4"}
-        >
-          <option value="" className="text-black">Toate categoriile</option>
-          {CATEGORIES.map((c) => (
-            <option key={c.key} value={c.key} className="text-black">{c.label}</option>
-          ))}
-        </select>
-
-        <input
-          placeholder="Caută după meserie (ex: zidar)"
-          value={filter}
-          onChange={(e) => setFilter(e.target.value)}
-          className={inputClass + " mb-6"}
-        />
-        {status && <p className="mb-4 text-rose-300">{status}</p>}
-
-        <div className="mb-6 rounded-2xl border border-violet-400/30 bg-violet-500/10 p-5 backdrop-blur">
-          {hasSubscription ? (
-            <>
-              <p className="font-semibold">
-                {subscribed
-                  ? "Abonament activ: vezi toate contactele."
-                  : "Plata abonamentului nu a reușit. Actualizează cardul."}
-              </p>
-              <button
-                onClick={() => openStripe("/api/portal", {})}
-                className="mt-3 rounded-xl border border-white/20 px-4 py-2 text-sm font-semibold transition hover:bg-white/10"
-              >
-                Gestionează abonamentul
-              </button>
-            </>
-          ) : (
-            <>
-              <p className="font-semibold">
-                Abonament lunar: {SUBSCRIPTION_PRICE_RON} RON / lună
-              </p>
-              <p className="mt-1 text-sm text-slate-300">
-                Contacte nelimitate cât timp abonamentul este activ. Se
-                reînnoiește automat în fiecare lună și îl poți anula oricând.
-              </p>
-              <button
-                onClick={() => openStripe("/api/checkout", { plan: "monthly" })}
-                className="mt-3 rounded-xl bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-2 font-semibold text-white shadow-lg transition hover:scale-[1.02]"
-              >
-                Abonează-te
-              </button>
-            </>
-          )}
-        </div>
-
-        <div className="grid gap-4">
-          {shown.length === 0 && (
-            <p className="text-slate-300">Niciun muncitor găsit.</p>
-          )}
-          {shown.map((w) => (
-            <div
-              key={w.id}
-              className="rounded-2xl border border-white/10 bg-white/5 p-5 shadow-xl backdrop-blur"
+            <select
+              aria-label="Categorie"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className={inputClass + " mb-4"}
             >
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-violet-500/20 px-3 py-1 text-sm font-semibold text-violet-200">
-                  {w.field}
-                </span>
-                <span className="text-slate-300">{w.city}</span>
-                <span className="text-slate-400">
-                  · {categoryLabel(categories[w.id] ?? "altele")}
-                </span>
-                <span className="text-slate-400">
-                  · {w.experience_years} ani experiență
-                </span>
-              </div>
-              <div className="mt-4">
-                {contacts[w.id] ? (
-                  <div className="rounded-xl bg-emerald-500/10 px-4 py-3 text-emerald-200">
-                    <div className="font-semibold">{contacts[w.id].full_name}</div>
-                    <div>{contacts[w.id].phone}</div>
-                  </div>
-                ) : (
+              <option value="" className="text-black">Toate categoriile</option>
+              {CATEGORIES.map((c) => (
+                <option key={c.key} value={c.key} className="text-black">{c.label}</option>
+              ))}
+            </select>
+
+            <input
+              placeholder="Caută după meserie (ex: zidar)"
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+              className={inputClass + " mb-6"}
+            />
+            {status && <p className="mb-4 text-rose-300">{status}</p>}
+
+            <div className="mb-6 rounded-2xl border border-violet-400/30 bg-violet-500/10 p-5 backdrop-blur">
+              {hasSubscription ? (
+                <>
+                  <p className="font-semibold">
+                    {subscribed
+                      ? "Abonament activ: vezi toate contactele."
+                      : "Plata abonamentului nu a reușit. Actualizează cardul."}
+                  </p>
                   <button
-                    onClick={() => openStripe("/api/checkout", { workerId: w.id })}
-                    className="rounded-xl bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-2 font-semibold text-white shadow-lg transition hover:scale-[1.02]"
+                    onClick={() => openStripe("/api/portal", {})}
+                    className="mt-3 rounded-xl border border-white/20 px-4 py-2 text-sm font-semibold transition hover:bg-white/10"
                   >
-                    Deblochează contactul ({CONTACT_PRICE_RON} RON)
+                    Gestionează abonamentul
                   </button>
-                )}
-              </div>
+                </>
+              ) : (
+                <>
+                  <p className="font-semibold">
+                    Abonament lunar: {SUBSCRIPTION_PRICE_RON} RON / lună
+                  </p>
+                  <p className="mt-1 text-sm text-slate-300">
+                    Contacte nelimitate cât timp abonamentul este activ. Se
+                    reînnoiește automat în fiecare lună și îl poți anula oricând.
+                  </p>
+                  <button
+                    onClick={() => openStripe("/api/checkout", { plan: "monthly" })}
+                    className="mt-3 rounded-xl bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-2 font-semibold text-white shadow-lg transition hover:scale-[1.02]"
+                  >
+                    Abonează-te
+                  </button>
+                </>
+              )}
             </div>
-          ))}
-        </div>
+
+            <div className="grid gap-4">
+              {shown.length === 0 && (
+                <p className="text-slate-300">Niciun muncitor găsit.</p>
+              )}
+              {shown.map((w) => (
+                <div
+                  key={w.id}
+                  className="rounded-2xl border border-white/10 bg-white/5 p-5 shadow-xl backdrop-blur"
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-violet-500/20 px-3 py-1 text-sm font-semibold text-violet-200">
+                      {w.field}
+                    </span>
+                    <span className="text-slate-300">{w.city}</span>
+                    <span className="text-slate-400">
+                      · {categoryLabel(categories[w.id] ?? "altele")}
+                    </span>
+                    <span className="text-slate-400">
+                      · {w.experience_years} ani experiență
+                    </span>
+                  </div>
+                  <div className="mt-4">
+                    {contacts[w.id] ? (
+                      <div className="rounded-xl bg-emerald-500/10 px-4 py-3 text-emerald-200">
+                        <div className="font-semibold">{contacts[w.id].full_name}</div>
+                        <div>{contacts[w.id].phone}</div>
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() => openStripe("/api/checkout", { workerId: w.id })}
+                        className="rounded-xl bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-2 font-semibold text-white shadow-lg transition hover:scale-[1.02]"
+                      >
+                        Deblochează contactul ({CONTACT_PRICE_RON} RON)
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
 
         <p className="mt-10 text-center text-sm text-slate-400">
           © WorkForceEurope ·{" "}
