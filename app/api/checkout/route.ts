@@ -1,12 +1,34 @@
 import Stripe from "stripe";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
+import { DEFAULT_LANGUAGE, isLanguage, type Language } from "../../languages";
 import { CONTACT_PRICE_RON, SUBSCRIPTION_PRICE_RON } from "../../prices";
+
+// Numele produselor, așa cum apar pe pagina de plată Stripe.
+const PRODUCTS: Record<Language, { contact: string; subscription: string }> = {
+  ro: {
+    contact: "Deblocare contact muncitor",
+    subscription: "Abonament lunar WorkForceEurope",
+  },
+  en: {
+    contact: "Unlock worker contact",
+    subscription: "WorkForceEurope monthly subscription",
+  },
+  it: {
+    contact: "Sblocco contatto lavoratore",
+    subscription: "Abbonamento mensile WorkForceEurope",
+  },
+  de: {
+    contact: "Freischaltung eines Kontakts",
+    subscription: "WorkForceEurope Monatsabo",
+  },
+};
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
 export async function POST(request: Request) {
-  const { workerId, plan, accessToken } = await request.json();
+  const { workerId, plan, accessToken, language } = await request.json();
+  const locale = isLanguage(language) ? language : DEFAULT_LANGUAGE;
 
   const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -47,11 +69,12 @@ export async function POST(request: Request) {
 
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
+      locale,
       line_items: [
         {
           price_data: {
             currency: "ron",
-            product_data: { name: "Abonament lunar WorkForceEurope" },
+            product_data: { name: PRODUCTS[locale].subscription },
             unit_amount: SUBSCRIPTION_PRICE_RON * 100,
             recurring: { interval: "month" },
           },
@@ -74,11 +97,12 @@ export async function POST(request: Request) {
 
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
+    locale,
     line_items: [
       {
         price_data: {
           currency: "ron",
-          product_data: { name: "Deblocare contact muncitor" },
+          product_data: { name: PRODUCTS[locale].contact },
           unit_amount: CONTACT_PRICE_RON * 100,
         },
         quantity: 1,

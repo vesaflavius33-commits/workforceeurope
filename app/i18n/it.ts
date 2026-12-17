@@ -1,0 +1,240 @@
+import type { Texts } from "./ro";
+
+export const it: Texts = {
+  language: "Lingua",
+  navCompanies: "Aziende",
+  navAccount: "Account azienda",
+  privacyShort: "Privacy",
+  termsShort: "Termini",
+  back: "Indietro",
+
+  homeTitle: "Lavoratori e aziende,",
+  homeTitleAccent: "nello stesso posto",
+  homeIntro:
+    "Cerchi lavoro? Ti registri gratis. Cerchi personale? Trovi lavoratori per categoria.",
+  findJob: "Cerco lavoro",
+  findWorkers: "Cerco lavoratori",
+  workersByCategory: "Lavoratori per categoria",
+  fullListInAccount: "L'elenco completo si vede dall'account azienda.",
+  workerCount: (n) => `${n} ${n === 1 ? "lavoratore" : "lavoratori"}`,
+  companies: "Aziende registrate",
+  companiesHiring: "Aziende che cercano personale.",
+  seeAll: "Vedi tutte",
+
+  listFailed: "Impossibile caricare l'elenco. Ricarica la pagina.",
+  loading: "Caricamento...",
+  filterByHiring: "Filtra per personale cercato",
+  allCategories: "Tutte le categorie",
+  noCompanyInCategory: "Al momento nessuna azienda cerca in questa categoria.",
+  noCompanies: "Non c'è ancora nessuna azienda.",
+  addCompany: "Aggiungi la tua azienda",
+  lookingFor: "Cerca:",
+
+  categories: {
+    constructii: {
+      label: "Edilizia e impianti",
+      examples: "Muratori, imbianchini, elettricisti, saldatori",
+    },
+    transport: {
+      label: "Trasporti e magazzino",
+      examples: "Autisti, corrieri, carrellisti",
+    },
+    productie: {
+      label: "Fabbrica e agricoltura",
+      examples: "Operai, confezionamento, stagionali",
+    },
+    servicii: {
+      label: "Ristorazione, pulizie, assistenza",
+      examples: "Cuochi, camerieri, addetti alle pulizie, badanti",
+    },
+    altele: { label: "Altro", examples: "Qualsiasi altro mestiere" },
+  },
+
+  freeForWorkers: "100% gratis per i lavoratori",
+  registerTitle: "Trova lavoro",
+  registerTitleAccent: "in 3 minuti",
+  registerIntro:
+    "Compila il modulo e le aziende che cercano persone come te ti contatteranno direttamente.",
+  fullName: "Nome e cognome",
+  phone: "Telefono",
+  city: "Città",
+  category: "Categoria",
+  chooseCategory: "Scegli la categoria",
+  trade: "Mestiere (es. muratore, autista)",
+  experienceYears: "Anni di esperienza",
+  certificatesTitle: "Attestati e certificati (facoltativo)",
+  certificatesPlaceholder: "Es. saldatore, trasporto merci, trasporto persone",
+  certificatesWhich: "Quali attestati hai",
+  certificatesUpload: "Carica gli attestati",
+  certificatesHelp: (files, mb) =>
+    `Massimo ${files} file PDF, JPG o PNG, fino a ${mb} MB ciascuno. Copri il codice fiscale e il numero del documento d'identità, se compaiono. Possono aprirli solo le aziende che hanno accesso al tuo contatto.`,
+  consentBefore:
+    "Accetto che i miei dati siano usati per essere contattato dalle aziende, secondo l'",
+  consentLink: "Informativa sulla privacy",
+  sending: "Invio in corso...",
+  register: "Registrami",
+
+  forWorkers: "Per i lavoratori",
+  forCompanies: "Per le aziende",
+  accountTitle: "Trova i lavoratori",
+  accountTitleAccent: "di cui hai bisogno",
+  accountIntro: "Crea un account o accedi per vedere i candidati.",
+  email: "Email",
+  password: "Password (minimo 6 caratteri)",
+  createAccount: "Crea account",
+  signIn: "Accedi",
+  haveAccount: "Ho già un account",
+  signOut: "Esci",
+
+  companyName: "Nome dell'azienda",
+  companyField: "Settore dell'azienda (es. edilizia)",
+  minTwoCharacters: "Minimo 2 caratteri",
+  whoDoYouNeed: "Chi cerchi?",
+  hiringDetails: "Dettagli (es. 3 muratori e 2 elettricisti)",
+  publicNotice:
+    "Città, settore e personale cercato compaiono pubblicamente nell'elenco delle aziende. Il nome dell'azienda e l'email non vengono mostrati, quindi non scriverli nei dettagli.",
+  completeProfile: "Completa il profilo dell'azienda per vedere i lavoratori",
+  companyProfile: "Profilo dell'azienda",
+  saving: "Salvataggio...",
+  saveProfile: "Salva il profilo",
+
+  availableWorkers: "Lavoratori disponibili",
+  searchTrade: "Cerca per mestiere (es. muratore)",
+  subscriptionActive: "Abbonamento attivo: vedi tutti i contatti.",
+  subscriptionUnpaid:
+    "Il pagamento dell'abbonamento non è riuscito. Aggiorna la carta.",
+  manageSubscription: "Gestisci l'abbonamento",
+  subscriptionPrice: (ron) => `Abbonamento mensile: ${ron} RON / mese`,
+  subscriptionIntro:
+    "Contatti illimitati finché l'abbonamento è attivo. Si rinnova automaticamente ogni mese e puoi annullarlo quando vuoi.",
+  subscribe: "Abbonati",
+  noWorkers: "Nessun lavoratore trovato.",
+  yearsOfExperience: (n) => `${n} ${n === 1 ? "anno" : "anni"} di esperienza`,
+  declaredCertificates: "Attestati dichiarati:",
+  seeFiles: "vedi i file",
+  fileCount: (n) => `file: ${n}`,
+  certificate: "Attestato",
+  viewCertificates: "Vedi gli attestati",
+  unlockContact: (ron) => `Sblocca il contatto (${ron} RON)`,
+
+  messages: {
+    registered: "Registrazione riuscita! Le aziende ti contatteranno.",
+    registerFailed: "Errore, riprova.",
+    filesInvalid:
+      "Puoi caricare al massimo 5 file PDF, JPG o PNG, fino a 5 MB ciascuno.",
+    uploadFailed: "Impossibile caricare gli attestati. Riprova.",
+    accountCreated:
+      "Account creato. Conferma l'email ricevuta, poi accedi. L'azienda compare nell'elenco dopo il primo accesso.",
+    wrongLogin: "Email o password non corrette.",
+    emailNotConfirmed: "Prima conferma l'indirizzo dall'email ricevuta.",
+    accountExists: "Esiste già un account con questa email.",
+    weakPassword: "La password è troppo debole. Scegline una più lunga.",
+    tooManyAttempts: "Troppi tentativi. Aspetta un momento e riprova.",
+    authFailed: "Non ha funzionato. Riprova.",
+    workersFailed:
+      "Impossibile caricare l'elenco dei lavoratori. Ricarica la pagina.",
+    contactsFailed: "Impossibile caricare i contatti. Ricarica la pagina.",
+    subscriptionPending:
+      "L'abbonamento si sta attivando. Ricarica la pagina tra qualche secondo.",
+    paymentFailed: "Errore nel pagamento.",
+    alreadySubscribed:
+      "Hai già un abbonamento. Usa «Gestisci l'abbonamento».",
+    certificatesFailed: "Impossibile aprire gli attestati.",
+    profileLoadFailed: "Impossibile caricare il profilo. Ricarica la pagina.",
+    profileSaved: "Salvato. La tua azienda compare nell'elenco pubblico.",
+    profileSaveFailed: "Il profilo non è stato salvato. Riprova.",
+  },
+
+  legalNotice:
+    "Questa traduzione è fornita a titolo informativo. In caso di differenze vale la versione in rumeno.",
+  legal: {
+    privacy: {
+      title: "Informativa sulla privacy",
+      sections: [
+        {
+          heading: "",
+          text: ["Titolare del trattamento: WorkForceEurope, contatto: {email}."],
+        },
+        {
+          heading: "Quali dati raccogliamo",
+          text: [
+            "Dai lavoratori: nome, telefono, città, categoria, mestiere e anni di esperienza, inseriti da te nel modulo, più la data e l'ora in cui hai dato il consenso. Facoltativamente, gli attestati e i certificati che carichi.",
+            "Dalle aziende: l'indirizzo email e la password dell'account, più l'elenco dei contatti sbloccati e lo stato dell'abbonamento. Alla creazione dell'account chiediamo anche il profilo dell'azienda: nome, città, settore e personale cercato. I dati della carta vengono inseriti direttamente su Stripe; noi non li vediamo e non li conserviamo.",
+            "La lingua scelta viene salvata solo nel tuo browser.",
+          ],
+        },
+        {
+          heading: "Perché li usiamo",
+          text: [
+            "Dati dei lavoratori: per metterti in contatto con aziende che cercano personale. Nella pagina principale compare pubblicamente solo il numero di lavoratori di ogni categoria. Le aziende con un account vedono solo categoria, mestiere, città ed esperienza. Vedono anche quali attestati dichiari. Nome, telefono e file degli attestati diventano visibili solo alle aziende che pagano per sbloccare il tuo contatto o che hanno un abbonamento attivo.",
+            "Dati delle aziende: per l'accesso, il pagamento e la consultazione dei contatti sbloccati. Città, settore e personale cercato compaiono nell'elenco pubblico del sito; il nome dell'azienda e l'email non vengono mostrati.",
+          ],
+        },
+        {
+          heading: "Base giuridica",
+          text: [
+            "Per i lavoratori: il tuo consenso, dato spuntando la casella nel modulo. Puoi ritirarlo in qualsiasi momento.",
+            "Per le aziende: l'esecuzione del contratto, cioè la fornitura del servizio richiesto.",
+          ],
+        },
+        {
+          heading: "Per quanto tempo conserviamo i dati",
+          text: [
+            "Dati dei lavoratori: finché ti interessa trovare lavoro o finché non ne chiedi la cancellazione.",
+            "Dati delle aziende: finché l'account è attivo o finché non ne chiedi la cancellazione.",
+          ],
+        },
+        {
+          heading: "I tuoi diritti",
+          text: [
+            "Puoi chiedere l'accesso, la correzione o la cancellazione dei dati scrivendo all'indirizzo di contatto qui sopra. Hai il diritto di presentare un reclamo all'autorità rumena per la protezione dei dati, ANSPDCP (dataprotection.ro).",
+          ],
+        },
+        {
+          heading: "Chi ci aiuta",
+          text: [
+            "Usiamo Supabase per conservare i dati, Vercel per l'hosting e Stripe per i pagamenti delle aziende.",
+            "Vedi anche: {termini}.",
+          ],
+        },
+      ],
+    },
+    termini: {
+      title: "Termini e condizioni",
+      sections: [
+        {
+          heading: "",
+          text: [
+            "WorkForceEurope mette in contatto lavoratori e aziende. Non siamo un datore di lavoro e non garantiamo l'assunzione.",
+          ],
+        },
+        {
+          heading: "Per i lavoratori",
+          text: [
+            "La registrazione è gratuita. Ti impegni a inserire dati reali e aggiornati e a caricare solo attestati che ti appartengono.",
+          ],
+        },
+        {
+          heading: "Per le aziende",
+          text: [
+            "Alla creazione dell'account l'azienda inserisce dati reali: nome, città, settore e personale cercato. Città, settore e personale cercato compaiono pubblicamente nell'elenco delle aziende finché l'account esiste. Il nome dell'azienda non viene mostrato pubblicamente.",
+            "Sbloccare il contatto di un candidato costa {contact} RON, pagamento unico, tramite Stripe.",
+            "L'abbonamento mensile costa {sub} RON al mese e dà accesso ai contatti di tutti i lavoratori disponibili finché è attivo. Si rinnova automaticamente ogni mese, tramite Stripe, finché non lo annulli dal tuo account con il pulsante «Gestisci l'abbonamento». Dopo la fine dell'abbonamento restano visibili solo i contatti sbloccati singolarmente.",
+            "I contatti possono essere usati solo per offerte di lavoro, non per pubblicità o rivendita.",
+            "Gli attestati sono caricati dai lavoratori. WorkForceEurope non li verifica; l'azienda deve chiedere gli originali prima dell'assunzione.",
+          ],
+        },
+        {
+          heading: "Rimborsi",
+          text: [
+            "Il pagamento per un contatto sbloccato non viene rimborsato, salvo che i dati siano palesemente falsi. Scrivici a {email}.",
+          ],
+        },
+        {
+          heading: "Dati personali",
+          text: ["Il modo in cui usiamo i dati è descritto qui: {privacy}."],
+        },
+      ],
+    },
+  },
+};

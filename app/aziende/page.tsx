@@ -2,10 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import type { AuthError } from "@supabase/supabase-js";
 import { CONTACT_PRICE_RON, SUBSCRIPTION_PRICE_RON } from "../prices";
-import { CATEGORIES, categoryLabel } from "../categories";
+import { CATEGORIES } from "../categories";
+import { categoryLabel, LanguageSwitcher, useLanguage, useTexts } from "../i18n";
+import type { Message } from "../i18n/ro";
 import { supabase } from "../supabase";
-import { inputClass, Logo, primaryButton, secondaryButton } from "../ui";
+import { Footer, inputClass, Logo, primaryButton, secondaryButton } from "../ui";
 import { CompanyFields, CompanyProfile, emptyProfile } from "./company-profile";
 
 type Worker = {
@@ -25,10 +28,32 @@ const bgStyle = {
     "linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('/sfondo.jpg')",
 };
 
+function authMessage(error: AuthError): Message {
+  switch (error.code) {
+    case "invalid_credentials":
+      return "wrongLogin";
+    case "email_not_confirmed":
+      return "emailNotConfirmed";
+    case "user_already_exists":
+    case "email_exists":
+      return "accountExists";
+    case "weak_password":
+      return "weakPassword";
+    case "over_request_rate_limit":
+    case "over_email_send_rate_limit":
+      return "tooManyAttempts";
+    default:
+      console.error("Auth error:", error.code, error.message);
+      return "authFailed";
+  }
+}
+
 export default function Aziende() {
+  const t = useTexts();
+  const language = useLanguage();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState<Message | "">("");
   const [loggedIn, setLoggedIn] = useState(false);
   const [creating, setCreating] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -53,30 +78,28 @@ export default function Aziende() {
     });
     setBusy(false);
     if (error) {
-      setStatus("Eroare: " + error.message);
+      setStatus(authMessage(error));
     } else if (data.session) {
       setStatus("");
       setLoggedIn(true);
       loadWorkers();
     } else {
       setCreating(false);
-      setStatus(
-        "Cont creat. Confirmă e-mailul primit, apoi autentifică-te. Firma apare în listă după prima autentificare."
-      );
+      setStatus("accountCreated");
     }
   }
 
   async function loadWorkers() {
     const { data, error } = await supabase.rpc("list_workers");
     if (error) {
-      setStatus("Eroare: " + error.message);
+      setStatus("workersFailed");
       return;
     }
     const list = (data as Worker[]) ?? [];
     setWorkers(list);
     const params = new URLSearchParams(window.location.search);
     const wanted = params.get("categorie");
-    if (CATEGORIES.some((c) => c.key === wanted)) setCategory(wanted!);
+    if (CATEGORIES.some((key) => key === wanted)) setCategory(wanted!);
 
     const [contactsRes, subRes, categoriesRes, certificatesRes] = await Promise.all([
       supabase.rpc("list_contacts"),
@@ -85,7 +108,7 @@ export default function Aziende() {
       supabase.rpc("worker_certificates"),
     ]);
     if (contactsRes.error || subRes.error || categoriesRes.error) {
-      setStatus("Eroare la încărcarea contactelor. Reîncarcă pagina.");
+      setStatus("contactsFailed");
       return;
     }
     const loaded: Record<string, Contact> = {};
@@ -97,7 +120,7 @@ export default function Aziende() {
     const rows = categoriesRes.data as { worker_id: string; category: string }[];
     setCategories(Object.fromEntries(rows.map((r) => [r.worker_id, r.category])));
     if (params.has("subscribed") && subRes.data !== "active") {
-      setStatus("Abonamentul se activează. Reîncarcă pagina în câteva secunde.");
+      setStatus("subscriptionPending");
     }
   }
 
@@ -109,7 +132,7 @@ export default function Aziende() {
     });
     setBusy(false);
     if (error) {
-      setStatus("Eroare: " + error.message);
+      setStatus(authMessage(error));
     } else {
       setStatus("");
       setLoggedIn(true);
@@ -144,13 +167,13 @@ export default function Aziende() {
     const res = await fetch(path, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...body, accessToken: token }),
+      body: JSON.stringify({ ...body, language, accessToken: token }),
     });
     const json = await res.json().catch(() => ({}));
     if (json.url) {
       window.location.assign(json.url);
     } else {
-      setStatus(json.error ?? "Eroare la plată.");
+      setStatus(res.status === 409 ? "alreadySubscribed" : "paymentFailed");
     }
   }
 
@@ -163,7 +186,7 @@ export default function Aziende() {
     });
     const json = await res.json().catch(() => ({}));
     if (json.urls) setCertificateUrls((all) => ({ ...all, [id]: json.urls }));
-    else setStatus(json.error ?? "Atestatele nu s-au putut deschide.");
+    else setStatus("certificatesFailed");
   }
 
   if (!loggedIn) {
@@ -173,28 +196,31 @@ export default function Aziende() {
         style={bgStyle}
       >
         <div className="mx-auto max-w-md">
-          <header className="mb-10 flex items-center justify-between">
+          <header className="mb-10 flex flex-wrap items-center justify-between gap-3">
             <Logo />
-            <Link
-              href="/inregistrare"
-              className="rounded-full bg-gradient-to-r from-violet-500 to-sky-500 px-5 py-2 text-sm font-semibold text-white shadow-lg transition hover:scale-[1.03]"
-            >
-              Pentru muncitori
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <LanguageSwitcher />
+              <Link
+                href="/inregistrare"
+                className="rounded-full bg-gradient-to-r from-violet-500 to-sky-500 px-5 py-2 text-sm font-semibold text-white shadow-lg transition hover:scale-[1.03]"
+              >
+                {t.forWorkers}
+              </Link>
+            </div>
           </header>
 
           <div className="mb-8 text-center">
             <span className="rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1 text-sm text-violet-200">
-              Pentru firme
+              {t.forCompanies}
             </span>
             <h1 className="mt-5 text-4xl font-bold leading-tight">
-              Găsește muncitorii{" "}
+              {t.accountTitle}{" "}
               <span className="bg-gradient-to-r from-violet-400 to-sky-400 bg-clip-text text-transparent">
-                de care ai nevoie
+                {t.accountTitleAccent}
               </span>
             </h1>
             <p className="mt-3 text-slate-300">
-              Creează un cont sau autentifică-te ca să vezi candidații.
+              {t.accountIntro}
             </p>
           </div>
 
@@ -210,7 +236,7 @@ export default function Aziende() {
               type="email"
               required
               autoComplete="email"
-              placeholder="E-mail"
+              placeholder={t.email}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className={inputClass}
@@ -220,7 +246,7 @@ export default function Aziende() {
               required
               minLength={6}
               autoComplete={creating ? "new-password" : "current-password"}
-              placeholder="Parolă (minim 6 caractere)"
+              placeholder={t.password}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className={inputClass}
@@ -229,7 +255,7 @@ export default function Aziende() {
               <CompanyFields profile={company} onChange={setCompany} />
             )}
             <button type="submit" disabled={busy} className={primaryButton}>
-              {creating ? "Creează cont" : "Autentifică-te"}
+              {creating ? t.createAccount : t.signIn}
             </button>
             <button
               type="button"
@@ -239,18 +265,14 @@ export default function Aziende() {
               }}
               className={secondaryButton}
             >
-              {creating ? "Am deja cont" : "Creează cont"}
+              {creating ? t.haveAccount : t.createAccount}
             </button>
             {status && (
-              <p className="text-center text-sm text-rose-300">{status}</p>
+              <p className="text-center text-sm text-rose-300">{t.messages[status]}</p>
             )}
           </form>
 
-          <p className="mt-8 text-center text-sm text-slate-400">
-            © WorkForceEurope ·{" "}
-            <Link href="/privacy" className="underline">Confidențialitate</Link> ·{" "}
-            <Link href="/termini" className="underline">Termeni</Link>
-          </p>
+          <Footer />
         </div>
       </main>
     );
@@ -271,71 +293,69 @@ export default function Aziende() {
       style={bgStyle}
     >
       <div className="mx-auto max-w-2xl">
-        <header className="mb-8 flex items-center justify-between">
+        <header className="mb-8 flex flex-wrap items-center justify-between gap-3">
           <Logo />
-          <button
-            onClick={signOut}
-            className="rounded-full border border-white/20 px-4 py-1.5 text-sm transition hover:bg-white/10"
-          >
-            Ieși din cont
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <LanguageSwitcher />
+            <button
+              onClick={signOut}
+              className="rounded-full border border-white/20 px-4 py-1.5 text-sm transition hover:bg-white/10"
+            >
+              {t.signOut}
+            </button>
+          </div>
         </header>
 
         <CompanyProfile onReady={() => setProfileReady(true)} />
 
         {profileReady && (
           <>
-            <h1 className="mb-6 text-3xl font-bold">Muncitori disponibili</h1>
+            <h1 className="mb-6 text-3xl font-bold">{t.availableWorkers}</h1>
 
             <select
-              aria-label="Categorie"
+              aria-label={t.category}
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               className={inputClass + " mb-4"}
             >
-              <option value="" className="text-black">Toate categoriile</option>
-              {CATEGORIES.map((c) => (
-                <option key={c.key} value={c.key} className="text-black">{c.label}</option>
+              <option value="" className="text-black">{t.allCategories}</option>
+              {CATEGORIES.map((key) => (
+                <option key={key} value={key} className="text-black">{t.categories[key].label}</option>
               ))}
             </select>
 
             <input
-              placeholder="Caută după meserie (ex: zidar)"
+              placeholder={t.searchTrade}
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
               className={inputClass + " mb-6"}
             />
-            {status && <p className="mb-4 text-rose-300">{status}</p>}
+            {status && <p className="mb-4 text-rose-300">{t.messages[status]}</p>}
 
             <div className="mb-6 rounded-2xl border border-violet-400/30 bg-violet-500/10 p-5 backdrop-blur">
               {hasSubscription ? (
                 <>
                   <p className="font-semibold">
-                    {subscribed
-                      ? "Abonament activ: vezi toate contactele."
-                      : "Plata abonamentului nu a reușit. Actualizează cardul."}
+                    {subscribed ? t.subscriptionActive : t.subscriptionUnpaid}
                   </p>
                   <button
                     onClick={() => openStripe("/api/portal", {})}
                     className="mt-3 rounded-xl border border-white/20 px-4 py-2 text-sm font-semibold transition hover:bg-white/10"
                   >
-                    Gestionează abonamentul
+                    {t.manageSubscription}
                   </button>
                 </>
               ) : (
                 <>
                   <p className="font-semibold">
-                    Abonament lunar: {SUBSCRIPTION_PRICE_RON} RON / lună
+                    {t.subscriptionPrice(SUBSCRIPTION_PRICE_RON)}
                   </p>
-                  <p className="mt-1 text-sm text-slate-300">
-                    Contacte nelimitate cât timp abonamentul este activ. Se
-                    reînnoiește automat în fiecare lună și îl poți anula oricând.
-                  </p>
+                  <p className="mt-1 text-sm text-slate-300">{t.subscriptionIntro}</p>
                   <button
                     onClick={() => openStripe("/api/checkout", { plan: "monthly" })}
                     className="mt-3 rounded-xl bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-2 font-semibold text-white shadow-lg transition hover:scale-[1.02]"
                   >
-                    Abonează-te
+                    {t.subscribe}
                   </button>
                 </>
               )}
@@ -343,7 +363,7 @@ export default function Aziende() {
 
             <div className="grid gap-4">
               {shown.length === 0 && (
-                <p className="text-slate-300">Niciun muncitor găsit.</p>
+                <p className="text-slate-300">{t.noWorkers}</p>
               )}
               {shown.map((w) => (
                 <div
@@ -356,18 +376,18 @@ export default function Aziende() {
                     </span>
                     <span className="text-slate-300">{w.city}</span>
                     <span className="text-slate-400">
-                      · {categoryLabel(categories[w.id] ?? "altele")}
+                      · {categoryLabel(t, categories[w.id] ?? "altele")}
                     </span>
                     <span className="text-slate-400">
-                      · {w.experience_years} ani experiență
+                      · {t.yearsOfExperience(w.experience_years)}
                     </span>
                   </div>
                   {certificates[w.id] && (
                     <div className="mt-3 text-sm text-slate-200">
                       <p className="break-words">
-                        <span className="font-semibold">Atestate declarate:</span>{" "}
-                        {certificates[w.id].certificates || "vezi fișierele"}
-                        {certificates[w.id].files > 0 && ` · fișiere: ${certificates[w.id].files}`}
+                        <span className="font-semibold">{t.declaredCertificates}</span>{" "}
+                        {certificates[w.id].certificates || t.seeFiles}
+                        {certificates[w.id].files > 0 && ` · ${t.fileCount(certificates[w.id].files)}`}
                       </p>
                       {certificates[w.id].files > 0 &&
                         contacts[w.id] &&
@@ -381,7 +401,7 @@ export default function Aziende() {
                                 rel="noreferrer"
                                 className="text-violet-300 underline"
                               >
-                                Atestat {i + 1}
+                                {t.certificate} {i + 1}
                               </a>
                             ))}
                           </p>
@@ -390,7 +410,7 @@ export default function Aziende() {
                             onClick={() => showCertificates(w.id)}
                             className="mt-2 rounded-xl border border-white/20 px-4 py-2 font-semibold transition hover:bg-white/10"
                           >
-                            Vezi atestatele
+                            {t.viewCertificates}
                           </button>
                         ))}
                     </div>
@@ -406,7 +426,7 @@ export default function Aziende() {
                         onClick={() => openStripe("/api/checkout", { workerId: w.id })}
                         className="rounded-xl bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-2 font-semibold text-white shadow-lg transition hover:scale-[1.02]"
                       >
-                        Deblochează contactul ({CONTACT_PRICE_RON} RON)
+                        {t.unlockContact(CONTACT_PRICE_RON)}
                       </button>
                     )}
                   </div>
@@ -416,11 +436,7 @@ export default function Aziende() {
           </>
         )}
 
-        <p className="mt-10 text-center text-sm text-slate-400">
-          © WorkForceEurope ·{" "}
-          <Link href="/privacy" className="underline">Confidențialitate</Link> ·{" "}
-          <Link href="/termini" className="underline">Termeni</Link>
-        </p>
+        <Footer />
       </div>
     </main>
   );

@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { LanguageSwitcher, useTexts } from "./i18n";
 
 export const inputClass =
   "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-slate-400 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-500/40";
@@ -24,11 +27,12 @@ export function Logo() {
 }
 
 export function Footer() {
+  const t = useTexts();
   return (
     <p className="mt-10 text-center text-sm text-slate-400">
       © WorkForceEurope ·{" "}
-      <Link href="/privacy" className="underline">Confidențialitate</Link> ·{" "}
-      <Link href="/termini" className="underline">Termeni</Link>
+      <Link href="/privacy" className="underline">{t.privacyShort}</Link> ·{" "}
+      <Link href="/termini" className="underline">{t.termsShort}</Link>
     </p>
   );
 }
@@ -41,6 +45,7 @@ export function PageShell({
   children: React.ReactNode;
   narrow?: boolean;
 }) {
+  const t = useTexts();
   return (
     <main
       className="min-h-screen bg-cover bg-fixed bg-center px-4 py-8 text-white"
@@ -52,13 +57,14 @@ export function PageShell({
       <div className={`mx-auto ${narrow ? "max-w-md" : "max-w-4xl"}`}>
         <header className="mb-10 flex flex-wrap items-center justify-between gap-3">
           <Logo />
-          <nav className="flex items-center gap-4 text-sm">
-            <Link href="/firme" className="text-slate-200 hover:underline">Firme</Link>
+          <nav className="flex flex-wrap items-center gap-3 text-sm">
+            <LanguageSwitcher />
+            <Link href="/firme" className="text-slate-200 hover:underline">{t.navCompanies}</Link>
             <Link
               href="/aziende"
               className="rounded-full bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-2 font-semibold shadow-lg"
             >
-              Contul firmei
+              {t.navAccount}
             </Link>
           </nav>
         </header>

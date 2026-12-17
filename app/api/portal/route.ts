@@ -1,12 +1,13 @@
 import Stripe from "stripe";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
+import { DEFAULT_LANGUAGE, isLanguage } from "../../languages";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
 // Deschide portalul Stripe, unde firma își schimbă cardul sau anulează abonamentul.
 export async function POST(request: Request) {
-  const { accessToken } = await request.json();
+  const { accessToken, language } = await request.json();
 
   const admin = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -29,6 +30,7 @@ export async function POST(request: Request) {
   const origin = request.headers.get("origin") ?? "http://localhost:3000";
   const session = await stripe.billingPortal.sessions.create({
     customer: sub.stripe_customer_id,
+    locale: isLanguage(language) ? language : DEFAULT_LANGUAGE,
     return_url: `${origin}/aziende`,
   });
   return NextResponse.json({ url: session.url });

@@ -1,36 +1,38 @@
+"use client";
+
 import Link from "next/link";
 import { CompanyList } from "./company-list";
+import { useTexts } from "./i18n";
 import { PageShell, primaryButton, secondaryButton } from "./ui";
 import { WorkerCategories } from "./worker-categories";
 
 export default function Home() {
+  const t = useTexts();
+
   return (
     <PageShell>
       <section className="mx-auto mb-14 max-w-2xl text-center">
         <h1 className="text-4xl font-bold leading-tight sm:text-5xl">
-          Muncitori și firme,{" "}
+          {t.homeTitle}{" "}
           <span className="bg-gradient-to-r from-violet-400 to-sky-400 bg-clip-text text-transparent">
-            în același loc
+            {t.homeTitleAccent}
           </span>
         </h1>
-        <p className="mt-4 text-slate-200">
-          Cauți de lucru? Te înregistrezi gratuit. Cauți oameni? Găsești
-          muncitori pe categorii.
-        </p>
+        <p className="mt-4 text-slate-200">{t.homeIntro}</p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <Link href="/inregistrare" className={primaryButton}>
-            Caut un loc de muncă
+            {t.findJob}
           </Link>
           <Link href="/aziende" className={secondaryButton}>
-            Caut muncitori
+            {t.findWorkers}
           </Link>
         </div>
       </section>
 
       <section className="mb-14">
-        <h2 className="text-2xl font-bold">Muncitori pe categorii</h2>
+        <h2 className="text-2xl font-bold">{t.workersByCategory}</h2>
         <p className="mb-5 mt-1 text-sm text-slate-300">
-          Lista completă se vede din contul firmei.
+          {t.fullListInAccount}
         </p>
         <WorkerCategories />
       </section>
@@ -38,11 +40,11 @@ export default function Home() {
       <section>
         <div className="mb-5 flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold">Firme înregistrate</h2>
-            <p className="mt-1 text-sm text-slate-300">Firme care caută oameni.</p>
+            <h2 className="text-2xl font-bold">{t.companies}</h2>
+            <p className="mt-1 text-sm text-slate-300">{t.companiesHiring}</p>
           </div>
           <Link href="/firme" className="shrink-0 text-sm text-violet-300 underline">
-            Vezi toate
+            {t.seeAll}
           </Link>
         </div>
         <CompanyList limit={4} />

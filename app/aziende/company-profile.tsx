@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { CATEGORIES } from "../categories";
+import { useTexts } from "../i18n";
+import type { Message } from "../i18n/ro";
 import { supabase } from "../supabase";
 import { cardClass, inputClass, primaryButton } from "../ui";
 
@@ -46,13 +48,14 @@ export function CompanyFields({
   profile: Profile;
   onChange: (p: Profile) => void;
 }) {
+  const t = useTexts();
   return (
     <>
       {(
         [
-          ["name", "Numele firmei"],
-          ["city", "Oraș"],
-          ["field", "Domeniul firmei (ex: construcții)"],
+          ["name", t.companyName],
+          ["city", t.city],
+          ["field", t.companyField],
         ] as const
       ).map(([key, label]) => (
         <input
@@ -61,7 +64,7 @@ export function CompanyFields({
           minLength={2}
           maxLength={100}
           pattern=".*\S.*\S.*"
-          title="Minim 2 caractere"
+          title={t.minTwoCharacters}
           placeholder={label}
           aria-label={label}
           value={profile[key]}
@@ -70,37 +73,36 @@ export function CompanyFields({
         />
       ))}
       <fieldset className="grid gap-2 text-sm">
-        <legend className="mb-2 font-semibold">Ce oameni cauți?</legend>
-        {CATEGORIES.map((c) => (
-          <label key={c.key} className="flex items-center gap-3">
+        <legend className="mb-2 font-semibold">{t.whoDoYouNeed}</legend>
+        {CATEGORIES.map((key) => (
+          <label key={key} className="flex items-center gap-3">
             <input
               type="checkbox"
-              checked={profile.hiring_categories.includes(c.key)}
+              checked={profile.hiring_categories.includes(key)}
               onChange={(e) =>
                 onChange({
                   ...profile,
                   hiring_categories: e.target.checked
-                    ? [...profile.hiring_categories, c.key]
-                    : profile.hiring_categories.filter((k) => k !== c.key),
+                    ? [...profile.hiring_categories, key]
+                    : profile.hiring_categories.filter((k) => k !== key),
                 })
               }
               className="h-5 w-5 shrink-0 accent-violet-500"
             />
-            {c.label}
+            {t.categories[key].label}
           </label>
         ))}
       </fieldset>
       <input
         maxLength={200}
-        placeholder="Detalii (ex: 3 zidari și 2 electricieni)"
-        aria-label="Detalii despre oamenii căutați"
+        placeholder={t.hiringDetails}
+        aria-label={t.hiringDetails}
         value={profile.hiring_details}
         onChange={(e) => onChange({ ...profile, hiring_details: e.target.value })}
         className={inputClass}
       />
       <p className="text-sm text-slate-300">
-        Orașul, domeniul și oamenii căutați apar public în lista firmelor. Numele
-        firmei și e-mailul nu se afișează, deci nu le scrie la detalii.
+        {t.publicNotice}
       </p>
     </>
   );
@@ -108,10 +110,11 @@ export function CompanyFields({
 
 // Profilul firmei conectate. Fără profil, firma nu vede lista muncitorilor.
 export function CompanyProfile({ onReady }: { onReady: () => void }) {
+  const t = useTexts();
   const [profile, setProfile] = useState(emptyProfile);
   const [state, setState] = useState<"loading" | "missing" | "saved">("loading");
   const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState<Message | "">("");
 
   useEffect(() => {
     async function load() {
@@ -120,7 +123,7 @@ export function CompanyProfile({ onReady }: { onReady: () => void }) {
         .select(COLUMNS)
         .maybeSingle();
       if (error) {
-        setMessage("Profilul nu s-a putut încărca. Reîncarcă pagina.");
+        setMessage("profileLoadFailed");
         onReady(); // o eroare de moment nu blochează accesul la listă
         return;
       }
@@ -153,11 +156,7 @@ export function CompanyProfile({ onReady }: { onReady: () => void }) {
     setSaving(true);
     const ok = await saveProfile(profile);
     setSaving(false);
-    setMessage(
-      ok
-        ? "Salvat. Firma ta apare în lista publică."
-        : "Profilul nu s-a salvat. Încearcă din nou."
-    );
+    setMessage(ok ? "profileSaved" : "profileSaveFailed");
     if (ok) {
       setState("saved");
       onReady();
@@ -168,7 +167,7 @@ export function CompanyProfile({ onReady }: { onReady: () => void }) {
     <form onSubmit={handleSubmit} className="mt-4 grid gap-4">
       <CompanyFields profile={profile} onChange={setProfile} />
       <button type="submit" disabled={saving} className={primaryButton}>
-        {saving ? "Se salvează..." : "Salvează profilul"}
+        {saving ? t.saving : t.saveProfile}
       </button>
     </form>
   );
@@ -176,23 +175,23 @@ export function CompanyProfile({ onReady }: { onReady: () => void }) {
   return (
     <div className={`${cardClass} mb-6`}>
       {state === "loading" && !message && (
-        <p className="text-slate-300">Se încarcă...</p>
+        <p className="text-slate-300">{t.loading}</p>
       )}
       {state === "missing" && (
         <>
           <p className="font-semibold">
-            Completează profilul firmei ca să vezi muncitorii
+            {t.completeProfile}
           </p>
           {form}
         </>
       )}
       {state === "saved" && (
         <details>
-          <summary className="cursor-pointer font-semibold">Profilul firmei</summary>
+          <summary className="cursor-pointer font-semibold">{t.companyProfile}</summary>
           {form}
         </details>
       )}
-      {message && <p className="mt-3 text-sm text-slate-200">{message}</p>}
+      {message && <p className="mt-3 text-sm text-slate-200">{t.messages[message]}</p>}
     </div>
   );
 }

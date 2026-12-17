@@ -1,0 +1,241 @@
+// Textele site-ului. Celelalte limbi trebuie să aibă exact aceleași chei.
+// În `legal`: {email}, {privacy}, {termini}, {contact} și {sub} sunt înlocuite la afișare.
+export const ro = {
+  language: "Limba",
+  navCompanies: "Firme",
+  navAccount: "Contul firmei",
+  privacyShort: "Confidențialitate",
+  termsShort: "Termeni",
+  back: "Înapoi",
+
+  homeTitle: "Muncitori și firme,",
+  homeTitleAccent: "în același loc",
+  homeIntro:
+    "Cauți de lucru? Te înregistrezi gratuit. Cauți oameni? Găsești muncitori pe categorii.",
+  findJob: "Caut un loc de muncă",
+  findWorkers: "Caut muncitori",
+  workersByCategory: "Muncitori pe categorii",
+  fullListInAccount: "Lista completă se vede din contul firmei.",
+  workerCount: (n: number) => `${n} ${n === 1 ? "muncitor" : "muncitori"}`,
+  companies: "Firme înregistrate",
+  companiesHiring: "Firme care caută oameni.",
+  seeAll: "Vezi toate",
+
+  listFailed: "Lista nu s-a putut încărca. Reîncarcă pagina.",
+  loading: "Se încarcă...",
+  filterByHiring: "Filtrează după oamenii căutați",
+  allCategories: "Toate categoriile",
+  noCompanyInCategory: "Nicio firmă nu caută acum în această categorie.",
+  noCompanies: "Încă nu apare nicio firmă.",
+  addCompany: "Adaugă firma ta",
+  lookingFor: "Caută:",
+
+  categories: {
+    constructii: {
+      label: "Construcții și instalații",
+      examples: "Zidari, zugravi, electricieni, sudori",
+    },
+    transport: {
+      label: "Transport și depozit",
+      examples: "Șoferi, curieri, stivuitoriști",
+    },
+    productie: {
+      label: "Fabrică și agricultură",
+      examples: "Operatori, ambalare, sezonieri",
+    },
+    servicii: {
+      label: "HoReCa, curățenie, îngrijire",
+      examples: "Bucătari, ospătari, menaj, îngrijitori",
+    },
+    altele: { label: "Altele", examples: "Orice altă meserie" },
+  },
+
+  freeForWorkers: "100% gratuit pentru muncitori",
+  registerTitle: "Găsește un loc de muncă",
+  registerTitleAccent: "în 3 minute",
+  registerIntro:
+    "Completează formularul și firmele care caută oameni ca tine te vor contacta direct.",
+  fullName: "Nume complet",
+  phone: "Telefon",
+  city: "Oraș",
+  category: "Categorie",
+  chooseCategory: "Alege categoria",
+  trade: "Meserie (ex: zidar, șofer)",
+  experienceYears: "Ani de experiență",
+  certificatesTitle: "Atestate și certificate (opțional)",
+  certificatesPlaceholder: "Ex: sudor, transport marfă, transport persoane",
+  certificatesWhich: "Ce atestate ai",
+  certificatesUpload: "Încarcă atestatele",
+  certificatesHelp: (files: number, mb: number) =>
+    `Maximum ${files} fișiere PDF, JPG sau PNG, de cel mult ${mb} MB fiecare. Acoperă CNP-ul și seria actului de identitate, dacă apar. Le pot deschide doar firmele care au acces la contactul tău.`,
+  consentBefore:
+    "Sunt de acord ca datele mele să fie folosite pentru a fi contactat de firme, conform ",
+  consentLink: "Politicii de confidențialitate",
+  sending: "Se trimite...",
+  register: "Înregistrează-mă",
+
+  forWorkers: "Pentru muncitori",
+  forCompanies: "Pentru firme",
+  accountTitle: "Găsește muncitorii",
+  accountTitleAccent: "de care ai nevoie",
+  accountIntro: "Creează un cont sau autentifică-te ca să vezi candidații.",
+  email: "E-mail",
+  password: "Parolă (minim 6 caractere)",
+  createAccount: "Creează cont",
+  signIn: "Autentifică-te",
+  haveAccount: "Am deja cont",
+  signOut: "Ieși din cont",
+
+  companyName: "Numele firmei",
+  companyField: "Domeniul firmei (ex: construcții)",
+  minTwoCharacters: "Minim 2 caractere",
+  whoDoYouNeed: "Ce oameni cauți?",
+  hiringDetails: "Detalii (ex: 3 zidari și 2 electricieni)",
+  publicNotice:
+    "Orașul, domeniul și oamenii căutați apar public în lista firmelor. Numele firmei și e-mailul nu se afișează, deci nu le scrie la detalii.",
+  completeProfile: "Completează profilul firmei ca să vezi muncitorii",
+  companyProfile: "Profilul firmei",
+  saving: "Se salvează...",
+  saveProfile: "Salvează profilul",
+
+  availableWorkers: "Muncitori disponibili",
+  searchTrade: "Caută după meserie (ex: zidar)",
+  subscriptionActive: "Abonament activ: vezi toate contactele.",
+  subscriptionUnpaid: "Plata abonamentului nu a reușit. Actualizează cardul.",
+  manageSubscription: "Gestionează abonamentul",
+  subscriptionPrice: (ron: number) => `Abonament lunar: ${ron} RON / lună`,
+  subscriptionIntro:
+    "Contacte nelimitate cât timp abonamentul este activ. Se reînnoiește automat în fiecare lună și îl poți anula oricând.",
+  subscribe: "Abonează-te",
+  noWorkers: "Niciun muncitor găsit.",
+  yearsOfExperience: (n: number) => `${n} ${n === 1 ? "an" : "ani"} experiență`,
+  declaredCertificates: "Atestate declarate:",
+  seeFiles: "vezi fișierele",
+  fileCount: (n: number) => `fișiere: ${n}`,
+  certificate: "Atestat",
+  viewCertificates: "Vezi atestatele",
+  unlockContact: (ron: number) => `Deblochează contactul (${ron} RON)`,
+
+  messages: {
+    registered: "Te-ai înregistrat cu succes! Firmele te vor contacta.",
+    registerFailed: "Eroare, încearcă din nou.",
+    filesInvalid:
+      "Poți încărca maximum 5 fișiere PDF, JPG sau PNG, de cel mult 5 MB fiecare.",
+    uploadFailed: "Atestatele nu s-au putut încărca. Încearcă din nou.",
+    accountCreated:
+      "Cont creat. Confirmă e-mailul primit, apoi autentifică-te. Firma apare în listă după prima autentificare.",
+    wrongLogin: "E-mailul sau parola nu sunt corecte.",
+    emailNotConfirmed: "Confirmă întâi adresa din e-mailul primit.",
+    accountExists: "Există deja un cont cu acest e-mail.",
+    weakPassword: "Parola este prea slabă. Alege una mai lungă.",
+    tooManyAttempts: "Prea multe încercări. Așteaptă puțin și încearcă din nou.",
+    authFailed: "Nu a mers. Încearcă din nou.",
+    workersFailed: "Lista muncitorilor nu s-a putut încărca. Reîncarcă pagina.",
+    contactsFailed: "Eroare la încărcarea contactelor. Reîncarcă pagina.",
+    subscriptionPending:
+      "Abonamentul se activează. Reîncarcă pagina în câteva secunde.",
+    paymentFailed: "Eroare la plată.",
+    alreadySubscribed:
+      "Ai deja un abonament. Folosește „Gestionează abonamentul”.",
+    certificatesFailed: "Atestatele nu s-au putut deschide.",
+    profileLoadFailed: "Profilul nu s-a putut încărca. Reîncarcă pagina.",
+    profileSaved: "Salvat. Firma ta apare în lista publică.",
+    profileSaveFailed: "Profilul nu s-a salvat. Încearcă din nou.",
+  },
+
+  legalNotice: "",
+  legal: {
+    privacy: {
+      title: "Politica de confidențialitate",
+      sections: [
+        {
+          heading: "",
+          text: ["Operator de date: WorkForceEurope, contact: {email}."],
+        },
+        {
+          heading: "Ce date colectăm",
+          text: [
+            "De la muncitori: nume, telefon, oraș, categorie, meserie și ani de experiență, introduse de tine în formular, plus data și ora la care ți-ai dat consimțământul. Opțional, atestatele și certificatele pe care le încarci.",
+            "De la firme: adresa de e-mail și parola contului, plus lista contactelor deblocate și starea abonamentului. La crearea contului cerem și profilul firmei: nume, oraș, domeniu și oamenii căutați. Datele cardului sunt introduse direct la Stripe; noi nu le vedem și nu le stocăm.",
+            "Limba aleasă se păstrează doar în browserul tău.",
+          ],
+        },
+        {
+          heading: "De ce le folosim",
+          text: [
+            "Datele muncitorilor: pentru a te pune în legătură cu firme care caută angajați. Pe pagina principală apare public doar numărul muncitorilor din fiecare categorie. Firmele cu cont văd doar categoria, meseria, orașul și experiența ta. Văd și ce atestate declari. Numele, telefonul și fișierele atestatelor devin vizibile doar firmelor care plătesc pentru deblocarea contactului tău sau care au un abonament activ.",
+            "Datele firmelor: pentru autentificare, plată și acces la contactele deblocate. Orașul, domeniul și oamenii căutați apar în lista publică de pe site; numele firmei și e-mailul nu se afișează.",
+          ],
+        },
+        {
+          heading: "Temei legal",
+          text: [
+            "Pentru muncitori: consimțământul tău, dat prin bifarea căsuței din formular. Îl poți retrage oricând.",
+            "Pentru firme: executarea contractului, adică furnizarea serviciului cerut.",
+          ],
+        },
+        {
+          heading: "Cât păstrăm datele",
+          text: [
+            "Datele muncitorilor: cât timp ești interesat de un loc de muncă sau până când ceri ștergerea.",
+            "Datele firmelor: cât timp contul este activ sau până când ceri ștergerea.",
+          ],
+        },
+        {
+          heading: "Drepturile tale",
+          text: [
+            "Poți cere accesul, corectarea sau ștergerea datelor, scriind la adresa de contact de mai sus. Ai dreptul să depui o plângere la ANSPDCP (dataprotection.ro).",
+          ],
+        },
+        {
+          heading: "Cine ne ajută",
+          text: [
+            "Folosim Supabase pentru stocarea datelor, Vercel pentru găzduire și Stripe pentru plățile firmelor.",
+            "Vezi și {termini}.",
+          ],
+        },
+      ],
+    },
+    termini: {
+      title: "Termeni și condiții",
+      sections: [
+        {
+          heading: "",
+          text: [
+            "WorkForceEurope pune în legătură muncitori și firme. Nu suntem angajator și nu garantăm angajarea.",
+          ],
+        },
+        {
+          heading: "Pentru muncitori",
+          text: [
+            "Înregistrarea este gratuită. Te angajezi să introduci date reale și actuale și să încarci doar atestate care îți aparțin.",
+          ],
+        },
+        {
+          heading: "Pentru firme",
+          text: [
+            "La crearea contului, firma completează date reale: nume, oraș, domeniu și oamenii căutați. Orașul, domeniul și oamenii căutați apar public în lista firmelor, cât timp contul există. Numele firmei nu se afișează public.",
+            "Deblocarea contactului unui candidat costă {contact} RON, plată unică, prin Stripe.",
+            "Abonamentul lunar costă {sub} RON pe lună și oferă acces la contactele tuturor muncitorilor disponibili, cât timp este activ. Se reînnoiește automat în fiecare lună, prin Stripe, până când îl anulezi din contul tău, cu butonul „Gestionează abonamentul”. După încheierea abonamentului rămân vizibile doar contactele deblocate individual.",
+            "Contactele pot fi folosite doar pentru oferte de muncă, nu pentru publicitate sau revânzare.",
+            "Atestatele sunt încărcate de muncitori. WorkForceEurope nu le verifică; firma trebuie să ceară originalele înainte de angajare.",
+          ],
+        },
+        {
+          heading: "Rambursări",
+          text: [
+            "Plata pentru un contact deblocat nu se rambursează, cu excepția cazului în care datele sunt evident false. Scrie-ne la {email}.",
+          ],
+        },
+        {
+          heading: "Datele personale",
+          text: ["Modul în care folosim datele este descris în {privacy}."],
+        },
+      ],
+    },
+  },
+};
+
+export type Texts = typeof ro;
+export type Message = keyof Texts["messages"];
+export type CategoryKey = keyof Texts["categories"];
