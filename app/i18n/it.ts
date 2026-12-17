@@ -65,7 +65,7 @@ export const it: Texts = {
   euWorkers: "Lavoratori UE",
   nonEuWorkers: "Lavoratori extracomunitari",
   nonEuIntro:
-    "Non sono inclusi nell'abbonamento. Si paga una commissione per ogni lavoratore assunto, in più tappe.",
+    "L'elenco è visibile solo alle aziende con abbonamento. Il contatto non compare: ci scrivi e concordiamo insieme il prezzo, separatamente per ogni lavoratore.",
   requestWorker: "Richiedi questo lavoratore",
   requestSubject: "Richiesta lavoratore extracomunitario",
   category: "Categoria",
@@ -116,7 +116,7 @@ export const it: Texts = {
   manageSubscription: "Gestisci l'abbonamento",
   subscriptionPrice: (ron) => `Abbonamento mensile: ${ron} RON / mese`,
   subscriptionIntro:
-    "Contatti illimitati dei lavoratori UE finché l'abbonamento è attivo. Si rinnova automaticamente ogni mese e puoi annullarlo quando vuoi.",
+    "Contatti illimitati dei lavoratori UE ed elenco dei lavoratori extracomunitari finché l'abbonamento è attivo. Si rinnova automaticamente ogni mese e puoi annullarlo quando vuoi.",
   subscribe: "Abbonati",
   noWorkers: "Nessun lavoratore trovato.",
   yearsOfExperience: (n) => `${n} ${n === 1 ? "anno" : "anni"} di esperienza`,
@@ -176,7 +176,7 @@ export const it: Texts = {
         {
           heading: "Perché li usiamo",
           text: [
-            "Dati dei lavoratori: per metterti in contatto con aziende che cercano personale. Nella pagina principale compare pubblicamente solo il numero di lavoratori di ogni categoria. Le aziende con un account vedono solo categoria, mestiere, città ed esperienza. Vedono anche quali attestati dichiari e se sei cittadino UE o extracomunitario. Nome, telefono e file degli attestati diventano visibili solo alle aziende che pagano per sbloccare il tuo contatto o che hanno un abbonamento attivo. Se sei cittadino extracomunitario, li diamo solo alle aziende che chiedono di assumerti e con cui concordiamo una commissione.",
+            "Dati dei lavoratori: per metterti in contatto con aziende che cercano personale. Nella pagina principale compare pubblicamente solo il numero di lavoratori di ogni categoria. Le aziende con un account vedono solo categoria, mestiere, città ed esperienza. Vedono anche quali attestati dichiari e se sei cittadino UE o extracomunitario. Nome, telefono e file degli attestati diventano visibili solo alle aziende che pagano per sbloccare il tuo contatto o che hanno un abbonamento attivo. Se sei cittadino extracomunitario, il tuo profilo lo vedono solo le aziende con abbonamento attivo, e diamo nome, telefono e file solo alle aziende che chiedono di assumerti e con cui concordiamo un prezzo.",
             "Dati delle aziende: per l'accesso, il pagamento e la consultazione dei contatti sbloccati. Città, settore e personale cercato compaiono nell'elenco pubblico del sito; il nome dell'azienda e l'email non vengono mostrati.",
           ],
         },
@@ -230,7 +230,7 @@ export const it: Texts = {
             "Alla creazione dell'account l'azienda inserisce dati reali: nome, città, settore e personale cercato. Città, settore e personale cercato compaiono pubblicamente nell'elenco delle aziende finché l'account esiste. Il nome dell'azienda non viene mostrato pubblicamente.",
             "Sbloccare il contatto di un candidato costa {contact} RON, pagamento unico, tramite Stripe.",
             "L'abbonamento mensile costa {sub} RON al mese e dà accesso ai contatti di tutti i lavoratori UE disponibili finché è attivo. Si rinnova automaticamente ogni mese, tramite Stripe, finché non lo annulli dal tuo account con il pulsante «Gestisci l'abbonamento». Dopo la fine dell'abbonamento restano visibili solo i contatti sbloccati singolarmente.",
-            "I lavoratori extracomunitari non sono inclusi nell'abbonamento e non si possono sbloccare singolarmente. Per loro l'azienda paga una commissione per ogni lavoratore assunto, in più tappe. L'importo e le tappe si concordano per iscritto con l'azienda prima di qualsiasi pagamento.",
+            "L'elenco dei lavoratori extracomunitari è visibile solo con un abbonamento attivo. Il loro contatto non è incluso nell'abbonamento e non si può sbloccare singolarmente. L'azienda ci scrive e il prezzo si concorda separatamente per ogni lavoratore, per iscritto, prima di qualsiasi pagamento. Si paga in tre tappe: al contratto, all'ottenimento del visto e all'assunzione.",
             "I contatti possono essere usati solo per offerte di lavoro, non per pubblicità o rivendita.",
             "Gli attestati sono caricati dai lavoratori. WorkForceEurope non li verifica; l'azienda deve chiedere gli originali prima dell'assunzione.",
           ],

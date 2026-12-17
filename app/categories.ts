@@ -10,5 +10,5 @@ export const CATEGORIES: CategoryKey[] = [
   "altele",
 ];
 
-// Secțiune separată: muncitori plătiți prin comision, în afara abonamentului.
+// Secțiune separată: lista se vede cu abonament, contactul nu.
 export const NON_EU = "extracomunitari";

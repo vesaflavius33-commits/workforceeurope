@@ -65,7 +65,7 @@ export const de: Texts = {
   euWorkers: "Arbeitskräfte aus der EU",
   nonEuWorkers: "Arbeitskräfte aus Drittstaaten",
   nonEuIntro:
-    "Nicht im Abo enthalten. Für jede eingestellte Arbeitskraft wird eine Provision in mehreren Etappen gezahlt.",
+    "Die Liste sehen nur Firmen mit Abo. Kontaktdaten werden nicht angezeigt: Schreiben Sie uns, den Preis vereinbaren wir für jede Arbeitskraft einzeln.",
   requestWorker: "Diese Arbeitskraft anfragen",
   requestSubject: "Anfrage Arbeitskraft aus Drittstaat",
   category: "Kategorie",
@@ -118,7 +118,7 @@ export const de: Texts = {
   manageSubscription: "Abo verwalten",
   subscriptionPrice: (ron) => `Monatsabo: ${ron} RON / Monat`,
   subscriptionIntro:
-    "Unbegrenzte Kontakte von Arbeitskräften aus der EU, solange das Abo aktiv ist. Es verlängert sich automatisch jeden Monat und ist jederzeit kündbar.",
+    "Unbegrenzte Kontakte von Arbeitskräften aus der EU und die Liste der Arbeitskräfte aus Drittstaaten, solange das Abo aktiv ist. Es verlängert sich automatisch jeden Monat und ist jederzeit kündbar.",
   subscribe: "Abonnieren",
   noWorkers: "Keine Arbeitskräfte gefunden.",
   yearsOfExperience: (n) => `${n} ${n === 1 ? "Jahr" : "Jahre"} Erfahrung`,
@@ -184,7 +184,7 @@ export const de: Texts = {
         {
           heading: "Wofür wir sie verwenden",
           text: [
-            "Daten der Arbeitskräfte: um Sie mit Firmen in Kontakt zu bringen, die Personal suchen. Auf der Startseite ist öffentlich nur die Anzahl der Arbeitskräfte je Kategorie zu sehen. Firmen mit Konto sehen nur Ihre Kategorie, Ihren Beruf, Ihre Stadt und Ihre Erfahrung. Sie sehen auch, welche Nachweise Sie angeben und ob Sie aus der EU oder einem Drittstaat kommen. Name, Telefonnummer und die Dateien der Nachweise werden nur für Firmen sichtbar, die für die Freischaltung Ihres Kontakts bezahlen oder ein aktives Abo haben. Wenn Sie aus einem Drittstaat kommen, geben wir sie nur an Firmen weiter, die Sie einstellen möchten und mit denen wir eine Provision vereinbaren.",
+            "Daten der Arbeitskräfte: um Sie mit Firmen in Kontakt zu bringen, die Personal suchen. Auf der Startseite ist öffentlich nur die Anzahl der Arbeitskräfte je Kategorie zu sehen. Firmen mit Konto sehen nur Ihre Kategorie, Ihren Beruf, Ihre Stadt und Ihre Erfahrung. Sie sehen auch, welche Nachweise Sie angeben und ob Sie aus der EU oder einem Drittstaat kommen. Name, Telefonnummer und die Dateien der Nachweise werden nur für Firmen sichtbar, die für die Freischaltung Ihres Kontakts bezahlen oder ein aktives Abo haben. Wenn Sie aus einem Drittstaat kommen, sehen nur Firmen mit aktivem Abo Ihr Profil. Name, Telefonnummer und Dateien geben wir nur an Firmen weiter, die Sie einstellen möchten und mit denen wir einen Preis vereinbaren.",
             "Daten der Firmen: für Anmeldung, Zahlung und Zugang zu den freigeschalteten Kontakten. Stadt, Branche und gesuchtes Personal erscheinen in der öffentlichen Liste auf der Website; Firmenname und E-Mail werden nicht angezeigt.",
           ],
         },
@@ -238,7 +238,7 @@ export const de: Texts = {
             "Bei der Kontoerstellung gibt die Firma echte Daten an: Name, Stadt, Branche und gesuchtes Personal. Stadt, Branche und gesuchtes Personal erscheinen öffentlich in der Firmenliste, solange das Konto besteht. Der Firmenname wird nicht öffentlich angezeigt.",
             "Die Freischaltung eines Kandidatenkontakts kostet {contact} RON als einmalige Zahlung über Stripe.",
             "Das Monatsabo kostet {sub} RON pro Monat und bietet Zugang zu den Kontakten aller verfügbaren Arbeitskräfte aus der EU, solange es aktiv ist. Es verlängert sich automatisch jeden Monat über Stripe, bis Sie es in Ihrem Konto über die Schaltfläche „Abo verwalten“ kündigen. Nach dem Ende des Abos bleiben nur die einzeln freigeschalteten Kontakte sichtbar.",
-            "Arbeitskräfte aus Drittstaaten sind nicht im Abo enthalten und können nicht einzeln freigeschaltet werden. Für sie zahlt die Firma eine Provision je eingestellter Arbeitskraft, in mehreren Etappen. Betrag und Etappen werden vor jeder Zahlung schriftlich mit der Firma vereinbart.",
+            "Die Liste der Arbeitskräfte aus Drittstaaten ist nur mit aktivem Abo sichtbar. Ihre Kontaktdaten sind nicht im Abo enthalten und können nicht einzeln freigeschaltet werden. Die Firma schreibt uns, und der Preis wird für jede Arbeitskraft einzeln und vor jeder Zahlung schriftlich vereinbart. Gezahlt wird in drei Etappen: bei Vertragsabschluss, bei Erteilung des Visums und bei der Einstellung.",
             "Die Kontakte dürfen nur für Stellenangebote verwendet werden, nicht für Werbung oder Weiterverkauf.",
             "Die Nachweise werden von den Arbeitskräften hochgeladen. WorkForceEurope prüft sie nicht; die Firma muss vor der Einstellung die Originale verlangen.",
           ],

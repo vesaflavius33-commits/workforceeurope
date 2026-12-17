@@ -95,7 +95,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Cerere invalidă" }, { status: 400 });
   }
 
-  // Extracomunitarii se plătesc prin comision, nu prin deblocarea contactului.
+  // Extracomunitarii au preț stabilit cu firma, nu se plătesc prin deblocarea contactului.
   const asCompany = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -109,7 +109,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Eroare internă" }, { status: 500 });
   }
   if (nonEu.length > 0) {
-    return NextResponse.json({ error: "Muncitor cu comision" }, { status: 403 });
+    return NextResponse.json({ error: "Preț la cerere" }, { status: 403 });
   }
 
   const session = await stripe.checkout.sessions.create({

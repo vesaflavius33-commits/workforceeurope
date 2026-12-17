@@ -284,13 +284,14 @@ export default function Aziende() {
       </main>
     );
   }
-  const subscribed = subStatus === "active" || subStatus === "trialing";
   const hasSubscription =
     subStatus !== null &&
     !["canceled", "incomplete_expired"].includes(subStatus);
+  const subscribed = subStatus === "active" || subStatus === "trialing";
   const shown = workers.filter(
     (w) =>
       nonEuIds.has(w.id) === showNonEu &&
+      (subscribed || !showNonEu) &&
       w.field.toLowerCase().includes(filter.toLowerCase()) &&
       (!category || (categories[w.id] ?? "altele") === category)
   );
@@ -358,9 +359,10 @@ export default function Aziende() {
             {status && <p className="mb-4 text-rose-300">{t.messages[status]}</p>}
 
             <div className="mb-6 rounded-2xl border border-violet-400/30 bg-violet-500/10 p-5 backdrop-blur">
-              {showNonEu ? (
-                <p>{t.nonEuIntro}</p>
-              ) : hasSubscription ? (
+              {showNonEu && (
+                <p className={subscribed ? "" : "mb-4"}>{t.nonEuIntro}</p>
+              )}
+              {showNonEu && subscribed ? null : hasSubscription ? (
                 <>
                   <p className="font-semibold">
                     {subscribed ? t.subscriptionActive : t.subscriptionUnpaid}
@@ -389,7 +391,7 @@ export default function Aziende() {
             </div>
 
             <div className="grid gap-4">
-              {shown.length === 0 && (
+              {shown.length === 0 && (subscribed || !showNonEu) && (
                 <p className="text-slate-300">{t.noWorkers}</p>
               )}
               {shown.map((w) => (

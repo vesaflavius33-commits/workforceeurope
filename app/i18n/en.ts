@@ -65,7 +65,7 @@ export const en: Texts = {
   euWorkers: "EU workers",
   nonEuWorkers: "Non-EU workers",
   nonEuIntro:
-    "Not included in the subscription. A commission is paid for each worker hired, in several stages.",
+    "Only companies with a subscription can see the list. Contact details are not shown: write to us and we agree the price together, separately for each worker.",
   requestWorker: "Request this worker",
   requestSubject: "Non-EU worker request",
   category: "Category",
@@ -115,7 +115,7 @@ export const en: Texts = {
   manageSubscription: "Manage subscription",
   subscriptionPrice: (ron) => `Monthly subscription: ${ron} RON / month`,
   subscriptionIntro:
-    "Unlimited contacts of EU workers while the subscription is active. It renews automatically every month and you can cancel at any time.",
+    "Unlimited contacts of EU workers and the list of non-EU workers while the subscription is active. It renews automatically every month and you can cancel at any time.",
   subscribe: "Subscribe",
   noWorkers: "No workers found.",
   yearsOfExperience: (n) => `${n} ${n === 1 ? "year" : "years"} of experience`,
@@ -174,7 +174,7 @@ export const en: Texts = {
         {
           heading: "Why we use it",
           text: [
-            "Workers' data: to put you in touch with companies looking for employees. The home page publicly shows only the number of workers in each category. Companies with an account see only your category, trade, city and experience. They also see which certificates you declare and whether you are an EU or non-EU citizen. Your name, phone number and certificate files become visible only to companies that pay to unlock your contact or have an active subscription. If you are a non-EU citizen, we give them only to companies that ask to hire you and with which we agree a commission.",
+            "Workers' data: to put you in touch with companies looking for employees. The home page publicly shows only the number of workers in each category. Companies with an account see only your category, trade, city and experience. They also see which certificates you declare and whether you are an EU or non-EU citizen. Your name, phone number and certificate files become visible only to companies that pay to unlock your contact or have an active subscription. If you are a non-EU citizen, only companies with an active subscription see your profile, and we give your name, phone number and files only to companies that ask to hire you and with which we agree a price.",
             "Companies' data: for sign-in, payment and access to unlocked contacts. The city, industry and workers needed appear in the public list on the site; the company name and email are not shown.",
           ],
         },
@@ -228,7 +228,7 @@ export const en: Texts = {
             "When creating an account, the company enters real information: name, city, industry and the workers needed. The city, industry and workers needed appear publicly in the company list for as long as the account exists. The company name is not shown publicly.",
             "Unlocking a candidate's contact costs {contact} RON, a one-time payment through Stripe.",
             "The monthly subscription costs {sub} RON per month and gives access to the contacts of all available EU workers while it is active. It renews automatically every month, through Stripe, until you cancel it from your account using the “Manage subscription” button. After the subscription ends, only individually unlocked contacts remain visible.",
-            "Non-EU workers are not included in the subscription and cannot be unlocked individually. For them, the company pays a commission for each worker hired, in several stages. The amount and the stages are agreed in writing with the company before any payment.",
+            "The list of non-EU workers is visible only with an active subscription. Their contact details are not included in the subscription and cannot be unlocked individually. The company writes to us and the price is agreed separately for each worker, in writing, before any payment. It is paid in three stages: on signing the contract, when the visa is obtained and on hiring.",
             "Contacts may be used only for job offers, not for advertising or resale.",
             "Certificates are uploaded by workers. WorkForceEurope does not verify them; the company must ask for the originals before hiring.",
           ],
