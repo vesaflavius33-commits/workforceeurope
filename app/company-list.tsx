@@ -6,8 +6,8 @@ import { CATEGORIES, categoryLabel } from "./categories";
 import { supabase } from "./supabase";
 import { cardClass, inputClass } from "./ui";
 
+// Numele firmei nu este public, ca muncitorii să nu o contacteze direct.
 type Company = {
-  name: string;
   city: string;
   field: string;
   hiring_categories: string[];
@@ -65,8 +65,8 @@ export function CompanyList({ limit }: { limit?: number }) {
         <div className="grid gap-4 sm:grid-cols-2">
           {shown.map((c, i) => (
             <div key={i} className={cardClass}>
-              <p className="break-words text-lg font-semibold">{c.name}</p>
-              <p className="break-words text-sm text-slate-300">{c.field} · {c.city}</p>
+              <p className="break-words text-lg font-semibold">{c.field}</p>
+              <p className="break-words text-sm text-slate-300">{c.city}</p>
               {(c.hiring_categories.length > 0 || c.hiring_details) && (
                 <div className="mt-3 text-sm">
                   <p className="text-slate-300">Caută:</p>

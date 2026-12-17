@@ -17,7 +17,7 @@ export default function Privacy() {
         <p>De la firme: adresa de e-mail și parola contului, plus lista contactelor deblocate și starea abonamentului. La crearea contului cerem și profilul firmei: nume, oraș, domeniu și oamenii căutați. Datele cardului sunt introduse direct la Stripe; noi nu le vedem și nu le stocăm.</p>
         <h2 className="text-xl font-semibold text-white">De ce le folosim</h2>
         <p>Datele muncitorilor: pentru a te pune în legătură cu firme care caută angajați. Pe pagina principală apare public doar numărul muncitorilor din fiecare categorie. Firmele cu cont văd doar categoria, meseria, orașul și experiența ta. Numele și telefonul devin vizibile doar firmelor care plătesc pentru deblocarea contactului tău sau care au un abonament activ.</p>
-        <p>Datele firmelor: pentru autentificare, plată și acces la contactele deblocate. Profilul firmei apare în lista publică de pe site; e-mailul nu se afișează.</p>
+        <p>Datele firmelor: pentru autentificare, plată și acces la contactele deblocate. Orașul, domeniul și oamenii căutați apar în lista publică de pe site; numele firmei și e-mailul nu se afișează.</p>
         <h2 className="text-xl font-semibold text-white">Temei legal</h2>
         <p>Pentru muncitori: consimțământul tău, dat prin bifarea căsuței din formular. Îl poți retrage oricând.</p>
         <p>Pentru firme: executarea contractului, adică furnizarea serviciului cerut.</p>

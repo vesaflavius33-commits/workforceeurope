@@ -99,7 +99,8 @@ export function CompanyFields({
         className={inputClass}
       />
       <p className="text-sm text-slate-300">
-        Aceste date apar public în lista firmelor. E-mailul nu se afișează.
+        Orașul, domeniul și oamenii căutați apar public în lista firmelor. Numele
+        firmei și e-mailul nu se afișează, deci nu le scrie la detalii.
       </p>
     </>
   );
