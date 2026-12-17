@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useAccount } from "./account";
 import { CompanyCount } from "./company-count";
 import { useTexts } from "./i18n";
 import { PageShell } from "./ui";
@@ -12,6 +13,7 @@ const heroButton =
 
 export default function Home() {
   const t = useTexts();
+  const account = useAccount();
 
   return (
     <PageShell>
@@ -23,17 +25,26 @@ export default function Home() {
           </span>
         </h1>
         <p className="mt-4 whitespace-pre-line text-slate-200">{t.homeIntro}</p>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <Link href="/inregistrare" className={`${heroButton} from-violet-600 to-indigo-500`}>
-            {t.findJob}
-          </Link>
-          <Link href="/aziende" className={`${heroButton} from-sky-600 to-teal-600`}>
-            {t.findWorkers}
-          </Link>
+        <div className={`mt-6 grid gap-3 ${account ? "" : "sm:grid-cols-2"}`}>
+          {account !== "company" && (
+            <Link
+              href={account ? "/muncitor" : "/inregistrare"}
+              className={`${heroButton} from-violet-600 to-indigo-500`}
+            >
+              {account ? t.goToMyPage : t.findJob}
+            </Link>
+          )}
+          {account !== "worker" && (
+            <Link href="/aziende" className={`${heroButton} from-sky-600 to-teal-600`}>
+              {t.findWorkers}
+            </Link>
+          )}
         </div>
-        <Link href="/muncitor" className="mt-4 inline-block text-sm text-violet-200 underline">
-          {t.haveWorkerAccount}
-        </Link>
+        {!account && (
+          <Link href="/muncitor" className="mt-4 inline-block text-sm text-violet-200 underline">
+            {t.haveWorkerAccount}
+          </Link>
+        )}
       </section>
 
       <div className="grid gap-5">

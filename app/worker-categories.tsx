@@ -2,13 +2,18 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useAccount } from "./account";
 import { CATEGORIES, NON_EU } from "./categories";
 import { useTexts } from "./i18n";
 import { supabase } from "./supabase";
 
+const rowClass = "flex items-center justify-between gap-4 px-5 py-4";
+
 // Un singur buton cu numărul total; la deschidere apar categoriile.
+// Pentru muncitori rândurile nu duc nicăieri: lista o văd doar firmele.
 export function WorkerCategories() {
   const t = useTexts();
+  const account = useAccount();
   const [counts, setCounts] = useState<Record<string, number> | null>(null);
 
   useEffect(() => {
@@ -51,12 +56,9 @@ export function WorkerCategories() {
         </svg>
       </summary>
       <ul className="divide-y divide-white/10 border-t border-white/10">
-        {rows.map(({ key, label, examples }) => (
-          <li key={key}>
-            <Link
-              href={`/aziende?categorie=${key}`}
-              className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-white/5"
-            >
+        {rows.map(({ key, label, examples }) => {
+          const row = (
+            <>
               <span className="min-w-0">
                 <span className="block font-semibold">{label}</span>
                 <span className="block text-sm text-slate-300">{examples}</span>
@@ -64,9 +66,20 @@ export function WorkerCategories() {
               <span className="max-w-[40%] shrink-0 text-right text-sm font-semibold text-violet-200">
                 {counts && (counts[key] ? t.workerCount(counts[key]) : t.beFirst)}
               </span>
-            </Link>
+            </>
+          );
+          return (
+          <li key={key}>
+            {account === "worker" ? (
+              <div className={rowClass}>{row}</div>
+            ) : (
+              <Link href={`/aziende?categorie=${key}`} className={`${rowClass} transition hover:bg-white/5`}>
+                {row}
+              </Link>
+            )}
           </li>
-        ))}
+          );
+        })}
       </ul>
       <p className="border-t border-white/10 px-5 py-3 text-sm text-slate-300">{t.fullListInAccount}</p>
     </details>

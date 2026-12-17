@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useAccount } from "./account";
 import { LanguageSwitcher, useTexts } from "./i18n";
 
 export const inputClass =
@@ -44,9 +45,10 @@ const headerButtonSize =
 const headerButton = `${headerButtonSize} border-transparent bg-gradient-to-r shadow-lg hover:brightness-110`;
 export const headerButtonOutline = `${headerButtonSize} border-white/20 bg-black/30 hover:bg-white/10`;
 
-// Antetul comun: cele două conturi sau, dacă ești conectat, `action`.
+// Antetul comun. Vizitatorul vede ambele conturi, cine este conectat doar contul lui.
 export function Header({ action }: { action?: React.ReactNode }) {
   const t = useTexts();
+  const account = useAccount();
   return (
     <header className="mx-auto mb-10 flex max-w-4xl flex-wrap items-center justify-between gap-3 text-white sm:justify-end">
       <div className="sm:mr-auto"><Logo /></div>
@@ -54,12 +56,16 @@ export function Header({ action }: { action?: React.ReactNode }) {
       <div className="flex w-full justify-end gap-3 sm:w-auto">
         {action ?? (
           <>
-            <Link href="/muncitor" className={`${headerButton} from-violet-600 to-indigo-500`}>
-              {t.navWorker}
-            </Link>
-            <Link href="/aziende" className={`${headerButton} from-sky-600 to-teal-600`}>
-              {t.navAccount}
-            </Link>
+            {account !== "company" && (
+              <Link href="/muncitor" className={`${headerButton} from-violet-600 to-indigo-500`}>
+                {t.navWorker}
+              </Link>
+            )}
+            {account !== "worker" && (
+              <Link href="/aziende" className={`${headerButton} from-sky-600 to-teal-600`}>
+                {t.navAccount}
+              </Link>
+            )}
           </>
         )}
       </div>
