@@ -44,8 +44,8 @@ export const de: Texts = {
   },
 
   freeForWorkers: "100 % kostenlos für Arbeitskräfte",
-  registerTitle: "Finden Sie Arbeit",
-  registerTitleAccent: "in 3 Minuten",
+  registerTitle: "Ihr Können",
+  registerTitleAccent: "ist gefragt",
   registerIntro:
     "Füllen Sie das Formular aus. Firmen, die Personal wie Sie suchen, melden sich direkt bei Ihnen.",
   fullName: "Vor- und Nachname",

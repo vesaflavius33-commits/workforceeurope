@@ -44,8 +44,8 @@ export const ro = {
   },
 
   freeForWorkers: "100% gratuit pentru muncitori",
-  registerTitle: "Găsește un loc de muncă",
-  registerTitleAccent: "în 3 minute",
+  registerTitle: "Meseria ta",
+  registerTitleAccent: "are căutare",
   registerIntro:
     "Completează formularul și firmele care caută oameni ca tine te vor contacta direct.",
   fullName: "Nume complet",

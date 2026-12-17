@@ -44,8 +44,8 @@ export const en: Texts = {
   },
 
   freeForWorkers: "100% free for workers",
-  registerTitle: "Find a job",
-  registerTitleAccent: "in 3 minutes",
+  registerTitle: "Your skills",
+  registerTitleAccent: "are in demand",
   registerIntro:
     "Fill in the form and companies looking for people like you will contact you directly.",
   fullName: "Full name",

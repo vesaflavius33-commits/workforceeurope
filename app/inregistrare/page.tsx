@@ -149,7 +149,7 @@ export default function Inregistrare() {
         </span>
         <h1 className="mt-5 text-4xl font-bold leading-tight">
           {t.registerTitle}{" "}
-          <span className="bg-gradient-to-r from-violet-400 to-sky-400 bg-clip-text text-transparent">
+          <span className="inline-block bg-gradient-to-r from-violet-400 to-sky-400 bg-clip-text text-transparent">
             {t.registerTitleAccent}
           </span>
         </h1>
