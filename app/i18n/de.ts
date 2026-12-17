@@ -8,12 +8,12 @@ export const de: Texts = {
   back: "Zurück",
   backHome: "Zurück zur Startseite",
 
-  homeTitle: "Arbeitskräfte und Firmen",
-  homeTitleAccent: "an einem Ort",
+  homeTitle: "Arbeit findet",
+  homeTitleAccent: "die richtigen Menschen",
   homeIntro:
     "Sie suchen Arbeit? Registrieren Sie sich kostenlos. Sie suchen Personal? Finden Sie Arbeitskräfte nach Kategorie.",
   findJob: "Ich suche Arbeit",
-  findWorkers: "Ich suche Personal",
+  findWorkers: "Personal für Ihre Firma",
   workersByCategory: "Arbeitskräfte nach Kategorie",
   fullListInAccount: "Die vollständige Liste sehen Sie im Firmenkonto.",
   beFirst: "Jetzt als Erste/r registrieren",

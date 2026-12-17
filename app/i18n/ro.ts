@@ -8,12 +8,12 @@ export const ro = {
   back: "Înapoi",
   backHome: "Înapoi la pagina principală",
 
-  homeTitle: "Muncitori și firme,",
-  homeTitleAccent: "în același loc",
+  homeTitle: "Munca își găsește",
+  homeTitleAccent: "oamenii potriviți",
   homeIntro:
     "Cauți de lucru? Te înregistrezi gratuit. Cauți oameni? Găsești muncitori pe categorii.",
   findJob: "Caut un loc de muncă",
-  findWorkers: "Caut muncitori",
+  findWorkers: "Personal pentru firma ta",
   workersByCategory: "Muncitori pe categorii",
   fullListInAccount: "Lista completă se vede din contul firmei.",
   beFirst: "Fii primul înscris",

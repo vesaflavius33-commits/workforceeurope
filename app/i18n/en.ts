@@ -8,12 +8,12 @@ export const en: Texts = {
   back: "Back",
   backHome: "Back to the home page",
 
-  homeTitle: "Workers and companies,",
-  homeTitleAccent: "in one place",
+  homeTitle: "Where work finds",
+  homeTitleAccent: "the right people",
   homeIntro:
     "Looking for work? Sign up for free. Looking for people? Find workers by category.",
   findJob: "I'm looking for a job",
-  findWorkers: "I'm looking for workers",
+  findWorkers: "Staff for your company",
   workersByCategory: "Workers by category",
   fullListInAccount: "The full list is available in the company account.",
   beFirst: "Be the first to sign up",
