@@ -92,7 +92,7 @@ export function PageShell({
       className="min-h-screen bg-cover bg-fixed bg-center px-4 py-8 text-white"
       style={{
         backgroundImage:
-          "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('/sfondo.webp')",
+          "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('/sfondo.webp')",
       }}
     >
       <Header action={action} />
