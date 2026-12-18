@@ -76,6 +76,11 @@ export const it: Texts = {
   consentLink: "Informativa sulla privacy",
   sending: "Invio in corso...",
   register: "Registrami",
+  companyCreated: "Abbiamo creato l’account della tua azienda!",
+  confirmCompanyEmail:
+    "Ultimo passo: apri l’email ricevuta e conferma l’indirizzo. Il link ti porta direttamente all’account dell’azienda.",
+  companyCreatedText:
+    "Dopo la conferma vedi i lavoratori disponibili per categoria e puoi contattarli.",
   profileCreated: "Abbiamo creato il tuo profilo!",
   profileCreatedText:
     "Sarai contattato a breve dalle aziende che hanno bisogno di lavoratori come te.",
@@ -163,8 +168,6 @@ export const it: Texts = {
     filesInvalid:
       "Puoi caricare al massimo 5 file PDF, JPG o PNG, fino a 5 MB ciascuno.",
     uploadFailed: "Impossibile caricare gli attestati. Riprova.",
-    accountCreated:
-      "Account creato. Conferma l'email ricevuta, poi accedi.",
     wrongLogin: "Email o password non corrette.",
     emailNotConfirmed: "Prima conferma l'indirizzo dall'email ricevuta.",
     accountExists: "Esiste già un account con questa email.",

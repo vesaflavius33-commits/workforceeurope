@@ -6,6 +6,7 @@ import { authMessage } from "../auth-message";
 import { availabilityText, type Availability } from "../availability";
 import { CONTACT_PRICE_RON, SUBSCRIPTION_PRICE_RON } from "../prices";
 import { CATEGORIES, NON_EU } from "../categories";
+import { ConfirmationCard } from "../confirmation-card";
 import { CONTACT_EMAIL } from "../contact";
 import { categoryLabel, useLanguage, useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
@@ -40,6 +41,9 @@ export default function Aziende() {
   const [status, setStatus] = useState<Message | "">("");
   const [loggedIn, setLoggedIn] = useState(false);
   const [creating, setCreating] = useState(false);
+  const [created, setCreated] = useState(false);
+  // Pagina rămâne în memorie după ce pleci: la întoarcere arată din nou formularul.
+  useEffect(() => () => setCreated(false), []);
   const [busy, setBusy] = useState(false);
   const [company, setCompany] = useState(emptyProfile);
   const [profileReady, setProfileReady] = useState(false);
@@ -75,7 +79,8 @@ export default function Aziende() {
       loadWorkers();
     } else {
       setCreating(false);
-      setStatus("accountCreated");
+      setStatus("");
+      setCreated(true);
     }
   }
 
@@ -192,6 +197,18 @@ export default function Aziende() {
     const json = await res.json().catch(() => ({}));
     if (json.urls) setCertificateUrls((all) => ({ ...all, [id]: json.urls }));
     else setStatus("certificatesFailed");
+  }
+
+  if (!loggedIn && created) {
+    return (
+      <ConfirmationCard
+        title={t.companyCreated}
+        notice={t.confirmCompanyEmail}
+        text={t.companyCreatedText}
+        href="/"
+        linkText={t.backHome}
+      />
+    );
   }
 
   if (!loggedIn) {

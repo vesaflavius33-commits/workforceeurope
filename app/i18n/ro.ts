@@ -76,6 +76,11 @@ export const ro = {
   consentLink: "Politicii de confidențialitate",
   sending: "Se trimite...",
   register: "Înregistrează-mă",
+  companyCreated: "Am creat contul firmei!",
+  confirmCompanyEmail:
+    "Ultimul pas: deschide e-mailul primit și confirmă adresa. Linkul te duce direct în contul firmei.",
+  companyCreatedText:
+    "După confirmare vezi muncitorii disponibili, pe categorii, și îi poți contacta.",
   profileCreated: "Am creat profilul tău!",
   profileCreatedText:
     "Vei fi contactat în scurt timp de firmele care au nevoie de muncitori ca tine.",
@@ -161,8 +166,6 @@ export const ro = {
     filesInvalid:
       "Poți încărca maximum 5 fișiere PDF, JPG sau PNG, de cel mult 5 MB fiecare.",
     uploadFailed: "Atestatele nu s-au putut încărca. Încearcă din nou.",
-    accountCreated:
-      "Cont creat. Confirmă e-mailul primit, apoi autentifică-te.",
     wrongLogin: "E-mailul sau parola nu sunt corecte.",
     emailNotConfirmed: "Confirmă întâi adresa din e-mailul primit.",
     accountExists: "Există deja un cont cu acest e-mail.",

@@ -76,6 +76,11 @@ export const en: Texts = {
   consentLink: "Privacy Policy",
   sending: "Sending...",
   register: "Sign me up",
+  companyCreated: "Your company account has been created!",
+  confirmCompanyEmail:
+    "Last step: open the email you received and confirm your address. The link takes you straight to your company account.",
+  companyCreatedText:
+    "After confirming, you will see the available workers by category and can contact them.",
   profileCreated: "Your profile has been created!",
   profileCreatedText:
     "You will soon be contacted by companies that need workers like you.",
@@ -162,8 +167,6 @@ export const en: Texts = {
     filesInvalid:
       "You can upload up to 5 PDF, JPG or PNG files, 5 MB each at most.",
     uploadFailed: "The certificates could not be uploaded. Please try again.",
-    accountCreated:
-      "Account created. Confirm the email you received, then sign in.",
     wrongLogin: "The email or password is incorrect.",
     emailNotConfirmed: "First confirm your address using the email you received.",
     accountExists: "An account with this email already exists.",

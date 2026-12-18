@@ -76,6 +76,11 @@ export const de: Texts = {
   consentLink: "Datenschutzerklärung",
   sending: "Wird gesendet...",
   register: "Registrieren",
+  companyCreated: "Ihr Firmenkonto wurde erstellt!",
+  confirmCompanyEmail:
+    "Letzter Schritt: Öffnen Sie die erhaltene E-Mail und bestätigen Sie Ihre Adresse. Der Link führt Sie direkt zu Ihrem Firmenkonto.",
+  companyCreatedText:
+    "Nach der Bestätigung sehen Sie die verfügbaren Arbeitskräfte nach Kategorien und können sie kontaktieren.",
   profileCreated: "Ihr Profil wurde erstellt!",
   profileCreatedText:
     "Firmen, die Arbeitskräfte wie Sie brauchen, werden sich in Kürze bei Ihnen melden.",
@@ -166,8 +171,6 @@ export const de: Texts = {
       "Sie können höchstens 5 PDF-, JPG- oder PNG-Dateien mit je maximal 5 MB hochladen.",
     uploadFailed:
       "Die Nachweise konnten nicht hochgeladen werden. Bitte versuchen Sie es erneut.",
-    accountCreated:
-      "Konto erstellt. Bestätigen Sie die erhaltene E-Mail und melden Sie sich dann an.",
     wrongLogin: "E-Mail oder Passwort ist falsch.",
     emailNotConfirmed:
       "Bestätigen Sie zuerst Ihre Adresse über die erhaltene E-Mail.",

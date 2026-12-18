@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { authMessage } from "../auth-message";
 import { CATEGORIES } from "../categories";
@@ -13,7 +13,8 @@ import {
 import { useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
 import { supabase } from "../supabase";
-import { inputClass, PageShell, secondaryButton } from "../ui";
+import { ConfirmationCard } from "../confirmation-card";
+import { inputClass, PageShell } from "../ui";
 
 // Încarcă fișierele și întoarce locul lor, sau null dacă nu a reușit.
 async function uploadCertificates(files: File[]): Promise<string[] | null> {
@@ -43,14 +44,8 @@ export default function Inregistrare() {
   const [status, setStatus] = useState<Message | "">("");
   const [created, setCreated] = useState<"" | "ready" | "confirm">("");
   const [loading, setLoading] = useState(false);
-  const confirmation = useRef<HTMLDivElement>(null);
-
-  // Confirmarea ajunge pe ecran și este citită de cititoarele de ecran.
-  useEffect(() => {
-    if (!created) return;
-    confirmation.current?.focus({ preventScroll: true });
-    confirmation.current?.scrollIntoView({ block: "center" });
-  }, [created]);
+  // Pagina rămâne în memorie după ce pleci: la întoarcere arată din nou formularul.
+  useEffect(() => () => setCreated(""), []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -112,32 +107,13 @@ export default function Inregistrare() {
 
   if (created) {
     return (
-      <PageShell width="max-w-md">
-        <div
-          ref={confirmation}
-          tabIndex={-1}
-          className="rounded-3xl border border-white/10 bg-white/5 p-8 text-center shadow-2xl outline-none backdrop-blur"
-        >
-          <span className="mx-auto flex size-20 items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-500/20 text-emerald-300">
-            <svg aria-hidden viewBox="0 0 24 24" className="size-10">
-              <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </span>
-          <h1 className="mt-6 text-3xl font-bold">{t.profileCreated}</h1>
-          {created === "confirm" && (
-            <p className="mt-4 rounded-xl border border-amber-300/40 bg-amber-400/10 px-4 py-3 font-semibold text-amber-100">
-              {t.confirmEmail}
-            </p>
-          )}
-          <p className="mt-4 text-slate-200">{t.profileCreatedText}</p>
-          <Link
-            href={created === "ready" ? "/muncitor" : "/"}
-            className={`${secondaryButton} mt-8 block`}
-          >
-            {created === "ready" ? t.goToMyPage : t.backHome}
-          </Link>
-        </div>
-      </PageShell>
+      <ConfirmationCard
+        title={t.profileCreated}
+        notice={created === "confirm" ? t.confirmEmail : undefined}
+        text={t.profileCreatedText}
+        href={created === "ready" ? "/muncitor" : "/"}
+        linkText={created === "ready" ? t.goToMyPage : t.backHome}
+      />
     );
   }
 
