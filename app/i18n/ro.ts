@@ -71,6 +71,8 @@ export const ro = {
   registerIntro:
     "Completează formularul și firmele care caută oameni ca tine te vor contacta direct.",
   fullName: "Nume complet",
+  workerFixedNote: (email: string) =>
+    `Numele și adresa de e-mail nu se pot schimba. Dacă trebuie corectate, scrie-ne la ${email}.`,
   phone: "Telefon",
   city: "Oraș",
   citizenship: "Cetățenie",

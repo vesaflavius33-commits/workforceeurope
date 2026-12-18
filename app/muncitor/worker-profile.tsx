@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { authMessage } from "../auth-message";
 import { availabilityText, today, type Availability } from "../availability";
 import { CATEGORIES } from "../categories";
+import { CONTACT_EMAIL } from "../contact";
 import { useLanguage, useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
 import { Dropdown } from "../dropdown";
@@ -30,6 +31,11 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
   const [form, setForm] = useState(initial);
   const [saving, setSaving] = useState(false);
   const [result, setResult] = useState<"" | "ok" | "failed">("");
+  const [email, setEmail] = useState("");
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => setEmail(data.session?.user.email ?? ""));
+  }, []);
 
   function change(changes: Partial<MyWorker>) {
     setForm({ ...form, ...changes });
@@ -40,7 +46,7 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
     e.preventDefault();
     setSaving(true);
     const { data, error } = await supabase.rpc("save_my_worker", {
-      p_full_name: form.full_name,
+      p_full_name: saved.full_name, // numele nu se mai schimbă (vezi supabase/nume-fix.sql)
       p_phone: form.phone,
       p_city: form.city,
       p_category: form.category,
@@ -150,9 +156,24 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
 
         <section className={`${cardClass} grid gap-4`}>
           <h2 className="text-xl font-semibold">{t.myDetails}</h2>
+          <div className="rounded-xl border border-white/10 bg-black/20 p-4 text-sm">
+            <dl className="grid gap-2">
+              {(
+                [
+                  [t.fullName, saved.full_name],
+                  [t.email, email],
+                ] as const
+              ).map(([label, value]) => (
+                <div key={label} className="flex flex-wrap justify-between gap-x-4">
+                  <dt className="text-slate-400">{label}</dt>
+                  <dd className="break-all font-semibold">{value || "—"}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-3 text-slate-300">{t.workerFixedNote(CONTACT_EMAIL)}</p>
+          </div>
           {(
             [
-              ["full_name", t.fullName, 100],
               ["phone", t.phone, 40],
               ["city", t.city, 100],
               ["field", t.trade, 100],

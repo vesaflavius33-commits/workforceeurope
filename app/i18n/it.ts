@@ -70,6 +70,8 @@ export const it: Texts = {
   registerIntro:
     "Compila il modulo e le aziende che cercano persone come te ti contatteranno direttamente.",
   fullName: "Nome e cognome",
+  workerFixedNote: (email: string) =>
+    `Nome e indirizzo email non si possono cambiare. Se vanno corretti, scrivici a ${email}.`,
   phone: "Telefono",
   city: "Città",
   citizenship: "Cittadinanza",

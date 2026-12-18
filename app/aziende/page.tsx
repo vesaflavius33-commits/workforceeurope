@@ -284,6 +284,11 @@ export default function Aziende() {
     subStatus !== null &&
     !["canceled", "incomplete_expired"].includes(subStatus);
   const subscribed = subStatus === "active" || subStatus === "trialing";
+  // Câte persoane are fiecare categorie în lista aleasă (UE sau extracomunitari).
+  const inList = workers.filter((w) => nonEuIds.has(w.id) === showNonEu && (subscribed || !showNonEu));
+  const perCategory = (key: string) =>
+    inList.filter((w) => (categories[w.id] ?? "altele") === key).length;
+
   const shown = workers.filter(
     (w) =>
       nonEuIds.has(w.id) === showNonEu &&
@@ -327,8 +332,11 @@ export default function Aziende() {
               value={category}
               onChange={setCategory}
               options={[
-                { value: "", label: t.allCategories },
-                ...CATEGORIES.map((key) => ({ value: key, label: t.categories[key].label })),
+                { value: "", label: `${t.allCategories} (${inList.length})` },
+                ...CATEGORIES.map((key) => ({
+                  value: key,
+                  label: `${t.categories[key].label} (${perCategory(key)})`,
+                })),
               ]}
             />
           </div>
