@@ -446,23 +446,25 @@ function Aziende() {
       width="max-w-2xl"
     >
       {/* Abonamentul activ: un semn mic în chenarul „Profilul firmei”. */}
-      <CompanyProfile onReady={() => setProfileReady(true)}>
-        <div className="grid gap-4">
-          {subscribed && (
-            <div className="flex items-center gap-3">
-              <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
-                ✓ {t.subscriptionActiveShort}
-              </span>
-              <button
-                onClick={() => openStripe("/api/portal", {})}
-                className="text-xs text-slate-300 underline underline-offset-2 transition hover:text-white"
-              >
-                {t.manageSubscription}
-              </button>
-            </div>
-          )}
-          <ChangePassword nested />
-        </div>
+      <CompanyProfile
+        onReady={() => setProfileReady(true)}
+        badge={
+          subscribed && (
+          <div className="flex items-center gap-3">
+            <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
+              ✓ {t.subscriptionActiveShort}
+            </span>
+            <button
+              onClick={() => openStripe("/api/portal", {})}
+              className="text-xs text-slate-300 underline underline-offset-2 transition hover:text-white"
+            >
+              {t.manageSubscription}
+            </button>
+          </div>
+          )
+        }
+      >
+        <ChangePassword nested />
       </CompanyProfile>
 
       {profileReady && (
@@ -470,7 +472,15 @@ function Aziende() {
           {/* Ca „Profilul firmei”: secțiuni care se deschid cu un clic. */}
           <div id="personal" className={`${cardClass} mb-6 scroll-mt-4`}>
             <details open={fromCategory}>
-              <summary className="cursor-pointer font-semibold">{t.findStaffSection}</summary>
+              <summary className="cursor-pointer font-semibold">
+                {t.findStaffSection}
+                {/* Totalul celor înscriși pe site, UE și extracomunitari, la vedere ca bulina abonamentului. */}
+                {counts && (
+                  <span className="ml-3 inline-block rounded-full border border-sky-400/40 bg-sky-500/15 px-3 py-1 align-middle text-xs font-semibold text-sky-200">
+                    {t.staffTotal(counts.eu + counts.nonEu)}
+                  </span>
+                )}
+              </summary>
               <div className="mt-5">
               <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                 <h1 className="text-3xl font-bold">{t.availableWorkers}</h1>

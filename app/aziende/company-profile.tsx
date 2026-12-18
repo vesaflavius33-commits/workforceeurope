@@ -154,10 +154,12 @@ export function CompanyFields({
 // Profilul firmei conectate. Fără profil, firma nu vede lista muncitorilor.
 export function CompanyProfile({
   onReady,
+  badge,
   children,
 }: {
   onReady: () => void;
-  children?: React.ReactNode;
+  badge?: React.ReactNode; // se vede mereu, sub titlu
+  children?: React.ReactNode; // doar când e deschis
 }) {
   const t = useTexts();
   const [profile, setProfile] = useState(emptyProfile);
@@ -238,10 +240,11 @@ export function CompanyProfile({
         <details>
           <summary className="cursor-pointer font-semibold">{t.companyProfile}</summary>
           {form}
-          {/* Abonamentul și parola: doar când e deschis „Profilul firmei”. */}
+          {/* Parola: doar când e deschis „Profilul firmei”. */}
           {children && <div className="mt-6 border-t border-white/10 pt-4">{children}</div>}
         </details>
       )}
+      {state === "saved" && badge && <div className="mt-3">{badge}</div>}
       {message && <p className="mt-3 text-sm text-slate-200">{t.messages[message]}</p>}
     </div>
   );

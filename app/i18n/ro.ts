@@ -166,6 +166,7 @@ export const ro = {
 
   availableWorkers: "Personal disponibil",
   findStaffSection: "Caută personal",
+  staffTotal: (n: number) => `${n} înscriși`,
   contactSection: "Contactează-ne",
   chooseWorker: "☆ Alege",
   chosenWorker: "★ Ales",
