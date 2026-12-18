@@ -321,10 +321,10 @@ function Aziende() {
                 key={String(nonEu)}
                 aria-pressed={showNonEu === nonEu}
                 onClick={() => setShowNonEu(nonEu)}
-                className={`rounded-xl border px-4 py-3 font-semibold transition ${
+                className={`btn px-4 py-3 ${
                   showNonEu === nonEu
-                    ? "border-transparent bg-gradient-to-r from-violet-500 to-sky-500"
-                    : "border-white/20 bg-black/30 hover:bg-white/10"
+                    ? "btn-primary"
+                    : "btn-ghost"
                 }`}
               >
                 {nonEu ? t.nonEuWorkers : t.euWorkers}
@@ -366,7 +366,7 @@ function Aziende() {
                 </p>
                 <button
                   onClick={() => openStripe("/api/portal", {})}
-                  className="mt-3 rounded-xl border border-white/20 px-4 py-2 text-sm font-semibold transition hover:bg-white/10"
+                  className="btn btn-ghost mt-3 px-4 py-2 text-sm"
                 >
                   {t.manageSubscription}
                 </button>
@@ -379,7 +379,7 @@ function Aziende() {
                 <p className="mt-1 text-sm text-slate-300">{t.subscriptionIntro}</p>
                 <button
                   onClick={() => openStripe("/api/checkout", { plan: "monthly" })}
-                  className="mt-3 rounded-xl bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-2 font-semibold text-white shadow-lg transition hover:scale-[1.02]"
+                  className="btn btn-primary mt-3 px-5 py-2"
                 >
                   {t.subscribe}
                 </button>
@@ -397,7 +397,7 @@ function Aziende() {
                       setCategory("");
                       setFilter("");
                     }}
-                    className="mt-3 rounded-xl border border-white/20 px-4 py-2 font-semibold transition hover:bg-white/10"
+                    className="btn btn-ghost mt-3 px-4 py-2"
                   >
                     {t.showAllWorkers}
                   </button>
@@ -457,7 +457,7 @@ function Aziende() {
                       ) : (
                         <button
                           onClick={() => showCertificates(w.id)}
-                          className="mt-2 rounded-xl border border-white/20 px-4 py-2 font-semibold transition hover:bg-white/10"
+                          className="btn btn-ghost mt-2 px-4 py-2"
                         >
                           {t.viewCertificates}
                         </button>
@@ -470,7 +470,7 @@ function Aziende() {
                       href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
                         `${t.requestSubject}: ${w.field}, ${w.city} (${w.id})`
                       )}`}
-                      className="inline-block rounded-xl bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-2 font-semibold text-white shadow-lg transition hover:scale-[1.02]"
+                      className="btn btn-primary px-5 py-2"
                     >
                       {t.requestWorker}
                     </a>
@@ -482,7 +482,7 @@ function Aziende() {
                   ) : (
                     <button
                       onClick={() => openStripe("/api/checkout", { workerId: w.id })}
-                      className="rounded-xl bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-2 font-semibold text-white shadow-lg transition hover:scale-[1.02]"
+                      className="btn btn-primary px-5 py-2"
                     >
                       {t.unlockContact(CONTACT_PRICE_RON)}
                     </button>

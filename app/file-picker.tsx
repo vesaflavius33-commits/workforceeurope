@@ -28,7 +28,7 @@ export function FilePicker({
         onChange={(e) => setFiles([...(e.target.files ?? [])].map((f) => f.name))}
         className="sr-only"
       />
-      <span className="flex shrink-0 items-center gap-2 rounded-lg bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-2 text-sm font-semibold text-white shadow-lg">
+      <span className="btn btn-primary shrink-0 px-4 py-2 text-sm">
         <svg aria-hidden viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 16V4M7 9l5-5 5 5M5 20h14" />
         </svg>

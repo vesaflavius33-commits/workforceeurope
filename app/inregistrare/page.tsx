@@ -248,7 +248,7 @@ export default function Inregistrare() {
         <button
           type="submit"
           disabled={loading}
-          className="rounded-xl bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-3 font-semibold text-white shadow-lg transition hover:scale-[1.02] hover:shadow-violet-500/30 disabled:opacity-60"
+          className="btn btn-primary px-4 py-3"
         >
           {loading ? t.sending : t.register}
         </button>

@@ -10,7 +10,7 @@ import { PageShell } from "./ui";
 
 // Cele două butoane mari: același stil, culori diferite.
 const heroButton =
-  "rounded-xl bg-gradient-to-r px-5 py-3 text-center font-semibold text-white shadow-lg transition hover:scale-[1.02] hover:brightness-110";
+  "btn px-5 py-3";
 
 export default function Home() {
   const t = useTexts();
@@ -31,7 +31,7 @@ export default function Home() {
             <div className="grid gap-2">
               <Link
                 href={account ? "/muncitor" : "/inregistrare"}
-                className={`${heroButton} from-violet-600 to-indigo-500`}
+                className={`${heroButton} btn-worker`}
               >
                 {account ? t.goToMyPage : t.findJob}
               </Link>
@@ -44,7 +44,7 @@ export default function Home() {
           )}
           {account !== "worker" && (
             <div className="grid gap-2">
-              <Link href={account ? "/aziende" : "/aziende?nou"} className={`${heroButton} from-sky-600 to-teal-600`}>
+              <Link href={account ? "/aziende" : "/aziende?nou"} className={`${heroButton} btn-company`}>
                 {t.findWorkers}
               </Link>
               {!account && (

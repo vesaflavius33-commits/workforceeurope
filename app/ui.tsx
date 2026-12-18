@@ -11,10 +11,10 @@ export const inputClass =
   "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-slate-400 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-500/40";
 
 export const primaryButton =
-  "rounded-xl bg-gradient-to-r from-violet-500 to-sky-500 px-5 py-3 text-center font-semibold text-white shadow-lg transition hover:scale-[1.02] disabled:opacity-60";
+  "btn btn-primary px-5 py-3";
 
 export const secondaryButton =
-  "rounded-xl border border-white/20 bg-black/20 px-5 py-3 text-center font-semibold text-white transition hover:bg-white/10";
+  "btn btn-ghost px-5 py-3";
 
 export const cardClass =
   "rounded-2xl border border-white/10 bg-slate-950/50 p-5 shadow-xl backdrop-blur";
@@ -47,10 +47,10 @@ export function Footer() {
 
 // Aceeași mărime pentru orice buton din antet, ca să nu se mute de la o pagină la alta.
 const headerButtonSize =
-  "block w-36 whitespace-nowrap rounded-full border px-3 py-1.5 text-center text-xs font-semibold transition";
+  "btn w-36 whitespace-nowrap px-3 py-1.5 text-xs";
 // Aceleași culori ca butoanele mari de pe prima pagină: mov = muncitor, verzui = firmă.
-const headerButton = `${headerButtonSize} border-transparent bg-gradient-to-r shadow-lg hover:brightness-110`;
-export const headerButtonOutline = `${headerButtonSize} border-white/20 bg-black/30 hover:bg-white/10`;
+const headerButton = headerButtonSize;
+export const headerButtonOutline = `${headerButtonSize} btn-ghost`;
 
 // Antetul comun. Vizitatorul vede ambele conturi, cine este conectat doar contul lui.
 export function Header({ action }: { action?: React.ReactNode }) {
@@ -67,10 +67,10 @@ export function Header({ action }: { action?: React.ReactNode }) {
         ) : (
           action ?? (
             <>
-              <Link href="/muncitor" className={`${headerButton} from-violet-600 to-indigo-500`}>
+              <Link href="/muncitor" className={`${headerButton} btn-worker`}>
                 {t.navWorker}
               </Link>
-              <Link href="/aziende" className={`${headerButton} from-sky-600 to-teal-600`}>
+              <Link href="/aziende" className={`${headerButton} btn-company`}>
                 {t.navAccount}
               </Link>
             </>
@@ -195,7 +195,7 @@ export function PageShell({
         {homeLink && (
           <Link
             href="/"
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/30 px-4 py-2 text-sm font-semibold transition hover:bg-white/10"
+            className="btn btn-ghost mb-6 px-4 py-2 text-sm"
           >
             <span aria-hidden>←</span> {t.backHome}
           </Link>
