@@ -11,9 +11,32 @@ type State = "idle" | "sending" | "sent" | "invalid" | "too_many" | "error";
 
 export function ContactContent() {
   const t = useTexts();
+  return (
+    <PageShell width="max-w-2xl" homeLink>
+      <div className="mb-8 text-center">
+        <span className="rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1 text-sm text-violet-200">
+          {t.contactBadge}
+        </span>
+        <h1 className="mt-5 text-4xl font-bold leading-tight">{t.contactTitle}</h1>
+        <p className="mt-3 text-slate-300">{t.contactIntro}</p>
+      </div>
+
+      <ContactForm />
+
+      <p className="mt-5 text-center text-sm text-slate-300">
+        {t.contactDirect} <ContactEmailLink />
+      </p>
+      <p className="mt-1 text-center text-sm text-slate-400">{t.contactReply}</p>
+    </PageShell>
+  );
+}
+
+// Formularul de contact; îl folosește și pagina firmei (cu „Firmă” deja aleasă).
+export function ContactForm({ defaultWho = "" }: { defaultWho?: "" | "firma" | "personal" }) {
+  const t = useTexts();
   const language = useLanguage();
   const [state, setState] = useState<State>("idle");
-  const [who, setWho] = useState("");
+  const [who, setWho] = useState<string>(defaultWho);
 
   async function send(form: HTMLFormElement) {
     const data = new FormData(form);
@@ -25,29 +48,17 @@ export function ContactContent() {
     }).catch(() => null);
     if (res?.ok) {
       form.reset();
-      setWho("");
+      setWho(defaultWho);
       setState("sent");
     } else if (res?.status === 400) setState("invalid");
     else if (res?.status === 429) setState("too_many");
     else setState("error");
   }
 
-  const emailLink = (
-    <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-sky-300 underline">
-      {CONTACT_EMAIL}
-    </a>
-  );
+  const emailLink = <ContactEmailLink />;
 
   return (
-    <PageShell width="max-w-2xl" homeLink>
-      <div className="mb-8 text-center">
-        <span className="rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1 text-sm text-violet-200">
-          {t.contactBadge}
-        </span>
-        <h1 className="mt-5 text-4xl font-bold leading-tight">{t.contactTitle}</h1>
-        <p className="mt-3 text-slate-300">{t.contactIntro}</p>
-      </div>
-
+    <>
       {state === "sent" ? (
         <div className={`${cardClass} text-center`} role="status">
           <span className="mx-auto flex size-16 items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-500/20 text-emerald-300">
@@ -105,11 +116,14 @@ export function ContactContent() {
           </p>
         </form>
       )}
+    </>
+  );
+}
 
-      <p className="mt-5 text-center text-sm text-slate-300">
-        {t.contactDirect} {emailLink}
-      </p>
-      <p className="mt-1 text-center text-sm text-slate-400">{t.contactReply}</p>
-    </PageShell>
+function ContactEmailLink() {
+  return (
+    <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-sky-300 underline">
+      {CONTACT_EMAIL}
+    </a>
   );
 }

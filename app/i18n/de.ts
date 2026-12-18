@@ -165,6 +165,10 @@ export const de: Texts = {
   saveProfile: "Profil speichern",
 
   availableWorkers: "Verfügbare Arbeitskräfte",
+
+  findStaffSection: "Personal suchen",
+
+  contactSection: "Kontaktieren Sie uns",
   searchTrade: "Nach Beruf suchen (z. B. Maurer)",
   subscriptionActive: "Abo aktiv: Sie sehen alle Kontakte von Arbeitskräften aus der EU.",
   subscriptionActiveShort: "Abo aktiv",

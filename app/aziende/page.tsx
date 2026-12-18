@@ -15,12 +15,14 @@ import type { Message } from "../i18n/ro";
 import { Dropdown } from "../dropdown";
 import { supabase } from "../supabase";
 import {
+  cardClass,
   inputClass,
   PageShell,
   primaryButton,
   secondaryButton,
 } from "../ui";
 import { CompanyFields, CompanyProfile, emptyProfile } from "./company-profile";
+import { ContactForm } from "../contact/contact-content";
 
 type Worker = Availability & {
   id: string;
@@ -320,202 +322,219 @@ function Aziende() {
 
       {profileReady && (
         <>
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <h1 id="personal" className="scroll-mt-4 text-3xl font-bold">{t.availableWorkers}</h1>
-            {/* Abonamentul activ: doar un semn mic aici, nu un chenar în mijlocul listei. */}
-            {subscribed && (
-              <div className="flex items-center gap-3">
-                <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
-                  ✓ {t.subscriptionActiveShort}
-                </span>
-                <button
-                  onClick={() => openStripe("/api/portal", {})}
-                  className="text-xs text-slate-300 underline underline-offset-2 transition hover:text-white"
-                >
-                  {t.manageSubscription}
-                </button>
-              </div>
-            )}
-          </div>
-
-          <div className="mb-4 grid gap-2 sm:grid-cols-2">
-            {[false, true].map((nonEu) => (
-              <button
-                key={String(nonEu)}
-                aria-pressed={showNonEu === nonEu}
-                onClick={() => setShowNonEu(nonEu)}
-                className={`btn px-4 py-3 ${
-                  showNonEu === nonEu
-                    ? "btn-primary"
-                    : "btn-ghost"
-                }`}
-              >
-                {nonEu ? t.nonEuWorkers : t.euWorkers}
-                {counts && (
-                  <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-sm font-bold tabular-nums">
-                    {nonEu ? counts.nonEu : counts.eu}
-                  </span>
-                )}
-              </button>
-            ))}
-          </div>
-
-          <div className="mb-4">
-            <Dropdown
-              label={t.category}
-              value={category}
-              onChange={setCategory}
-              options={[
-                { value: "", label: `${t.allCategories} (${inList.length})` },
-                ...CATEGORIES.map((key) => ({
-                  value: key,
-                  label: `${t.categories[key].label} (${perCategory(key)})`,
-                })),
-              ]}
-            />
-          </div>
-
-          <input
-            placeholder={t.searchTrade}
-            value={filter}
-            onChange={(e) => setFilter(e.target.value)}
-            className={inputClass + " mb-6"}
-          />
-          {status && <p className="mb-4 text-rose-300">{t.messages[status]}</p>}
-
-          {subscribed ? (
-            showNonEu && <p className="mb-6 text-sm text-slate-300">{t.nonEuIntro}</p>
-          ) : (
-            <div className="mb-6 rounded-2xl border border-violet-400/30 bg-violet-500/10 p-5 backdrop-blur">
-              {showNonEu && <p className="mb-4">{t.nonEuIntro}</p>}
-              {hasSubscription ? (
-                <>
-                  <p className="font-semibold">{t.subscriptionUnpaid}</p>
-                  <button
-                    onClick={() => openStripe("/api/portal", {})}
-                    className="btn btn-ghost mt-3 px-4 py-2 text-sm"
-                  >
-                    {t.manageSubscription}
-                  </button>
-                </>
-              ) : (
-                <>
-                  <p className="font-semibold">{t.subscriptionPrice(SUBSCRIPTION_PRICE_RON)}</p>
-                  <p className="mt-1 text-sm text-slate-300">{t.subscriptionIntro}</p>
-                  <button
-                    onClick={() => openStripe("/api/checkout", { plan: "monthly" })}
-                    className="btn btn-primary mt-3 px-5 py-2"
-                  >
-                    {t.subscribe}
-                  </button>
-                </>
-              )}
-            </div>
-          )}
-
-          <div className="grid gap-4">
-            {listReady && shown.length === 0 && (subscribed || !showNonEu) && (
-              <div>
-                <p className="text-slate-300">{t.noWorkers}</p>
-                {(category || filter) && (
-                  <button
-                    onClick={() => {
-                      setCategory("");
-                      setFilter("");
-                    }}
-                    className="btn btn-ghost mt-3 px-4 py-2"
-                  >
-                    {t.showAllWorkers}
-                  </button>
-                )}
-              </div>
-            )}
-            {shown.map((w) => (
-              <div
-                key={w.id}
-                className="rounded-2xl border border-white/10 bg-white/5 p-5 shadow-xl backdrop-blur"
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-violet-500/20 px-3 py-1 text-sm font-semibold text-violet-200">
-                    {w.field}
-                  </span>
-                  <span className="text-slate-300">{w.city}</span>
-                  {w.age != null && (
-                    <span className="text-slate-400">· {t.ageYears(w.age)}</span>
-                  )}
-                  <span className="text-slate-400">
-                    · {categoryLabel(t, categories[w.id] ?? "altele")}
-                  </span>
-                  <span className="text-slate-400">
-                    · {t.yearsOfExperience(w.experience_years)}
-                  </span>
-                </div>
-                {(w.start_type || w.employed) && (
-                  <p className="mt-3 text-sm text-emerald-200">
-                    {[availabilityText(t, language, w), w.employed && t.hasContract]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </p>
-                )}
-                {certificates[w.id] && (
-                  <div className="mt-3 text-sm text-slate-200">
-                    <p className="break-words">
-                      <span className="font-semibold">{t.declaredCertificates}</span>{" "}
-                      {certificates[w.id].certificates || t.seeFiles}
-                      {certificates[w.id].files > 0 && ` · ${t.fileCount(certificates[w.id].files)}`}
-                    </p>
-                    {certificates[w.id].files > 0 &&
-                      contacts[w.id] &&
-                      (certificateUrls[w.id] ? (
-                        <p className="mt-2 flex flex-wrap gap-3">
-                          {certificateUrls[w.id].map((url, i) => (
-                            <a
-                              key={url}
-                              href={url}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="text-violet-300 underline"
-                            >
-                              {t.certificate} {i + 1}
-                            </a>
-                          ))}
-                        </p>
-                      ) : (
-                        <button
-                          onClick={() => showCertificates(w.id)}
-                          className="btn btn-ghost mt-2 px-4 py-2"
-                        >
-                          {t.viewCertificates}
-                        </button>
-                      ))}
+          {/* Ca „Profilul firmei”: secțiuni care se deschid cu un clic. */}
+          <div id="personal" className={`${cardClass} mb-6 scroll-mt-4`}>
+            <details open>
+              <summary className="cursor-pointer font-semibold">{t.findStaffSection}</summary>
+              <div className="mt-5">
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                <h1 className="text-3xl font-bold">{t.availableWorkers}</h1>
+                {/* Abonamentul activ: doar un semn mic aici, nu un chenar în mijlocul listei. */}
+                {subscribed && (
+                  <div className="flex items-center gap-3">
+                    <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
+                      ✓ {t.subscriptionActiveShort}
+                    </span>
+                    <button
+                      onClick={() => openStripe("/api/portal", {})}
+                      className="text-xs text-slate-300 underline underline-offset-2 transition hover:text-white"
+                    >
+                      {t.manageSubscription}
+                    </button>
                   </div>
                 )}
-                <div className="mt-4">
-                  {showNonEu ? (
-                    <a
-                      href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-                        `${t.requestSubject}: ${w.field}, ${w.city} (${w.id})`
-                      )}`}
-                      className="btn btn-primary px-5 py-2"
-                    >
-                      {t.requestWorker}
-                    </a>
-                  ) : contacts[w.id] ? (
-                    <div className="rounded-xl bg-emerald-500/10 px-4 py-3 text-emerald-200">
-                      <div className="font-semibold">{contacts[w.id].full_name}</div>
-                      <div>{contacts[w.id].phone}</div>
-                    </div>
+              </div>
+
+              <div className="mb-4 grid gap-2 sm:grid-cols-2">
+                {[false, true].map((nonEu) => (
+                  <button
+                    key={String(nonEu)}
+                    aria-pressed={showNonEu === nonEu}
+                    onClick={() => setShowNonEu(nonEu)}
+                    className={`btn px-4 py-3 ${
+                      showNonEu === nonEu
+                        ? "btn-primary"
+                        : "btn-ghost"
+                    }`}
+                  >
+                    {nonEu ? t.nonEuWorkers : t.euWorkers}
+                    {counts && (
+                      <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-sm font-bold tabular-nums">
+                        {nonEu ? counts.nonEu : counts.eu}
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
+
+              <div className="mb-4">
+                <Dropdown
+                  label={t.category}
+                  value={category}
+                  onChange={setCategory}
+                  options={[
+                    { value: "", label: `${t.allCategories} (${inList.length})` },
+                    ...CATEGORIES.map((key) => ({
+                      value: key,
+                      label: `${t.categories[key].label} (${perCategory(key)})`,
+                    })),
+                  ]}
+                />
+              </div>
+
+              <input
+                placeholder={t.searchTrade}
+                value={filter}
+                onChange={(e) => setFilter(e.target.value)}
+                className={inputClass + " mb-6"}
+              />
+              {status && <p className="mb-4 text-rose-300">{t.messages[status]}</p>}
+
+              {subscribed ? (
+                showNonEu && <p className="mb-6 text-sm text-slate-300">{t.nonEuIntro}</p>
+              ) : (
+                <div className="mb-6 rounded-2xl border border-violet-400/30 bg-violet-500/10 p-5 backdrop-blur">
+                  {showNonEu && <p className="mb-4">{t.nonEuIntro}</p>}
+                  {hasSubscription ? (
+                    <>
+                      <p className="font-semibold">{t.subscriptionUnpaid}</p>
+                      <button
+                        onClick={() => openStripe("/api/portal", {})}
+                        className="btn btn-ghost mt-3 px-4 py-2 text-sm"
+                      >
+                        {t.manageSubscription}
+                      </button>
+                    </>
                   ) : (
-                    <button
-                      onClick={() => openStripe("/api/checkout", { workerId: w.id })}
-                      className="btn btn-primary px-5 py-2"
-                    >
-                      {t.unlockContact(CONTACT_PRICE_RON)}
-                    </button>
+                    <>
+                      <p className="font-semibold">{t.subscriptionPrice(SUBSCRIPTION_PRICE_RON)}</p>
+                      <p className="mt-1 text-sm text-slate-300">{t.subscriptionIntro}</p>
+                      <button
+                        onClick={() => openStripe("/api/checkout", { plan: "monthly" })}
+                        className="btn btn-primary mt-3 px-5 py-2"
+                      >
+                        {t.subscribe}
+                      </button>
+                    </>
                   )}
                 </div>
+              )}
+
+              <div className="grid gap-4">
+                {listReady && shown.length === 0 && (subscribed || !showNonEu) && (
+                  <div>
+                    <p className="text-slate-300">{t.noWorkers}</p>
+                    {(category || filter) && (
+                      <button
+                        onClick={() => {
+                          setCategory("");
+                          setFilter("");
+                        }}
+                        className="btn btn-ghost mt-3 px-4 py-2"
+                      >
+                        {t.showAllWorkers}
+                      </button>
+                    )}
+                  </div>
+                )}
+                {shown.map((w) => (
+                  <div
+                    key={w.id}
+                    className="rounded-2xl border border-white/10 bg-white/5 p-5 shadow-xl backdrop-blur"
+                  >
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-full bg-violet-500/20 px-3 py-1 text-sm font-semibold text-violet-200">
+                        {w.field}
+                      </span>
+                      <span className="text-slate-300">{w.city}</span>
+                      {w.age != null && (
+                        <span className="text-slate-400">· {t.ageYears(w.age)}</span>
+                      )}
+                      <span className="text-slate-400">
+                        · {categoryLabel(t, categories[w.id] ?? "altele")}
+                      </span>
+                      <span className="text-slate-400">
+                        · {t.yearsOfExperience(w.experience_years)}
+                      </span>
+                    </div>
+                    {(w.start_type || w.employed) && (
+                      <p className="mt-3 text-sm text-emerald-200">
+                        {[availabilityText(t, language, w), w.employed && t.hasContract]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </p>
+                    )}
+                    {certificates[w.id] && (
+                      <div className="mt-3 text-sm text-slate-200">
+                        <p className="break-words">
+                          <span className="font-semibold">{t.declaredCertificates}</span>{" "}
+                          {certificates[w.id].certificates || t.seeFiles}
+                          {certificates[w.id].files > 0 && ` · ${t.fileCount(certificates[w.id].files)}`}
+                        </p>
+                        {certificates[w.id].files > 0 &&
+                          contacts[w.id] &&
+                          (certificateUrls[w.id] ? (
+                            <p className="mt-2 flex flex-wrap gap-3">
+                              {certificateUrls[w.id].map((url, i) => (
+                                <a
+                                  key={url}
+                                  href={url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="text-violet-300 underline"
+                                >
+                                  {t.certificate} {i + 1}
+                                </a>
+                              ))}
+                            </p>
+                          ) : (
+                            <button
+                              onClick={() => showCertificates(w.id)}
+                              className="btn btn-ghost mt-2 px-4 py-2"
+                            >
+                              {t.viewCertificates}
+                            </button>
+                          ))}
+                      </div>
+                    )}
+                    <div className="mt-4">
+                      {showNonEu ? (
+                        <a
+                          href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+                            `${t.requestSubject}: ${w.field}, ${w.city} (${w.id})`
+                          )}`}
+                          className="btn btn-primary px-5 py-2"
+                        >
+                          {t.requestWorker}
+                        </a>
+                      ) : contacts[w.id] ? (
+                        <div className="rounded-xl bg-emerald-500/10 px-4 py-3 text-emerald-200">
+                          <div className="font-semibold">{contacts[w.id].full_name}</div>
+                          <div>{contacts[w.id].phone}</div>
+                        </div>
+                      ) : (
+                        <button
+                          onClick={() => openStripe("/api/checkout", { workerId: w.id })}
+                          className="btn btn-primary px-5 py-2"
+                        >
+                          {t.unlockContact(CONTACT_PRICE_RON)}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
+              </div>
+            </details>
+          </div>
+
+          <div id="contact-firma" className={`${cardClass} mb-6 scroll-mt-4`}>
+            <details>
+              <summary className="cursor-pointer font-semibold">{t.contactSection}</summary>
+              <div className="mt-5">
+                <ContactForm defaultWho="firma" />
+              </div>
+            </details>
           </div>
 
           <ChangePassword />

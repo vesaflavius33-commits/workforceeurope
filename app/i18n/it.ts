@@ -163,6 +163,10 @@ export const it: Texts = {
   saveProfile: "Salva il profilo",
 
   availableWorkers: "Lavoratori disponibili",
+
+  findStaffSection: "Cerca personale",
+
+  contactSection: "Contattaci",
   searchTrade: "Cerca per mestiere (es. muratore)",
   subscriptionActive: "Abbonamento attivo: vedi tutti i contatti dei lavoratori UE.",
   subscriptionActiveShort: "Abbonamento attivo",
