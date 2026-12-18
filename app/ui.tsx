@@ -39,7 +39,8 @@ export function Footer() {
     <p className="mt-10 text-center text-sm text-slate-400">
       © Fidelis Workforce ·{" "}
       <Link href="/privacy" className="underline">{t.privacyShort}</Link> ·{" "}
-      <Link href="/termini" className="underline">{t.termsShort}</Link>
+      <Link href="/termini" className="underline">{t.termsShort}</Link> ·{" "}
+      <Link href="/contact" className="underline">{t.contactShort}</Link>
     </p>
   );
 }
