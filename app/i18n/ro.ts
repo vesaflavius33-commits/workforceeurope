@@ -98,6 +98,9 @@ export const ro = {
   signOut: "Ieși din cont",
 
   companyName: "Numele firmei",
+  companyPhone: "Telefonul firmei (îl vedem doar noi)",
+  fixedDetailsNote: (email: string) =>
+    `Numele, orașul și telefonul nu se mai pot schimba după înscriere. Dacă trebuie corectate, scrie-ne la ${email}.`,
   companyField: "Domeniul firmei (ex: construcții)",
   minTwoCharacters: "Minim 2 caractere",
   whoDoYouNeed: "Ce oameni cauți?",

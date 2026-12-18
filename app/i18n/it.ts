@@ -97,6 +97,9 @@ export const it: Texts = {
   signOut: "Esci",
 
   companyName: "Nome dell'azienda",
+  companyPhone: "Telefono dell’azienda (lo vediamo solo noi)",
+  fixedDetailsNote: (email: string) =>
+    `Nome, città e telefono non si possono più cambiare dopo l’iscrizione. Se vanno corretti, scrivici a ${email}.`,
   companyField: "Settore dell'azienda (es. edilizia)",
   minTwoCharacters: "Minimo 2 caratteri",
   whoDoYouNeed: "Chi cerchi?",

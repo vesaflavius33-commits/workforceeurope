@@ -98,6 +98,9 @@ export const de: Texts = {
   signOut: "Abmelden",
 
   companyName: "Name der Firma",
+  companyPhone: "Telefon der Firma (sehen nur wir)",
+  fixedDetailsNote: (email: string) =>
+    `Name, Stadt und Telefon können nach der Anmeldung nicht mehr geändert werden. Falls sie korrigiert werden müssen, schreiben Sie uns an ${email}.`,
   companyField: "Branche der Firma (z. B. Bau)",
   minTwoCharacters: "Mindestens 2 Zeichen",
   whoDoYouNeed: "Wen suchen Sie?",

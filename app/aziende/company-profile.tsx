@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CATEGORIES } from "../categories";
+import { CONTACT_EMAIL } from "../contact";
 import { useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
 import { supabase } from "../supabase";
@@ -10,6 +11,7 @@ import { cardClass, inputClass, primaryButton } from "../ui";
 export type Profile = {
   name: string;
   city: string;
+  phone: string;
   field: string;
   hiring_categories: string[];
   hiring_details: string;
@@ -18,60 +20,101 @@ export type Profile = {
 export const emptyProfile: Profile = {
   name: "",
   city: "",
+  phone: "",
   field: "",
   hiring_categories: [],
   hiring_details: "",
 };
 
-const COLUMNS = "name, city, field, hiring_categories, hiring_details";
+const COLUMNS = "name, city, phone, field, hiring_categories, hiring_details";
 
-// Orice profil salvat apare în lista publică.
-async function saveProfile(p: Profile) {
+// Numele, orașul și telefonul se scriu o singură dată, la prima salvare.
+// Apoi baza de date nu le mai lasă schimbate (vezi supabase/firma-date-fixe.sql).
+async function saveProfile(p: Profile, isNew: boolean) {
   const { data } = await supabase.auth.getSession();
-  const { error } = await supabase.from("companies").upsert({
-    company_id: data.session?.user.id,
-    name: p.name.trim(),
-    city: p.city.trim(),
+  const editable = {
     field: p.field.trim(),
     hiring_categories: p.hiring_categories,
     hiring_details: p.hiring_details.trim(),
     visible: true,
     updated_at: new Date().toISOString(),
-  });
+  };
+  const { error } = isNew
+    ? await supabase.from("companies").insert({
+        company_id: data.session?.user.id,
+        name: p.name.trim(),
+        city: p.city.trim(),
+        phone: p.phone.trim(),
+        ...editable,
+      })
+    : await supabase
+        .from("companies")
+        .update(editable)
+        .eq("company_id", data.session?.user.id);
   return !error;
 }
 
 export function CompanyFields({
   profile,
   onChange,
+  locked = false,
 }: {
   profile: Profile;
   onChange: (p: Profile) => void;
+  // După înscriere numele, orașul și telefonul doar se afișează.
+  locked?: boolean;
 }) {
   const t = useTexts();
+  const fixed = [
+    ["name", t.companyName],
+    ["city", t.city],
+    ["phone", t.companyPhone],
+  ] as const;
   return (
     <>
-      {(
-        [
-          ["name", t.companyName],
-          ["city", t.city],
-          ["field", t.companyField],
-        ] as const
-      ).map(([key, label]) => (
-        <input
-          key={key}
-          required
-          minLength={2}
-          maxLength={100}
-          pattern=".*\S.*\S.*"
-          title={t.minTwoCharacters}
-          placeholder={label}
-          aria-label={label}
-          value={profile[key]}
-          onChange={(e) => onChange({ ...profile, [key]: e.target.value })}
-          className={inputClass}
-        />
-      ))}
+      {locked ? (
+        <div className="rounded-xl border border-white/10 bg-black/20 p-4 text-sm">
+          <dl className="grid gap-2">
+            {fixed.map(([key, label]) => (
+              <div key={key} className="flex flex-wrap justify-between gap-x-4">
+                <dt className="text-slate-400">{label}</dt>
+                <dd className="font-semibold break-words">{profile[key] || "—"}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-slate-300">{t.fixedDetailsNote(CONTACT_EMAIL)}</p>
+        </div>
+      ) : (
+        fixed.map(([key, label]) => (
+          <input
+            key={key}
+            required
+            type={key === "phone" ? "tel" : "text"}
+            autoComplete={key === "phone" ? "tel" : undefined}
+            minLength={key === "phone" ? 6 : 2}
+            maxLength={key === "phone" ? 40 : 100}
+            pattern=".*\S.*\S.*"
+            title={t.minTwoCharacters}
+            placeholder={label}
+            aria-label={label}
+            value={profile[key]}
+            onChange={(e) => onChange({ ...profile, [key]: e.target.value })}
+            className={inputClass}
+          />
+        ))
+      )}
+      <input
+        required
+        minLength={2}
+        maxLength={100}
+        pattern=".*\S.*\S.*"
+        title={t.minTwoCharacters}
+        placeholder={t.companyField}
+        aria-label={t.companyField}
+        value={profile.field}
+        onChange={(e) => onChange({ ...profile, field: e.target.value })}
+        className={inputClass}
+      />
       <fieldset className="grid gap-2 text-sm">
         <legend className="mb-2 font-semibold">{t.whoDoYouNeed}</legend>
         {CATEGORIES.map((key) => (
@@ -139,7 +182,7 @@ export function CompanyProfile({ onReady }: { onReady: () => void }) {
       if (signup) {
         const fromSignup: Profile = { ...emptyProfile, ...signup };
         setProfile(fromSignup);
-        if (await saveProfile(fromSignup)) {
+        if (await saveProfile(fromSignup, true)) {
           setState("saved");
           onReady();
           return;
@@ -154,7 +197,7 @@ export function CompanyProfile({ onReady }: { onReady: () => void }) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
-    const ok = await saveProfile(profile);
+    const ok = await saveProfile(profile, state === "missing");
     setSaving(false);
     setMessage(ok ? "profileSaved" : "profileSaveFailed");
     if (ok) {
@@ -165,7 +208,7 @@ export function CompanyProfile({ onReady }: { onReady: () => void }) {
 
   const form = (
     <form onSubmit={handleSubmit} className="mt-4 grid gap-4">
-      <CompanyFields profile={profile} onChange={setProfile} />
+      <CompanyFields profile={profile} onChange={setProfile} locked={state === "saved"} />
       <button type="submit" disabled={saving} className={primaryButton}>
         {saving ? t.saving : t.saveProfile}
       </button>
