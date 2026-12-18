@@ -78,11 +78,15 @@ export function PageShell({
   children,
   width = "max-w-4xl",
   action,
+  homeLink = false,
 }: {
   children: React.ReactNode;
   width?: "max-w-md" | "max-w-2xl" | "max-w-4xl";
   action?: React.ReactNode;
+  // Butonul de întoarcere pe pagina principală, pe paginile de cont.
+  homeLink?: boolean;
 }) {
+  const t = useTexts();
   return (
     <main
       className="min-h-screen bg-cover bg-fixed bg-center px-4 py-8 text-white"
@@ -93,6 +97,14 @@ export function PageShell({
     >
       <Header action={action} />
       <div className={`mx-auto ${width}`}>
+        {homeLink && (
+          <Link
+            href="/"
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/30 px-4 py-2 text-sm font-semibold transition hover:bg-white/10"
+          >
+            <span aria-hidden>←</span> {t.backHome}
+          </Link>
+        )}
         {children}
         <Footer />
       </div>

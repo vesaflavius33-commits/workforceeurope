@@ -2,7 +2,7 @@
 // În `legal`: {email}, {privacy}, {termini}, {contact} și {sub} sunt înlocuite la afișare.
 export const ro = {
   language: "Limba",
-  navWorker: "Cont muncitor",
+  navWorker: "Cont personal",
   navAccount: "Cont firmă",
   privacyShort: "Confidențialitate",
   termsShort: "Termeni",
@@ -15,10 +15,11 @@ export const ro = {
     "Cauți de lucru? Te înregistrezi gratuit.\nCauți oameni? Găsești personal pe categorii.",
   findJob: "Caut un loc de muncă",
   findWorkers: "Personal pentru firma ta",
-  workersByCategory: "Muncitori pe categorii",
+  workersByCategory: "Personal pe categorii",
   fullListInAccount: "Lista completă se vede din contul firmei.",
   beFirst: "Fii primul înscris",
-  workerCount: (n: number) => `${n} ${n === 1 ? "muncitor" : "muncitori"}`,
+  workerCount: (n: number) =>
+    `${n} ${n === 1 ? "persoană" : n % 100 === 0 || n % 100 >= 20 ? "de persoane" : "persoane"}`,
   companies: "Firme înregistrate",
 
   loading: "Se încarcă...",
@@ -44,7 +45,7 @@ export const ro = {
     altele: { label: "Altele", examples: "Orice altă meserie" },
   },
 
-  freeForWorkers: "100% gratuit pentru muncitori",
+  freeForWorkers: "100% gratuit pentru tine",
   registerTitle: "Meseria ta",
   registerTitleAccent: "are căutare",
   registerIntro:
@@ -56,10 +57,10 @@ export const ro = {
   chooseCitizenship: "Alege cetățenia",
   citizenEu: "Cetățean UE, SEE sau Elveția",
   citizenNonEu: "Cetățean din afara UE (extracomunitar)",
-  euWorkers: "Muncitori din UE",
+  euWorkers: "Personal din UE",
   nonEuWorkers: "Personal extracomunitar",
   nonEuIntro: "Lista este disponibilă doar firmelor cu abonament.",
-  requestWorker: "Cere acest muncitor",
+  requestWorker: "Cere această persoană",
   requestSubject: "Cerere personal extracomunitar",
   category: "Categorie",
   chooseCategory: "Alege categoria",
@@ -80,13 +81,13 @@ export const ro = {
   confirmCompanyEmail:
     "Ultimul pas: deschide e-mailul primit și confirmă adresa. Linkul te duce direct în contul firmei.",
   companyCreatedText:
-    "După confirmare vezi muncitorii disponibili, pe categorii, și îi poți contacta.",
+    "După confirmare vezi personalul disponibil, pe categorii, și îl poți contacta.",
   profileCreated: "Am creat profilul tău!",
   profileCreatedText:
-    "Vei fi contactat în scurt timp de firmele care au nevoie de muncitori ca tine.",
+    "Vei fi contactat în scurt timp de firmele care au nevoie de oameni ca tine.",
 
   forCompanies: "Pentru firme",
-  accountTitle: "Găsește muncitorii",
+  accountTitle: "Găsește personalul",
   accountTitleAccent: "de care ai nevoie",
   accountIntro: "Creează un cont sau autentifică-te ca să vezi candidații.",
   email: "E-mail",
@@ -103,22 +104,22 @@ export const ro = {
   hiringDetails: "Detalii (ex: 3 zidari și 2 electricieni)",
   publicNotice:
     "Datele firmei nu apar public. Pe site se vede doar numărul firmelor înregistrate.",
-  completeProfile: "Completează profilul firmei ca să vezi muncitorii",
+  completeProfile: "Completează profilul firmei ca să vezi personalul",
   companyProfile: "Profilul firmei",
   saving: "Se salvează...",
   saveProfile: "Salvează profilul",
 
-  availableWorkers: "Muncitori disponibili",
+  availableWorkers: "Personal disponibil",
   searchTrade: "Caută după meserie (ex: zidar)",
-  subscriptionActive: "Abonament activ: vezi toate contactele muncitorilor din UE.",
+  subscriptionActive: "Abonament activ: vezi toate contactele personalului din UE.",
   subscriptionUnpaid: "Plata abonamentului nu a reușit. Actualizează cardul.",
   manageSubscription: "Gestionează abonamentul",
   subscriptionPrice: (ron: number) => `Abonament lunar: ${ron} RON / lună`,
   subscriptionIntro:
-    "Contacte nelimitate ale muncitorilor din UE și lista de personal extracomunitar, cât timp abonamentul este activ. Se reînnoiește automat în fiecare lună și îl poți anula oricând.",
+    "Contacte nelimitate pentru personalul din UE și lista de personal extracomunitar, cât timp abonamentul este activ. Se reînnoiește automat în fiecare lună și îl poți anula oricând.",
   subscribe: "Abonează-te",
-  noWorkers: "Niciun muncitor găsit.",
-  showAllWorkers: "Arată toți muncitorii",
+  noWorkers: "Nicio persoană găsită.",
+  showAllWorkers: "Arată tot personalul",
   yearsOfExperience: (n: number) => `${n} ${n === 1 ? "an" : "ani"} experiență`,
   declaredCertificates: "Atestate declarate:",
   seeFiles: "vezi fișierele",
@@ -127,9 +128,9 @@ export const ro = {
   viewCertificates: "Vezi atestatele",
   unlockContact: (ron: number) => `Deblochează contactul (${ron} RON)`,
 
-  workerAccount: "Contul meu de muncitor",
+  workerAccount: "Contul meu personal",
   noWorkerAccount: "Nu ai cont? Înregistrează-te",
-  haveWorkerAccount: "Ai deja cont de muncitor? Intră aici",
+  haveWorkerAccount: "Ai deja cont personal? Intră aici",
   passwordShort: "Parolă",
   forgotPassword: "Am uitat parola",
   resetSent:
@@ -174,7 +175,7 @@ export const ro = {
     authFailed: "Nu a mers. Încearcă din nou.",
     connectionFailed: "Nu ne-am putut conecta. Verifică internetul sau oprește blocantul de reclame pentru acest site, apoi încearcă din nou.",
     emailInvalid: "Adresa de e-mail nu este validă. Verific-o și încearcă din nou.",
-    workersFailed: "Lista muncitorilor nu s-a putut încărca. Reîncarcă pagina.",
+    workersFailed: "Lista personalului nu s-a putut încărca. Reîncarcă pagina.",
     contactsFailed: "Eroare la încărcarea contactelor. Reîncarcă pagina.",
     subscriptionPending:
       "Abonamentul se activează. Reîncarcă pagina în câteva secunde.",

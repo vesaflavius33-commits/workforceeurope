@@ -213,7 +213,7 @@ export default function Aziende() {
 
   if (!loggedIn) {
     return (
-      <PageShell width="max-w-md">
+      <PageShell width="max-w-md" homeLink>
         <div className="mb-8 text-center">
           <span className="rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1 text-sm text-violet-200">
             {t.forCompanies}
@@ -293,6 +293,7 @@ export default function Aziende() {
 
   return (
     <PageShell
+      homeLink
       width="max-w-2xl"
       action={<button onClick={signOut} className={headerButtonOutline}>{t.signOut}</button>}
     >

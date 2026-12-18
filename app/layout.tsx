@@ -7,7 +7,7 @@ const font = Outfit({ subsets: ["latin", "latin-ext"], variable: "--font-site" }
 
 export const metadata: Metadata = {
   title: "WorkForceEurope",
-  description: "Găsește muncitori și locuri de muncă în toată Europa.",
+  description: "Găsește personal și locuri de muncă în toată Europa.",
 };
 
 export default function RootLayout({

@@ -82,7 +82,7 @@ export default function Muncitor() {
 
   if (checking) {
     return (
-      <PageShell width="max-w-md">
+      <PageShell width="max-w-md" homeLink>
         <p className="text-center text-slate-300">{t.loading}</p>
       </PageShell>
     );
@@ -91,6 +91,7 @@ export default function Muncitor() {
   if (worker) {
     return (
       <PageShell
+        homeLink
         width="max-w-2xl"
         action={<button onClick={signOut} className={headerButtonOutline}>{t.signOut}</button>}
       >
@@ -100,7 +101,7 @@ export default function Muncitor() {
   }
 
   return (
-    <PageShell width="max-w-md">
+    <PageShell width="max-w-md" homeLink>
       <h1 className="mb-8 text-center text-4xl font-bold">{t.workerAccount}</h1>
       <form onSubmit={signIn} className={`${cardClass} grid gap-4`}>
         <input
