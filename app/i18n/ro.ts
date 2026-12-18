@@ -166,6 +166,7 @@ export const ro = {
   availableWorkers: "Personal disponibil",
   searchTrade: "Caută după meserie (ex: zidar)",
   subscriptionActive: "Abonament activ: vezi toate contactele personalului din UE.",
+  subscriptionActiveShort: "Abonament activ",
   subscriptionUnpaid: "Plata abonamentului nu a reușit. Actualizează cardul.",
   manageSubscription: "Gestionează abonamentul",
   subscriptionPrice: (ron: number) => `Abonament lunar: ${ron} RON / lună`,

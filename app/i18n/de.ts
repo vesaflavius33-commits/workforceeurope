@@ -167,6 +167,7 @@ export const de: Texts = {
   availableWorkers: "Verfügbare Arbeitskräfte",
   searchTrade: "Nach Beruf suchen (z. B. Maurer)",
   subscriptionActive: "Abo aktiv: Sie sehen alle Kontakte von Arbeitskräften aus der EU.",
+  subscriptionActiveShort: "Abo aktiv",
   subscriptionUnpaid:
     "Die Abo-Zahlung ist fehlgeschlagen. Aktualisieren Sie Ihre Karte.",
   manageSubscription: "Abo verwalten",

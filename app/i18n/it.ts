@@ -165,6 +165,7 @@ export const it: Texts = {
   availableWorkers: "Lavoratori disponibili",
   searchTrade: "Cerca per mestiere (es. muratore)",
   subscriptionActive: "Abbonamento attivo: vedi tutti i contatti dei lavoratori UE.",
+  subscriptionActiveShort: "Abbonamento attivo",
   subscriptionUnpaid:
     "Il pagamento dell'abbonamento non è riuscito. Aggiorna la carta.",
   manageSubscription: "Gestisci l'abbonamento",

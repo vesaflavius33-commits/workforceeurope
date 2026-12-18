@@ -165,6 +165,7 @@ export const en: Texts = {
   availableWorkers: "Available workers",
   searchTrade: "Search by trade (e.g. bricklayer)",
   subscriptionActive: "Subscription active: you can see the contacts of all EU workers.",
+  subscriptionActiveShort: "Subscription active",
   subscriptionUnpaid: "The subscription payment failed. Update your card.",
   manageSubscription: "Manage subscription",
   subscriptionPrice: (ron) => `Monthly subscription: ${ron} RON / month`,

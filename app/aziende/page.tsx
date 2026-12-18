@@ -320,7 +320,23 @@ function Aziende() {
 
       {profileReady && (
         <>
-          <h1 id="personal" className="mb-6 scroll-mt-4 text-3xl font-bold">{t.availableWorkers}</h1>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <h1 id="personal" className="scroll-mt-4 text-3xl font-bold">{t.availableWorkers}</h1>
+            {/* Abonamentul activ: doar un semn mic aici, nu un chenar în mijlocul listei. */}
+            {subscribed && (
+              <div className="flex items-center gap-3">
+                <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
+                  ✓ {t.subscriptionActiveShort}
+                </span>
+                <button
+                  onClick={() => openStripe("/api/portal", {})}
+                  className="text-xs text-slate-300 underline underline-offset-2 transition hover:text-white"
+                >
+                  {t.manageSubscription}
+                </button>
+              </div>
+            )}
+          </div>
 
           <div className="mb-4 grid gap-2 sm:grid-cols-2">
             {[false, true].map((nonEu) => (
@@ -367,37 +383,35 @@ function Aziende() {
           />
           {status && <p className="mb-4 text-rose-300">{t.messages[status]}</p>}
 
-          <div className="mb-6 rounded-2xl border border-violet-400/30 bg-violet-500/10 p-5 backdrop-blur">
-            {showNonEu && (
-              <p className={subscribed ? "" : "mb-4"}>{t.nonEuIntro}</p>
-            )}
-            {showNonEu && subscribed ? null : hasSubscription ? (
-              <>
-                <p className="font-semibold">
-                  {subscribed ? t.subscriptionActive : t.subscriptionUnpaid}
-                </p>
-                <button
-                  onClick={() => openStripe("/api/portal", {})}
-                  className="btn btn-ghost mt-3 px-4 py-2 text-sm"
-                >
-                  {t.manageSubscription}
-                </button>
-              </>
-            ) : (
-              <>
-                <p className="font-semibold">
-                  {t.subscriptionPrice(SUBSCRIPTION_PRICE_RON)}
-                </p>
-                <p className="mt-1 text-sm text-slate-300">{t.subscriptionIntro}</p>
-                <button
-                  onClick={() => openStripe("/api/checkout", { plan: "monthly" })}
-                  className="btn btn-primary mt-3 px-5 py-2"
-                >
-                  {t.subscribe}
-                </button>
-              </>
-            )}
-          </div>
+          {subscribed ? (
+            showNonEu && <p className="mb-6 text-sm text-slate-300">{t.nonEuIntro}</p>
+          ) : (
+            <div className="mb-6 rounded-2xl border border-violet-400/30 bg-violet-500/10 p-5 backdrop-blur">
+              {showNonEu && <p className="mb-4">{t.nonEuIntro}</p>}
+              {hasSubscription ? (
+                <>
+                  <p className="font-semibold">{t.subscriptionUnpaid}</p>
+                  <button
+                    onClick={() => openStripe("/api/portal", {})}
+                    className="btn btn-ghost mt-3 px-4 py-2 text-sm"
+                  >
+                    {t.manageSubscription}
+                  </button>
+                </>
+              ) : (
+                <>
+                  <p className="font-semibold">{t.subscriptionPrice(SUBSCRIPTION_PRICE_RON)}</p>
+                  <p className="mt-1 text-sm text-slate-300">{t.subscriptionIntro}</p>
+                  <button
+                    onClick={() => openStripe("/api/checkout", { plan: "monthly" })}
+                    className="btn btn-primary mt-3 px-5 py-2"
+                  >
+                    {t.subscribe}
+                  </button>
+                </>
+              )}
+            </div>
+          )}
 
           <div className="grid gap-4">
             {listReady && shown.length === 0 && (subscribed || !showNonEu) && (
