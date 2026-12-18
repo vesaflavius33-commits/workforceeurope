@@ -14,6 +14,7 @@ import { useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
 import { Dropdown } from "../dropdown";
 import { FilePicker } from "../file-picker";
+import { shrinkImage } from "../shrink-image";
 import { supabase } from "../supabase";
 import { ConfirmationCard } from "../confirmation-card";
 import { inputClass, PageShell } from "../ui";
@@ -52,9 +53,14 @@ export default function Inregistrare() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
-    const files = (form.getAll("certificate_files") as File[]).filter(
-      (f) => f.size > 0
-    );
+    const chosen = (form.getAll("certificate_files") as File[]).filter((f) => f.size > 0);
+    if (chosen.length > MAX_FILES) {
+      setStatus("filesInvalid");
+      return;
+    }
+    setLoading(true);
+    const files = await Promise.all(chosen.map(shrinkImage));
+    setLoading(false);
     if (
       files.length > MAX_FILES ||
       files.some((f) => !FILE_EXTENSIONS[f.type] || f.size > MAX_FILE_MB * 1024 * 1024)

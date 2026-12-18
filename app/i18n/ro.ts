@@ -71,7 +71,7 @@ export const ro = {
   certificatesWhich: "Ce atestate ai",
   certificatesUpload: "Încarcă atestatele",
   certificatesHelp: (files: number, mb: number) =>
-    `Maximum ${files} fișiere PDF, JPG sau PNG, de cel mult ${mb} MB fiecare. Acoperă CNP-ul și seria actului de identitate, dacă apar. Le pot deschide doar firmele care au acces la contactul tău.`,
+    `Maximum ${files} fișiere PDF, JPG sau PNG, de cel mult ${mb} MB fiecare. Pozele mari de pe telefon se micșorează automat. Acoperă CNP-ul și seria actului de identitate, dacă apar. Le pot deschide doar firmele care au acces la contactul tău.`,
   consentBefore:
     "Sunt de acord ca datele mele să fie folosite pentru a fi contactat de firme, conform ",
   consentLink: "Politicii de confidențialitate",
@@ -168,7 +168,7 @@ export const ro = {
     emailNeeded: "Scrie întâi adresa de e-mail.",
     registerFailed: "Eroare, încearcă din nou.",
     filesInvalid:
-      "Poți încărca maximum 5 fișiere PDF, JPG sau PNG, de cel mult 5 MB fiecare.",
+      "Poți încărca maximum 5 fișiere PDF, JPG sau PNG, de cel mult 10 MB fiecare.",
     uploadFailed: "Atestatele nu s-au putut încărca. Încearcă din nou.",
     wrongLogin: "E-mailul sau parola nu sunt corecte.",
     emailNotConfirmed: "Confirmă întâi adresa din e-mailul primit.",

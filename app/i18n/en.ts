@@ -70,7 +70,7 @@ export const en: Texts = {
   certificatesWhich: "Which certificates you have",
   certificatesUpload: "Upload your certificates",
   certificatesHelp: (files, mb) =>
-    `Up to ${files} PDF, JPG or PNG files, ${mb} MB each at most. Cover your personal ID number and ID document number if they appear. Only companies with access to your contact details can open them.`,
+    `Up to ${files} PDF, JPG or PNG files, ${mb} MB each at most. Large phone photos are shrunk automatically. Cover your personal ID number and ID document number if they appear. Only companies with access to your contact details can open them.`,
   consentBefore:
     "I agree that my data may be used so that companies can contact me, as described in the ",
   consentLink: "Privacy Policy",
@@ -168,7 +168,7 @@ export const en: Texts = {
     emailNeeded: "First enter your email address.",
     registerFailed: "Something went wrong, please try again.",
     filesInvalid:
-      "You can upload up to 5 PDF, JPG or PNG files, 5 MB each at most.",
+      "You can upload up to 5 PDF, JPG or PNG files, 10 MB each at most.",
     uploadFailed: "The certificates could not be uploaded. Please try again.",
     wrongLogin: "The email or password is incorrect.",
     emailNotConfirmed: "First confirm your address using the email you received.",

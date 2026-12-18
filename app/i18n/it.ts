@@ -70,7 +70,7 @@ export const it: Texts = {
   certificatesWhich: "Quali attestati hai",
   certificatesUpload: "Carica gli attestati",
   certificatesHelp: (files, mb) =>
-    `Massimo ${files} file PDF, JPG o PNG, fino a ${mb} MB ciascuno. Copri il codice fiscale e il numero del documento d'identità, se compaiono. Possono aprirli solo le aziende che hanno accesso al tuo contatto.`,
+    `Massimo ${files} file PDF, JPG o PNG, fino a ${mb} MB ciascuno. Le foto grandi del telefono vengono ridotte automaticamente. Copri il codice fiscale e il numero del documento d'identità, se compaiono. Possono aprirli solo le aziende che hanno accesso al tuo contatto.`,
   consentBefore:
     "Accetto che i miei dati siano usati per essere contattato dalle aziende, secondo l'",
   consentLink: "Informativa sulla privacy",
@@ -169,7 +169,7 @@ export const it: Texts = {
     emailNeeded: "Prima scrivi l'indirizzo email.",
     registerFailed: "Errore, riprova.",
     filesInvalid:
-      "Puoi caricare al massimo 5 file PDF, JPG o PNG, fino a 5 MB ciascuno.",
+      "Puoi caricare al massimo 5 file PDF, JPG o PNG, fino a 10 MB ciascuno.",
     uploadFailed: "Impossibile caricare gli attestati. Riprova.",
     wrongLogin: "Email o password non corrette.",
     emailNotConfirmed: "Prima conferma l'indirizzo dall'email ricevuta.",

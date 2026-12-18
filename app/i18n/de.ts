@@ -70,7 +70,7 @@ export const de: Texts = {
   certificatesWhich: "Welche Nachweise Sie haben",
   certificatesUpload: "Nachweise hochladen",
   certificatesHelp: (files, mb) =>
-    `Höchstens ${files} PDF-, JPG- oder PNG-Dateien mit je maximal ${mb} MB. Decken Sie persönliche Kennnummern und Ausweisnummern ab, falls sie zu sehen sind. Nur Firmen mit Zugang zu Ihren Kontaktdaten können die Dateien öffnen.`,
+    `Höchstens ${files} PDF-, JPG- oder PNG-Dateien mit je maximal ${mb} MB. Große Handyfotos werden automatisch verkleinert. Decken Sie persönliche Kennnummern und Ausweisnummern ab, falls sie zu sehen sind. Nur Firmen mit Zugang zu Ihren Kontaktdaten können die Dateien öffnen.`,
   consentBefore:
     "Ich bin damit einverstanden, dass meine Daten verwendet werden, damit Firmen mich kontaktieren können, gemäß der ",
   consentLink: "Datenschutzerklärung",
@@ -171,7 +171,7 @@ export const de: Texts = {
     emailNeeded: "Geben Sie zuerst Ihre E-Mail-Adresse ein.",
     registerFailed: "Fehler, bitte versuchen Sie es erneut.",
     filesInvalid:
-      "Sie können höchstens 5 PDF-, JPG- oder PNG-Dateien mit je maximal 5 MB hochladen.",
+      "Sie können höchstens 5 PDF-, JPG- oder PNG-Dateien mit je maximal 10 MB hochladen.",
     uploadFailed:
       "Die Nachweise konnten nicht hochgeladen werden. Bitte versuchen Sie es erneut.",
     wrongLogin: "E-Mail oder Passwort ist falsch.",

@@ -1,9 +1,9 @@
 -- De rulat o singură dată în Supabase → SQL Editor, înainte de publicarea site-ului.
 begin;
 
--- Spațiu privat pentru fișiere: maximum 5 MB, doar PDF, JPG și PNG.
+-- Spațiu privat pentru fișiere: maximum 10 MB, doar PDF, JPG și PNG.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('certificates', 'certificates', false, 5242880,
+values ('certificates', 'certificates', false, 10485760,
         array['application/pdf', 'image/jpeg', 'image/png'])
 on conflict (id) do update set
   public = excluded.public,
