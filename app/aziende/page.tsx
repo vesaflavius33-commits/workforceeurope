@@ -10,6 +10,7 @@ import { ConfirmationCard } from "../confirmation-card";
 import { CONTACT_EMAIL } from "../contact";
 import { categoryLabel, useLanguage, useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
+import { Dropdown } from "../dropdown";
 import { supabase } from "../supabase";
 import {
   headerButtonOutline,
@@ -320,17 +321,17 @@ export default function Aziende() {
             ))}
           </div>
 
-          <select
-            aria-label={t.category}
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className={inputClass + " mb-4"}
-          >
-            <option value="" className="text-black">{t.allCategories}</option>
-            {CATEGORIES.map((key) => (
-              <option key={key} value={key} className="text-black">{t.categories[key].label}</option>
-            ))}
-          </select>
+          <div className="mb-4">
+            <Dropdown
+              label={t.category}
+              value={category}
+              onChange={setCategory}
+              options={[
+                { value: "", label: t.allCategories },
+                ...CATEGORIES.map((key) => ({ value: key, label: t.categories[key].label })),
+              ]}
+            />
+          </div>
 
           <input
             placeholder={t.searchTrade}

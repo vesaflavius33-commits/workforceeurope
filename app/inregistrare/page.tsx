@@ -12,6 +12,7 @@ import {
 } from "../certificates";
 import { useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
+import { Dropdown } from "../dropdown";
 import { supabase } from "../supabase";
 import { ConfirmationCard } from "../confirmation-card";
 import { inputClass, PageShell } from "../ui";
@@ -161,17 +162,23 @@ export default function Inregistrare() {
         <input name="full_name" placeholder={t.fullName} required className={inputClass} />
         <input name="phone" placeholder={t.phone} required className={inputClass} />
         <input name="city" placeholder={t.city} required className={inputClass} />
-        <select name="citizenship" aria-label={t.citizenship} required defaultValue="" className={inputClass}>
-          <option value="" disabled className="text-black">{t.chooseCitizenship}</option>
-          <option value="eu" className="text-black">{t.citizenEu}</option>
-          <option value="non_eu" className="text-black">{t.citizenNonEu}</option>
-        </select>
-        <select name="category" aria-label={t.category} required defaultValue="" className={inputClass}>
-          <option value="" disabled className="text-black">{t.chooseCategory}</option>
-          {CATEGORIES.map((key) => (
-            <option key={key} value={key} className="text-black">{t.categories[key].label}</option>
-          ))}
-        </select>
+        <Dropdown
+          name="citizenship"
+          required
+          label={t.citizenship}
+          placeholder={t.chooseCitizenship}
+          options={[
+            { value: "eu", label: t.citizenEu },
+            { value: "non_eu", label: t.citizenNonEu },
+          ]}
+        />
+        <Dropdown
+          name="category"
+          required
+          label={t.category}
+          placeholder={t.chooseCategory}
+          options={CATEGORIES.map((key) => ({ value: key, label: t.categories[key].label }))}
+        />
         <input name="field" placeholder={t.trade} required className={inputClass} />
         <input
           name="experience_years"

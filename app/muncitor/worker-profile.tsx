@@ -6,6 +6,7 @@ import { availabilityText, today, type Availability } from "../availability";
 import { CATEGORIES } from "../categories";
 import { useLanguage, useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
+import { Dropdown } from "../dropdown";
 import { supabase } from "../supabase";
 import { cardClass, inputClass, primaryButton, secondaryButton } from "../ui";
 
@@ -171,18 +172,15 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
               />
             </label>
           ))}
-          <label className={labelClass}>
+          <div className={labelClass}>
             {t.category}
-            <select
+            <Dropdown
+              label={t.category}
               value={form.category}
-              onChange={(e) => change({ category: e.target.value })}
-              className={inputClass}
-            >
-              {CATEGORIES.map((key) => (
-                <option key={key} value={key} className="text-black">{t.categories[key].label}</option>
-              ))}
-            </select>
-          </label>
+              onChange={(category) => change({ category })}
+              options={CATEGORIES.map((key) => ({ value: key, label: t.categories[key].label }))}
+            />
+          </div>
           <label className={labelClass}>
             {t.experienceYears}
             <input
