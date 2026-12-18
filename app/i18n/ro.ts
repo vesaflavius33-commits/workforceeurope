@@ -164,10 +164,12 @@ export const ro = {
   saveProfile: "Salvează profilul",
 
   availableWorkers: "Personal disponibil",
-
   findStaffSection: "Caută personal",
-
   contactSection: "Contactează-ne",
+  chooseWorker: "☆ Alege",
+  chosenWorker: "★ Ales",
+  chosenSection: "Personal ales",
+  chosenEmpty: "Apasă „☆ Alege” la oamenii din listă care te interesează și îi găsești aici.",
   searchTrade: "Caută după meserie (ex: zidar)",
   subscriptionActive: "Abonament activ: vezi toate contactele personalului din UE.",
   subscriptionActiveShort: "Abonament activ",

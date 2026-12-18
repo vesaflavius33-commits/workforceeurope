@@ -165,10 +165,12 @@ export const de: Texts = {
   saveProfile: "Profil speichern",
 
   availableWorkers: "Verfügbare Arbeitskräfte",
-
   findStaffSection: "Personal suchen",
-
   contactSection: "Kontaktieren Sie uns",
+  chooseWorker: "☆ Merken",
+  chosenWorker: "★ Gemerkt",
+  chosenSection: "Gemerktes Personal",
+  chosenEmpty: "Tippen Sie bei interessanten Personen auf „☆ Merken“, dann finden Sie sie hier.",
   searchTrade: "Nach Beruf suchen (z. B. Maurer)",
   subscriptionActive: "Abo aktiv: Sie sehen alle Kontakte von Arbeitskräften aus der EU.",
   subscriptionActiveShort: "Abo aktiv",

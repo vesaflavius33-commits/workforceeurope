@@ -84,6 +84,8 @@ function Aziende() {
   const [certificateUrls, setCertificateUrls] = useState<Record<string, string[]>>({});
   const [listReady, setListReady] = useState(false);
   const [subStatus, setSubStatus] = useState<string | null>(null);
+  // Personalul ales de firmă; null cât nu e încărcat (sau dacă tabelul lipsește).
+  const [chosen, setChosen] = useState<Set<string> | null>(null);
   // Câți sunt în total, scris pe butoanele UE / extracomunitari.
   const [counts, setCounts] = useState<{ eu: number; nonEu: number } | null>(null);
 
@@ -126,6 +128,12 @@ function Aziende() {
     setCategory(CATEGORIES.find((key) => key === wanted) ?? "");
     setShowNonEu(wanted === NON_EU);
     setFilter("");
+    supabase
+      .from("saved_workers")
+      .select("worker_id")
+      .then(({ data, error }) =>
+        setChosen(error ? null : new Set((data ?? []).map((r) => String(r.worker_id))))
+      );
     Promise.all([supabase.rpc("worker_counts"), supabase.rpc("non_eu_count")]).then(([eu, nonEu]) => {
       if (eu.error || nonEu.error) return;
       const rows = (eu.data as { total: number }[]) ?? [];
@@ -303,6 +311,122 @@ function Aziende() {
     subStatus !== null &&
     !["canceled", "incomplete_expired"].includes(subStatus);
   const subscribed = subStatus === "active" || subStatus === "trialing";
+
+  // „☆ Alege”: firma își păstrează oamenii care o interesează în „Personal ales”.
+  async function toggleChosen(id: string) {
+    if (!chosen) return;
+    const before = chosen;
+    const next = new Set(chosen);
+    const remove = next.has(id);
+    if (remove) next.delete(id);
+    else next.add(id);
+    setChosen(next);
+    const { error } = remove
+      ? await supabase.from("saved_workers").delete().eq("worker_id", id)
+      : await supabase.from("saved_workers").insert({ worker_id: id });
+    if (error) setChosen(before);
+  }
+
+  function renderWorker(w: Worker) {
+    return (
+      <div
+        key={w.id}
+        className="rounded-2xl border border-white/10 bg-white/5 p-5 shadow-xl backdrop-blur"
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-violet-500/20 px-3 py-1 text-sm font-semibold text-violet-200">
+            {w.field}
+          </span>
+          <span className="text-slate-300">{w.city}</span>
+          {w.age != null && (
+            <span className="text-slate-400">· {t.ageYears(w.age)}</span>
+          )}
+          <span className="text-slate-400">
+            · {categoryLabel(t, categories[w.id] ?? "altele")}
+          </span>
+          <span className="text-slate-400">
+            · {t.yearsOfExperience(w.experience_years)}
+          </span>
+          {chosen && (
+            <button
+              type="button"
+              aria-pressed={chosen.has(w.id)}
+              onClick={() => toggleChosen(w.id)}
+              className={`btn ml-auto px-3 py-1 text-sm ${chosen.has(w.id) ? "btn-primary" : "btn-ghost"}`}
+            >
+              {chosen.has(w.id) ? t.chosenWorker : t.chooseWorker}
+            </button>
+          )}
+        </div>
+        {(w.start_type || w.employed) && (
+          <p className="mt-3 text-sm text-emerald-200">
+            {[availabilityText(t, language, w), w.employed && t.hasContract]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+        )}
+        {certificates[w.id] && (
+          <div className="mt-3 text-sm text-slate-200">
+            <p className="break-words">
+              <span className="font-semibold">{t.declaredCertificates}</span>{" "}
+              {certificates[w.id].certificates || t.seeFiles}
+              {certificates[w.id].files > 0 && ` · ${t.fileCount(certificates[w.id].files)}`}
+            </p>
+            {certificates[w.id].files > 0 &&
+              contacts[w.id] &&
+              (certificateUrls[w.id] ? (
+                <p className="mt-2 flex flex-wrap gap-3">
+                  {certificateUrls[w.id].map((url, i) => (
+                    <a
+                      key={url}
+                      href={url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-violet-300 underline"
+                    >
+                      {t.certificate} {i + 1}
+                    </a>
+                  ))}
+                </p>
+              ) : (
+                <button
+                  onClick={() => showCertificates(w.id)}
+                  className="btn btn-ghost mt-2 px-4 py-2"
+                >
+                  {t.viewCertificates}
+                </button>
+              ))}
+          </div>
+        )}
+        <div className="mt-4">
+          {nonEuIds.has(w.id) ? (
+            <a
+              href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+                `${t.requestSubject}: ${w.field}, ${w.city} (${w.id})`
+              )}`}
+              className="btn btn-primary px-5 py-2"
+            >
+              {t.requestWorker}
+            </a>
+          ) : contacts[w.id] ? (
+            <div className="rounded-xl bg-emerald-500/10 px-4 py-3 text-emerald-200">
+              <div className="font-semibold">{contacts[w.id].full_name}</div>
+              <div>{contacts[w.id].phone}</div>
+            </div>
+          ) : (
+            <button
+              onClick={() => openStripe("/api/checkout", { workerId: w.id })}
+              className="btn btn-primary px-5 py-2"
+            >
+              {t.unlockContact(CONTACT_PRICE_RON)}
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  const chosenWorkers = chosen ? workers.filter((w) => chosen.has(w.id)) : [];
   // Câte persoane are fiecare categorie în lista aleasă (UE sau extracomunitari).
   const inList = workers.filter((w) => nonEuIds.has(w.id) === showNonEu && (subscribed || !showNonEu));
   const perCategory = (key: string) =>
@@ -441,96 +565,28 @@ function Aziende() {
                     )}
                   </div>
                 )}
-                {shown.map((w) => (
-                  <div
-                    key={w.id}
-                    className="rounded-2xl border border-white/10 bg-white/5 p-5 shadow-xl backdrop-blur"
-                  >
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-violet-500/20 px-3 py-1 text-sm font-semibold text-violet-200">
-                        {w.field}
-                      </span>
-                      <span className="text-slate-300">{w.city}</span>
-                      {w.age != null && (
-                        <span className="text-slate-400">· {t.ageYears(w.age)}</span>
-                      )}
-                      <span className="text-slate-400">
-                        · {categoryLabel(t, categories[w.id] ?? "altele")}
-                      </span>
-                      <span className="text-slate-400">
-                        · {t.yearsOfExperience(w.experience_years)}
-                      </span>
-                    </div>
-                    {(w.start_type || w.employed) && (
-                      <p className="mt-3 text-sm text-emerald-200">
-                        {[availabilityText(t, language, w), w.employed && t.hasContract]
-                          .filter(Boolean)
-                          .join(" · ")}
-                      </p>
-                    )}
-                    {certificates[w.id] && (
-                      <div className="mt-3 text-sm text-slate-200">
-                        <p className="break-words">
-                          <span className="font-semibold">{t.declaredCertificates}</span>{" "}
-                          {certificates[w.id].certificates || t.seeFiles}
-                          {certificates[w.id].files > 0 && ` · ${t.fileCount(certificates[w.id].files)}`}
-                        </p>
-                        {certificates[w.id].files > 0 &&
-                          contacts[w.id] &&
-                          (certificateUrls[w.id] ? (
-                            <p className="mt-2 flex flex-wrap gap-3">
-                              {certificateUrls[w.id].map((url, i) => (
-                                <a
-                                  key={url}
-                                  href={url}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="text-violet-300 underline"
-                                >
-                                  {t.certificate} {i + 1}
-                                </a>
-                              ))}
-                            </p>
-                          ) : (
-                            <button
-                              onClick={() => showCertificates(w.id)}
-                              className="btn btn-ghost mt-2 px-4 py-2"
-                            >
-                              {t.viewCertificates}
-                            </button>
-                          ))}
-                      </div>
-                    )}
-                    <div className="mt-4">
-                      {showNonEu ? (
-                        <a
-                          href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-                            `${t.requestSubject}: ${w.field}, ${w.city} (${w.id})`
-                          )}`}
-                          className="btn btn-primary px-5 py-2"
-                        >
-                          {t.requestWorker}
-                        </a>
-                      ) : contacts[w.id] ? (
-                        <div className="rounded-xl bg-emerald-500/10 px-4 py-3 text-emerald-200">
-                          <div className="font-semibold">{contacts[w.id].full_name}</div>
-                          <div>{contacts[w.id].phone}</div>
-                        </div>
-                      ) : (
-                        <button
-                          onClick={() => openStripe("/api/checkout", { workerId: w.id })}
-                          className="btn btn-primary px-5 py-2"
-                        >
-                          {t.unlockContact(CONTACT_PRICE_RON)}
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                ))}
+                {shown.map(renderWorker)}
               </div>
               </div>
             </details>
           </div>
+
+          {chosen && (
+            <div id="personal-ales" className={`${cardClass} mb-6 scroll-mt-4`}>
+              <details>
+                <summary className="cursor-pointer font-semibold">
+                  {t.chosenSection} ({chosenWorkers.length})
+                </summary>
+                <div className="mt-5 grid gap-4">
+                  {chosenWorkers.length === 0 ? (
+                    <p className="text-slate-300">{t.chosenEmpty}</p>
+                  ) : (
+                    chosenWorkers.map(renderWorker)
+                  )}
+                </div>
+              </details>
+            </div>
+          )}
 
           <div id="contact-firma" className={`${cardClass} mb-6 scroll-mt-4`}>
             <details>

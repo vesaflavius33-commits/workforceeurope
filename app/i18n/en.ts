@@ -163,10 +163,12 @@ export const en: Texts = {
   saveProfile: "Save profile",
 
   availableWorkers: "Available workers",
-
   findStaffSection: "Find staff",
-
   contactSection: "Contact us",
+  chooseWorker: "☆ Save",
+  chosenWorker: "★ Saved",
+  chosenSection: "Saved staff",
+  chosenEmpty: "Tap “☆ Save” on the people you like in the list and you'll find them here.",
   searchTrade: "Search by trade (e.g. bricklayer)",
   subscriptionActive: "Subscription active: you can see the contacts of all EU workers.",
   subscriptionActiveShort: "Subscription active",
