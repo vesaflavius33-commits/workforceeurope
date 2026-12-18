@@ -33,8 +33,8 @@ export const ro = {
   backHome: "Înapoi la pagina principală",
   backToAccount: "Înapoi la contul meu",
 
-  homeTitle: "Munca își găsește",
-  homeTitleAccent: "oamenii potriviți",
+  homeTitle: "Oameni harnici și firme serioase,",
+  homeTitleAccent: "față în față",
   homeIntro:
     "Cauți de lucru? Te înregistrezi gratuit.\nCauți oameni? Găsești personal pe categorii.",
   findJob: "Caut un loc de muncă",

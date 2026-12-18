@@ -33,8 +33,8 @@ export const it: Texts = {
   backHome: "Torna alla pagina principale",
   backToAccount: "Torna al mio conto",
 
-  homeTitle: "Il lavoro trova",
-  homeTitleAccent: "le persone giuste",
+  homeTitle: "Persone che lavorano sodo e aziende serie,",
+  homeTitleAccent: "faccia a faccia",
   homeIntro:
     "Cerchi lavoro? Ti registri gratis.\nCerchi persone? Trovi personale per categoria.",
   findJob: "Cerco lavoro",
