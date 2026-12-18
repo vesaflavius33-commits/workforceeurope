@@ -9,6 +9,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-site), Arial, sans-serif;
+  --font-logo: var(--font-brand), Georgia, serif;
 }
 
 @media (prefers-color-scheme: dark) {

@@ -232,7 +232,7 @@ export const en: Texts = {
       sections: [
         {
           heading: "",
-          text: ["Data controller: WorkForceEurope, contact: {email}."],
+          text: ["Data controller: Fidelis Workforce, contact: {email}."],
         },
         {
           heading: "What data we collect",
@@ -284,7 +284,7 @@ export const en: Texts = {
         {
           heading: "",
           text: [
-            "WorkForceEurope connects workers and companies. We are not an employer and do not guarantee employment.",
+            "Fidelis Workforce connects workers and companies. We are not an employer and do not guarantee employment.",
           ],
         },
         {
@@ -301,7 +301,7 @@ export const en: Texts = {
             "The monthly subscription costs {sub} RON per month and gives access to the contacts of all available EU workers while it is active. It renews automatically every month, through Stripe, until you cancel it from your account using the “Manage subscription” button. After the subscription ends, only individually unlocked contacts remain visible.",
             "The list of non-EU staff is visible only with an active subscription. Their contact details are not included in the subscription and cannot be unlocked individually. The company writes to us and the price is agreed separately for each worker, in writing, before any payment. It is paid in three stages: on signing the contract, when the visa is obtained and on hiring.",
             "Contacts may be used only for job offers, not for advertising or resale.",
-            "Certificates are uploaded by workers. WorkForceEurope does not verify them; the company must ask for the originals before hiring.",
+            "Certificates are uploaded by workers. Fidelis Workforce does not verify them; the company must ask for the originals before hiring.",
           ],
         },
         {

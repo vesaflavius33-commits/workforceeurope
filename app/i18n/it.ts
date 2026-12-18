@@ -234,7 +234,7 @@ export const it: Texts = {
       sections: [
         {
           heading: "",
-          text: ["Titolare del trattamento: WorkForceEurope, contatto: {email}."],
+          text: ["Titolare del trattamento: Fidelis Workforce, contatto: {email}."],
         },
         {
           heading: "Quali dati raccogliamo",
@@ -286,7 +286,7 @@ export const it: Texts = {
         {
           heading: "",
           text: [
-            "WorkForceEurope mette in contatto lavoratori e aziende. Non siamo un datore di lavoro e non garantiamo l'assunzione.",
+            "Fidelis Workforce mette in contatto lavoratori e aziende. Non siamo un datore di lavoro e non garantiamo l'assunzione.",
           ],
         },
         {
@@ -303,7 +303,7 @@ export const it: Texts = {
             "L'abbonamento mensile costa {sub} RON al mese e dà accesso ai contatti di tutti i lavoratori UE disponibili finché è attivo. Si rinnova automaticamente ogni mese, tramite Stripe, finché non lo annulli dal tuo account con il pulsante «Gestisci l'abbonamento». Dopo la fine dell'abbonamento restano visibili solo i contatti sbloccati singolarmente.",
             "L'elenco del personale extracomunitario è visibile solo con un abbonamento attivo. Il loro contatto non è incluso nell'abbonamento e non si può sbloccare singolarmente. L'azienda ci scrive e il prezzo si concorda separatamente per ogni lavoratore, per iscritto, prima di qualsiasi pagamento. Si paga in tre tappe: al contratto, all'ottenimento del visto e all'assunzione.",
             "I contatti possono essere usati solo per offerte di lavoro, non per pubblicità o rivendita.",
-            "Gli attestati sono caricati dai lavoratori. WorkForceEurope non li verifica; l'azienda deve chiedere gli originali prima dell'assunzione.",
+            "Gli attestati sono caricati dai lavoratori. Fidelis Workforce non li verifica; l'azienda deve chiedere gli originali prima dell'assunzione.",
           ],
         },
         {

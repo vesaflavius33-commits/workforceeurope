@@ -8,19 +8,19 @@ import { CONTACT_PRICE_RON, SUBSCRIPTION_PRICE_RON } from "../../prices";
 const PRODUCTS: Record<Language, { contact: string; subscription: string }> = {
   ro: {
     contact: "Deblocare contact muncitor",
-    subscription: "Abonament lunar WorkForceEurope",
+    subscription: "Abonament lunar Fidelis Workforce",
   },
   en: {
     contact: "Unlock worker contact",
-    subscription: "WorkForceEurope monthly subscription",
+    subscription: "Fidelis Workforce monthly subscription",
   },
   it: {
     contact: "Sblocco contatto lavoratore",
-    subscription: "Abbonamento mensile WorkForceEurope",
+    subscription: "Abbonamento mensile Fidelis Workforce",
   },
   de: {
     contact: "Freischaltung eines Kontakts",
-    subscription: "WorkForceEurope Monatsabo",
+    subscription: "Fidelis Workforce Monatsabo",
   },
 };
 
