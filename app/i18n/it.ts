@@ -171,6 +171,8 @@ export const it: Texts = {
     weakPassword: "La password è troppo debole. Scegline una più lunga.",
     tooManyAttempts: "Troppi tentativi. Aspetta un momento e riprova.",
     authFailed: "Non ha funzionato. Riprova.",
+    connectionFailed: "Non siamo riusciti a connetterci. Controlla internet o disattiva il blocco pubblicità per questo sito, poi riprova.",
+    emailInvalid: "L’indirizzo email non è valido. Controllalo e riprova.",
     workersFailed:
       "Impossibile caricare l'elenco dei lavoratori. Ricarica la pagina.",
     contactsFailed: "Impossibile caricare i contatti. Ricarica la pagina.",

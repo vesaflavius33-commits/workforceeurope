@@ -176,6 +176,8 @@ export const de: Texts = {
     tooManyAttempts:
       "Zu viele Versuche. Warten Sie kurz und versuchen Sie es erneut.",
     authFailed: "Das hat nicht geklappt. Bitte versuchen Sie es erneut.",
+    connectionFailed: "Keine Verbindung möglich. Prüfe das Internet oder schalte den Werbeblocker für diese Seite aus und versuche es erneut.",
+    emailInvalid: "Die E-Mail-Adresse ist ungültig. Prüfe sie und versuche es erneut.",
     workersFailed:
       "Die Liste der Arbeitskräfte konnte nicht geladen werden. Laden Sie die Seite neu.",
     contactsFailed:

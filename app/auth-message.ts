@@ -3,7 +3,14 @@ import type { Message } from "./i18n/ro";
 
 // Mesajul tradus pentru o eroare de autentificare.
 export function authMessage(error: AuthError): Message {
+  // Cererea nu a ajuns la Supabase: fără internet sau blocată de o extensie din browser.
+  if (error.name === "AuthRetryableFetchError" || error.status === 0) {
+    return "connectionFailed";
+  }
   switch (error.code) {
+    case "email_address_invalid":
+    case "validation_failed":
+      return "emailInvalid";
     case "invalid_credentials":
       return "wrongLogin";
     case "email_not_confirmed":

@@ -170,6 +170,8 @@ export const en: Texts = {
     weakPassword: "The password is too weak. Choose a longer one.",
     tooManyAttempts: "Too many attempts. Wait a moment and try again.",
     authFailed: "That didn't work. Please try again.",
+    connectionFailed: "We could not connect. Check your internet or turn off the ad blocker for this site, then try again.",
+    emailInvalid: "The email address is not valid. Check it and try again.",
     workersFailed: "The worker list could not be loaded. Reload the page.",
     contactsFailed: "The contacts could not be loaded. Reload the page.",
     subscriptionPending:
