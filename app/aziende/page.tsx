@@ -524,7 +524,6 @@ function Aziende() {
                 { href: "#personal", icon: "search", label: t.findStaffSection, text: t.tileFindStaff },
                 { href: "#personal-ales", icon: "star", label: t.chosenSection, text: t.tileChosen },
                 { href: "#datele-firmei", icon: "building", label: t.companyProfile, text: t.tileProfile },
-                { href: "#parola", icon: "key", label: t.changePassword, text: t.tilePassword },
                 { href: "#contact-firma", icon: "chat", label: t.contactSection, text: t.tileContact },
               ]}
             />

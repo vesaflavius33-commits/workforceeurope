@@ -94,11 +94,9 @@ export function AccountWelcome({
   tiles: (MenuItem & { text: string })[];
 }) {
   return (
-    <section className={`${cardClass} mb-6 overflow-hidden`}>
-      {/* Bannerul: pe toată lățimea chenarului, cu totul pe mijloc. */}
-      <div className="relative -mx-5 -mt-5 mb-5 overflow-hidden border-b border-white/10 bg-gradient-to-br from-violet-600/50 via-sky-600/35 to-teal-500/35 px-6 pb-7 pt-8 text-center">
-        <span aria-hidden className="absolute -right-10 -top-10 size-40 rounded-full bg-sky-400/20 blur-2xl" />
-        <span aria-hidden className="absolute -bottom-12 -left-10 size-40 rounded-full bg-violet-500/25 blur-2xl" />
+    <section className="mb-6">
+      {/* Bun venit: fără fundal propriu, se vede fundalul paginii prin spate. */}
+      <div className="relative mb-6 px-2 pt-2 text-center [text-shadow:0_2px_8px_rgba(2,6,23,0.85)]">
         <span className="relative mx-auto mb-4 grid size-16 place-items-center rounded-2xl bg-gradient-to-br from-violet-500 to-sky-500 text-white shadow-lg shadow-violet-900/40 ring-4 ring-white/10 [&_svg]:size-8">
           <Icon name={icon} />
         </span>
@@ -139,13 +137,13 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
   const pathname = usePathname();
   const hash = useHash();
   const [open, setOpen] = useState(false);
-  const [small, setSmall] = useState(false);
+  // Pe calculator meniul stă strâns la iconițe și se deschide singur cât ții mouse-ul pe el.
+  const [wide, setWide] = useState(false);
 
-
-  // Conținutul paginii se mută la dreapta cât e de lat meniul (doar pe calculator).
+  // Conținutul paginii lasă loc doar pentru meniul strâns; cel deschis trece peste pagină.
   useEffect(() => {
-    document.documentElement.style.setProperty("--side-w", small ? "5rem" : "16rem");
-  }, [small]);
+    document.documentElement.style.setProperty("--side-w", "5rem");
+  }, []);
 
   // Escape închide meniul de pe telefon.
   useEffect(() => {
@@ -162,7 +160,6 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
           { href: "/aziende#personal", icon: "search", label: t.findStaffSection },
           { href: "/aziende#personal-ales", icon: "star", label: t.chosenSection },
           { href: "/aziende#datele-firmei", icon: "building", label: t.companyProfile },
-          { href: "/aziende#parola", icon: "key", label: t.changePassword },
           { href: "/aziende#contact-firma", icon: "chat", label: t.contactSection },
         ]
       : account === "worker"
@@ -268,18 +265,6 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
               {!compact && <span>{t.signOut}</span>}
             </button>
           )}
-          <button
-            type="button"
-            onClick={() => setSmall(!small)}
-            aria-label={small ? t.menuExpand : t.menuCollapse}
-            title={small ? t.menuExpand : t.menuCollapse}
-            className={`${itemClass} hidden text-slate-400 hover:bg-white/10 lg:flex`}
-          >
-            <svg aria-hidden viewBox="0 0 24 24" className={`size-5 transition-transform ${small ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M15 6l-6 6 6 6" />
-            </svg>
-            {!compact && <span>{t.menuCollapse}</span>}
-          </button>
         </div>
       </div>
     );
@@ -321,9 +306,15 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
       {/* Calculator: meniul stă mereu în stânga. */}
       <aside
         className="fixed inset-y-0 left-0 z-40 hidden border-r border-white/10 bg-slate-950/85 text-white shadow-2xl backdrop-blur transition-[width] duration-300 lg:block"
-        style={{ width: "var(--side-w, 16rem)" }}
+        style={{ width: wide ? "16rem" : "5rem" }}
+        onMouseEnter={() => setWide(true)}
+        onMouseLeave={() => setWide(false)}
+        onFocus={() => setWide(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setWide(false);
+        }}
       >
-        {panel(small, false)}
+        {panel(!wide, false)}
       </aside>
     </>
   );
