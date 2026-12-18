@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Fidelis Workforce",
-    short_name: "Fidelis",
+    short_name: "Fidelis Workforce",
     description: "Găsește personal și locuri de muncă în toată Europa.",
     start_url: "/",
     scope: "/",
