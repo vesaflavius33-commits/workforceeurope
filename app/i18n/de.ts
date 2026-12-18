@@ -31,6 +31,7 @@ export const de: Texts = {
   contactDirect: "Oder schreiben Sie uns direkt an",
   back: "Zurück",
   backHome: "Zurück zur Startseite",
+  backToAccount: "Zurück zu meinem Konto",
 
   homeTitle: "Arbeit findet",
   homeTitleAccent: "die richtigen Menschen",

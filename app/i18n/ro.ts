@@ -31,6 +31,7 @@ export const ro = {
   contactDirect: "Sau scrie-ne direct la",
   back: "Înapoi",
   backHome: "Înapoi la pagina principală",
+  backToAccount: "Înapoi la contul meu",
 
   homeTitle: "Munca își găsește",
   homeTitleAccent: "oamenii potriviți",

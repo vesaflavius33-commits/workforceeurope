@@ -31,6 +31,7 @@ export const en: Texts = {
   contactDirect: "Or write to us directly at",
   back: "Back",
   backHome: "Back to the home page",
+  backToAccount: "Back to my account",
 
   homeTitle: "Where work finds",
   homeTitleAccent: "the right people",

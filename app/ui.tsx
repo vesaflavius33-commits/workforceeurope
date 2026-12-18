@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useAccount, type Account } from "./account";
 import { supabase } from "./supabase";
@@ -182,6 +183,12 @@ export function PageShell({
   homeLink?: boolean;
 }) {
   const t = useTexts();
+  const account = useAccount();
+  const pathname = usePathname();
+  // Cine e conectat se întoarce în contul lui, nu pe pagina principală.
+  const accountPage = account === "worker" ? "/muncitor" : account === "company" ? "/aziende" : null;
+  const backHref = accountPage ?? "/";
+  const showBack = homeLink && pathname !== accountPage;
   return (
     <main
       className="min-h-screen bg-cover bg-fixed bg-center px-4 py-8 text-white"
@@ -192,12 +199,12 @@ export function PageShell({
     >
       <Header action={action} />
       <div className={`mx-auto ${width}`}>
-        {homeLink && (
+        {showBack && (
           <Link
-            href="/"
+            href={backHref}
             className="btn btn-ghost mb-6 px-4 py-2 text-sm"
           >
-            <span aria-hidden>←</span> {t.backHome}
+            <span aria-hidden>←</span> {accountPage ? t.backToAccount : t.backHome}
           </Link>
         )}
         {children}

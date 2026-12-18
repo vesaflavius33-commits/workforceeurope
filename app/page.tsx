@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import { useAccount } from "./account";
 import { CompanyCount } from "./company-count";
 import { useTexts } from "./i18n";
@@ -15,6 +17,12 @@ const heroButton =
 export default function Home() {
   const t = useTexts();
   const account = useAccount();
+  const router = useRouter();
+
+  // Cine e conectat nu mai vede pagina de prezentare: ajunge direct în contul lui.
+  useEffect(() => {
+    if (account) router.replace(account === "worker" ? "/muncitor" : "/aziende");
+  }, [account, router]);
 
   return (
     <PageShell>
