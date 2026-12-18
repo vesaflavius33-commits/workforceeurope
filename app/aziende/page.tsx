@@ -473,7 +473,7 @@ function Aziende() {
   return (
     <PageShell
       homeLink
-      width="max-w-2xl"
+      width="max-w-4xl"
     >
       {/* Abonamentul activ: un semn mic în chenarul „Profilul firmei”. */}
       <div className={profileReady && section !== "profil" ? "hidden" : ""}>
@@ -594,7 +594,7 @@ function Aziende() {
               {showNonEu && <p className="mb-6 text-sm text-slate-300">{t.nonEuIntro}</p>}
 
               {/* Lista stă într-un chenar cu derulare: se văd cam două persoane odată. */}
-              <div className="worker-scroll grid gap-4">
+              <div className="worker-scroll grid gap-4 md:grid-cols-2">
                 {listReady && shown.length === 0 && (subscribed || !showNonEu) && (
                   <div>
                     <p className="text-slate-300">{t.noWorkers}</p>
@@ -624,7 +624,7 @@ function Aziende() {
                 <h2 className="section-title no-toggle">
                   {t.chosenSection} ({chosenWorkers.length})
                 </h2>
-                <div className="worker-scroll mt-5 grid gap-4">
+                <div className="worker-scroll mt-5 grid gap-4 md:grid-cols-2">
                   {chosenWorkers.length === 0 ? (
                     <p className="text-slate-300">{t.chosenEmpty}</p>
                   ) : (
