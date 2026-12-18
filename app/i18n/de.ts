@@ -41,7 +41,7 @@ export const de: Texts = {
   findWorkers: "Personal für Ihre Firma",
   offerTitle: "Was wir bieten",
   offerIntro:
-    "Ein Ort für Menschen, die Arbeit suchen, und für Firmen, die Personal suchen.",
+    "Hier treffen Menschen, die arbeiten wollen, auf Firmen, die sie brauchen.",
   offerWorkersTitle: "Für Arbeitsuchende",
   offerWorkersBadge: "Kostenlos",
   offerWorkersPoints: [

@@ -41,7 +41,7 @@ export const en: Texts = {
   findWorkers: "Staff for your company",
   offerTitle: "What we offer",
   offerIntro:
-    "One place for people looking for work and for companies looking for staff.",
+    "Where people who want to work meet the companies that need them.",
   offerWorkersTitle: "For people looking for work",
   offerWorkersBadge: "Free",
   offerWorkersPoints: [
