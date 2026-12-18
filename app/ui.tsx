@@ -23,10 +23,10 @@ export const cardClass =
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-3" aria-label="Fidelis Workforce">
-      <Image src="/fidelis-scudo.png" alt="" width={48} height={48} priority className="h-12 w-12" />
+      <Image src="/fidelis-scudo.png" alt="" width={64} height={64} priority className="h-14 w-14" />
       <span className="leading-none">
-        <span className="block font-logo text-[1.7rem] font-bold tracking-tight">Fidelis</span>
-        <span className="mt-1 block text-[0.68rem] font-semibold tracking-[0.42em] bg-gradient-to-r from-violet-400 to-sky-400 bg-clip-text text-transparent">
+        <span className="block font-logo text-[1.95rem] font-bold tracking-tight">Fidelis</span>
+        <span className="mt-1 block text-[0.74rem] font-semibold tracking-[0.42em] bg-gradient-to-r from-violet-400 to-sky-400 bg-clip-text text-transparent">
           WORKFORCE
         </span>
       </span>
@@ -58,7 +58,7 @@ export function Header({ action }: { action?: React.ReactNode }) {
   const t = useTexts();
   const account = useAccount();
   return (
-    <header className="mx-auto mb-6 flex sm:mb-10 max-w-4xl items-start justify-between gap-3 text-white">
+    <header className="mx-auto mb-6 flex sm:mb-10 max-w-4xl items-center justify-between gap-3 text-white">
       <Logo />
       {/* Limba sus, iar dedesubt butoanele conturilor, unul sub altul. */}
       <div className="flex flex-col items-end gap-1.5">
