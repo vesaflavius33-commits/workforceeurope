@@ -55,7 +55,10 @@ function Aziende() {
   const [status, setStatus] = useState<Message | "">("");
   const [loggedIn, setLoggedIn] = useState(false);
   // De pe prima pagină, „Personal pentru firma ta” vine cu ?nou și deschide direct înregistrarea.
-  const wantsNew = useSearchParams().has("nou");
+  const searchParams = useSearchParams();
+  const wantsNew = searchParams.has("nou");
+  // „Caută personal” stă închis; se deschide singur doar când vii dintr-o categorie de pe prima pagină.
+  const fromCategory = searchParams.has("categorie");
   const [creating, setCreating] = useState(wantsNew);
   const [cameWithNew, setCameWithNew] = useState(wantsNew);
   if (cameWithNew !== wantsNew) {
@@ -324,7 +327,7 @@ function Aziende() {
         <>
           {/* Ca „Profilul firmei”: secțiuni care se deschid cu un clic. */}
           <div id="personal" className={`${cardClass} mb-6 scroll-mt-4`}>
-            <details open>
+            <details open={fromCategory}>
               <summary className="cursor-pointer font-semibold">{t.findStaffSection}</summary>
               <div className="mt-5">
               <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
