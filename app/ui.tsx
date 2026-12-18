@@ -58,7 +58,7 @@ export function Header({ action }: { action?: React.ReactNode }) {
   const t = useTexts();
   const account = useAccount();
   return (
-    <header className="mx-auto mb-10 flex max-w-4xl items-start justify-between gap-3 text-white">
+    <header className="mx-auto mb-6 flex sm:mb-10 max-w-4xl items-start justify-between gap-3 text-white">
       <Logo />
       {/* Limba sus, iar dedesubt butoanele conturilor, unul sub altul. */}
       <div className="flex flex-col items-end gap-1.5">

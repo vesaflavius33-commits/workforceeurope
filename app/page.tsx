@@ -26,15 +26,15 @@ export default function Home() {
 
   return (
     <PageShell>
-      <section className="mx-auto mb-14 max-w-2xl text-center">
-        <h1 className="text-4xl font-bold leading-tight sm:text-5xl">
+      <section className="mx-auto mb-4 max-w-2xl text-center sm:mb-10">
+        <h1 className="text-[2rem] font-bold leading-tight sm:text-5xl">
           {t.homeTitle}{" "}
           <span className="inline-block bg-gradient-to-r from-violet-400 to-sky-400 bg-clip-text text-transparent">
             {t.homeTitleAccent}
           </span>
         </h1>
-        <p className="mt-4 whitespace-pre-line text-slate-200">{t.homeIntro}</p>
-        <div className={`mt-6 grid gap-3 ${account ? "" : "sm:grid-cols-2"}`}>
+        <p className="mt-3 whitespace-pre-line text-slate-200">{t.homeIntro}</p>
+        <div className={`mt-5 grid gap-3 ${account ? "" : "sm:grid-cols-2"}`}>
           {account !== "company" && (
             <div className="grid gap-2">
               <Link
