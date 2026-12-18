@@ -87,8 +87,9 @@ export function LanguageSwitcher() {
     };
   }, [open]);
 
+  // Deschisă, lista stă deasupra butonului „Conectat” (z-40).
   return (
-    <div ref={root} className="relative z-30 w-36 text-xs">
+    <div ref={root} className={`relative w-36 text-xs ${open ? "z-50" : "z-30"}`}>
       <button
         ref={button}
         type="button"
