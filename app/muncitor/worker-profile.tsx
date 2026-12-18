@@ -25,15 +25,138 @@ export type MyWorker = Availability & {
 
 const labelClass = "grid gap-1 text-sm text-slate-300";
 
+type Part = "availability" | "details";
+const PART_FIELDS = {
+  availability: ["available", "employed", "start_type", "notice_days", "available_from"],
+  details: ["phone", "city", "category", "field", "experience_years", "certificates"],
+} as const satisfies Record<Part, readonly (keyof MyWorker)[]>;
+
+type Section = "disponibilitate" | "datele-mele";
+
+function sectionsFromHash(): Record<Section, boolean> {
+  const hash = typeof window === "undefined" ? "" : decodeURIComponent(window.location.hash.slice(1));
+  return { disponibilitate: hash === "disponibilitate", "datele-mele": hash === "datele-mele" };
+}
+
+function Chevron({ open }: { open: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="currentColor"
+      aria-hidden="true"
+      className={`size-5 shrink-0 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+    >
+      <path
+        fillRule="evenodd"
+        d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
+      />
+    </svg>
+  );
+}
+
+// Titlul secțiunii: apăsat, deschide sau închide secțiunea în jos.
+function SectionToggle({ label, open, onClick }: { label: string; open: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-expanded={open}
+      onClick={onClick}
+      className="flex w-full items-center justify-between gap-3 text-left"
+    >
+      <h2 className="text-xl font-semibold">{label}</h2>
+      <span className="grid size-9 place-items-center rounded-full border border-white/15 bg-white/5">
+        <Chevron open={open} />
+      </span>
+    </button>
+  );
+}
+
+// Un rând din chenarul cu date: textul salvat sau, la modificare, câmpul chiar în locul lui.
+function DetailRow({
+  label,
+  value,
+  editing = false,
+  children,
+}: {
+  label: string;
+  value: string;
+  editing?: boolean;
+  children?: React.ReactNode;
+}) {
+  if (editing && children) {
+    return (
+      <div className="grid gap-1 border-b border-white/5 pb-2 last:border-0 last:pb-0">
+        <dt className="text-slate-300">{label}</dt>
+        <dd>{children}</dd>
+      </div>
+    );
+  }
+  return (
+    <div className="flex flex-wrap justify-between gap-x-4 border-b border-white/5 pb-2 last:border-0 last:pb-0">
+      <dt className="text-slate-400">{label}</dt>
+      <dd className="break-all text-right font-semibold">{value || "—"}</dd>
+    </div>
+  );
+}
+
+// Butonul „Modifică…”, care deschide în jos chenarul cu câmpuri.
+function ExpandButton({ label, open, onClick }: { label: string; open: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-expanded={open}
+      onClick={onClick}
+      className="btn btn-ghost w-full justify-between px-5 py-3"
+    >
+      {label}
+      <Chevron open={open} />
+    </button>
+  );
+}
+
+// Se deschide și se închide lin, în jos. Când e închis, câmpurile nu se pot atinge.
+function Collapse({ open, children }: { open: boolean; children: React.ReactNode }) {
+  return (
+    <div
+      inert={!open}
+      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+        open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+      }`}
+    >
+      <div className="overflow-hidden">{children}</div>
+    </div>
+  );
+}
+
 export function WorkerProfile({ initial }: { initial: MyWorker }) {
   const t = useTexts();
   const language = useLanguage();
   const [saved, setSaved] = useState(initial);
   const [form, setForm] = useState(initial);
-  const [saving, setSaving] = useState(false);
-  const [result, setResult] = useState<"" | "ok" | "failed">("");
+  const [saving, setSaving] = useState<Part | null>(null);
+  // Fiecare chenar de modificare are propriul „Salvează” și propriul mesaj.
+  const [result, setResult] = useState<{ part: Part; ok: boolean } | null>(null);
   const [email, setEmail] = useState("");
+  const [editing, setEditing] = useState(false);
+  const [editingAvailability, setEditingAvailability] = useState(false);
+  // Secțiunile stau închise; se deschide doar cea aleasă din meniu (#disponibilitate, #datele-mele).
+  const [open, setOpen] = useState(() => sectionsFromHash());
+  function toggleSection(key: Section) {
+    setOpen({ ...open, [key]: !open[key] });
+  }
   useHashTarget(true);
+
+  useEffect(() => {
+    function onHash() {
+      const fromHash = sectionsFromHash();
+      setOpen((now) => ({
+        disponibilitate: now.disponibilitate || fromHash.disponibilitate,
+        "datele-mele": now["datele-mele"] || fromHash["datele-mele"],
+      }));
+    }
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setEmail(data.session?.user.email ?? ""));
@@ -41,31 +164,68 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
 
   function change(changes: Partial<MyWorker>) {
     setForm({ ...form, ...changes });
-    setResult("");
+    setResult(null);
   }
 
-  async function save(e: React.FormEvent) {
-    e.preventDefault();
-    setSaving(true);
-    const { data, error } = await supabase.rpc("save_my_worker", {
-      p_full_name: saved.full_name, // numele nu se mai schimbă (vezi supabase/nume-fix.sql)
-      p_phone: form.phone,
-      p_city: form.city,
-      p_category: form.category,
-      p_field: form.field,
-      p_experience_years: form.experience_years,
-      p_certificates: form.certificates,
-      p_available: form.available,
-      p_employed: form.employed,
-      p_start_type: form.start_type,
-      p_notice_days: form.start_type === "notice" ? form.notice_days : null,
-      p_available_from: form.start_type === "date" ? form.available_from : null,
-    });
-    setSaving(false);
-    const ok = !error && data === true;
-    setResult(ok ? "ok" : "failed");
-    // Data nașterii se salvează separat; nu o pierdem la salvarea profilului.
-    if (ok) setSaved({ ...form, birth_date: saved.birth_date });
+  // Salvează doar partea din chenarul apăsat; cealaltă rămâne cum era salvată.
+  function saveSection(part: Part) {
+    return async (e: React.FormEvent) => {
+      e.preventDefault();
+      const next: MyWorker = { ...saved };
+      for (const key of PART_FIELDS[part]) Object.assign(next, { [key]: form[key] });
+      setSaving(part);
+      const { data, error } = await supabase.rpc("save_my_worker", {
+        p_full_name: saved.full_name, // numele nu se mai schimbă (vezi supabase/nume-fix.sql)
+        p_phone: next.phone,
+        p_city: next.city,
+        p_category: next.category,
+        p_field: next.field,
+        p_experience_years: next.experience_years,
+        p_certificates: next.certificates,
+        p_available: next.available,
+        p_employed: next.employed,
+        p_start_type: next.start_type,
+        p_notice_days: next.start_type === "notice" ? next.notice_days : null,
+        p_available_from: next.start_type === "date" ? next.available_from : null,
+      });
+      setSaving(null);
+      const ok = !error && data === true;
+      setResult({ part, ok });
+      if (ok) {
+        setSaved(next);
+        if (part === "availability") setEditingAvailability(false);
+        else setEditing(false);
+      }
+    };
+  }
+
+  // „Renunță”: câmpurile revin la ce era salvat.
+  function cancelDetails() {
+    const back: Partial<MyWorker> = {};
+    for (const key of PART_FIELDS.details) Object.assign(back, { [key]: saved[key] });
+    setForm({ ...form, ...back });
+    setEditing(false);
+  }
+
+  function status(part: Part) {
+    if (result?.part !== part) return null;
+    return (
+      <p role="status" className="text-center text-sm">
+        {result.ok ? (
+          <span className="text-emerald-300">✓ {t.changesSaved}</span>
+        ) : (
+          <span className="text-rose-300">{t.messages.profileSaveFailed}</span>
+        )}
+      </p>
+    );
+  }
+
+  function saveButton(part: Part) {
+    return (
+      <button type="submit" disabled={saving !== null} className={`${primaryButton} w-full`}>
+        {saving === part ? t.saving : t.saveChanges}
+      </button>
+    );
   }
 
   return (
@@ -77,175 +237,226 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
           : t.profileHidden}
       </p>
 
-      <form onSubmit={save} className="grid gap-6">
-        <section id="disponibilitate" className={`${cardClass} grid scroll-mt-4 gap-4`}>
-          <h2 className="text-xl font-semibold">{t.availability}</h2>
-
-          <label className="flex items-start gap-3">
-            <input
-              type="checkbox"
-              checked={form.available}
-              onChange={(e) => change({ available: e.target.checked })}
-              className="mt-0.5 size-5 shrink-0 accent-violet-500"
-            />
-            <span>
-              {t.lookingForWork}
-              <span className="block text-sm text-slate-300">{t.lookingForWorkHelp}</span>
-            </span>
-          </label>
-
-          <label className="flex items-center gap-3">
-            <input
-              type="checkbox"
-              checked={form.employed}
-              onChange={(e) => change({ employed: e.target.checked })}
-              className="size-5 shrink-0 accent-violet-500"
-            />
-            {t.employedNow}
-          </label>
-
-          <fieldset className="grid gap-3">
-            <legend className="mb-3 font-semibold">{t.whenCanYouStart}</legend>
-            {(
-              [
-                ["now", t.startNow],
-                ["notice", t.startAfterNotice],
-                ["date", t.startFromDate],
-              ] as const
-            ).map(([key, label]) => (
-              <label key={key} className="flex items-center gap-3">
-                <input
-                  type="radio"
-                  name="start_type"
-                  required
-                  checked={form.start_type === key}
-                  onChange={() => change({ start_type: key })}
-                  className="size-5 shrink-0 accent-violet-500"
-                />
-                {label}
-              </label>
-            ))}
-            {form.start_type === "notice" && (
-              <label className={labelClass}>
-                {t.noticeDays}
-                <input
-                  type="number"
-                  required
-                  min={1}
-                  max={180}
-                  value={form.notice_days ?? ""}
-                  onChange={(e) =>
-                    change({ notice_days: e.target.value ? Number(e.target.value) : null })
-                  }
-                  className={inputClass}
-                />
-              </label>
-            )}
-            {form.start_type === "date" && (
-              <label className={labelClass}>
-                {t.startDate}
-                <input
-                  type="date"
-                  required
-                  min={today()}
-                  value={form.available_from ?? ""}
-                  onChange={(e) => change({ available_from: e.target.value || null })}
-                  className={`${inputClass} scheme-dark`}
-                />
-              </label>
-            )}
-          </fieldset>
-        </section>
-
-        <section id="datele-mele" className={`${cardClass} grid scroll-mt-4 gap-4`}>
-          <h2 className="text-xl font-semibold">{t.myDetails}</h2>
-          <div className="rounded-xl border border-white/10 bg-black/20 p-4 text-sm">
-            <dl className="grid gap-2">
-              {(
-                [
-                  [t.fullName, saved.full_name],
-                  ...(saved.birth_date
-                    ? [[t.birthDate, new Date(`${saved.birth_date}T00:00`).toLocaleDateString(language)] as const]
-                    : []),
-                  [t.email, email],
-                ] as const
-              ).map(([label, value]) => (
-                <div key={label} className="flex flex-wrap justify-between gap-x-4">
-                  <dt className="text-slate-400">{label}</dt>
-                  <dd className="break-all font-semibold">{value || "—"}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-3 text-slate-300">{t.workerFixedNote(CONTACT_EMAIL)}</p>
-          </div>
-          {!saved.birth_date && (
-            <AddBirthDate onSaved={(birth_date) => setSaved({ ...saved, birth_date })} />
-          )}
-          {(
-            [
-              ["phone", t.phone, 40],
-              ["city", t.city, 100],
-              ["field", t.trade, 100],
-            ] as const
-          ).map(([key, label, max]) => (
-            <label key={key} className={labelClass}>
-              {label}
-              <input
-                required
-                minLength={2}
-                maxLength={max}
-                pattern=".*\S.*\S.*"
-                title={t.minTwoCharacters}
-                value={form[key]}
-                onChange={(e) => change({ [key]: e.target.value })}
-                className={inputClass}
+      <div className="grid gap-6">
+        <section id="disponibilitate" className={`${cardClass} scroll-mt-4`}>
+          <SectionToggle
+            label={t.availability}
+            open={open.disponibilitate}
+            onClick={() => toggleSection("disponibilitate")}
+          />
+          <Collapse open={open.disponibilitate}>
+            <div className="grid gap-4 pt-4">
+              {/* Situația de acum, într-un chenar. */}
+              <div className="grid gap-2 rounded-xl border border-white/10 bg-black/20 p-4 text-sm">
+                <p className={`font-semibold ${saved.available ? "text-emerald-300" : "text-amber-300"}`}>
+                  {saved.available
+                    ? availabilityText(t, language, saved) ?? t.chooseAvailability
+                    : t.profileHidden}
+                </p>
+                {saved.employed && <p className="text-slate-300">✓ {t.employedNow}</p>}
+              </div>
+              <ExpandButton
+                label={t.editAvailability}
+                open={editingAvailability}
+                onClick={() => setEditingAvailability(!editingAvailability)}
               />
-            </label>
-          ))}
-          <div className={labelClass}>
-            {t.category}
-            <Dropdown
-              label={t.category}
-              value={form.category}
-              onChange={(category) => change({ category })}
-              options={CATEGORIES.map((key) => ({ value: key, label: t.categories[key].label }))}
-            />
-          </div>
-          <label className={labelClass}>
-            {t.experienceYears}
-            <input
-              type="number"
-              min={0}
-              max={70}
-              value={form.experience_years}
-              onChange={(e) => change({ experience_years: Number(e.target.value) })}
-              className={inputClass}
-            />
-          </label>
-          <label className={labelClass}>
-            {t.certificatesTitle}
-            <input
-              maxLength={200}
-              placeholder={t.certificatesPlaceholder}
-              value={form.certificates}
-              onChange={(e) => change({ certificates: e.target.value })}
-              className={inputClass}
-            />
-          </label>
+              <Collapse open={editingAvailability}>
+                <form
+                  onSubmit={saveSection("availability")}
+                  className="grid gap-4 rounded-xl border border-violet-400/30 bg-violet-500/5 p-4"
+                >
+                  <label className="flex items-start gap-3">
+                    <input
+                      type="checkbox"
+                      checked={form.available}
+                      onChange={(e) => change({ available: e.target.checked })}
+                      className="mt-0.5 size-5 shrink-0 accent-violet-500"
+                    />
+                    <span>
+                      {t.lookingForWork}
+                      <span className="block text-sm text-slate-300">{t.lookingForWorkHelp}</span>
+                    </span>
+                  </label>
+
+                  <label className="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      checked={form.employed}
+                      onChange={(e) => change({ employed: e.target.checked })}
+                      className="size-5 shrink-0 accent-violet-500"
+                    />
+                    {t.employedNow}
+                  </label>
+
+                  <fieldset className="grid gap-3">
+                    <legend className="mb-3 font-semibold">{t.whenCanYouStart}</legend>
+                    {(
+                      [
+                        ["now", t.startNow],
+                        ["notice", t.startAfterNotice],
+                        ["date", t.startFromDate],
+                      ] as const
+                    ).map(([key, label]) => (
+                      <label key={key} className="flex items-center gap-3">
+                        <input
+                          type="radio"
+                          name="start_type"
+                          required
+                          checked={form.start_type === key}
+                          onChange={() => change({ start_type: key })}
+                          className="size-5 shrink-0 accent-violet-500"
+                        />
+                        {label}
+                      </label>
+                    ))}
+                    {form.start_type === "notice" && (
+                      <label className={labelClass}>
+                        {t.noticeDays}
+                        <input
+                          type="number"
+                          required
+                          min={1}
+                          max={180}
+                          value={form.notice_days ?? ""}
+                          onChange={(e) =>
+                            change({ notice_days: e.target.value ? Number(e.target.value) : null })
+                          }
+                          className={inputClass}
+                        />
+                      </label>
+                    )}
+                    {form.start_type === "date" && (
+                      <label className={labelClass}>
+                        {t.startDate}
+                        <input
+                          type="date"
+                          required
+                          min={today()}
+                          value={form.available_from ?? ""}
+                          onChange={(e) => change({ available_from: e.target.value || null })}
+                          className={`${inputClass} scheme-dark`}
+                        />
+                      </label>
+                    )}
+                  </fieldset>
+                  {saveButton("availability")}
+                </form>
+              </Collapse>
+              {status("availability")}
+            </div>
+          </Collapse>
         </section>
 
-        <div>
-          <button type="submit" disabled={saving} className={`${primaryButton} w-full`}>
-            {saving ? t.saving : t.saveChanges}
-          </button>
-          <p role="status" className="mt-3 min-h-6 text-center">
-            {result === "ok" && <span className="text-emerald-300">✓ {t.changesSaved}</span>}
-            {result === "failed" && (
-              <span className="text-rose-300">{t.messages.profileSaveFailed}</span>
-            )}
-          </p>
-        </div>
-      </form>
+        <section id="datele-mele" className={`${cardClass} scroll-mt-4`}>
+          <SectionToggle
+            label={t.myDetails}
+            open={open["datele-mele"]}
+            onClick={() => toggleSection("datele-mele")}
+          />
+          <Collapse open={open["datele-mele"]}>
+            <div className="grid gap-4 pt-4">
+              {/* Datele stau într-un chenar; la „Modifică datele” cele care se pot schimba devin câmpuri chiar acolo. */}
+              <form onSubmit={saveSection("details")} className="grid gap-4">
+                <div
+                  className={`rounded-xl border p-4 text-sm transition-colors ${
+                    editing ? "border-violet-400/40 bg-violet-500/5" : "border-white/10 bg-black/20"
+                  }`}
+                >
+                  <dl className="grid gap-2">
+                    <DetailRow label={t.fullName} value={saved.full_name} />
+                    {saved.birth_date && (
+                      <DetailRow
+                        label={t.birthDate}
+                        value={new Date(`${saved.birth_date}T00:00`).toLocaleDateString(language)}
+                      />
+                    )}
+                    <DetailRow label={t.email} value={email} />
+                    {(
+                      [
+                        ["phone", t.phone, 40],
+                        ["city", t.city, 100],
+                        ["field", t.trade, 100],
+                      ] as const
+                    ).map(([key, label, max]) => (
+                      <DetailRow key={key} label={label} value={saved[key]} editing={editing}>
+                        <input
+                          required
+                          minLength={2}
+                          maxLength={max}
+                          pattern=".*\S.*\S.*"
+                          title={t.minTwoCharacters}
+                          aria-label={label}
+                          value={form[key]}
+                          onChange={(e) => change({ [key]: e.target.value })}
+                          className={inputClass}
+                        />
+                      </DetailRow>
+                    ))}
+                    <DetailRow
+                      label={t.category}
+                      value={t.categories[saved.category as keyof typeof t.categories]?.label ?? saved.category}
+                      editing={editing}
+                    >
+                      <Dropdown
+                        label={t.category}
+                        value={form.category}
+                        onChange={(category) => change({ category })}
+                        options={CATEGORIES.map((key) => ({ value: key, label: t.categories[key].label }))}
+                      />
+                    </DetailRow>
+                    <DetailRow label={t.experienceYears} value={String(saved.experience_years)} editing={editing}>
+                      <input
+                        type="number"
+                        min={0}
+                        max={70}
+                        aria-label={t.experienceYears}
+                        value={form.experience_years}
+                        onChange={(e) => change({ experience_years: Number(e.target.value) })}
+                        className={inputClass}
+                      />
+                    </DetailRow>
+                    <DetailRow label={t.certificatesTitle} value={saved.certificates} editing={editing}>
+                      <input
+                        maxLength={200}
+                        placeholder={t.certificatesPlaceholder}
+                        aria-label={t.certificatesTitle}
+                        value={form.certificates}
+                        onChange={(e) => change({ certificates: e.target.value })}
+                        className={inputClass}
+                      />
+                    </DetailRow>
+                  </dl>
+                  <p className="mt-3 text-slate-300">{t.workerFixedNote(CONTACT_EMAIL)}</p>
+                </div>
+
+                {editing ? (
+                  <div className="grid grid-cols-2 gap-3">
+                    <button type="button" onClick={cancelDetails} className="btn btn-ghost px-4 py-3">
+                      {t.cancel}
+                    </button>
+                    {saveButton("details")}
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setResult(null);
+                      setEditing(true);
+                    }}
+                    className="btn btn-ghost w-full px-5 py-3"
+                  >
+                    {t.editDetails}
+                  </button>
+                )}
+                {status("details")}
+              </form>
+              {!saved.birth_date && (
+                <AddBirthDate onSaved={(birth_date) => setSaved({ ...saved, birth_date })} />
+              )}
+            </div>
+          </Collapse>
+        </section>
+      </div>
 
       <ChangePassword />
     </>
@@ -264,7 +475,6 @@ function AddBirthDate({ onSaved }: { onSaved: (birthDate: string) => void }) {
     else setFailed(true);
   }
 
-  // Nu este un <form>: stă în interiorul formularului mare al profilului.
   return (
     <div className="grid gap-2 rounded-xl border border-amber-400/40 bg-amber-500/10 p-4 text-sm">
       <p className="font-semibold text-amber-100">{t.addBirthDate}</p>
