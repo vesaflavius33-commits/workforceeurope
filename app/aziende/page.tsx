@@ -79,6 +79,8 @@ function Aziende() {
   const [certificateUrls, setCertificateUrls] = useState<Record<string, string[]>>({});
   const [listReady, setListReady] = useState(false);
   const [subStatus, setSubStatus] = useState<string | null>(null);
+  // Câți sunt în total, scris pe butoanele UE / extracomunitari.
+  const [counts, setCounts] = useState<{ eu: number; nonEu: number } | null>(null);
 
   async function signUp() {
     setBusy(true);
@@ -119,6 +121,11 @@ function Aziende() {
     setCategory(CATEGORIES.find((key) => key === wanted) ?? "");
     setShowNonEu(wanted === NON_EU);
     setFilter("");
+    Promise.all([supabase.rpc("worker_counts"), supabase.rpc("non_eu_count")]).then(([eu, nonEu]) => {
+      if (eu.error || nonEu.error) return;
+      const rows = (eu.data as { total: number }[]) ?? [];
+      setCounts({ eu: rows.reduce((sum, r) => sum + Number(r.total), 0), nonEu: Number(nonEu.data) });
+    });
 
     const [contactsRes, subRes, categoriesRes, certificatesRes, nonEuRes] = await Promise.all([
       supabase.rpc("list_contacts"),
@@ -328,6 +335,11 @@ function Aziende() {
                 }`}
               >
                 {nonEu ? t.nonEuWorkers : t.euWorkers}
+                {counts && (
+                  <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-sm font-bold tabular-nums">
+                    {nonEu ? counts.nonEu : counts.eu}
+                  </span>
+                )}
               </button>
             ))}
           </div>
