@@ -5,21 +5,43 @@ import { supabase } from "./supabase";
 
 export type Account = "worker" | "company" | null;
 
+// Contul de admin (app_metadata.admin, pus doar din Supabase) vede ambele părți:
+// în meniu alege „Firmă” sau „Muncitor”, iar alegerea se ține minte în browser.
+const VIEW_KEY = "fidelis-admin-view";
+export function adminView(): "worker" | "company" {
+  return localStorage.getItem(VIEW_KEY) === "worker" ? "worker" : "company";
+}
+export function setAdminView(view: "worker" | "company") {
+  localStorage.setItem(VIEW_KEY, view);
+}
+
 // Cine este conectat în acest browser; null = vizitator.
 export function useAccount() {
-  const [account, setAccount] = useState<Account>(null);
+  return useAccountInfo().account;
+}
+
+export function useAccountInfo() {
+  const [info, setInfo] = useState<{ account: Account; admin: boolean }>({ account: null, admin: false });
 
   useEffect(() => {
     // Se apelează și la pornire, cu sesiunea păstrată în browser.
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      setAccount(
-        session ? (session.user.user_metadata.worker ? "worker" : "company") : null
-      );
+      const admin = session?.user.app_metadata?.admin === true;
+      setInfo({
+        admin,
+        account: !session
+          ? null
+          : admin
+            ? adminView()
+            : session.user.user_metadata.worker
+              ? "worker"
+              : "company",
+      });
     });
     return () => data.subscription.unsubscribe();
   }, []);
 
-  return account;
+  return info;
 }
 
 // Partea de după # din adresă (ex. „personal”), actualizată când alegi din meniu.

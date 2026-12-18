@@ -104,7 +104,7 @@ function Collapse({ open, children }: { open: boolean; children: React.ReactNode
   );
 }
 
-export function WorkerProfile({ initial }: { initial: MyWorker }) {
+export function WorkerProfile({ initial, preview = false }: { initial: MyWorker; preview?: boolean }) {
   const t = useTexts();
   const language = useLanguage();
   const [saved, setSaved] = useState(initial);
@@ -135,6 +135,14 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
       e.preventDefault();
       const next: MyWorker = { ...saved };
       for (const key of PART_FIELDS[part]) Object.assign(next, { [key]: form[key] });
+      if (preview) {
+        // Adminul vede doar cum arată: se schimbă pe ecran, nu și în baza de date.
+        setSaved(next);
+        setResult({ part, ok: true });
+        if (part === "availability") setEditingAvailability(false);
+        else setEditing(false);
+        return;
+      }
       setSaving(part);
       const { data, error } = await supabase.rpc("save_my_worker", {
         p_full_name: saved.full_name, // numele nu se mai schimbă (vezi supabase/nume-fix.sql)
@@ -192,6 +200,11 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
 
   return (
     <>
+      {preview && (
+        <p className="mb-4 rounded-xl border border-amber-400/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
+          {t.adminPreview}
+        </p>
+      )}
       <h1 className="text-3xl font-bold">{t.hello(saved.full_name)}</h1>
       <p className={`mb-6 mt-2 font-semibold ${saved.available ? "text-emerald-300" : "text-amber-300"}`}>
         {saved.available

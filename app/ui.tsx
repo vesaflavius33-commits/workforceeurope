@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useAccount, useHash, type Account } from "./account";
+import { setAdminView, useAccount, useAccountInfo, useHash, type Account } from "./account";
 import { supabase } from "./supabase";
 import { LanguageSwitcher, useTexts } from "./i18n";
 
@@ -130,10 +130,11 @@ export function AccountWelcome({
 // Meniul lateral: pe telefon se deschide cu ☰ din stânga, pe calculator stă mereu
 // în stânga și se poate strânge doar la iconițe. Fiecare cont vede doar ce îl privește.
 export function Header() {
-  return <SideMenu account={useAccount()} />;
+  const { account, admin } = useAccountInfo();
+  return <SideMenu account={account} admin={admin} />;
 }
 
-export function SideMenu({ account }: { account: Account }) {
+export function SideMenu({ account, admin = false }: { account: Account; admin?: boolean }) {
   const t = useTexts();
   const pathname = usePathname();
   const hash = useHash();
@@ -211,6 +212,28 @@ export function SideMenu({ account }: { account: Account }) {
             <span aria-hidden className="size-2 rounded-full bg-emerald-400" />
             {t.signedIn}
           </span>
+        )}
+
+        {admin && !compact && (
+          // Doar contul de admin: trece de la contul de firmă la cel de muncitor fără deconectare.
+          <div className="grid gap-1.5">
+            <span className="text-xs font-semibold uppercase tracking-wider text-amber-300">{t.adminViewAs}</span>
+            <div className="grid grid-cols-2 gap-1 rounded-xl border border-amber-400/30 bg-amber-500/10 p-1">
+              {(["company", "worker"] as const).map((view) => (
+                <button
+                  key={view}
+                  type="button"
+                  onClick={() => {
+                    setAdminView(view);
+                    window.location.href = view === "worker" ? "/muncitor" : "/aziende";
+                  }}
+                  className={`rounded-lg px-2 py-1.5 text-sm font-semibold transition ${account === view ? "bg-amber-400 text-slate-950" : "text-amber-100 hover:bg-white/10"}`}
+                >
+                  {view === "worker" ? t.adminWorker : t.adminCompany}
+                </button>
+              ))}
+            </div>
+          </div>
         )}
 
         <nav className="flex flex-col gap-1">

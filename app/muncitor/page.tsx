@@ -16,6 +16,23 @@ import {
 } from "../ui";
 import { WorkerProfile, type MyWorker } from "./worker-profile";
 
+// Ce vede adminul în contul de muncitor: un om inventat, nimic nu se salvează.
+const SAMPLE_WORKER: MyWorker = {
+  full_name: "Ion Popescu",
+  phone: "+40 700 000 000",
+  city: "București",
+  category: "constructii",
+  field: "Zidar",
+  experience_years: 5,
+  certificates: "",
+  available: true,
+  birth_date: "1990-05-10",
+  employed: false,
+  start_type: "now",
+  notice_days: null,
+  available_from: null,
+};
+
 export default function Muncitor() {
   const t = useTexts();
   const router = useRouter();
@@ -26,12 +43,19 @@ export default function Muncitor() {
   const [busy, setBusy] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [preview, setPreview] = useState(false);
 
   async function openProfile() {
     const { data, error } = await supabase.rpc("open_my_worker");
+    const { data: session } = await supabase.auth.getSession();
+    const admin = session.session?.user.app_metadata?.admin === true;
     if (error) setStatus("profileLoadFailed");
     else if (data) setWorker(data as MyWorker);
-    else {
+    else if (admin) {
+      // Adminul nu are profil de muncitor: vede pagina cu date de exemplu.
+      setPreview(true);
+      setWorker(SAMPLE_WORKER);
+    } else {
       router.replace("/aziende"); // este un cont de firmă
       return;
     }
@@ -86,7 +110,7 @@ export default function Muncitor() {
         homeLink
         width="max-w-2xl"
       >
-        <WorkerProfile initial={worker} />
+        <WorkerProfile initial={worker} preview={preview} />
       </PageShell>
     );
   }
