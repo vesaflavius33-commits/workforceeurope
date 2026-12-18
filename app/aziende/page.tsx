@@ -9,7 +9,6 @@ import { useHashTarget } from "../account";
 import { CATEGORIES, NON_EU } from "../categories";
 import { ChangePassword } from "../change-password";
 import { ConfirmationCard } from "../confirmation-card";
-import { CONTACT_EMAIL } from "../contact";
 import { categoryLabel, useLanguage, useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
 import { Dropdown } from "../dropdown";
@@ -75,6 +74,7 @@ function Aziende() {
   useHashTarget(profileReady);
   const [workers, setWorkers] = useState<Worker[]>([]);
   const [contacts, setContacts] = useState<Record<string, Contact>>({});
+  const [requests, setRequests] = useState<Record<string, "sending" | "sent" | "failed">>({});
   const [filter, setFilter] = useState("");
   const [category, setCategory] = useState("");
   const [categories, setCategories] = useState<Record<string, string>>({});
@@ -198,6 +198,18 @@ function Aziende() {
       }
     });
   }, [router]);
+
+  // Cererea pentru o persoană extracomunitară pleacă direct de pe site, ca e-mail la contact@.
+  async function requestWorker(id: string) {
+    setRequests((r) => ({ ...r, [id]: "sending" }));
+    const { data } = await supabase.auth.getSession();
+    const res = await fetch("/api/request-worker", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ workerId: id, language, accessToken: data.session?.access_token }),
+    }).catch(() => null);
+    setRequests((r) => ({ ...r, [id]: res?.ok ? "sent" : "failed" }));
+  }
 
   async function openStripe(path: string, body: Record<string, string>) {
     const { data } = await supabase.auth.getSession();
@@ -400,14 +412,22 @@ function Aziende() {
         )}
         <div className="mt-4">
           {nonEuIds.has(w.id) ? (
-            <a
-              href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-                `${t.requestSubject}: ${w.field}, ${w.city} (${w.id})`
-              )}`}
-              className="btn btn-primary px-5 py-2"
-            >
-              {t.requestWorker}
-            </a>
+            requests[w.id] === "sent" ? (
+              <p className="rounded-xl bg-emerald-500/10 px-4 py-3 text-emerald-200">{t.requestSent}</p>
+            ) : (
+              <>
+                <button
+                  onClick={() => requestWorker(w.id)}
+                  disabled={requests[w.id] === "sending"}
+                  className="btn btn-primary px-5 py-2 disabled:opacity-60"
+                >
+                  {requests[w.id] === "sending" ? t.requestSending : t.requestWorker}
+                </button>
+                {requests[w.id] === "failed" && (
+                  <p className="mt-2 text-sm text-red-300">{t.requestFailed}</p>
+                )}
+              </>
+            )
           ) : contacts[w.id] ? (
             <div className="rounded-xl bg-emerald-500/10 px-4 py-3 text-emerald-200">
               <div className="font-semibold">{contacts[w.id].full_name}</div>
