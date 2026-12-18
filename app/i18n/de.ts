@@ -9,6 +9,8 @@ export const de: Texts = {
   privacyShort: "Datenschutz",
   termsShort: "AGB",
   contactShort: "Kontakt",
+  loginWorkerTitle: "Arbeiterkonto? Anmelden",
+  loginCompanyTitle: "Firmenkonto? Anmelden",
   adminViewAs: "Ansicht als",
   adminCompany: "Firma",
   adminWorker: "Arbeiter",

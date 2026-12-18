@@ -9,6 +9,8 @@ export const ro = {
   privacyShort: "Confidențialitate",
   termsShort: "Termeni",
   contactShort: "Contact",
+  loginWorkerTitle: "Ai cont de muncitor? Conectează-te",
+  loginCompanyTitle: "Ai cont de firmă? Conectează-te",
   adminViewAs: "Vezi ca",
   adminCompany: "Firmă",
   adminWorker: "Muncitor",

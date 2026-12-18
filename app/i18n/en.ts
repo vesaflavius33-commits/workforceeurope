@@ -9,6 +9,8 @@ export const en: Texts = {
   privacyShort: "Privacy",
   termsShort: "Terms",
   contactShort: "Contact",
+  loginWorkerTitle: "Have a worker account? Sign in",
+  loginCompanyTitle: "Have a company account? Sign in",
   adminViewAs: "View as",
   adminCompany: "Company",
   adminWorker: "Worker",

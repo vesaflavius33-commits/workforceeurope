@@ -4,10 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useAccount } from "./account";
-import { CompanyCount } from "./company-count";
+import { HomeLogin } from "./home-login";
 import { useTexts } from "./i18n";
 import { Offer } from "./offer";
-import { StaffCount } from "./staff-count";
 import { PageShell } from "./ui";
 
 // Cele două butoane mari: același stil, culori diferite.
@@ -36,41 +35,28 @@ export default function Home() {
         <p className="mt-3 whitespace-pre-line text-slate-200">{t.homeIntro}</p>
         <div className={`mt-5 grid gap-3 ${account ? "" : "sm:grid-cols-2"}`}>
           {account !== "company" && (
-            <div className="grid gap-2">
+            <div className="grid content-start gap-3">
+              {!account && <HomeLogin kind="worker" />}
               <Link
                 href={account ? "/muncitor" : "/inregistrare"}
                 className={`${heroButton} btn-worker`}
               >
                 {account ? t.goToMyPage : t.findJob}
               </Link>
-              {!account && (
-                <Link href="/muncitor" className="text-sm text-violet-200 underline">
-                  {t.haveWorkerAccount}
-                </Link>
-              )}
             </div>
           )}
           {account !== "worker" && (
-            <div className="grid gap-2">
+            <div className="grid content-start gap-3">
+              {!account && <HomeLogin kind="company" />}
               <Link href={account ? "/aziende" : "/aziende?nou"} className={`${heroButton} btn-company`}>
                 {account ? t.findWorkers : t.registerCompany}
               </Link>
-              {!account && (
-                <Link href="/aziende" className="text-sm text-sky-200 underline">
-                  {t.haveCompanyAccount}
-                </Link>
-              )}
             </div>
           )}
         </div>
       </section>
 
       <Offer />
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <StaffCount />
-        <CompanyCount />
-      </div>
     </PageShell>
   );
 }
