@@ -37,8 +37,9 @@ export const ro = {
   homeTitleAccent: "față în față",
   homeIntro:
     "Cauți de lucru? Te înregistrezi gratuit.\nCauți oameni? Găsești personal pe categorii.",
-  findJob: "Caut un loc de muncă",
+  findJob: "Înregistrează-te și găsește de lucru",
   findWorkers: "Personal pentru firma ta",
+  registerCompany: "Înregistrează-ți firma și găsește personal",
   offerTitle: "Ce oferim",
   offerIntro:
     "Aici se întâlnesc oamenii care vor să muncească și firmele care au nevoie de ei.",

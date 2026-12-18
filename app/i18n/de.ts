@@ -37,8 +37,9 @@ export const de: Texts = {
   homeTitleAccent: "von Angesicht zu Angesicht",
   homeIntro:
     "Sie suchen Arbeit? Kostenlos registrieren.\nSie suchen Leute? Personal nach Kategorie.",
-  findJob: "Ich suche Arbeit",
+  findJob: "Registrieren und Arbeit finden",
   findWorkers: "Personal für Ihre Firma",
+  registerCompany: "Firma registrieren und Personal finden",
   offerTitle: "Was wir bieten",
   offerIntro:
     "Hier treffen Menschen, die arbeiten wollen, auf Firmen, die sie brauchen.",

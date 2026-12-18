@@ -37,8 +37,9 @@ export const en: Texts = {
   homeTitleAccent: "face to face",
   homeIntro:
     "Looking for work? Sign up for free.\nLooking for people? Find staff by category.",
-  findJob: "I'm looking for a job",
+  findJob: "Sign up and find work",
   findWorkers: "Staff for your company",
+  registerCompany: "Register your company and find staff",
   offerTitle: "What we offer",
   offerIntro:
     "Where people who want to work meet the companies that need them.",
