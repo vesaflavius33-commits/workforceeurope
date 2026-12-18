@@ -152,7 +152,13 @@ export function CompanyFields({
 }
 
 // Profilul firmei conectate. Fără profil, firma nu vede lista muncitorilor.
-export function CompanyProfile({ onReady }: { onReady: () => void }) {
+export function CompanyProfile({
+  onReady,
+  children,
+}: {
+  onReady: () => void;
+  children?: React.ReactNode;
+}) {
   const t = useTexts();
   const [profile, setProfile] = useState(emptyProfile);
   const [state, setState] = useState<"loading" | "missing" | "saved">("loading");
@@ -234,6 +240,7 @@ export function CompanyProfile({ onReady }: { onReady: () => void }) {
           {form}
         </details>
       )}
+      {state === "saved" && children && <div className="mt-3">{children}</div>}
       {message && <p className="mt-3 text-sm text-slate-200">{t.messages[message]}</p>}
     </div>
   );

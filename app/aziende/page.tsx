@@ -321,7 +321,22 @@ function Aziende() {
       homeLink
       width="max-w-2xl"
     >
-      <CompanyProfile onReady={() => setProfileReady(true)} />
+      {/* Abonamentul activ: un semn mic în chenarul „Profilul firmei”. */}
+      <CompanyProfile onReady={() => setProfileReady(true)}>
+        {subscribed && (
+          <div className="flex items-center gap-3">
+            <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
+              ✓ {t.subscriptionActiveShort}
+            </span>
+            <button
+              onClick={() => openStripe("/api/portal", {})}
+              className="text-xs text-slate-300 underline underline-offset-2 transition hover:text-white"
+            >
+              {t.manageSubscription}
+            </button>
+          </div>
+        )}
+      </CompanyProfile>
 
       {profileReady && (
         <>
@@ -332,20 +347,6 @@ function Aziende() {
               <div className="mt-5">
               <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                 <h1 className="text-3xl font-bold">{t.availableWorkers}</h1>
-                {/* Abonamentul activ: doar un semn mic aici, nu un chenar în mijlocul listei. */}
-                {subscribed && (
-                  <div className="flex items-center gap-3">
-                    <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
-                      ✓ {t.subscriptionActiveShort}
-                    </span>
-                    <button
-                      onClick={() => openStripe("/api/portal", {})}
-                      className="text-xs text-slate-300 underline underline-offset-2 transition hover:text-white"
-                    >
-                      {t.manageSubscription}
-                    </button>
-                  </div>
-                )}
               </div>
 
               <div className="mb-4 grid gap-2 sm:grid-cols-2">
