@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { authMessage } from "../auth-message";
 import { availabilityText, today, type Availability } from "../availability";
+import { useHashTarget } from "../account";
 import { CATEGORIES } from "../categories";
+import { ChangePassword } from "../change-password";
 import { CONTACT_EMAIL } from "../contact";
 import { useLanguage, useTexts } from "../i18n";
-import type { Message } from "../i18n/ro";
 import { Dropdown } from "../dropdown";
 import { supabase } from "../supabase";
-import { cardClass, inputClass, primaryButton, secondaryButton } from "../ui";
+import { cardClass, inputClass, primaryButton } from "../ui";
 
 export type MyWorker = Availability & {
   full_name: string;
@@ -32,6 +32,7 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
   const [saving, setSaving] = useState(false);
   const [result, setResult] = useState<"" | "ok" | "failed">("");
   const [email, setEmail] = useState("");
+  useHashTarget(true);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setEmail(data.session?.user.email ?? ""));
@@ -75,7 +76,7 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
       </p>
 
       <form onSubmit={save} className="grid gap-6">
-        <section className={`${cardClass} grid gap-4`}>
+        <section id="disponibilitate" className={`${cardClass} grid scroll-mt-4 gap-4`}>
           <h2 className="text-xl font-semibold">{t.availability}</h2>
 
           <label className="flex items-start gap-3">
@@ -154,7 +155,7 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
           </fieldset>
         </section>
 
-        <section className={`${cardClass} grid gap-4`}>
+        <section id="datele-mele" className={`${cardClass} grid scroll-mt-4 gap-4`}>
           <h2 className="text-xl font-semibold">{t.myDetails}</h2>
           <div className="rounded-xl border border-white/10 bg-black/20 p-4 text-sm">
             <dl className="grid gap-2">
@@ -240,43 +241,5 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
 
       <ChangePassword />
     </>
-  );
-}
-
-function ChangePassword() {
-  const t = useTexts();
-  const [password, setPassword] = useState("");
-  const [status, setStatus] = useState<Message | "ok" | "">("");
-
-  async function save(e: React.FormEvent) {
-    e.preventDefault();
-    const { error } = await supabase.auth.updateUser({ password });
-    setStatus(error ? authMessage(error) : "ok");
-    if (!error) setPassword("");
-  }
-
-  return (
-    <details className={`${cardClass} mt-4`}>
-      <summary className="cursor-pointer font-semibold">{t.changePassword}</summary>
-      <form onSubmit={save} className="mt-4 grid gap-3">
-        <input
-          type="password"
-          required
-          minLength={6}
-          autoComplete="new-password"
-          placeholder={t.password}
-          aria-label={t.password}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className={inputClass}
-        />
-        <button type="submit" className={secondaryButton}>{t.changePassword}</button>
-        {status && (
-          <p className={`text-center text-sm ${status === "ok" ? "text-emerald-300" : "text-rose-300"}`}>
-            {status === "ok" ? t.passwordChanged : t.messages[status]}
-          </p>
-        )}
-      </form>
-    </details>
   );
 }

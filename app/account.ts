@@ -21,3 +21,21 @@ export function useAccount() {
 
   return account;
 }
+
+// Meniul „Conectat” duce la o parte a paginii contului (#disponibilitate, #parola...).
+// Pagina contului se încarcă după sesiune, deci derularea se face când e gata.
+export function useHashTarget(ready: boolean) {
+  useEffect(() => {
+    if (!ready) return;
+    function go() {
+      const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (!el) return;
+      const details = el instanceof HTMLDetailsElement ? el : el.querySelector(":scope > details");
+      if (details instanceof HTMLDetailsElement) details.open = true;
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    go();
+    window.addEventListener("hashchange", go);
+    return () => window.removeEventListener("hashchange", go);
+  }, [ready]);
+}

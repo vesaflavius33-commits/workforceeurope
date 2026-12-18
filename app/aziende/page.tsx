@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import { authMessage } from "../auth-message";
 import { availabilityText, type Availability } from "../availability";
 import { CONTACT_PRICE_RON, SUBSCRIPTION_PRICE_RON } from "../prices";
+import { useHashTarget } from "../account";
 import { CATEGORIES, NON_EU } from "../categories";
+import { ChangePassword } from "../change-password";
 import { ConfirmationCard } from "../confirmation-card";
 import { CONTACT_EMAIL } from "../contact";
 import { categoryLabel, useLanguage, useTexts } from "../i18n";
@@ -13,7 +15,6 @@ import type { Message } from "../i18n/ro";
 import { Dropdown } from "../dropdown";
 import { supabase } from "../supabase";
 import {
-  headerButtonOutline,
   inputClass,
   PageShell,
   primaryButton,
@@ -48,6 +49,8 @@ export default function Aziende() {
   const [busy, setBusy] = useState(false);
   const [company, setCompany] = useState(emptyProfile);
   const [profileReady, setProfileReady] = useState(false);
+  // Meniul „Conectat” poate trimite la #personal, #datele-firmei sau #parola.
+  useHashTarget(profileReady);
   const [workers, setWorkers] = useState<Worker[]>([]);
   const [contacts, setContacts] = useState<Record<string, Contact>>({});
   const [filter, setFilter] = useState("");
@@ -145,19 +148,6 @@ export default function Aziende() {
       setLoggedIn(true);
       loadWorkers();
     }
-  }
-  async function signOut() {
-    await supabase.auth.signOut();
-    setLoggedIn(false);
-    setWorkers([]);
-    setListReady(false);
-    setContacts({});
-    setCertificates({});
-    setCertificateUrls({});
-    setSubStatus(null);
-    setProfileReady(false);
-    setCompany(emptyProfile);
-    setPassword("");
   }
 
   useEffect(() => {
@@ -301,13 +291,12 @@ export default function Aziende() {
     <PageShell
       homeLink
       width="max-w-2xl"
-      action={<button onClick={signOut} className={headerButtonOutline}>{t.signOut}</button>}
     >
       <CompanyProfile onReady={() => setProfileReady(true)} />
 
       {profileReady && (
         <>
-          <h1 className="mb-6 text-3xl font-bold">{t.availableWorkers}</h1>
+          <h1 id="personal" className="mb-6 scroll-mt-4 text-3xl font-bold">{t.availableWorkers}</h1>
 
           <div className="mb-4 grid gap-2 sm:grid-cols-2">
             {[false, true].map((nonEu) => (
@@ -482,6 +471,8 @@ export default function Aziende() {
               </div>
             ))}
           </div>
+
+          <ChangePassword />
         </>
       )}
     </PageShell>

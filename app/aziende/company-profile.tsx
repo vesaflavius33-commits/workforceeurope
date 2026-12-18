@@ -216,7 +216,7 @@ export function CompanyProfile({ onReady }: { onReady: () => void }) {
   );
 
   return (
-    <div className={`${cardClass} mb-6`}>
+    <div id="datele-firmei" className={`${cardClass} mb-6 scroll-mt-4`}>
       {state === "loading" && !message && (
         <p className="text-slate-300">{t.loading}</p>
       )}

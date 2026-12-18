@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useAccount } from "./account";
+import { useEffect, useRef, useState } from "react";
+import { useAccount, type Account } from "./account";
+import { supabase } from "./supabase";
 import { LanguageSwitcher, useTexts } from "./i18n";
 
 export const inputClass =
@@ -54,32 +56,108 @@ export function Header({ action }: { action?: React.ReactNode }) {
       <div className="sm:mr-auto"><Logo /></div>
       <LanguageSwitcher />
       <div className="flex w-full justify-end gap-3 sm:w-auto">
-        {action ?? (
-          <>
-            {account && (
-              // Semn clar că ești conectat: punct verde și „Conectat”.
-              <span className="flex items-center gap-2 whitespace-nowrap rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-2 text-sm font-semibold text-emerald-200">
-                <span aria-hidden className="relative flex size-2.5">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                  <span className="relative inline-flex size-2.5 rounded-full bg-emerald-400" />
-                </span>
-                {t.signedIn}
-              </span>
-            )}
-            {account !== "company" && (
+        {account ? (
+          <AccountMenu account={account} />
+        ) : (
+          action ?? (
+            <>
               <Link href="/muncitor" className={`${headerButton} from-violet-600 to-indigo-500`}>
-                {account ? t.myAccount : t.navWorker}
+                {t.navWorker}
               </Link>
-            )}
-            {account !== "worker" && (
               <Link href="/aziende" className={`${headerButton} from-sky-600 to-teal-600`}>
-                {account ? t.myAccount : t.navAccount}
+                {t.navAccount}
               </Link>
-            )}
-          </>
+            </>
+          )
         )}
       </div>
     </header>
+  );
+}
+
+// Butonul verde „Conectat”, pe orice pagină; la apăsare arată ce poți face în cont.
+function AccountMenu({ account }: { account: NonNullable<Account> }) {
+  const t = useTexts();
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const page = account === "worker" ? "/muncitor" : "/aziende";
+  const items =
+    account === "worker"
+      ? [
+          [page, t.myAccount],
+          [`${page}#disponibilitate`, t.availability],
+          [`${page}#datele-mele`, t.myDetails],
+          [`${page}#parola`, t.changePassword],
+        ]
+      : [
+          [`${page}#personal`, t.availableWorkers],
+          [`${page}#datele-firmei`, t.companyProfile],
+          [`${page}#parola`, t.changePassword],
+        ];
+
+  // Se închide la un clic în afară sau cu Escape.
+  useEffect(() => {
+    if (!open) return;
+    function closeOutside(e: Event) {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    }
+    function closeOnEscape(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open]);
+
+  async function signOut() {
+    await supabase.auth.signOut();
+    // Pagina se reîncarcă, ca să nu rămână date din cont pe ecran.
+    window.location.replace(window.location.origin);
+  }
+
+  const itemClass =
+    "block w-full rounded-xl px-3 py-2 text-left text-sm text-slate-200 transition hover:bg-white/10 focus:bg-white/10 focus:outline-none";
+  return (
+    <div ref={root} className="relative z-40">
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        className="flex items-center gap-2 whitespace-nowrap rounded-full border border-emerald-400/40 bg-emerald-500/15 px-4 py-2 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/25"
+      >
+        <span aria-hidden className="relative flex size-2.5">
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+          <span className="relative inline-flex size-2.5 rounded-full bg-emerald-400" />
+        </span>
+        {t.signedIn}
+        <svg aria-hidden viewBox="0 0 12 12" className={`size-3 transition-transform ${open ? "rotate-180" : ""}`}>
+          <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      {open && (
+        <div
+          role="menu"
+          className="absolute right-0 top-full mt-2 w-60 space-y-1 rounded-2xl border border-white/15 bg-slate-900 p-1.5 shadow-2xl"
+        >
+          {items.map(([href, label]) => (
+            // Legătură simplă: schimbă doar partea de după # pe aceeași pagină.
+            <a key={href} role="menuitem" href={href} onClick={() => setOpen(false)} className={itemClass}>
+              {label}
+            </a>
+          ))}
+          <div className="my-1 border-t border-white/10" />
+          <button type="button" role="menuitem" onClick={signOut} className={`${itemClass} text-rose-300`}>
+            {t.signOut}
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
 

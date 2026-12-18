@@ -9,7 +9,6 @@ import type { Message } from "../i18n/ro";
 import { supabase } from "../supabase";
 import {
   cardClass,
-  headerButtonOutline,
   inputClass,
   PageShell,
   primaryButton,
@@ -73,13 +72,6 @@ export default function Muncitor() {
     else setSent(true);
   }
 
-  async function signOut() {
-    await supabase.auth.signOut();
-    setWorker(null);
-    setPassword("");
-    setStatus("");
-  }
-
   if (checking) {
     return (
       <PageShell width="max-w-md" homeLink>
@@ -93,7 +85,6 @@ export default function Muncitor() {
       <PageShell
         homeLink
         width="max-w-2xl"
-        action={<button onClick={signOut} className={headerButtonOutline}>{t.signOut}</button>}
       >
         <WorkerProfile initial={worker} />
       </PageShell>
