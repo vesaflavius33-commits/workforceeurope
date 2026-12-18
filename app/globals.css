@@ -153,3 +153,29 @@ body {
 details[open] > .section-title::after {
   transform: rotate(180deg);
 }
+
+/* Pe calculator, paginile lasă loc meniului lateral din stânga. */
+@media (min-width: 1024px) {
+  .side-menu-space {
+    padding-left: calc(var(--side-w, 16rem) + 1.5rem);
+    transition: padding-left 0.3s ease;
+  }
+}
+
+/* Titlu de secțiune care nu se strânge (secțiunea aleasă din meniul din stânga). */
+.section-title.no-toggle {
+  cursor: default;
+}
+.section-title.no-toggle::after {
+  display: none;
+}
+
+/* Listele de personal: chenar cu derulare, cam două persoane la vedere. */
+.worker-scroll {
+  max-height: 36rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.25rem 0.5rem 0.25rem 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(148 163 184 / 0.5) transparent;
+}

@@ -56,7 +56,8 @@ export function categoryLabel(t: Texts, key: string) {
   return (t.categories[key as CategoryKey] ?? t.categories.altele).label;
 }
 
-export function LanguageSwitcher() {
+// `up`: lista se deschide în sus (în josul meniului lateral).
+export function LanguageSwitcher({ up = false }: { up?: boolean }) {
   const language = useLanguage();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -89,7 +90,7 @@ export function LanguageSwitcher() {
 
   // Deschisă, lista stă deasupra butonului „Conectat” (z-40).
   return (
-    <div ref={root} className={`relative w-36 text-xs ${open ? "z-50" : "z-30"}`}>
+    <div ref={root} className={`relative text-xs ${up ? "w-full" : "w-36"} ${open ? "z-50" : "z-30"}`}>
       <button
         ref={button}
         type="button"
@@ -111,7 +112,7 @@ export function LanguageSwitcher() {
         </svg>
       </button>
       {open && (
-        <ul className="absolute left-0 top-full mt-2 w-full space-y-1 rounded-2xl border border-white/15 bg-slate-900 p-1.5 shadow-2xl">
+        <ul className={`absolute left-0 ${up ? "bottom-full mb-2" : "top-full mt-2"} w-full space-y-1 rounded-2xl border border-white/15 bg-slate-900 p-1.5 shadow-2xl`}>
           {(Object.keys(LANGUAGES) as Language[]).map((key) => (
             <li key={key}>
               <button

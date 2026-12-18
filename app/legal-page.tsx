@@ -38,7 +38,7 @@ export function LegalPage({ page }: { page: "privacy" | "termini" }) {
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 px-4 py-8 text-slate-200">
+    <main className="side-menu-space min-h-screen bg-slate-950 px-4 py-8 text-slate-200">
       <Header />
       <div className="mx-auto max-w-2xl space-y-4">
         <Link href="/" className={linkClass}>← {t.back}</Link>

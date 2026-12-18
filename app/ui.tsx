@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { useAccount, type Account } from "./account";
+import { useEffect, useState } from "react";
+import { useAccount, useHash, type Account } from "./account";
 import { supabase } from "./supabase";
 import { LanguageSwitcher, useTexts } from "./i18n";
 
@@ -22,11 +22,19 @@ export const cardClass =
 
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-3" aria-label="Fidelis Workforce">
-      <Image src="/fidelis-scudo.png" alt="" width={64} height={64} priority className="h-14 w-14" />
-      <span className="leading-none">
-        <span className="block font-logo text-[1.95rem] font-bold tracking-tight">Fidelis</span>
-        <span className="mt-1 block text-[0.74rem] font-semibold tracking-[0.42em] bg-gradient-to-r from-violet-400 to-sky-400 bg-clip-text text-transparent">
+    // Pământul în spatele numelui; scrisul stă deasupra, cu umbră ca să se citească.
+    <Link href="/" className="relative isolate flex items-center px-4 py-2" aria-label="Fidelis Workforce">
+      <Image
+        src="/terra.webp"
+        alt=""
+        width={160}
+        height={160}
+        priority
+        className="absolute left-1/2 top-1/2 -z-10 h-24 w-24 max-w-none -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_0_28px_rgba(56,189,248,0.55)]"
+      />
+      <span className="flex flex-col items-center leading-none [text-shadow:0_2px_6px_rgba(2,6,23,0.95),0_0_2px_rgba(2,6,23,0.9)]">
+        <span className="block text-center font-logo text-[1.85rem] font-bold tracking-[0.06em]">Fidelis</span>
+        <span className="mt-1 block text-center text-[0.8rem] font-semibold tracking-[0.3em] text-sky-100">
           WORKFORCE
         </span>
       </span>
@@ -47,80 +55,129 @@ export function Footer() {
 }
 
 // Aceeași mărime pentru orice buton din antet, ca să nu se mute de la o pagină la alta.
-const headerButtonSize =
-  "btn w-36 whitespace-nowrap px-3 py-1.5 text-xs";
-// Aceleași culori ca butoanele mari de pe prima pagină: mov = muncitor, verzui = firmă.
-const headerButton = headerButtonSize;
-export const headerButtonOutline = `${headerButtonSize} btn-ghost`;
+// Desenele mici din meniu (linii simple, ca în aplicațiile de mail).
+const ICONS = {
+  home: "m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25",
+  user: "M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z",
+  building: "M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21",
+  mail: "M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75",
+  search: "m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z",
+  star: "M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z",
+  key: "M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z",
+  calendar: "M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5",
+  chat: "M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.076-4.076a1.526 1.526 0 0 1 1.037-.443 48.282 48.282 0 0 0 5.68-.494c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z",
+  logout: "M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75",
+} as const;
 
-// Antetul comun. Vizitatorul vede ambele conturi, cine este conectat doar contul lui.
-export function Header({ action }: { action?: React.ReactNode }) {
-  const t = useTexts();
-  const account = useAccount();
+export type IconName = keyof typeof ICONS;
+
+export function Icon({ name }: { name: IconName }) {
   return (
-    <header className="mx-auto mb-6 flex sm:mb-10 max-w-4xl items-center justify-between gap-3 text-white">
-      <Logo />
-      {/* Limba sus, iar dedesubt butoanele conturilor, unul sub altul. */}
-      <div className="flex flex-col items-end gap-1.5">
-        <LanguageSwitcher />
-        {account ? (
-          <AccountMenu account={account} />
-        ) : (
-          action ?? (
-            <>
-              <Link href="/muncitor" className={`${headerButton} btn-worker`}>
-                {t.navWorker}
-              </Link>
-              <Link href="/aziende" className={`${headerButton} btn-company`}>
-                {t.navAccount}
-              </Link>
-            </>
-          )
-        )}
-        <Link href="/contact" className={headerButtonOutline}>
-          {t.contactShort}
-        </Link>
-      </div>
-    </header>
+    <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d={ICONS[name]} />
+    </svg>
   );
 }
 
-// Butonul verde „Conectat”, pe orice pagină; la apăsare arată ce poți face în cont.
-function AccountMenu({ account }: { account: NonNullable<Account> }) {
-  const t = useTexts();
-  const [open, setOpen] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
-  const page = account === "worker" ? "/muncitor" : "/aziende";
-  const items =
-    account === "worker"
-      ? [
-          [page, t.myAccountDetails],
-          [`${page}#parola`, t.changePassword],
-        ]
-      : [
-          [`${page}#personal`, t.availableWorkers],
-          [`${page}#datele-firmei`, t.companyProfile],
-          [`${page}#parola`, t.changePassword],
-        ];
+type MenuItem = { href: string; icon: IconName; label: string };
 
-  // Se închide la un clic în afară sau cu Escape.
+// Prima pagină a contului: îi spune omului că e contul lui și ce poate face de aici.
+export function AccountWelcome({
+  icon,
+  title,
+  intro,
+  tiles,
+}: {
+  icon: IconName;
+  title: string;
+  intro: string;
+  tiles: (MenuItem & { text: string })[];
+}) {
+  return (
+    <section className={`${cardClass} mb-6 overflow-hidden`}>
+      {/* Bannerul: pe toată lățimea chenarului, cu totul pe mijloc. */}
+      <div className="relative -mx-5 -mt-5 mb-5 overflow-hidden border-b border-white/10 bg-gradient-to-br from-violet-600/50 via-sky-600/35 to-teal-500/35 px-6 pb-7 pt-8 text-center">
+        <span aria-hidden className="absolute -right-10 -top-10 size-40 rounded-full bg-sky-400/20 blur-2xl" />
+        <span aria-hidden className="absolute -bottom-12 -left-10 size-40 rounded-full bg-violet-500/25 blur-2xl" />
+        <span className="relative mx-auto mb-4 grid size-16 place-items-center rounded-2xl bg-gradient-to-br from-violet-500 to-sky-500 text-white shadow-lg shadow-violet-900/40 ring-4 ring-white/10 [&_svg]:size-8">
+          <Icon name={icon} />
+        </span>
+        <h1 className="relative text-balance text-2xl font-bold leading-tight sm:text-3xl">{title}</h1>
+        <p className="relative mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-100 sm:text-base">{intro}</p>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {tiles.map((tile) => (
+          <a
+            key={tile.href}
+            href={tile.href}
+            className="group flex min-h-[5.5rem] items-center gap-4 rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition hover:border-sky-400/40 hover:bg-white/10"
+          >
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-sky-500 text-white shadow-md shadow-violet-900/30 [&_svg]:size-6">
+              <Icon name={tile.icon} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold leading-snug text-white">{tile.label}</span>
+              <span className="mt-0.5 block text-sm leading-snug text-slate-300">{tile.text}</span>
+            </span>
+            <span aria-hidden className="text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-sky-300">›</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// Meniul lateral: pe telefon se deschide cu ☰ din stânga, pe calculator stă mereu
+// în stânga și se poate strânge doar la iconițe. Fiecare cont vede doar ce îl privește.
+export function Header() {
+  return <SideMenu account={useAccount()} />;
+}
+
+export function SideMenu({ account }: { account: Account }) {
+  const t = useTexts();
+  const pathname = usePathname();
+  const hash = useHash();
+  const [open, setOpen] = useState(false);
+  const [small, setSmall] = useState(false);
+
+
+  // Conținutul paginii se mută la dreapta cât e de lat meniul (doar pe calculator).
+  useEffect(() => {
+    document.documentElement.style.setProperty("--side-w", small ? "5rem" : "16rem");
+  }, [small]);
+
+  // Escape închide meniul de pe telefon.
   useEffect(() => {
     if (!open) return;
-    function closeOutside(e: Event) {
-      if (!root.current?.contains(e.target as Node)) setOpen(false);
-    }
-    function closeOnEscape(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
-    }
-    document.addEventListener("pointerdown", closeOutside);
-    document.addEventListener("focusin", closeOutside);
-    document.addEventListener("keydown", closeOnEscape);
-    return () => {
-      document.removeEventListener("pointerdown", closeOutside);
-      document.removeEventListener("focusin", closeOutside);
-      document.removeEventListener("keydown", closeOnEscape);
-    };
+    const close = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
   }, [open]);
+
+  const items: MenuItem[] =
+    account === "company"
+      ? [
+          { href: "/aziende", icon: "home", label: t.accountHome },
+          { href: "/aziende#personal", icon: "search", label: t.findStaffSection },
+          { href: "/aziende#personal-ales", icon: "star", label: t.chosenSection },
+          { href: "/aziende#datele-firmei", icon: "building", label: t.companyProfile },
+          { href: "/aziende#parola", icon: "key", label: t.changePassword },
+          { href: "/aziende#contact-firma", icon: "chat", label: t.contactSection },
+        ]
+      : account === "worker"
+        ? [
+            { href: "/muncitor", icon: "home", label: t.accountHome },
+            { href: "/muncitor#disponibilitate", icon: "calendar", label: t.availability },
+            { href: "/muncitor#datele-mele", icon: "user", label: t.myDetails },
+            { href: "/muncitor#parola", icon: "key", label: t.changePassword },
+            { href: "/contact", icon: "mail", label: t.contactShort },
+          ]
+        : [
+            { href: "/", icon: "home", label: t.homeShort },
+            { href: "/muncitor", icon: "user", label: t.navWorker },
+            { href: "/aziende", icon: "building", label: t.navAccount },
+            { href: "/contact", icon: "mail", label: t.contactShort },
+          ];
 
   async function signOut() {
     await supabase.auth.signOut();
@@ -128,44 +185,124 @@ function AccountMenu({ account }: { account: NonNullable<Account> }) {
     window.location.replace(window.location.origin);
   }
 
-  const itemClass =
-    "block w-full rounded-xl px-3 py-2 text-left text-sm text-slate-200 transition hover:bg-white/10 focus:bg-white/10 focus:outline-none";
-  return (
-    <div ref={root} className="relative z-40">
-      <button
-        type="button"
-        aria-haspopup="menu"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-        className="flex w-36 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/25"
-      >
-        <span aria-hidden className="relative flex size-2.5">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-          <span className="relative inline-flex size-2.5 rounded-full bg-emerald-400" />
-        </span>
-        {t.signedIn}
-        <svg aria-hidden viewBox="0 0 12 12" className={`size-3 transition-transform ${open ? "rotate-180" : ""}`}>
-          <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </button>
-      {open && (
-        <div
-          role="menu"
-          className="absolute right-0 top-full mt-2 w-60 space-y-1 rounded-2xl border border-white/15 bg-slate-900 p-1.5 shadow-2xl"
-        >
-          {items.map(([href, label]) => (
-            // Legătură simplă: schimbă doar partea de după # pe aceeași pagină.
-            <a key={href} role="menuitem" href={href} onClick={() => setOpen(false)} className={itemClass}>
-              {label}
-            </a>
-          ))}
-          <div className="my-1 border-t border-white/10" />
-          <button type="button" role="menuitem" onClick={signOut} className={`${itemClass} text-rose-300`}>
-            {t.signOut}
+  // Logoul stă pe mijloc, sus pe pagină; în meniu rămân doar opțiunile.
+  function panel(compact: boolean, drawer: boolean) {
+    const itemClass = `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${compact ? "justify-center" : ""}`;
+    return (
+      <div className="flex h-full flex-col gap-4 p-4">
+        {drawer && (
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">{t.menuOpen}</span>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label={t.menuClose}
+            className="rounded-full p-2 text-slate-300 hover:bg-white/10 lg:hidden"
+          >
+            <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
           </button>
         </div>
-      )}
-    </div>
+        )}
+
+        {account && !compact && (
+          <span className="flex items-center gap-2 self-start rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
+            <span aria-hidden className="size-2 rounded-full bg-emerald-400" />
+            {t.signedIn}
+          </span>
+        )}
+
+        <nav className="flex flex-col gap-1">
+          {items.map((item) => {
+            const [path, itemHash] = item.href.split("#");
+            const active = pathname === path && (itemHash ?? "") === hash;
+            const cls = `${itemClass} ${active ? "bg-gradient-to-r from-violet-500/80 to-sky-500/80 text-white" : "text-slate-200 hover:bg-white/10"}`;
+            const inner = (
+              <>
+                <Icon name={item.icon} />
+                {!compact && <span>{item.label}</span>}
+              </>
+            );
+            // Legăturile cu # schimbă doar secțiunea pe aceeași pagină.
+            return item.href.includes("#") ? (
+              <a key={item.href} href={item.href} title={compact ? item.label : undefined} onClick={() => setOpen(false)} className={cls}>
+                {inner}
+              </a>
+            ) : (
+              <Link key={item.href} href={item.href} title={compact ? item.label : undefined} onClick={() => setOpen(false)} className={cls}>
+                {inner}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="mt-auto flex flex-col gap-2 border-t border-white/10 pt-4">
+          {!compact && <LanguageSwitcher up />}
+          {account && (
+            <button type="button" onClick={signOut} title={compact ? t.signOut : undefined} className={`${itemClass} text-rose-300 hover:bg-white/10`}>
+              <Icon name="logout" />
+              {!compact && <span>{t.signOut}</span>}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => setSmall(!small)}
+            aria-label={small ? t.menuExpand : t.menuCollapse}
+            title={small ? t.menuExpand : t.menuCollapse}
+            className={`${itemClass} hidden text-slate-400 hover:bg-white/10 lg:flex`}
+          >
+            <svg aria-hidden viewBox="0 0 24 24" className={`size-5 transition-transform ${small ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M15 6l-6 6 6 6" />
+            </svg>
+            {!compact && <span>{t.menuCollapse}</span>}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      {/* Sus pe fiecare pagină: Pământul cu numele, pe mijloc; pe telefon, ☰ în stânga. */}
+      <header className="mb-6 grid grid-cols-[3rem_1fr_3rem] items-center text-white">
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label={t.menuOpen}
+          aria-expanded={open}
+          className="rounded-xl border border-white/15 bg-slate-900/80 p-2.5 text-white transition hover:bg-slate-800 lg:invisible"
+        >
+          <svg aria-hidden viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+        <div className="flex justify-center">
+          <Logo />
+        </div>
+      </header>
+
+      {/* Telefon: meniul care iese din stânga, peste pagină. */}
+      <div className={`fixed inset-0 z-50 lg:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
+        <div
+          onClick={() => setOpen(false)}
+          className={`absolute inset-0 bg-black/60 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
+        />
+        <aside
+          className={`absolute inset-y-0 left-0 w-72 max-w-[85vw] border-r border-white/10 bg-slate-950/95 text-white shadow-2xl backdrop-blur transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-full"}`}
+        >
+          {panel(false, true)}
+        </aside>
+      </div>
+
+      {/* Calculator: meniul stă mereu în stânga. */}
+      <aside
+        className="fixed inset-y-0 left-0 z-40 hidden border-r border-white/10 bg-slate-950/85 text-white shadow-2xl backdrop-blur transition-[width] duration-300 lg:block"
+        style={{ width: "var(--side-w, 16rem)" }}
+      >
+        {panel(small, false)}
+      </aside>
+    </>
   );
 }
 
@@ -173,12 +310,10 @@ function AccountMenu({ account }: { account: NonNullable<Account> }) {
 export function PageShell({
   children,
   width = "max-w-4xl",
-  action,
   homeLink = false,
 }: {
   children: React.ReactNode;
   width?: "max-w-md" | "max-w-2xl" | "max-w-4xl";
-  action?: React.ReactNode;
   // Butonul de întoarcere pe pagina principală, pe paginile de cont.
   homeLink?: boolean;
 }) {
@@ -191,13 +326,13 @@ export function PageShell({
   const showBack = homeLink && pathname !== accountPage;
   return (
     <main
-      className="min-h-screen bg-cover bg-fixed bg-center px-4 py-8 text-white"
+      className="side-menu-space min-h-screen bg-cover bg-fixed bg-center px-4 py-8 text-white"
       style={{
         backgroundImage:
           "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('/sfondo.webp')",
       }}
     >
-      <Header action={action} />
+      <Header />
       <div className={`mx-auto ${width}`}>
         {children}
         {/* Butonul de întoarcere stă jos, sub conținut, ca să nu strice partea de sus. */}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { supabase } from "./supabase";
 
 export type Account = "worker" | "company" | null;
@@ -20,6 +20,19 @@ export function useAccount() {
   }, []);
 
   return account;
+}
+
+// Partea de după # din adresă (ex. „personal”), actualizată când alegi din meniu.
+function onHashChange(callback: () => void) {
+  window.addEventListener("hashchange", callback);
+  return () => window.removeEventListener("hashchange", callback);
+}
+export function useHash() {
+  return useSyncExternalStore(
+    onHashChange,
+    () => decodeURIComponent(window.location.hash.slice(1)),
+    () => ""
+  );
 }
 
 // Meniul „Conectat” duce la o parte a paginii contului (#disponibilitate, #parola...).

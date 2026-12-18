@@ -2,14 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { availabilityText, birthDateLimits, today, type Availability } from "../availability";
-import { useHashTarget } from "../account";
+import { useHash, useHashTarget } from "../account";
 import { CATEGORIES } from "../categories";
 import { ChangePassword } from "../change-password";
 import { CONTACT_EMAIL } from "../contact";
 import { useLanguage, useTexts } from "../i18n";
 import { Dropdown } from "../dropdown";
 import { supabase } from "../supabase";
-import { cardClass, inputClass, primaryButton } from "../ui";
+import { AccountWelcome, cardClass, inputClass, primaryButton } from "../ui";
 
 export type MyWorker = Availability & {
   full_name: string;
@@ -31,13 +31,6 @@ const PART_FIELDS = {
   details: ["phone", "city", "category", "field", "experience_years", "certificates"],
 } as const satisfies Record<Part, readonly (keyof MyWorker)[]>;
 
-type Section = "disponibilitate" | "datele-mele";
-
-function sectionsFromHash(): Record<Section, boolean> {
-  const hash = typeof window === "undefined" ? "" : decodeURIComponent(window.location.hash.slice(1));
-  return { disponibilitate: hash === "disponibilitate", "datele-mele": hash === "datele-mele" };
-}
-
 function Chevron({ open }: { open: boolean }) {
   return (
     <svg
@@ -51,23 +44,6 @@ function Chevron({ open }: { open: boolean }) {
         d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
       />
     </svg>
-  );
-}
-
-// Titlul secțiunii: apăsat, deschide sau închide secțiunea în jos.
-function SectionToggle({ label, open, onClick }: { label: string; open: boolean; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      aria-expanded={open}
-      onClick={onClick}
-      className="flex w-full items-center justify-between gap-3 text-left"
-    >
-      <h2 className="text-xl font-semibold">{label}</h2>
-      <span className="grid size-9 place-items-center rounded-full border border-white/15 bg-white/5">
-        <Chevron open={open} />
-      </span>
-    </button>
   );
 }
 
@@ -139,24 +115,10 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
   const [email, setEmail] = useState("");
   const [editing, setEditing] = useState(false);
   const [editingAvailability, setEditingAvailability] = useState(false);
-  // Secțiunile stau închise; se deschide doar cea aleasă din meniu (#disponibilitate, #datele-mele).
-  const [open, setOpen] = useState(() => sectionsFromHash());
-  function toggleSection(key: Section) {
-    setOpen({ ...open, [key]: !open[key] });
-  }
+  // Din meniul din stânga se alege ce parte a contului se vede; fără alegere, „Disponibilitate”.
+  const hash = useHash();
+  const section = ["disponibilitate", "datele-mele", "parola"].includes(hash) ? hash : "acasa";
   useHashTarget(true);
-
-  useEffect(() => {
-    function onHash() {
-      const fromHash = sectionsFromHash();
-      setOpen((now) => ({
-        disponibilitate: now.disponibilitate || fromHash.disponibilitate,
-        "datele-mele": now["datele-mele"] || fromHash["datele-mele"],
-      }));
-    }
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
-  }, []);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setEmail(data.session?.user.email ?? ""));
@@ -238,13 +200,23 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
       </p>
 
       <div className="grid gap-6">
-        <section id="disponibilitate" className={`${cardClass} scroll-mt-4`}>
-          <SectionToggle
-            label={t.availability}
-            open={open.disponibilitate}
-            onClick={() => toggleSection("disponibilitate")}
+        {section === "acasa" && (
+          <AccountWelcome
+              icon="user"
+            title={t.workerWelcomeTitle}
+            intro={t.workerWelcomeIntro}
+            tiles={[
+              { href: "#disponibilitate", icon: "calendar", label: t.availability, text: t.tileAvailability },
+              { href: "#datele-mele", icon: "user", label: t.myDetails, text: t.tileDetails },
+              { href: "#parola", icon: "key", label: t.changePassword, text: t.tilePassword },
+              { href: "/contact", icon: "mail", label: t.contactShort, text: t.tileContact },
+            ]}
           />
-          <Collapse open={open.disponibilitate}>
+        )}
+        {section === "disponibilitate" && (
+        <section id="disponibilitate" className={`${cardClass} scroll-mt-4`}>
+          <h2 className="section-title no-toggle">{t.availability}</h2>
+          <div>
             <div className="grid gap-4 pt-4">
               {/* Situația de acum, într-un chenar. */}
               <div className="grid gap-2 rounded-xl border border-white/10 bg-black/20 p-4 text-sm">
@@ -344,16 +316,14 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
               </Collapse>
               {status("availability")}
             </div>
-          </Collapse>
+          </div>
         </section>
+        )}
 
+        {section === "datele-mele" && (
         <section id="datele-mele" className={`${cardClass} scroll-mt-4`}>
-          <SectionToggle
-            label={t.myDetails}
-            open={open["datele-mele"]}
-            onClick={() => toggleSection("datele-mele")}
-          />
-          <Collapse open={open["datele-mele"]}>
+          <h2 className="section-title no-toggle">{t.myDetails}</h2>
+          <div>
             <div className="grid gap-4 pt-4">
               {/* Datele stau într-un chenar; la „Modifică datele” cele care se pot schimba devin câmpuri chiar acolo. */}
               <form onSubmit={saveSection("details")} className="grid gap-4">
@@ -454,11 +424,12 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
                 <AddBirthDate onSaved={(birth_date) => setSaved({ ...saved, birth_date })} />
               )}
             </div>
-          </Collapse>
+          </div>
         </section>
-      </div>
+        )}
 
-      <ChangePassword />
+        {section === "parola" && <ChangePassword />}
+      </div>
     </>
   );
 }

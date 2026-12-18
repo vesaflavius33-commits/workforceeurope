@@ -237,12 +237,12 @@ export function CompanyProfile({
         </>
       )}
       {state === "saved" && (
-        <details>
-          <summary className="section-title">{t.companyProfile}</summary>
+        <>
+          <h2 className="section-title no-toggle">{t.companyProfile}</h2>
           {form}
-          {/* Parola: doar când e deschis „Profilul firmei”. */}
+          {/* Parola, sub datele firmei. */}
           {children && <div className="mt-6 border-t border-white/10 pt-4">{children}</div>}
-        </details>
+        </>
       )}
       {state === "saved" && badge && <div className="mt-3">{badge}</div>}
       {message && <p className="mt-3 text-sm text-slate-200">{t.messages[message]}</p>}

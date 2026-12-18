@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { authMessage } from "../auth-message";
 import { availabilityText, type Availability } from "../availability";
 import { CONTACT_PRICE_RON, SUBSCRIPTION_PRICE_RON } from "../prices";
-import { useHashTarget } from "../account";
+import { useHash, useHashTarget } from "../account";
 import { CATEGORIES, NON_EU } from "../categories";
 import { ChangePassword } from "../change-password";
 import { ConfirmationCard } from "../confirmation-card";
@@ -14,6 +14,7 @@ import type { Message } from "../i18n/ro";
 import { Dropdown } from "../dropdown";
 import { supabase } from "../supabase";
 import {
+  AccountWelcome,
   cardClass,
   inputClass,
   PageShell,
@@ -57,7 +58,16 @@ function Aziende() {
   const searchParams = useSearchParams();
   const wantsNew = searchParams.has("nou");
   // „Caută personal” stă închis; se deschide singur doar când vii dintr-o categorie de pe prima pagină.
-  const fromCategory = searchParams.has("categorie");
+  // Din meniul din stânga se alege ce parte a contului se vede; fără alegere, „Caută personal”.
+  const hash = useHash();
+  // Fără alegere se vede pagina de bun venit; din linkurile de categorii, direct personalul.
+  const section = ["datele-firmei", "parola"].includes(hash)
+    ? "profil"
+    : ["personal", "personal-ales", "contact-firma"].includes(hash)
+      ? hash
+      : searchParams.has("categorie")
+        ? "personal"
+        : "acasa";
   const [creating, setCreating] = useState(wantsNew);
   const [cameWithNew, setCameWithNew] = useState(wantsNew);
   if (cameWithNew !== wantsNew) {
@@ -466,6 +476,7 @@ function Aziende() {
       width="max-w-2xl"
     >
       {/* Abonamentul activ: un semn mic în chenarul „Profilul firmei”. */}
+      <div className={profileReady && section !== "profil" ? "hidden" : ""}>
       <CompanyProfile
         onReady={() => setProfileReady(true)}
         badge={
@@ -500,13 +511,29 @@ function Aziende() {
       >
         <ChangePassword nested />
       </CompanyProfile>
+      </div>
 
       {profileReady && (
         <>
+          {section === "acasa" && (
+            <AccountWelcome
+              icon="building"
+              title={t.companyWelcomeTitle}
+              intro={t.companyWelcomeIntro}
+              tiles={[
+                { href: "#personal", icon: "search", label: t.findStaffSection, text: t.tileFindStaff },
+                { href: "#personal-ales", icon: "star", label: t.chosenSection, text: t.tileChosen },
+                { href: "#datele-firmei", icon: "building", label: t.companyProfile, text: t.tileProfile },
+                { href: "#parola", icon: "key", label: t.changePassword, text: t.tilePassword },
+                { href: "#contact-firma", icon: "chat", label: t.contactSection, text: t.tileContact },
+              ]}
+            />
+          )}
           {/* Ca „Profilul firmei”: secțiuni care se deschid cu un clic. */}
+          {section === "personal" && (
           <div id="personal" className={`${cardClass} mb-6 scroll-mt-4`}>
-            <details open={fromCategory}>
-              <summary className="section-title">
+            <div>
+              <h2 className="section-title no-toggle">
                 {t.findStaffSection}
                 {/* Totalul celor înscriși pe site, UE și extracomunitari, la vedere ca bulina abonamentului. */}
                 {counts && (
@@ -514,7 +541,7 @@ function Aziende() {
                     {t.staffTotal(counts.eu + counts.nonEu)}
                   </span>
                 )}
-              </summary>
+              </h2>
               <div className="mt-5">
               <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                 <h1 className="text-3xl font-bold">{t.availableWorkers}</h1>
@@ -567,7 +594,8 @@ function Aziende() {
 
               {showNonEu && <p className="mb-6 text-sm text-slate-300">{t.nonEuIntro}</p>}
 
-              <div className="grid gap-4">
+              {/* Lista stă într-un chenar cu derulare: se văd cam două persoane odată. */}
+              <div className="worker-scroll grid gap-4">
                 {listReady && shown.length === 0 && (subscribed || !showNonEu) && (
                   <div>
                     <p className="text-slate-300">{t.noWorkers}</p>
@@ -587,34 +615,35 @@ function Aziende() {
                 {shown.map(renderWorker)}
               </div>
               </div>
-            </details>
+            </div>
           </div>
+          )}
 
-          {chosen && (
+          {chosen && section === "personal-ales" && (
             <div id="personal-ales" className={`${cardClass} mb-6 scroll-mt-4`}>
-              <details>
-                <summary className="section-title">
+              <div>
+                <h2 className="section-title no-toggle">
                   {t.chosenSection} ({chosenWorkers.length})
-                </summary>
-                <div className="mt-5 grid gap-4">
+                </h2>
+                <div className="worker-scroll mt-5 grid gap-4">
                   {chosenWorkers.length === 0 ? (
                     <p className="text-slate-300">{t.chosenEmpty}</p>
                   ) : (
                     chosenWorkers.map(renderWorker)
                   )}
                 </div>
-              </details>
+              </div>
             </div>
           )}
 
+          {section === "contact-firma" && (
           <div id="contact-firma" className={`${cardClass} mb-6 scroll-mt-4`}>
-            <details>
-              <summary className="section-title">{t.contactSection}</summary>
-              <div className="mt-5">
-                <ContactForm defaultWho="firma" />
-              </div>
-            </details>
+            <h2 className="section-title no-toggle">{t.contactSection}</h2>
+            <div className="mt-5">
+              <ContactForm defaultWho="firma" />
+            </div>
           </div>
+          )}
 
         </>
       )}
