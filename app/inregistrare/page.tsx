@@ -13,6 +13,7 @@ import {
 import { useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
 import { Dropdown } from "../dropdown";
+import { FilePicker } from "../file-picker";
 import { supabase } from "../supabase";
 import { ConfirmationCard } from "../confirmation-card";
 import { inputClass, PageShell } from "../ui";
@@ -187,7 +188,7 @@ export default function Inregistrare() {
           placeholder={t.experienceYears}
           className={inputClass}
         />
-        <fieldset className="grid gap-3 rounded-xl border border-white/10 p-4">
+        <fieldset className="grid min-w-0 grid-cols-1 gap-3 rounded-xl border border-white/10 p-4">
           <legend className="px-1 text-sm font-semibold">
             {t.certificatesTitle}
           </legend>
@@ -198,13 +199,10 @@ export default function Inregistrare() {
             aria-label={t.certificatesWhich}
             className={inputClass}
           />
-          <input
+          <FilePicker
             name="certificate_files"
-            type="file"
-            multiple
             accept={Object.keys(FILE_EXTENSIONS).join(",")}
-            aria-label={t.certificatesUpload}
-            className="w-full text-sm text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-violet-500 file:px-4 file:py-2 file:font-semibold file:text-white"
+            label={t.certificatesUpload}
           />
           <p className="text-xs text-slate-300">
             {t.certificatesHelp(MAX_FILES, MAX_FILE_MB)}
