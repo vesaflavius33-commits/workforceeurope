@@ -3,6 +3,8 @@
 export const ro = {
   language: "Limba",
   navWorker: "Cont personal",
+  signedIn: "Conectat",
+  myAccount: "Contul meu",
   navAccount: "Cont firmă",
   privacyShort: "Confidențialitate",
   termsShort: "Termeni",

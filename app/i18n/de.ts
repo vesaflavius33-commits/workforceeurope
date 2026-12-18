@@ -3,6 +3,8 @@ import type { Texts } from "./ro";
 export const de: Texts = {
   language: "Sprache",
   navWorker: "Bewerberkonto",
+  signedIn: "Angemeldet",
+  myAccount: "Mein Konto",
   navAccount: "Firmenkonto",
   privacyShort: "Datenschutz",
   termsShort: "AGB",

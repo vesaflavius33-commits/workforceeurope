@@ -56,14 +56,24 @@ export function Header({ action }: { action?: React.ReactNode }) {
       <div className="flex w-full justify-end gap-3 sm:w-auto">
         {action ?? (
           <>
+            {account && (
+              // Semn clar că ești conectat: punct verde și „Conectat”.
+              <span className="flex items-center gap-2 whitespace-nowrap rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-2 text-sm font-semibold text-emerald-200">
+                <span aria-hidden className="relative flex size-2.5">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                  <span className="relative inline-flex size-2.5 rounded-full bg-emerald-400" />
+                </span>
+                {t.signedIn}
+              </span>
+            )}
             {account !== "company" && (
               <Link href="/muncitor" className={`${headerButton} from-violet-600 to-indigo-500`}>
-                {t.navWorker}
+                {account ? t.myAccount : t.navWorker}
               </Link>
             )}
             {account !== "worker" && (
               <Link href="/aziende" className={`${headerButton} from-sky-600 to-teal-600`}>
-                {t.navAccount}
+                {account ? t.myAccount : t.navAccount}
               </Link>
             )}
           </>

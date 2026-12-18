@@ -3,6 +3,8 @@ import type { Texts } from "./ro";
 export const en: Texts = {
   language: "Language",
   navWorker: "Worker account",
+  signedIn: "Signed in",
+  myAccount: "My account",
   navAccount: "Company account",
   privacyShort: "Privacy",
   termsShort: "Terms",
