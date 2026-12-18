@@ -44,7 +44,7 @@ export default function Home() {
           )}
           {account !== "worker" && (
             <div className="grid gap-2">
-              <Link href="/aziende" className={`${heroButton} from-sky-600 to-teal-600`}>
+              <Link href={account ? "/aziende" : "/aziende?nou"} className={`${heroButton} from-sky-600 to-teal-600`}>
                 {t.findWorkers}
               </Link>
               {!account && (

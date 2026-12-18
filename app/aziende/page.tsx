@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { authMessage } from "../auth-message";
 import { availabilityText, type Availability } from "../availability";
 import { CONTACT_PRICE_RON, SUBSCRIPTION_PRICE_RON } from "../prices";
@@ -35,7 +35,16 @@ type Certificates = { worker_id: string; certificates: string; files: number };
 
 type Contact = { worker_id: string; full_name: string; phone: string };
 
-export default function Aziende() {
+// useSearchParams cere o graniță Suspense, altfel pagina nu se poate pregăti dinainte.
+export default function AziendePage() {
+  return (
+    <Suspense fallback={null}>
+      <Aziende />
+    </Suspense>
+  );
+}
+
+function Aziende() {
   const t = useTexts();
   const language = useLanguage();
   const router = useRouter();
@@ -43,7 +52,14 @@ export default function Aziende() {
   const [password, setPassword] = useState("");
   const [status, setStatus] = useState<Message | "">("");
   const [loggedIn, setLoggedIn] = useState(false);
-  const [creating, setCreating] = useState(false);
+  // De pe prima pagină, „Personal pentru firma ta” vine cu ?nou și deschide direct înregistrarea.
+  const wantsNew = useSearchParams().has("nou");
+  const [creating, setCreating] = useState(wantsNew);
+  const [cameWithNew, setCameWithNew] = useState(wantsNew);
+  if (cameWithNew !== wantsNew) {
+    setCameWithNew(wantsNew);
+    setCreating(wantsNew);
+  }
   const [created, setCreated] = useState(false);
   // Pagina rămâne în memorie după ce pleci: la întoarcere arată din nou formularul.
   useEffect(() => () => setCreated(false), []);
