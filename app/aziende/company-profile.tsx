@@ -238,9 +238,10 @@ export function CompanyProfile({
         <details>
           <summary className="cursor-pointer font-semibold">{t.companyProfile}</summary>
           {form}
+          {/* Abonamentul și parola: doar când e deschis „Profilul firmei”. */}
+          {children && <div className="mt-6 border-t border-white/10 pt-4">{children}</div>}
         </details>
       )}
-      {state === "saved" && children && <div className="mt-3">{children}</div>}
       {message && <p className="mt-3 text-sm text-slate-200">{t.messages[message]}</p>}
     </div>
   );

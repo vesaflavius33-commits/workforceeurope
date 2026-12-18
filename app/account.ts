@@ -32,6 +32,10 @@ export function useHashTarget(ready: boolean) {
       if (!el) return;
       const details = el instanceof HTMLDetailsElement ? el : el.querySelector(":scope > details");
       if (details instanceof HTMLDetailsElement) details.open = true;
+      // Și chenarele în care stă (ex. „Schimbă parola” din „Profilul firmei”).
+      for (let p = el.parentElement?.closest("details"); p; p = p.parentElement?.closest("details")) {
+        p.open = true;
+      }
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     go();
