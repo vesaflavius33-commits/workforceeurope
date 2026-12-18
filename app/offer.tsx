@@ -34,9 +34,12 @@ export function Offer() {
   // Două casete închise, ca lista de categorii: pe telefon pagina rămâne scurtă.
   return (
     <section className="mb-10">
-      <div className="mb-4 text-center">
-        <h2 className="text-2xl font-bold sm:text-3xl">{t.offerTitle}</h2>
-        <p className="mx-auto mt-1 max-w-xl text-sm text-slate-300">{t.offerIntro}</p>
+      {/* Fără titlu: doar fraza despre site, mare și la vedere, cu o linie colorată deasupra. */}
+      <div className="mb-6 text-center">
+        <span aria-hidden className="mx-auto mb-4 block h-1 w-16 rounded-full bg-gradient-to-r from-violet-400 to-sky-400" />
+        <p className="mx-auto max-w-2xl text-xl font-semibold leading-snug text-white sm:text-2xl">
+          {t.offerIntro}
+        </p>
       </div>
       <div className="grid items-start gap-3 md:grid-cols-2">
         {columns.map((c) => (
