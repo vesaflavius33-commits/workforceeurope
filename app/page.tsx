@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useAccount } from "./account";
 import { CompanyCount } from "./company-count";
 import { useTexts } from "./i18n";
+import { Offer } from "./offer";
 import { PageShell } from "./ui";
 import { WorkerCategories } from "./worker-categories";
 
@@ -46,6 +47,8 @@ export default function Home() {
           </Link>
         )}
       </section>
+
+      <Offer />
 
       <div className="grid gap-5">
         <WorkerCategories />
