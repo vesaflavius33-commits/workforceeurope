@@ -113,6 +113,7 @@ export const en: Texts = {
     "Unlimited contacts of EU workers and the list of non-EU staff while the subscription is active. It renews automatically every month and you can cancel at any time.",
   subscribe: "Subscribe",
   noWorkers: "No workers found.",
+  showAllWorkers: "Show all workers",
   yearsOfExperience: (n) => `${n} ${n === 1 ? "year" : "years"} of experience`,
   declaredCertificates: "Declared certificates:",
   seeFiles: "see the files",

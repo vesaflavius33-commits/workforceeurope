@@ -113,6 +113,7 @@ export const ro = {
     "Contacte nelimitate ale muncitorilor din UE și lista de personal extracomunitar, cât timp abonamentul este activ. Se reînnoiește automat în fiecare lună și îl poți anula oricând.",
   subscribe: "Abonează-te",
   noWorkers: "Niciun muncitor găsit.",
+  showAllWorkers: "Arată toți muncitorii",
   yearsOfExperience: (n: number) => `${n} ${n === 1 ? "an" : "ani"} experiență`,
   declaredCertificates: "Atestate declarate:",
   seeFiles: "vezi fișierele",

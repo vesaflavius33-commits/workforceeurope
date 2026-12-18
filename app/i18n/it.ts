@@ -114,6 +114,7 @@ export const it: Texts = {
     "Contatti illimitati dei lavoratori UE ed elenco del personale extracomunitario finché l'abbonamento è attivo. Si rinnova automaticamente ogni mese e puoi annullarlo quando vuoi.",
   subscribe: "Abbonati",
   noWorkers: "Nessun lavoratore trovato.",
+  showAllWorkers: "Mostra tutti i lavoratori",
   yearsOfExperience: (n) => `${n} ${n === 1 ? "anno" : "anni"} di esperienza`,
   declaredCertificates: "Attestati dichiarati:",
   seeFiles: "vedi i file",

@@ -52,6 +52,7 @@ export default function Aziende() {
   const [showNonEu, setShowNonEu] = useState(false);
   const [certificates, setCertificates] = useState<Record<string, Certificates>>({});
   const [certificateUrls, setCertificateUrls] = useState<Record<string, string[]>>({});
+  const [listReady, setListReady] = useState(false);
   const [subStatus, setSubStatus] = useState<string | null>(null);
 
   async function signUp() {
@@ -79,6 +80,7 @@ export default function Aziende() {
   }
 
   async function loadWorkers() {
+    setListReady(false);
     const { data, error } = await supabase.rpc("list_workers");
     if (error) {
       setStatus("workersFailed");
@@ -87,8 +89,10 @@ export default function Aziende() {
     const list = (data as Worker[]) ?? [];
     const params = new URLSearchParams(window.location.search);
     const wanted = params.get("categorie");
-    if (CATEGORIES.some((key) => key === wanted)) setCategory(wanted!);
-    if (wanted === NON_EU) setShowNonEu(true);
+    // Pagina rămâne în memorie: fără resetare, filtrul de la vizita trecută ascunde muncitori.
+    setCategory(CATEGORIES.find((key) => key === wanted) ?? "");
+    setShowNonEu(wanted === NON_EU);
+    setFilter("");
 
     const [contactsRes, subRes, categoriesRes, certificatesRes, nonEuRes] = await Promise.all([
       supabase.rpc("list_contacts"),
@@ -104,6 +108,8 @@ export default function Aziende() {
     // Lista apare doar după ce știm cine este extracomunitar.
     setNonEuIds(new Set((nonEuRes.data as { worker_id: string }[]).map((r) => r.worker_id)));
     setWorkers(list);
+    setListReady(true);
+    setStatus("");
     const loaded: Record<string, Contact> = {};
     for (const c of contactsRes.data as Contact[]) loaded[c.worker_id] = c;
     setContacts(loaded);
@@ -138,6 +144,7 @@ export default function Aziende() {
     await supabase.auth.signOut();
     setLoggedIn(false);
     setWorkers([]);
+    setListReady(false);
     setContacts({});
     setCertificates({});
     setCertificateUrls({});
@@ -348,8 +355,21 @@ export default function Aziende() {
           </div>
 
           <div className="grid gap-4">
-            {shown.length === 0 && (subscribed || !showNonEu) && (
-              <p className="text-slate-300">{t.noWorkers}</p>
+            {listReady && shown.length === 0 && (subscribed || !showNonEu) && (
+              <div>
+                <p className="text-slate-300">{t.noWorkers}</p>
+                {(category || filter) && (
+                  <button
+                    onClick={() => {
+                      setCategory("");
+                      setFilter("");
+                    }}
+                    className="mt-3 rounded-xl border border-white/20 px-4 py-2 font-semibold transition hover:bg-white/10"
+                  >
+                    {t.showAllWorkers}
+                  </button>
+                )}
+              </div>
             )}
             {shown.map((w) => (
               <div

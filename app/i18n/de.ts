@@ -116,6 +116,7 @@ export const de: Texts = {
     "Unbegrenzte Kontakte von Arbeitskräften aus der EU und die Liste des Personals aus Drittstaaten, solange das Abo aktiv ist. Es verlängert sich automatisch jeden Monat und ist jederzeit kündbar.",
   subscribe: "Abonnieren",
   noWorkers: "Keine Arbeitskräfte gefunden.",
+  showAllWorkers: "Alle Arbeitskräfte anzeigen",
   yearsOfExperience: (n) => `${n} ${n === 1 ? "Jahr" : "Jahre"} Erfahrung`,
   declaredCertificates: "Angegebene Nachweise:",
   seeFiles: "siehe Dateien",
