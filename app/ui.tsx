@@ -56,10 +56,11 @@ export function Header({ action }: { action?: React.ReactNode }) {
   const t = useTexts();
   const account = useAccount();
   return (
-    <header className="mx-auto mb-10 flex max-w-4xl flex-wrap items-center justify-between gap-3 text-white sm:justify-end">
-      <div className="sm:mr-auto"><Logo /></div>
-      <LanguageSwitcher />
-      <div className="flex w-full justify-end gap-3 sm:w-auto">
+    <header className="mx-auto mb-10 flex max-w-4xl items-start justify-between gap-3 text-white">
+      <Logo />
+      {/* Limba sus, iar dedesubt butoanele conturilor, unul sub altul. */}
+      <div className="flex flex-col items-end gap-2">
+        <LanguageSwitcher />
         {account ? (
           <AccountMenu account={account} />
         ) : (

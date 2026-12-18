@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { DEFAULT_LANGUAGE, isLanguage, LANGUAGES, type Language } from "../languages";
 import { de } from "./de";
 import { en } from "./en";
+import { Flag } from "./flag";
 import { it } from "./it";
 import { ro, type CategoryKey, type Texts } from "./ro";
 
@@ -87,7 +88,7 @@ export function LanguageSwitcher() {
   }, [open]);
 
   return (
-    <div ref={root} className="relative z-30 w-32 text-sm">
+    <div ref={root} className="relative z-30 w-40 text-sm">
       <button
         ref={button}
         type="button"
@@ -96,7 +97,10 @@ export function LanguageSwitcher() {
         onClick={() => setOpen(!open)}
         className="flex w-full items-center justify-between rounded-full border border-white/20 bg-black/30 px-4 py-2 text-white transition hover:bg-white/10"
       >
-        {LANGUAGES[language]}
+        <span className="flex items-center gap-2">
+          <Flag language={language} />
+          {LANGUAGES[language]}
+        </span>
         <svg
           aria-hidden
           viewBox="0 0 12 12"
@@ -118,12 +122,13 @@ export function LanguageSwitcher() {
                   setOpen(false);
                   button.current?.focus();
                 }}
-                className={`w-full rounded-xl px-3 py-2 text-left transition ${
+                className={`flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left transition ${
                   key === language
                     ? "bg-gradient-to-r from-violet-500 to-sky-500 font-semibold text-white"
                     : "text-slate-200 hover:bg-white/10"
                 }`}
               >
+                <Flag language={key} />
                 {LANGUAGES[key]}
               </button>
             </li>
