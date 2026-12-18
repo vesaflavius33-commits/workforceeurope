@@ -17,8 +17,8 @@ export const ro = {
   findWorkers: "Personal pentru firma ta",
   offerTitle: "Ce oferim",
   offerIntro:
-    "Un singur loc pentru oamenii care caută de lucru și pentru firmele care caută personal.",
-  offerWorkersTitle: "Pentru cine caută de lucru",
+    "Un singur loc pentru oamenii care caută un loc de muncă și pentru firmele care caută personal.",
+  offerWorkersTitle: "Pentru cine caută un loc de muncă",
   offerWorkersBadge: "Gratuit",
   offerWorkersPoints: [
     "Te înscrii gratuit, în câteva minute",

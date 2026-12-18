@@ -12,48 +12,63 @@ export function Offer() {
       points: t.offerWorkersPoints,
       badge: t.offerWorkersBadge,
       accent: "from-violet-600 to-indigo-500",
-      tint: "border-violet-400/30 bg-violet-500/10",
+      tint: "border-violet-400/30",
+      badgeText: "text-violet-200",
       check: "text-violet-300",
+      // omul
+      icon: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
     },
     {
       title: t.offerCompaniesTitle,
       points: t.offerCompaniesPoints(CONTACT_PRICE_RON, SUBSCRIPTION_PRICE_RON),
       badge: t.offerCompaniesBadge,
       accent: "from-sky-600 to-teal-600",
-      tint: "border-sky-400/30 bg-sky-500/10",
+      tint: "border-sky-400/30",
+      badgeText: "text-sky-200",
       check: "text-sky-300",
+      // clădirea firmei
+      icon: "M4 21V5l8-3v19M12 21h8V9l-8-3M8 8h0M8 12h0M8 16h0M16 12h0M16 16h0",
     },
   ];
 
+  // Două casete închise, ca lista de categorii: pe telefon pagina rămâne scurtă.
   return (
     <section className="mb-10">
-      <div className="mb-6 text-center">
-        <h2 className="text-3xl font-bold">{t.offerTitle}</h2>
-        <p className="mx-auto mt-2 max-w-xl text-slate-300">{t.offerIntro}</p>
+      <div className="mb-4 text-center">
+        <h2 className="text-2xl font-bold sm:text-3xl">{t.offerTitle}</h2>
+        <p className="mx-auto mt-1 max-w-xl text-sm text-slate-300">{t.offerIntro}</p>
       </div>
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid items-start gap-3 md:grid-cols-2">
         {columns.map((c) => (
-          <div
+          <details
             key={c.title}
-            className={`rounded-2xl border p-6 shadow-xl backdrop-blur ${c.tint}`}
+            className={`group rounded-2xl border bg-slate-950/50 shadow-xl backdrop-blur ${c.tint}`}
           >
-            <span
-              className={`inline-block rounded-full bg-gradient-to-r px-3 py-1 text-xs font-semibold text-white ${c.accent}`}
-            >
-              {c.badge}
-            </span>
-            <h3 className="mt-3 text-2xl font-bold">{c.title}</h3>
-            <ul className="mt-4 grid gap-3">
+            <summary className="flex cursor-pointer list-none items-center gap-4 rounded-2xl p-4 transition hover:bg-white/5 [&::-webkit-details-marker]:hidden">
+              <span className={`flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br shadow-lg ${c.accent}`}>
+                <svg aria-hidden viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d={c.icon} />
+                </svg>
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-lg font-bold leading-snug">{c.title}</span>
+                <span className={`block text-sm font-semibold ${c.badgeText}`}>{c.badge}</span>
+              </span>
+              <svg aria-hidden viewBox="0 0 24 24" className="size-6 shrink-0 transition group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </summary>
+            <ul className="grid gap-2.5 border-t border-white/10 px-4 py-4 text-sm">
               {c.points.map((point) => (
                 <li key={point} className="flex gap-3 text-slate-100">
-                  <svg aria-hidden viewBox="0 0 24 24" className={`mt-0.5 size-5 shrink-0 ${c.check}`}>
+                  <svg aria-hidden viewBox="0 0 24 24" className={`mt-0.5 size-4 shrink-0 ${c.check}`}>
                     <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                   {point}
                 </li>
               ))}
             </ul>
-          </div>
+          </details>
         ))}
       </div>
     </section>
