@@ -4,7 +4,7 @@ export const ro = {
   language: "Limba",
   navWorker: "Cont personal",
   signedIn: "Conectat",
-  myAccount: "Contul meu",
+  myAccountDetails: "Contul meu (disponibilitate și date)",
   navAccount: "Cont firmă",
   privacyShort: "Confidențialitate",
   termsShort: "Termeni",

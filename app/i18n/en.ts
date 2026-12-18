@@ -4,7 +4,7 @@ export const en: Texts = {
   language: "Language",
   navWorker: "Worker account",
   signedIn: "Signed in",
-  myAccount: "My account",
+  myAccountDetails: "My account (availability and details)",
   navAccount: "Company account",
   privacyShort: "Privacy",
   termsShort: "Terms",

@@ -4,7 +4,7 @@ export const de: Texts = {
   language: "Sprache",
   navWorker: "Bewerberkonto",
   signedIn: "Angemeldet",
-  myAccount: "Mein Konto",
+  myAccountDetails: "Mein Konto (Verfügbarkeit und Daten)",
   navAccount: "Firmenkonto",
   privacyShort: "Datenschutz",
   termsShort: "AGB",

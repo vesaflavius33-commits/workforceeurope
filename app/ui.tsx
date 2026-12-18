@@ -84,9 +84,7 @@ function AccountMenu({ account }: { account: NonNullable<Account> }) {
   const items =
     account === "worker"
       ? [
-          [page, t.myAccount],
-          [`${page}#disponibilitate`, t.availability],
-          [`${page}#datele-mele`, t.myDetails],
+          [page, t.myAccountDetails],
           [`${page}#parola`, t.changePassword],
         ]
       : [
