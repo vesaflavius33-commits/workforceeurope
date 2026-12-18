@@ -5,8 +5,8 @@ import { useAccount } from "./account";
 import { CompanyCount } from "./company-count";
 import { useTexts } from "./i18n";
 import { Offer } from "./offer";
+import { StaffCount } from "./staff-count";
 import { PageShell } from "./ui";
-import { WorkerCategories } from "./worker-categories";
 
 // Cele două butoane mari: același stil, culori diferite.
 const heroButton =
@@ -50,8 +50,8 @@ export default function Home() {
 
       <Offer />
 
-      <div className="grid gap-5">
-        <WorkerCategories />
+      <div className="grid gap-5 sm:grid-cols-2">
+        <StaffCount />
         <CompanyCount />
       </div>
     </PageShell>

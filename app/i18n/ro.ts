@@ -39,6 +39,7 @@ export const ro = {
   beFirst: "Fii primul înscris",
   workerCount: (n: number) =>
     `${n} ${n === 1 ? "persoană" : n % 100 === 0 || n % 100 >= 20 ? "de persoane" : "persoane"}`,
+  registeredStaff: "Personal înregistrat",
   companies: "Firme înregistrate",
 
   loading: "Se încarcă...",

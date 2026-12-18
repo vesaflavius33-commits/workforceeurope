@@ -38,6 +38,7 @@ export const de: Texts = {
   fullListInAccount: "Die vollständige Liste sehen Sie im Firmenkonto.",
   beFirst: "Jetzt als Erste/r registrieren",
   workerCount: (n) => `${n} ${n === 1 ? "Arbeitskraft" : "Arbeitskräfte"}`,
+  registeredStaff: "Registriertes Personal",
   companies: "Registrierte Firmen",
 
   loading: "Wird geladen...",
