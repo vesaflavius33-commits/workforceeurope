@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { availabilityText, today, type Availability } from "../availability";
+import { availabilityText, birthDateLimits, today, type Availability } from "../availability";
 import { useHashTarget } from "../account";
 import { CATEGORIES } from "../categories";
 import { ChangePassword } from "../change-password";
@@ -20,6 +20,7 @@ export type MyWorker = Availability & {
   experience_years: number;
   certificates: string;
   available: boolean;
+  birth_date: string | null; // AAAA-LL-ZZ; lipsește la cine s-a înscris înainte
 };
 
 const labelClass = "grid gap-1 text-sm text-slate-300";
@@ -63,7 +64,8 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
     setSaving(false);
     const ok = !error && data === true;
     setResult(ok ? "ok" : "failed");
-    if (ok) setSaved(form);
+    // Data nașterii se salvează separat; nu o pierdem la salvarea profilului.
+    if (ok) setSaved({ ...form, birth_date: saved.birth_date });
   }
 
   return (
@@ -162,6 +164,9 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
               {(
                 [
                   [t.fullName, saved.full_name],
+                  ...(saved.birth_date
+                    ? [[t.birthDate, new Date(`${saved.birth_date}T00:00`).toLocaleDateString(language)] as const]
+                    : []),
                   [t.email, email],
                 ] as const
               ).map(([label, value]) => (
@@ -173,6 +178,9 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
             </dl>
             <p className="mt-3 text-slate-300">{t.workerFixedNote(CONTACT_EMAIL)}</p>
           </div>
+          {!saved.birth_date && (
+            <AddBirthDate onSaved={(birth_date) => setSaved({ ...saved, birth_date })} />
+          )}
           {(
             [
               ["phone", t.phone, 40],
@@ -241,5 +249,48 @@ export function WorkerProfile({ initial }: { initial: MyWorker }) {
 
       <ChangePassword />
     </>
+  );
+}
+
+// Pentru cine s-a înscris înainte să fie obligatorie data nașterii. Se salvează o singură dată.
+function AddBirthDate({ onSaved }: { onSaved: (birthDate: string) => void }) {
+  const t = useTexts();
+  const [value, setValue] = useState("");
+  const [failed, setFailed] = useState(false);
+
+  async function save() {
+    const { data, error } = await supabase.rpc("set_my_birth_date", { p_birth_date: value });
+    if (!error && data === true) onSaved(value);
+    else setFailed(true);
+  }
+
+  // Nu este un <form>: stă în interiorul formularului mare al profilului.
+  return (
+    <div className="grid gap-2 rounded-xl border border-amber-400/40 bg-amber-500/10 p-4 text-sm">
+      <p className="font-semibold text-amber-100">{t.addBirthDate}</p>
+      <label className="grid gap-1 text-slate-300">
+        {t.birthDate}
+        <input
+          type="date"
+          {...birthDateLimits()}
+          title={t.birthDateHint}
+          value={value}
+          onChange={(e) => {
+            setValue(e.target.value);
+            setFailed(false);
+          }}
+          className={`${inputClass} scheme-dark`}
+        />
+      </label>
+      <button
+        type="button"
+        disabled={!value}
+        onClick={save}
+        className={`${primaryButton} disabled:opacity-50`}
+      >
+        {t.saveBirthDate}
+      </button>
+      {failed && <p className="text-rose-300">{t.birthDateFailed}</p>}
+    </div>
   );
 }

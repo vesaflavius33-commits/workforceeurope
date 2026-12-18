@@ -31,7 +31,7 @@ export const it: Texts = {
   offerCompaniesTitle: "Per le aziende",
   offerCompaniesBadge: "Personale per categoria",
   offerCompaniesPoints: (contact, sub) => [
-    `Vedi il personale per categoria, con mestiere, città, esperienza e disponibilità`,
+    `Vedi il personale per categoria, con mestiere, città, età, esperienza e disponibilità`,
     `Sblocchi un contatto con ${contact} RON`,
     `Oppure hai contatti illimitati con l’abbonamento da ${sub} RON al mese`,
     `Personale extracomunitario: ti aiutiamo con contratto, visto e assunzione`,
@@ -72,8 +72,14 @@ export const it: Texts = {
   registerIntro:
     "Compila il modulo e le aziende che cercano persone come te ti contatteranno direttamente.",
   fullName: "Nome e cognome",
+  birthDate: "Data di nascita",
+  birthDateHint: "Devi avere tra 16 e 80 anni.",
+  addBirthDate: "Inserisci la data di nascita. Dopo il salvataggio non si può più cambiare.",
+  saveBirthDate: "Salva la data di nascita",
+  birthDateFailed: "La data di nascita non è stata salvata. Controlla la data e riprova.",
+  ageYears: (n: number) => `${n} anni`,
   workerFixedNote: (email: string) =>
-    `Nome e indirizzo email non si possono cambiare. Se vanno corretti, scrivici a ${email}.`,
+    `Nome, data di nascita e indirizzo email non si possono cambiare. Se vanno corretti, scrivici a ${email}.`,
   phone: "Telefono",
   city: "Città",
   citizenship: "Cittadinanza",
@@ -233,7 +239,7 @@ export const it: Texts = {
         {
           heading: "Quali dati raccogliamo",
           text: [
-            "Dai lavoratori: nome, telefono, città, cittadinanza (UE o extracomunitaria), categoria, mestiere e anni di esperienza, inseriti da te nel modulo, l'indirizzo email e la password dell'account, la disponibilità che scegli (quando puoi iniziare, il preavviso e se hai attualmente un contratto di lavoro), più la data e l'ora in cui hai dato il consenso. Facoltativamente, gli attestati e i certificati che carichi.",
+            "Dai lavoratori: nome, data di nascita, telefono, città, cittadinanza (UE o extracomunitaria), categoria, mestiere e anni di esperienza, inseriti da te nel modulo, l'indirizzo email e la password dell'account, la disponibilità che scegli (quando puoi iniziare, il preavviso e se hai attualmente un contratto di lavoro), più la data e l'ora in cui hai dato il consenso. Facoltativamente, gli attestati e i certificati che carichi.",
             "Dalle aziende: l'indirizzo email e la password dell'account, più l'elenco dei contatti sbloccati e lo stato dell'abbonamento. Alla creazione dell'account chiediamo anche il profilo dell'azienda: nome, città, settore e personale cercato. I dati della carta vengono inseriti direttamente su Stripe; noi non li vediamo e non li conserviamo.",
             "La lingua scelta viene salvata solo nel tuo browser.",
           ],
@@ -241,7 +247,7 @@ export const it: Texts = {
         {
           heading: "Perché li usiamo",
           text: [
-            "Dati dei lavoratori: per metterti in contatto con aziende che cercano personale. Nella pagina principale compare pubblicamente solo il numero di lavoratori di ogni categoria. Le aziende con un account vedono solo categoria, mestiere, città, esperienza e disponibilità. Vedono anche quali attestati dichiari e se sei cittadino UE o extracomunitario. Nome, telefono e file degli attestati diventano visibili solo alle aziende che pagano per sbloccare il tuo contatto o che hanno un abbonamento attivo. Se sei cittadino extracomunitario, il tuo profilo lo vedono solo le aziende con abbonamento attivo, e diamo nome, telefono e file solo alle aziende che chiedono di assumerti e con cui concordiamo un prezzo.",
+            "Dati dei lavoratori: per metterti in contatto con aziende che cercano personale. Nella pagina principale compare pubblicamente solo il numero totale delle persone registrate. Le aziende con un account vedono solo categoria, mestiere, città, età (non la data di nascita), esperienza e disponibilità. Vedono anche quali attestati dichiari e se sei cittadino UE o extracomunitario. Nome, telefono e file degli attestati diventano visibili solo alle aziende che pagano per sbloccare il tuo contatto o che hanno un abbonamento attivo. Se sei cittadino extracomunitario, il tuo profilo lo vedono solo le aziende con abbonamento attivo, e diamo nome, telefono e file solo alle aziende che chiedono di assumerti e con cui concordiamo un prezzo.",
             "Dati delle aziende: per l'accesso, il pagamento e la consultazione dei contatti sbloccati. Sul sito compare pubblicamente solo il numero delle aziende registrate; i dati dell'azienda non vengono mostrati.",
           ],
         },

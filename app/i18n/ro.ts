@@ -31,7 +31,7 @@ export const ro = {
   offerCompaniesTitle: "Pentru firme",
   offerCompaniesBadge: "Personal pe categorii",
   offerCompaniesPoints: (contact: number, sub: number) => [
-    `Vezi personalul pe categorii, cu meserie, oraș, experiență și disponibilitate`,
+    `Vezi personalul pe categorii, cu meserie, oraș, vârstă, experiență și disponibilitate`,
     `Deblochezi un contact cu ${contact} RON`,
     `Sau ai contacte nelimitate cu abonament de ${sub} RON pe lună`,
     `Personal extracomunitar: te ajutăm cu contractul, viza și angajarea`,
@@ -73,8 +73,14 @@ export const ro = {
   registerIntro:
     "Completează formularul și firmele care caută oameni ca tine te vor contacta direct.",
   fullName: "Nume complet",
+  birthDate: "Data nașterii",
+  birthDateHint: "Trebuie să ai între 16 și 80 de ani.",
+  addBirthDate: "Completează data nașterii. După salvare nu se mai poate schimba.",
+  saveBirthDate: "Salvează data nașterii",
+  birthDateFailed: "Data nașterii nu s-a salvat. Verifică data și încearcă din nou.",
+  ageYears: (n: number) => n >= 20 ? `${n} de ani` : `${n} ani`,
   workerFixedNote: (email: string) =>
-    `Numele și adresa de e-mail nu se pot schimba. Dacă trebuie corectate, scrie-ne la ${email}.`,
+    `Numele, data nașterii și adresa de e-mail nu se pot schimba. Dacă trebuie corectate, scrie-ne la ${email}.`,
   phone: "Telefon",
   city: "Oraș",
   citizenship: "Cetățenie",
@@ -230,7 +236,7 @@ export const ro = {
         {
           heading: "Ce date colectăm",
           text: [
-            "De la muncitori: nume, telefon, oraș, cetățenie (din UE sau din afara UE), categorie, meserie și ani de experiență, introduse de tine în formular, adresa de e-mail și parola contului, disponibilitatea pe care o alegi (când poți începe, preavizul și dacă ai acum un contract de muncă), plus data și ora la care ți-ai dat consimțământul. Opțional, atestatele și certificatele pe care le încarci.",
+            "De la muncitori: nume, data nașterii, telefon, oraș, cetățenie (din UE sau din afara UE), categorie, meserie și ani de experiență, introduse de tine în formular, adresa de e-mail și parola contului, disponibilitatea pe care o alegi (când poți începe, preavizul și dacă ai acum un contract de muncă), plus data și ora la care ți-ai dat consimțământul. Opțional, atestatele și certificatele pe care le încarci.",
             "De la firme: adresa de e-mail și parola contului, plus lista contactelor deblocate și starea abonamentului. La crearea contului cerem și profilul firmei: nume, oraș, domeniu și oamenii căutați. Datele cardului sunt introduse direct la Stripe; noi nu le vedem și nu le stocăm.",
             "Limba aleasă se păstrează doar în browserul tău.",
           ],
@@ -238,7 +244,7 @@ export const ro = {
         {
           heading: "De ce le folosim",
           text: [
-            "Datele muncitorilor: pentru a te pune în legătură cu firme care caută angajați. Pe pagina principală apare public doar numărul muncitorilor din fiecare categorie. Firmele cu cont văd doar categoria, meseria, orașul, experiența și disponibilitatea ta. Văd și ce atestate declari și dacă ești cetățean din UE sau din afara UE. Numele, telefonul și fișierele atestatelor devin vizibile doar firmelor care plătesc pentru deblocarea contactului tău sau care au un abonament activ. Dacă ești cetățean din afara UE, profilul tău îl văd doar firmele cu abonament activ, iar numele, telefonul și fișierele le dăm doar firmelor care cer să te angajeze și cu care stabilim un preț.",
+            "Datele muncitorilor: pentru a te pune în legătură cu firme care caută angajați. Pe pagina principală apare public doar numărul total al persoanelor înregistrate. Firmele cu cont văd doar categoria, meseria, orașul, vârsta (nu și data nașterii), experiența și disponibilitatea ta. Văd și ce atestate declari și dacă ești cetățean din UE sau din afara UE. Numele, telefonul și fișierele atestatelor devin vizibile doar firmelor care plătesc pentru deblocarea contactului tău sau care au un abonament activ. Dacă ești cetățean din afara UE, profilul tău îl văd doar firmele cu abonament activ, iar numele, telefonul și fișierele le dăm doar firmelor care cer să te angajeze și cu care stabilim un preț.",
             "Datele firmelor: pentru autentificare, plată și acces la contactele deblocate. Pe site apare public doar numărul firmelor înregistrate; datele firmei nu se afișează.",
           ],
         },

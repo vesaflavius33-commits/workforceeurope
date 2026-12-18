@@ -28,6 +28,7 @@ type Worker = Availability & {
   city: string;
   experience_years: number;
   available: boolean;
+  age: number | null; // doar vârsta, nu și data nașterii
 };
 
 type Certificates = { worker_id: string; certificates: string; files: number };
@@ -397,6 +398,9 @@ export default function Aziende() {
                     {w.field}
                   </span>
                   <span className="text-slate-300">{w.city}</span>
+                  {w.age != null && (
+                    <span className="text-slate-400">· {t.ageYears(w.age)}</span>
+                  )}
                   <span className="text-slate-400">
                     · {categoryLabel(t, categories[w.id] ?? "altele")}
                   </span>

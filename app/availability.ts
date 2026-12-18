@@ -16,6 +16,12 @@ export function today() {
     .slice(0, 10);
 }
 
+// Data nașterii acceptată: între 80 și 16 ani în urmă (la fel ca în baza de date).
+export function birthDateLimits() {
+  const [y, m, d] = today().split("-");
+  return { min: `${Number(y) - 80}-${m}-${d}`, max: `${Number(y) - 16}-${m}-${d}` };
+}
+
 // Textul pe care îl văd firmele; null dacă muncitorul nu a ales încă.
 export function availabilityText(t: Texts, language: Language, a: Availability) {
   if (a.start_type === "notice" && a.notice_days) {

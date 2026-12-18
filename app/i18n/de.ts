@@ -31,7 +31,7 @@ export const de: Texts = {
   offerCompaniesTitle: "Für Firmen",
   offerCompaniesBadge: "Personal nach Kategorie",
   offerCompaniesPoints: (contact, sub) => [
-    `Personal nach Kategorie, mit Beruf, Stadt, Erfahrung und Verfügbarkeit`,
+    `Personal nach Kategorie, mit Beruf, Stadt, Alter, Erfahrung und Verfügbarkeit`,
     `Einen Kontakt für ${contact} RON freischalten`,
     `Oder unbegrenzte Kontakte im Abo für ${sub} RON im Monat`,
     `Personal aus Drittstaaten: wir helfen bei Vertrag, Visum und Einstellung`,
@@ -72,8 +72,14 @@ export const de: Texts = {
   registerIntro:
     "Füllen Sie das Formular aus. Firmen, die Personal wie Sie suchen, melden sich direkt bei Ihnen.",
   fullName: "Vor- und Nachname",
+  birthDate: "Geburtsdatum",
+  birthDateHint: "Sie müssen zwischen 16 und 80 Jahre alt sein.",
+  addBirthDate: "Tragen Sie Ihr Geburtsdatum ein. Nach dem Speichern kann es nicht mehr geändert werden.",
+  saveBirthDate: "Geburtsdatum speichern",
+  birthDateFailed: "Das Geburtsdatum wurde nicht gespeichert. Prüfen Sie das Datum und versuchen Sie es erneut.",
+  ageYears: (n: number) => `${n} Jahre`,
   workerFixedNote: (email: string) =>
-    `Name und E-Mail-Adresse können nicht geändert werden. Falls sie korrigiert werden müssen, schreiben Sie uns an ${email}.`,
+    `Name, Geburtsdatum und E-Mail-Adresse können nicht geändert werden. Falls sie korrigiert werden müssen, schreiben Sie uns an ${email}.`,
   phone: "Telefon",
   city: "Stadt",
   citizenship: "Staatsangehörigkeit",
@@ -240,7 +246,7 @@ export const de: Texts = {
         {
           heading: "Welche Daten wir erheben",
           text: [
-            "Von Arbeitskräften: Name, Telefon, Stadt, Staatsangehörigkeit (EU oder Drittstaat), Kategorie, Beruf und Jahre Berufserfahrung, die Sie im Formular angeben, E-Mail-Adresse und Passwort des Kontos, die von Ihnen gewählte Verfügbarkeit (wann Sie anfangen können, Ihre Kündigungsfrist und ob Sie derzeit einen Arbeitsvertrag haben) sowie Datum und Uhrzeit Ihrer Einwilligung. Optional die Nachweise und Zertifikate, die Sie hochladen.",
+            "Von Arbeitskräften: Name, Geburtsdatum, Telefon, Stadt, Staatsangehörigkeit (EU oder Drittstaat), Kategorie, Beruf und Jahre Berufserfahrung, die Sie im Formular angeben, E-Mail-Adresse und Passwort des Kontos, die von Ihnen gewählte Verfügbarkeit (wann Sie anfangen können, Ihre Kündigungsfrist und ob Sie derzeit einen Arbeitsvertrag haben) sowie Datum und Uhrzeit Ihrer Einwilligung. Optional die Nachweise und Zertifikate, die Sie hochladen.",
             "Von Firmen: E-Mail-Adresse und Passwort des Kontos sowie die Liste der freigeschalteten Kontakte und der Status des Abos. Bei der Kontoerstellung fragen wir auch das Firmenprofil ab: Name, Stadt, Branche und gesuchtes Personal. Kartendaten werden direkt bei Stripe eingegeben; wir sehen und speichern sie nicht.",
             "Die gewählte Sprache wird nur in Ihrem Browser gespeichert.",
           ],
@@ -248,7 +254,7 @@ export const de: Texts = {
         {
           heading: "Wofür wir sie verwenden",
           text: [
-            "Daten der Arbeitskräfte: um Sie mit Firmen in Kontakt zu bringen, die Personal suchen. Auf der Startseite ist öffentlich nur die Anzahl der Arbeitskräfte je Kategorie zu sehen. Firmen mit Konto sehen nur Ihre Kategorie, Ihren Beruf, Ihre Stadt, Ihre Erfahrung und Ihre Verfügbarkeit. Sie sehen auch, welche Nachweise Sie angeben und ob Sie aus der EU oder einem Drittstaat kommen. Name, Telefonnummer und die Dateien der Nachweise werden nur für Firmen sichtbar, die für die Freischaltung Ihres Kontakts bezahlen oder ein aktives Abo haben. Wenn Sie aus einem Drittstaat kommen, sehen nur Firmen mit aktivem Abo Ihr Profil. Name, Telefonnummer und Dateien geben wir nur an Firmen weiter, die Sie einstellen möchten und mit denen wir einen Preis vereinbaren.",
+            "Daten der Arbeitskräfte: um Sie mit Firmen in Kontakt zu bringen, die Personal suchen. Auf der Startseite ist öffentlich nur die Gesamtzahl der registrierten Personen zu sehen. Firmen mit Konto sehen nur Ihre Kategorie, Ihren Beruf, Ihre Stadt, Ihr Alter (nicht Ihr Geburtsdatum), Ihre Erfahrung und Ihre Verfügbarkeit. Sie sehen auch, welche Nachweise Sie angeben und ob Sie aus der EU oder einem Drittstaat kommen. Name, Telefonnummer und die Dateien der Nachweise werden nur für Firmen sichtbar, die für die Freischaltung Ihres Kontakts bezahlen oder ein aktives Abo haben. Wenn Sie aus einem Drittstaat kommen, sehen nur Firmen mit aktivem Abo Ihr Profil. Name, Telefonnummer und Dateien geben wir nur an Firmen weiter, die Sie einstellen möchten und mit denen wir einen Preis vereinbaren.",
             "Daten der Firmen: für Anmeldung, Zahlung und Zugang zu den freigeschalteten Kontakten. Auf der Website ist öffentlich nur die Anzahl der registrierten Firmen zu sehen; Firmendaten werden nicht angezeigt.",
           ],
         },

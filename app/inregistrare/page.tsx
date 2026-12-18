@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { authMessage } from "../auth-message";
+import { birthDateLimits } from "../availability";
 import { CATEGORIES } from "../categories";
 import {
   CERTIFICATES_BUCKET,
@@ -81,6 +82,7 @@ export default function Inregistrare() {
     // Profilul se creează din aceste date la prima intrare în cont.
     const worker = {
       full_name: form.get("full_name"),
+      birth_date: form.get("birth_date"),
       phone: form.get("phone"),
       city: form.get("city"),
       non_eu: form.get("citizenship") === "non_eu",
@@ -167,6 +169,20 @@ export default function Inregistrare() {
           className={inputClass}
         />
         <input name="full_name" placeholder={t.fullName} required className={inputClass} />
+        <label className="grid gap-1 text-sm text-slate-300">
+          {t.birthDate}
+          <input
+            name="birth_date"
+            type="date"
+            required
+            // Limitele depind de data de azi, deci se pun în browser, nu la construirea paginii.
+            ref={(el) => {
+              if (el) Object.assign(el, birthDateLimits());
+            }}
+            title={t.birthDateHint}
+            className={`${inputClass} scheme-dark`}
+          />
+        </label>
         <input name="phone" placeholder={t.phone} required className={inputClass} />
         <input name="city" placeholder={t.city} required className={inputClass} />
         <Dropdown

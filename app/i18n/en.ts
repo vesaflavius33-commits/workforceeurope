@@ -31,7 +31,7 @@ export const en: Texts = {
   offerCompaniesTitle: "For companies",
   offerCompaniesBadge: "Staff by category",
   offerCompaniesPoints: (contact, sub) => [
-    `See staff by category, with trade, city, experience and availability`,
+    `See staff by category, with trade, city, age, experience and availability`,
     `Unlock a contact for ${contact} RON`,
     `Or get unlimited contacts with a subscription of ${sub} RON a month`,
     `Non-EU staff: we help with the contract, the visa and the hiring`,
@@ -72,8 +72,14 @@ export const en: Texts = {
   registerIntro:
     "Fill in the form and companies looking for people like you will contact you directly.",
   fullName: "Full name",
+  birthDate: "Date of birth",
+  birthDateHint: "You must be between 16 and 80 years old.",
+  addBirthDate: "Add your date of birth. Once saved, it cannot be changed.",
+  saveBirthDate: "Save date of birth",
+  birthDateFailed: "The date of birth was not saved. Check the date and try again.",
+  ageYears: (n: number) => `${n} years old`,
   workerFixedNote: (email: string) =>
-    `Your name and email address cannot be changed. If they need correcting, write to us at ${email}.`,
+    `Your name, date of birth and email address cannot be changed. If they need correcting, write to us at ${email}.`,
   phone: "Phone",
   city: "City",
   citizenship: "Citizenship",
@@ -231,7 +237,7 @@ export const en: Texts = {
         {
           heading: "What data we collect",
           text: [
-            "From workers: name, phone, city, citizenship (EU or non-EU), category, trade and years of experience, entered by you in the form, the account email address and password, the availability you choose (when you can start, your notice period and whether you currently have an employment contract), plus the date and time you gave your consent. Optionally, the certificates and qualifications you upload.",
+            "From workers: name, date of birth, phone, city, citizenship (EU or non-EU), category, trade and years of experience, entered by you in the form, the account email address and password, the availability you choose (when you can start, your notice period and whether you currently have an employment contract), plus the date and time you gave your consent. Optionally, the certificates and qualifications you upload.",
             "From companies: the account email address and password, plus the list of unlocked contacts and the subscription status. When the account is created we also ask for the company profile: name, city, industry and the workers needed. Card details are entered directly with Stripe; we do not see or store them.",
             "The language you choose is stored only in your browser.",
           ],
@@ -239,7 +245,7 @@ export const en: Texts = {
         {
           heading: "Why we use it",
           text: [
-            "Workers' data: to put you in touch with companies looking for employees. The home page publicly shows only the number of workers in each category. Companies with an account see only your category, trade, city, experience and availability. They also see which certificates you declare and whether you are an EU or non-EU citizen. Your name, phone number and certificate files become visible only to companies that pay to unlock your contact or have an active subscription. If you are a non-EU citizen, only companies with an active subscription see your profile, and we give your name, phone number and files only to companies that ask to hire you and with which we agree a price.",
+            "Workers' data: to put you in touch with companies looking for employees. The home page publicly shows only the total number of registered people. Companies with an account see only your category, trade, city, age (not your date of birth), experience and availability. They also see which certificates you declare and whether you are an EU or non-EU citizen. Your name, phone number and certificate files become visible only to companies that pay to unlock your contact or have an active subscription. If you are a non-EU citizen, only companies with an active subscription see your profile, and we give your name, phone number and files only to companies that ask to hire you and with which we agree a price.",
             "Companies' data: for sign-in, payment and access to unlocked contacts. The site publicly shows only the number of registered companies; company details are not shown.",
           ],
         },
