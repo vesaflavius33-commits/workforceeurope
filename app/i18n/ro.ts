@@ -175,6 +175,8 @@ export const ro = {
   searchTrade: "Caută după meserie (ex: zidar)",
   subscriptionActive: "Abonament activ: vezi toate contactele personalului din UE.",
   subscriptionActiveShort: "Abonament activ",
+  subscribeFor: (ron: number) => `Abonează-te · ${ron} RON / lună`,
+  subscriptionUnpaidShort: "Plata abonamentului nu a reușit",
   subscriptionUnpaid: "Plata abonamentului nu a reușit. Actualizează cardul.",
   manageSubscription: "Gestionează abonamentul",
   subscriptionPrice: (ron: number) => `Abonament lunar: ${ron} RON / lună`,

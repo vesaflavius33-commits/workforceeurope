@@ -176,6 +176,8 @@ export const de: Texts = {
   searchTrade: "Nach Beruf suchen (z. B. Maurer)",
   subscriptionActive: "Abo aktiv: Sie sehen alle Kontakte von Arbeitskräften aus der EU.",
   subscriptionActiveShort: "Abo aktiv",
+  subscribeFor: (ron: number) => `Abonnieren · ${ron} RON / Monat`,
+  subscriptionUnpaidShort: "Abo-Zahlung fehlgeschlagen",
   subscriptionUnpaid:
     "Die Abo-Zahlung ist fehlgeschlagen. Aktualisieren Sie Ihre Karte.",
   manageSubscription: "Abo verwalten",

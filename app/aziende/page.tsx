@@ -449,19 +449,33 @@ function Aziende() {
       <CompanyProfile
         onReady={() => setProfileReady(true)}
         badge={
-          subscribed && (
-          <div className="flex items-center gap-3">
-            <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
-              ✓ {t.subscriptionActiveShort}
-            </span>
-            <button
-              onClick={() => openStripe("/api/portal", {})}
-              className="text-xs text-slate-300 underline underline-offset-2 transition hover:text-white"
-            >
-              {t.manageSubscription}
-            </button>
+          // Abonamentul, mereu la vedere sub „Profilul firmei”: activ, neplătit sau de făcut.
+          <div className="flex flex-wrap items-center gap-3">
+            {subscribed ? (
+              <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
+                ✓ {t.subscriptionActiveShort}
+              </span>
+            ) : hasSubscription ? (
+              <span className="rounded-full border border-amber-400/40 bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-200">
+                ⚠ {t.subscriptionUnpaidShort}
+              </span>
+            ) : (
+              <button
+                onClick={() => openStripe("/api/checkout", { plan: "monthly" })}
+                className="btn btn-primary px-4 py-1.5 text-xs"
+              >
+                {t.subscribeFor(SUBSCRIPTION_PRICE_RON)}
+              </button>
+            )}
+            {(subscribed || hasSubscription) && (
+              <button
+                onClick={() => openStripe("/api/portal", {})}
+                className="text-xs text-slate-300 underline underline-offset-2 transition hover:text-white"
+              >
+                {t.manageSubscription}
+              </button>
+            )}
           </div>
-          )
         }
       >
         <ChangePassword nested />
@@ -531,35 +545,7 @@ function Aziende() {
               />
               {status && <p className="mb-4 text-rose-300">{t.messages[status]}</p>}
 
-              {subscribed ? (
-                showNonEu && <p className="mb-6 text-sm text-slate-300">{t.nonEuIntro}</p>
-              ) : (
-                <div className="mb-6 rounded-2xl border border-violet-400/30 bg-violet-500/10 p-5 backdrop-blur">
-                  {showNonEu && <p className="mb-4">{t.nonEuIntro}</p>}
-                  {hasSubscription ? (
-                    <>
-                      <p className="font-semibold">{t.subscriptionUnpaid}</p>
-                      <button
-                        onClick={() => openStripe("/api/portal", {})}
-                        className="btn btn-ghost mt-3 px-4 py-2 text-sm"
-                      >
-                        {t.manageSubscription}
-                      </button>
-                    </>
-                  ) : (
-                    <>
-                      <p className="font-semibold">{t.subscriptionPrice(SUBSCRIPTION_PRICE_RON)}</p>
-                      <p className="mt-1 text-sm text-slate-300">{t.subscriptionIntro}</p>
-                      <button
-                        onClick={() => openStripe("/api/checkout", { plan: "monthly" })}
-                        className="btn btn-primary mt-3 px-5 py-2"
-                      >
-                        {t.subscribe}
-                      </button>
-                    </>
-                  )}
-                </div>
-              )}
+              {showNonEu && <p className="mb-6 text-sm text-slate-300">{t.nonEuIntro}</p>}
 
               <div className="grid gap-4">
                 {listReady && shown.length === 0 && (subscribed || !showNonEu) && (

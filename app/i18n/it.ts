@@ -174,6 +174,8 @@ export const it: Texts = {
   searchTrade: "Cerca per mestiere (es. muratore)",
   subscriptionActive: "Abbonamento attivo: vedi tutti i contatti dei lavoratori UE.",
   subscriptionActiveShort: "Abbonamento attivo",
+  subscribeFor: (ron: number) => `Abbonati · ${ron} RON / mese`,
+  subscriptionUnpaidShort: "Pagamento dell'abbonamento non riuscito",
   subscriptionUnpaid:
     "Il pagamento dell'abbonamento non è riuscito. Aggiorna la carta.",
   manageSubscription: "Gestisci l'abbonamento",
