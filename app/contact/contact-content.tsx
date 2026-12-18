@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useAccount } from "../account";
 import { CONTACT_EMAIL } from "../contact";
 import { Dropdown } from "../dropdown";
 import { useLanguage, useTexts } from "../i18n";
@@ -37,6 +38,10 @@ export function ContactForm({ defaultWho = "" }: { defaultWho?: "" | "firma" | "
   const language = useLanguage();
   const [state, setState] = useState<State>("idle");
   const [who, setWho] = useState<string>(defaultWho);
+  // Cine e conectat scrie ca firmă sau ca personal, după cont; nu mai alege.
+  const account = useAccount();
+  const fixedWho = account === "company" ? "firma" : account === "worker" ? "personal" : null;
+  const sender = fixedWho ?? who;
 
   async function send(form: HTMLFormElement) {
     const data = new FormData(form);
@@ -44,7 +49,7 @@ export function ContactForm({ defaultWho = "" }: { defaultWho?: "" | "firma" | "
     const res = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...Object.fromEntries(data), who, language }),
+      body: JSON.stringify({ ...Object.fromEntries(data), who: sender, language }),
     }).catch(() => null);
     if (res?.ok) {
       form.reset();
@@ -76,7 +81,7 @@ export function ContactForm({ defaultWho = "" }: { defaultWho?: "" | "firma" | "
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            if (!who) {
+            if (!sender) {
               setState("invalid");
               return;
             }
@@ -86,16 +91,18 @@ export function ContactForm({ defaultWho = "" }: { defaultWho?: "" | "firma" | "
         >
           <input name="name" required minLength={2} maxLength={100} autoComplete="name" placeholder={t.formName} className={inputClass} />
           <input name="email" type="email" required maxLength={200} autoComplete="email" placeholder={t.formEmail} className={inputClass} />
-          <Dropdown
-            label={t.formWho}
-            placeholder={t.formWho}
-            value={who}
-            onChange={setWho}
-            options={[
-              { value: "firma", label: t.formWhoCompany },
-              { value: "personal", label: t.formWhoWorker },
-            ]}
-          />
+          {!fixedWho && (
+            <Dropdown
+              label={t.formWho}
+              placeholder={t.formWho}
+              value={who}
+              onChange={setWho}
+              options={[
+                { value: "firma", label: t.formWhoCompany },
+                { value: "personal", label: t.formWhoWorker },
+              ]}
+            />
+          )}
           <textarea name="message" required minLength={10} maxLength={5000} rows={6} placeholder={t.formMessage} className={`${inputClass} resize-y`} />
           {/* Câmp ascuns pentru roboți: oamenii nu îl văd și nu îl completează. */}
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
