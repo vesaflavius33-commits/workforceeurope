@@ -166,6 +166,7 @@ export const ro = {
 
   workerAccount: "Contul meu personal",
   noWorkerAccount: "Nu ai cont? Înregistrează-te",
+  haveCompanyAccount: "Ai deja cont de firmă? Intră aici",
   haveWorkerAccount: "Ai deja cont personal? Intră aici",
   passwordShort: "Parolă",
   forgotPassword: "Am uitat parola",

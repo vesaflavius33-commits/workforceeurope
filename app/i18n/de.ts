@@ -168,6 +168,7 @@ export const de: Texts = {
 
   workerAccount: "Mein Konto als Arbeitskraft",
   noWorkerAccount: "Noch kein Konto? Registrieren",
+  haveCompanyAccount: "Sie haben schon ein Firmenkonto? Hier anmelden",
   haveWorkerAccount:
     "Sie haben schon ein Konto als Arbeitskraft? Hier anmelden",
   passwordShort: "Passwort",

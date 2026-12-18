@@ -166,6 +166,7 @@ export const it: Texts = {
 
   workerAccount: "Il mio account lavoratore",
   noWorkerAccount: "Non hai un account? Registrati",
+  haveCompanyAccount: "Hai già un account aziendale? Entra qui",
   haveWorkerAccount: "Hai già un account lavoratore? Entra qui",
   passwordShort: "Password",
   forgotPassword: "Ho dimenticato la password",

@@ -28,24 +28,33 @@ export default function Home() {
         <p className="mt-4 whitespace-pre-line text-slate-200">{t.homeIntro}</p>
         <div className={`mt-6 grid gap-3 ${account ? "" : "sm:grid-cols-2"}`}>
           {account !== "company" && (
-            <Link
-              href={account ? "/muncitor" : "/inregistrare"}
-              className={`${heroButton} from-violet-600 to-indigo-500`}
-            >
-              {account ? t.goToMyPage : t.findJob}
-            </Link>
+            <div className="grid gap-2">
+              <Link
+                href={account ? "/muncitor" : "/inregistrare"}
+                className={`${heroButton} from-violet-600 to-indigo-500`}
+              >
+                {account ? t.goToMyPage : t.findJob}
+              </Link>
+              {!account && (
+                <Link href="/muncitor" className="text-sm text-violet-200 underline">
+                  {t.haveWorkerAccount}
+                </Link>
+              )}
+            </div>
           )}
           {account !== "worker" && (
-            <Link href="/aziende" className={`${heroButton} from-sky-600 to-teal-600`}>
-              {t.findWorkers}
-            </Link>
+            <div className="grid gap-2">
+              <Link href="/aziende" className={`${heroButton} from-sky-600 to-teal-600`}>
+                {t.findWorkers}
+              </Link>
+              {!account && (
+                <Link href="/aziende" className="text-sm text-sky-200 underline">
+                  {t.haveCompanyAccount}
+                </Link>
+              )}
+            </div>
           )}
         </div>
-        {!account && (
-          <Link href="/muncitor" className="mt-4 inline-block text-sm text-violet-200 underline">
-            {t.haveWorkerAccount}
-          </Link>
-        )}
       </section>
 
       <Offer />
