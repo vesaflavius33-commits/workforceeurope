@@ -1,18 +1,43 @@
 "use client";
 
+import Link from "next/link";
+import { useState } from "react";
 import { CONTACT_EMAIL } from "../contact";
-import { useTexts } from "../i18n";
-import { cardClass, PageShell } from "../ui";
+import { Dropdown } from "../dropdown";
+import { useLanguage, useTexts } from "../i18n";
+import { cardClass, inputClass, PageShell, primaryButton, secondaryButton } from "../ui";
 
-function mailto(subject: string) {
-  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Fidelis Workforce – ${subject}`)}`;
-}
-
-const writeButton =
-  "mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r px-5 py-3 font-semibold text-white shadow-lg transition hover:scale-[1.02]";
+type State = "idle" | "sending" | "sent" | "invalid" | "too_many" | "error";
 
 export function ContactContent() {
   const t = useTexts();
+  const language = useLanguage();
+  const [state, setState] = useState<State>("idle");
+  const [who, setWho] = useState("");
+
+  async function send(form: HTMLFormElement) {
+    const data = new FormData(form);
+    setState("sending");
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...Object.fromEntries(data), who, language }),
+    }).catch(() => null);
+    if (res?.ok) {
+      form.reset();
+      setWho("");
+      setState("sent");
+    } else if (res?.status === 400) setState("invalid");
+    else if (res?.status === 429) setState("too_many");
+    else setState("error");
+  }
+
+  const emailLink = (
+    <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-sky-300 underline">
+      {CONTACT_EMAIL}
+    </a>
+  );
+
   return (
     <PageShell width="max-w-2xl" homeLink>
       <div className="mb-8 text-center">
@@ -23,41 +48,68 @@ export function ContactContent() {
         <p className="mt-3 text-slate-300">{t.contactIntro}</p>
       </div>
 
-      {/* Adresa mare, la vedere, pe care se poate apăsa. */}
-      <a
-        href={`mailto:${CONTACT_EMAIL}`}
-        className={`${cardClass} flex items-center justify-center gap-3 text-lg font-semibold transition hover:bg-white/10 sm:text-xl`}
-      >
-        <svg aria-hidden viewBox="0 0 24 24" className="size-6 shrink-0 text-sky-300">
-          <path
-            d="M4 6h16v12H4z M4 7l8 6 8-6"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
+      {state === "sent" ? (
+        <div className={`${cardClass} text-center`} role="status">
+          <span className="mx-auto flex size-16 items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-500/20 text-emerald-300">
+            <svg aria-hidden viewBox="0 0 24 24" className="size-8">
+              <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+          <h2 className="mt-4 text-2xl font-bold">{t.formSentTitle}</h2>
+          <p className="mt-2 text-slate-300">{t.formSentText}</p>
+          <button type="button" onClick={() => setState("idle")} className={`${secondaryButton} mt-5`}>
+            {t.formNewMessage}
+          </button>
+        </div>
+      ) : (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!who) {
+              setState("invalid");
+              return;
+            }
+            send(e.currentTarget);
+          }}
+          className="grid gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur"
+        >
+          <input name="name" required minLength={2} maxLength={100} autoComplete="name" placeholder={t.formName} className={inputClass} />
+          <input name="email" type="email" required maxLength={200} autoComplete="email" placeholder={t.formEmail} className={inputClass} />
+          <Dropdown
+            label={t.formWho}
+            placeholder={t.formWho}
+            value={who}
+            onChange={setWho}
+            options={[
+              { value: "firma", label: t.formWhoCompany },
+              { value: "personal", label: t.formWhoWorker },
+            ]}
           />
-        </svg>
-        <span className="break-all">{CONTACT_EMAIL}</span>
-      </a>
+          <textarea name="message" required minLength={10} maxLength={5000} rows={6} placeholder={t.formMessage} className={`${inputClass} resize-y`} />
+          {/* Câmp ascuns pentru roboți: oamenii nu îl văd și nu îl completează. */}
+          <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+          <button type="submit" disabled={state === "sending"} className={primaryButton}>
+            {state === "sending" ? t.formSending : t.formSend}
+          </button>
+          {state === "invalid" && <p className="text-center text-sm text-rose-300">{t.formInvalid}</p>}
+          {state === "too_many" && <p className="text-center text-sm text-rose-300">{t.formTooMany}</p>}
+          {state === "error" && (
+            <p className="text-center text-sm text-rose-300">
+              {t.formError}
+              {emailLink}
+            </p>
+          )}
+          <p className="text-center text-xs text-slate-400">
+            {t.formPrivacy}{" "}
+            <Link href="/privacy" className="underline">{t.privacyShort}</Link>
+          </p>
+        </form>
+      )}
 
-      <div className="mt-5 grid gap-5 sm:grid-cols-2">
-        <section className={`${cardClass} flex flex-col`}>
-          <h2 className="text-xl font-semibold">{t.contactCompanies}</h2>
-          <p className="mt-2 flex-1 text-slate-300">{t.contactCompaniesText}</p>
-          <a href={mailto(t.contactSubjectCompany)} className={`${writeButton} from-sky-600 to-teal-600`}>
-            {t.contactWrite}
-          </a>
-        </section>
-        <section className={`${cardClass} flex flex-col`}>
-          <h2 className="text-xl font-semibold">{t.contactWorkers}</h2>
-          <p className="mt-2 flex-1 text-slate-300">{t.contactWorkersText}</p>
-          <a href={mailto(t.contactSubjectWorker)} className={`${writeButton} from-violet-600 to-indigo-500`}>
-            {t.contactWrite}
-          </a>
-        </section>
-      </div>
-
-      <p className="mt-5 text-center text-sm text-slate-400">{t.contactReply}</p>
+      <p className="mt-5 text-center text-sm text-slate-300">
+        {t.contactDirect} {emailLink}
+      </p>
+      <p className="mt-1 text-center text-sm text-slate-400">{t.contactReply}</p>
     </PageShell>
   );
 }
