@@ -238,7 +238,7 @@ export function CompanyProfile({
       )}
       {state === "saved" && (
         <details>
-          <summary className="cursor-pointer font-semibold">{t.companyProfile}</summary>
+          <summary className="section-title">{t.companyProfile}</summary>
           {form}
           {/* Parola: doar când e deschis „Profilul firmei”. */}
           {children && <div className="mt-6 border-t border-white/10 pt-4">{children}</div>}

@@ -486,11 +486,11 @@ function Aziende() {
           {/* Ca „Profilul firmei”: secțiuni care se deschid cu un clic. */}
           <div id="personal" className={`${cardClass} mb-6 scroll-mt-4`}>
             <details open={fromCategory}>
-              <summary className="cursor-pointer font-semibold">
+              <summary className="section-title">
                 {t.findStaffSection}
                 {/* Totalul celor înscriși pe site, UE și extracomunitari, la vedere ca bulina abonamentului. */}
                 {counts && (
-                  <span className="ml-3 inline-block rounded-full border border-sky-400/40 bg-sky-500/15 px-3 py-1 align-middle text-xs font-semibold text-sky-200">
+                  <span className="inline-block rounded-full border border-sky-400/40 bg-sky-500/15 px-3 py-1 align-middle text-xs font-semibold text-sky-200">
                     {t.staffTotal(counts.eu + counts.nonEu)}
                   </span>
                 )}
@@ -573,7 +573,7 @@ function Aziende() {
           {chosen && (
             <div id="personal-ales" className={`${cardClass} mb-6 scroll-mt-4`}>
               <details>
-                <summary className="cursor-pointer font-semibold">
+                <summary className="section-title">
                   {t.chosenSection} ({chosenWorkers.length})
                 </summary>
                 <div className="mt-5 grid gap-4">
@@ -589,7 +589,7 @@ function Aziende() {
 
           <div id="contact-firma" className={`${cardClass} mb-6 scroll-mt-4`}>
             <details>
-              <summary className="cursor-pointer font-semibold">{t.contactSection}</summary>
+              <summary className="section-title">{t.contactSection}</summary>
               <div className="mt-5">
                 <ContactForm defaultWho="firma" />
               </div>

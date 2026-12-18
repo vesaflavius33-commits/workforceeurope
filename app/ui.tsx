@@ -18,7 +18,7 @@ export const secondaryButton =
   "btn btn-ghost px-5 py-3";
 
 export const cardClass =
-  "rounded-2xl border border-white/10 bg-slate-950/50 p-5 shadow-xl backdrop-blur";
+  "rounded-2xl border border-white/10 bg-slate-950/70 p-5 shadow-xl backdrop-blur";
 
 export function Logo() {
   return (

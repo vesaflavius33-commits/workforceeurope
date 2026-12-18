@@ -26,7 +26,7 @@ export function ChangePassword({ nested = false }: { nested?: boolean }) {
       id="parola"
       className={nested ? "scroll-mt-4" : `${cardClass} mt-4 scroll-mt-4`}
     >
-      <summary className="cursor-pointer font-semibold">{t.changePassword}</summary>
+      <summary className="section-title">{t.changePassword}</summary>
       <form onSubmit={save} className="mt-4 grid gap-3">
         <input
           type="password"
