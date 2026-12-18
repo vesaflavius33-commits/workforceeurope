@@ -47,7 +47,7 @@ export function Footer() {
 
 // Aceeași mărime pentru orice buton din antet, ca să nu se mute de la o pagină la alta.
 const headerButtonSize =
-  "block w-40 whitespace-nowrap rounded-full border px-3 py-2 text-center text-sm font-semibold transition";
+  "block w-36 whitespace-nowrap rounded-full border px-3 py-1.5 text-center text-xs font-semibold transition";
 // Aceleași culori ca butoanele mari de pe prima pagină: mov = muncitor, verzui = firmă.
 const headerButton = `${headerButtonSize} border-transparent bg-gradient-to-r shadow-lg hover:brightness-110`;
 export const headerButtonOutline = `${headerButtonSize} border-white/20 bg-black/30 hover:bg-white/10`;
@@ -60,7 +60,7 @@ export function Header({ action }: { action?: React.ReactNode }) {
     <header className="mx-auto mb-10 flex max-w-4xl items-start justify-between gap-3 text-white">
       <Logo />
       {/* Limba sus, iar dedesubt butoanele conturilor, unul sub altul. */}
-      <div className="flex flex-col items-end gap-2">
+      <div className="flex flex-col items-end gap-1.5">
         <LanguageSwitcher />
         {account ? (
           <AccountMenu account={account} />
@@ -76,6 +76,9 @@ export function Header({ action }: { action?: React.ReactNode }) {
             </>
           )
         )}
+        <Link href="/contact" className={headerButtonOutline}>
+          {t.contactShort}
+        </Link>
       </div>
     </header>
   );
@@ -133,7 +136,7 @@ function AccountMenu({ account }: { account: NonNullable<Account> }) {
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 whitespace-nowrap rounded-full border border-emerald-400/40 bg-emerald-500/15 px-4 py-2 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/25"
+        className="flex w-36 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/25"
       >
         <span aria-hidden className="relative flex size-2.5">
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />

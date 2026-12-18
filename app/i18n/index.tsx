@@ -88,14 +88,14 @@ export function LanguageSwitcher() {
   }, [open]);
 
   return (
-    <div ref={root} className="relative z-30 w-40 text-sm">
+    <div ref={root} className="relative z-30 w-36 text-xs">
       <button
         ref={button}
         type="button"
         aria-label={`${TEXTS[language].language}: ${LANGUAGES[language]}`}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between rounded-full border border-white/20 bg-black/30 px-4 py-2 text-white transition hover:bg-white/10"
+        className="flex w-full items-center justify-between rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-white transition hover:bg-white/10"
       >
         <span className="flex items-center gap-2">
           <Flag language={language} />
