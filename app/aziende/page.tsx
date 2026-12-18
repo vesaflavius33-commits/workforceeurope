@@ -447,19 +447,22 @@ function Aziende() {
     >
       {/* Abonamentul activ: un semn mic în chenarul „Profilul firmei”. */}
       <CompanyProfile onReady={() => setProfileReady(true)}>
-        {subscribed && (
-          <div className="flex items-center gap-3">
-            <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
-              ✓ {t.subscriptionActiveShort}
-            </span>
-            <button
-              onClick={() => openStripe("/api/portal", {})}
-              className="text-xs text-slate-300 underline underline-offset-2 transition hover:text-white"
-            >
-              {t.manageSubscription}
-            </button>
-          </div>
-        )}
+        <div className="grid gap-4">
+          {subscribed && (
+            <div className="flex items-center gap-3">
+              <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
+                ✓ {t.subscriptionActiveShort}
+              </span>
+              <button
+                onClick={() => openStripe("/api/portal", {})}
+                className="text-xs text-slate-300 underline underline-offset-2 transition hover:text-white"
+              >
+                {t.manageSubscription}
+              </button>
+            </div>
+          )}
+          <ChangePassword nested />
+        </div>
       </CompanyProfile>
 
       {profileReady && (
@@ -597,7 +600,6 @@ function Aziende() {
             </details>
           </div>
 
-          <ChangePassword />
         </>
       )}
     </PageShell>

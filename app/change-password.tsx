@@ -8,7 +8,8 @@ import { supabase } from "./supabase";
 import { cardClass, inputClass, secondaryButton } from "./ui";
 
 // Schimbarea parolei, în contul personal și în contul firmei.
-export function ChangePassword() {
+// `nested`: în interiorul altui chenar (la firmă, în „Profilul firmei”), fără chenar propriu.
+export function ChangePassword({ nested = false }: { nested?: boolean }) {
   const t = useTexts();
   const [password, setPassword] = useState("");
   const [status, setStatus] = useState<Message | "ok" | "">("");
@@ -21,7 +22,10 @@ export function ChangePassword() {
   }
 
   return (
-    <details id="parola" className={`${cardClass} mt-4 scroll-mt-4`}>
+    <details
+      id="parola"
+      className={nested ? "scroll-mt-4 border-t border-white/10 pt-4" : `${cardClass} mt-4 scroll-mt-4`}
+    >
       <summary className="cursor-pointer font-semibold">{t.changePassword}</summary>
       <form onSubmit={save} className="mt-4 grid gap-3">
         <input
