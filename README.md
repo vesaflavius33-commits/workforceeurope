@@ -1,5 +1,14 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Aplicație pentru Android și iOS
+
+Site-ul poate fi instalat ca aplicație web (PWA), fără a înlocui versiunea web. După publicarea site-ului pe un domeniu cu HTTPS:
+
+- **Android:** deschide site-ul în Chrome și alege „Instalează aplicația” sau „Adaugă la ecranul de pornire”.
+- **iPhone/iPad:** deschide site-ul în Safari, apasă „Partajează”, apoi „Adaugă la ecranul principal”.
+
+Aplicația folosește același site și backend; modificările publicate pe site devin disponibile și în aplicația instalată. Acest PWA nu creează de unul singur pachete pentru Google Play sau Apple App Store.
+
 ## Getting Started
 
 First, run the development server:

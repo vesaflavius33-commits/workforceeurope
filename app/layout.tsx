@@ -10,6 +10,16 @@ const brandFont = Cinzel({ subsets: ["latin"], weight: "700", variable: "--font-
 export const metadata: Metadata = {
   title: "Fidelis Workforce",
   description: "Găsește personal și locuri de muncă în toată Europa.",
+  applicationName: "Fidelis Workforce",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Fidelis",
+  },
+};
+
+export const viewport = {
+  themeColor: "#0f172a",
 };
 
 export default function RootLayout({
