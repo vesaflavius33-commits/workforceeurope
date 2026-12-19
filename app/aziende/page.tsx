@@ -517,7 +517,6 @@ function Aziende() {
         <>
           {section === "acasa" && (
             <AccountWelcome
-              icon="building"
               title={t.companyWelcomeTitle}
               intro={t.companyWelcomeIntro}
               tiles={[

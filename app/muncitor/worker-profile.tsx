@@ -215,7 +215,6 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
       <div className="grid gap-6">
         {section === "acasa" && (
           <AccountWelcome
-              icon="user"
             title={t.workerWelcomeTitle}
             intro={t.workerWelcomeIntro}
             tiles={[

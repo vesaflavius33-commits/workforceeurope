@@ -89,12 +89,10 @@ type MenuItem = { href: string; icon: IconName; label: string };
 
 // Prima pagină a contului: îi spune omului că e contul lui și ce poate face de aici.
 export function AccountWelcome({
-  icon,
   title,
   intro,
   tiles,
 }: {
-  icon: IconName;
   title: string;
   intro: string;
   tiles: (MenuItem & { text: string })[];
@@ -103,9 +101,6 @@ export function AccountWelcome({
     <section className="mb-6">
       {/* Bun venit: fără fundal propriu, se vede fundalul paginii prin spate. */}
       <div className="relative mb-6 px-2 pt-2 text-center [text-shadow:0_2px_8px_rgba(2,6,23,0.85)]">
-        <span className="relative mx-auto mb-4 grid size-16 place-items-center rounded-2xl bg-gradient-to-br from-violet-500 to-sky-500 text-white shadow-lg shadow-violet-900/40 ring-4 ring-white/10 [&_svg]:size-8">
-          <Icon name={icon} />
-        </span>
         <h1 className="relative text-balance text-2xl font-bold leading-tight sm:text-3xl">{title}</h1>
         <p className="relative mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-100 sm:text-base">{intro}</p>
       </div>
