@@ -218,7 +218,7 @@ export function CompanyProfile({
 }) {
   const t = useTexts();
   const [profile, setProfile] = useState(emptyProfile);
-  const [state, setState] = useState<"loading" | "missing" | "saved">("loading");
+  const [state, setState] = useState<"loading" | "missing" | "admin" | "saved">("loading");
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<Message | "">("");
 
@@ -251,6 +251,12 @@ export function CompanyProfile({
           onReady();
           return;
         }
+      }
+      // Contul de administrator poate să nu aibă o firmă: intră fără să completeze formularul.
+      if (session.session?.user.app_metadata.admin === true) {
+        setState("admin");
+        onReady();
+        return;
       }
       setState("missing");
     }
@@ -293,6 +299,15 @@ export function CompanyProfile({
             {t.completeProfile}
           </p>
           {form}
+        </>
+      )}
+      {state === "admin" && (
+        <>
+          <h2 className="section-title no-toggle">Cont de administrator</h2>
+          <p className="mt-2 text-sm text-slate-300">
+            Contul nu are o firmă. Verificarea firmelor este la „Parteneriate”.
+          </p>
+          {children && <div className="mt-6 border-t border-white/10 pt-4">{children}</div>}
         </>
       )}
       {state === "saved" && (

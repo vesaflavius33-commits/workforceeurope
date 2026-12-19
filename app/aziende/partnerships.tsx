@@ -163,11 +163,11 @@ export function Partnerships({
       admin ? supabase.rpc("partner_admin_list") : null,
       supabase.auth.getSession(),
     ]);
-    if (o.error || a.error || m.error || s.error || !o.data) {
+    if (o.error || a.error || m.error || s.error || v?.error || (!o.data && !v?.data)) {
       setError("failed");
       return;
     }
-    setOverview(o.data as Overview);
+    setOverview(o.data as Overview | null);
     setAds(a.data as Ad[]);
     setMine(m.data as MyAd[]);
     setSent(s.data as Sent[]);
@@ -227,6 +227,24 @@ export function Partnerships({
       <p className="mt-2 text-sm text-slate-300">{p.intro}</p>
     </>
   );
+  const verifications = adminData && (
+    <PartnerAdmin
+      data={adminData}
+      busy={busy}
+      onVerify={(id) => server({ action: "verify", id })}
+      onReport={(id, remove) => rpc("partner_admin_report", { p_ad: id, p_remove: remove })}
+    />
+  );
+  // Administratorul fără firmă are doar verificările.
+  if (!overview && verifications) {
+    return (
+      <div id="parteneriate" className={`${cardClass} mb-6 scroll-mt-4`}>
+        {heading}
+        {error && <p role="alert" className="mt-4 text-sm text-rose-300">{p.errors[error]}</p>}
+        {verifications}
+      </div>
+    );
+  }
   if (!overview) {
     return (
       <div id="parteneriate" className={`${cardClass} mb-6 scroll-mt-4`}>
@@ -503,14 +521,7 @@ export function Partnerships({
         </div>
       )}
 
-      {tab === "admin" && adminData && (
-        <PartnerAdmin
-          data={adminData}
-          busy={busy}
-          onVerify={(id) => server({ action: "verify", id })}
-          onReport={(id, remove) => rpc("partner_admin_report", { p_ad: id, p_remove: remove })}
-        />
-      )}
+      {tab === "admin" && verifications}
     </div>
   );
 }
