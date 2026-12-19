@@ -2,7 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 
 // Caută firma în registrul european VIES. Primește doar codul ei din baza noastră, nu un cod
-// fiscal: lista vine din partner_admin_list, care răspunde numai administratorului.
+// fiscal: datele vin din admin_card, care răspunde numai administratorului.
 const VIES = "https://ec.europa.eu/taxation_customs/vies/rest-api/ms";
 const OUTSIDE = ["CH", "GB", "NO"]; // nu fac parte din VIES
 
@@ -20,10 +20,9 @@ export async function POST(request: Request) {
   const asAdmin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
     global: { headers: { Authorization: `Bearer ${body.accessToken}` } },
   });
-  const { data, error } = await asAdmin.rpc("partner_admin_list");
+  const { data, error } = await asAdmin.rpc("admin_card", { p_kind: "company", p_id: body.id });
   if (error || !data) return NextResponse.json({ error: "forbidden" }, { status: 403 });
-  const company = (data.companies as { id: string; country: string; vat: string }[]).find((c) => c.id === body.id);
-  if (!company) return NextResponse.json({ error: "gone" }, { status: 404 });
+  const company = data as { country: string; vat: string };
 
   if (!company.vat || !company.country) return NextResponse.json({ status: "missing" });
   if (OUTSIDE.includes(company.country)) return NextResponse.json({ status: "outside" });

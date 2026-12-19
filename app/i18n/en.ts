@@ -296,6 +296,7 @@ export const en: Texts = {
     filesInvalid:
       "You can upload up to 5 PDF, JPG or PNG files, 10 MB each at most.",
     uploadFailed: "The certificates could not be uploaded. Please try again.",
+    accountBlocked: "This account is blocked. If you have questions, write to contact@fidelisworkforce.com.",
     resetLinkExpired: "The link in the email has expired or was already used. Choose “I forgot my password” to get a new one.",
     wrongLogin: "The email or password is incorrect.",
     emailNotConfirmed: "First confirm your address using the email you received.",

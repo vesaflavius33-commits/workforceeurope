@@ -9,6 +9,8 @@ import { LoginForm } from "../login-form";
 import { SUBSCRIPTION_PRICE_EUR } from "../prices";
 import { supabase } from "../supabase";
 import { cardClass, Icon, PageShell, type IconName } from "../ui";
+import { Log } from "./log";
+import { People, verifyCompany } from "./people";
 import { PhoneCode, Phones } from "./phone-code";
 
 // Panoul administratorului, doar în română. Datele vin numai după parolă și codul de pe
@@ -61,7 +63,7 @@ function Bars({ title, rows }: { title: string; rows: [string, number][] }) {
 }
 
 function Panel() {
-  const [tab, setTab] = useState<"acasa" | "verificari" | "siguranta">(() =>
+  const [tab, setTab] = useState<"acasa" | "verificari" | "firme" | "muncitori" | "jurnal" | "siguranta">(() =>
     // Din e-mailul „Am uitat parola”.
     window.location.hash === "#parola" ? "siguranta" : "acasa"
   );
@@ -92,17 +94,7 @@ function Panel() {
     await load();
     setBusy(false);
   }
-  // Aprobarea trece prin server, care trimite și e-mailul către firmă.
-  const verify = (id: string) =>
-    run(async () => {
-      const { data } = await supabase.auth.getSession(); // reînnoiește singură o sesiune expirată
-      const res = await fetch("/api/partners", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "verify", id, accessToken: data.session?.access_token }),
-      });
-      return (await res.json()).result;
-    });
+  const verify = (id: string) => run(() => verifyCompany(id));
   const closeReport = (id: string, remove: boolean) =>
     run(async () => (await supabase.rpc("partner_admin_report", { p_ad: id, p_remove: remove })).data);
 
@@ -128,14 +120,14 @@ function Panel() {
   return (
     <>
       <h1 className="text-center text-2xl font-bold sm:text-3xl">Panou admin</h1>
-      <div className="mx-auto mt-5 grid max-w-lg grid-cols-3 gap-2">
-        {([["acasa", "Acasă", 0], ["verificari", "Verificări", toCheck], ["siguranta", "Siguranță", 0]] as const).map(([value, label, count]) => (
+      <div className="mx-auto mt-5 grid max-w-lg grid-cols-3 gap-2 md:max-w-none md:grid-cols-6">
+        {([["acasa", "Acasă", 0], ["verificari", "Verificări", toCheck], ["firme", "Firme", 0], ["muncitori", "Muncitori", 0], ["jurnal", "Jurnal", 0], ["siguranta", "Siguranță", 0]] as const).map(([value, label, count]) => (
           <button
             key={value}
             type="button"
             aria-pressed={tab === value}
             onClick={() => setTab(value)}
-            className={`btn min-w-0 gap-1 px-1.5 py-2.5 text-sm max-[359px]:text-xs sm:gap-1.5 sm:text-base ${tab === value ? "btn-primary" : "btn-ghost"}`}
+            className={`btn min-w-0 gap-1 px-1.5 py-2.5 text-sm max-[359px]:text-xs sm:gap-1.5 ${tab === value ? "btn-primary" : "btn-ghost"}`}
           >
             {label}
             {count > 0 && <span className="rounded-full bg-rose-600 px-1.5 py-0.5 text-xs font-bold leading-none text-white">{count}</span>}
@@ -143,7 +135,7 @@ function Panel() {
         ))}
       </div>
       {alert}
-      {tab !== "siguranta" && !overview && !failed && <p role="status" className="mt-6 text-center text-slate-300">Se încarcă…</p>}
+      {(tab === "acasa" || tab === "verificari") && !overview && !failed && <p role="status" className="mt-6 text-center text-slate-300">Se încarcă…</p>}
 
       {tab === "siguranta" && (
         <div className="mt-6 grid gap-2">
@@ -151,6 +143,10 @@ function Panel() {
           <ChangePassword />
         </div>
       )}
+
+      {tab === "firme" && <People key="firme" kind="company" onChanged={load} />}
+      {tab === "muncitori" && <People key="muncitori" kind="worker" onChanged={load} />}
+      {tab === "jurnal" && <Log />}
 
       {tab === "verificari" && checks && (
         <section className={`${cardClass} mt-6`}>

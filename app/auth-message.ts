@@ -13,6 +13,8 @@ export function authMessage(error: AuthError): Message {
       return "emailInvalid";
     case "invalid_credentials":
       return "wrongLogin";
+    case "user_banned":
+      return "accountBlocked";
     case "email_not_confirmed":
       return "emailNotConfirmed";
     case "user_already_exists":

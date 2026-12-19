@@ -297,6 +297,7 @@ export const ro = {
     filesInvalid:
       "Poți încărca maximum 5 fișiere PDF, JPG sau PNG, de cel mult 10 MB fiecare.",
     uploadFailed: "Atestatele nu s-au putut încărca. Încearcă din nou.",
+    accountBlocked: "Contul este blocat. Pentru întrebări, scrie-ne la contact@fidelisworkforce.com.",
     resetLinkExpired: "Linkul din e-mail a expirat sau a fost deja folosit. Apasă „Am uitat parola” ca să primești altul.",
     wrongLogin: "E-mailul sau parola nu sunt corecte.",
     emailNotConfirmed: "Confirmă întâi adresa din e-mailul primit.",

@@ -301,6 +301,7 @@ export const de: Texts = {
       "Sie können höchstens 5 PDF-, JPG- oder PNG-Dateien mit je maximal 10 MB hochladen.",
     uploadFailed:
       "Die Nachweise konnten nicht hochgeladen werden. Bitte versuchen Sie es erneut.",
+    accountBlocked: "Dieses Konto ist gesperrt. Bei Fragen schreiben Sie uns an contact@fidelisworkforce.com.",
     resetLinkExpired: "Der Link aus der E-Mail ist abgelaufen oder wurde bereits verwendet. Fordern Sie über „Passwort vergessen“ einen neuen an.",
     wrongLogin: "E-Mail oder Passwort ist falsch.",
     emailNotConfirmed:
