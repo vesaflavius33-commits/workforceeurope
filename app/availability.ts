@@ -22,6 +22,19 @@ export function birthDateLimits() {
   return { min: `${Number(y) - 80}-${m}-${d}`, max: `${Number(y) - 16}-${m}-${d}` };
 }
 
+// Bulina de lângă nume: verde = imediat, galben = după preaviz sau de la o dată, roșu = indisponibil;
+// null dacă muncitorul nu a ales încă.
+export type AvailabilityColor = "green" | "yellow" | "red";
+
+export function availabilityColor(a: Availability & { available: boolean }): AvailabilityColor | null {
+  if (a.available === false) return "red";
+  if (!a.start_type) return null;
+  const later =
+    (a.start_type === "notice" && a.notice_days) ||
+    (a.start_type === "date" && a.available_from && a.available_from > today());
+  return later ? "yellow" : "green";
+}
+
 // Textul pe care îl văd firmele; null dacă muncitorul nu a ales încă.
 export function availabilityText(t: Texts, language: Language, a: Availability) {
   if (a.start_type === "notice" && a.notice_days) {

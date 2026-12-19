@@ -266,6 +266,8 @@ export const de: Texts = {
   passwordChanged: "Das Passwort wurde geändert.",
   hasContract: "Hat derzeit einen Arbeitsvertrag",
   availableNow: "Sofort verfügbar",
+  availableLater: "Nach Kündigungsfrist oder ab Datum",
+  notAvailable: "Nicht verfügbar",
   hello: (name) => `Hallo, ${name}!`,
   availableAfterNotice: (n) => `Verfügbar nach Kündigungsfrist: ${n} ${n === 1 ? "Tag" : "Tage"}`,
   availableFromDate: (date) => `Verfügbar ab ${date}`,

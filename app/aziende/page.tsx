@@ -4,7 +4,12 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { authMessage } from "../auth-message";
-import { availabilityText, type Availability } from "../availability";
+import {
+  availabilityColor,
+  availabilityText,
+  type Availability,
+  type AvailabilityColor,
+} from "../availability";
 import { CONTACT_PRICE_EUR, SUBSCRIPTION_PRICE_EUR } from "../prices";
 import { useHash, useHashTarget } from "../account";
 import { CATEGORIES, NON_EU } from "../categories";
@@ -34,6 +39,25 @@ type Worker = Availability & {
   available: boolean;
   age: number | null; // doar vârsta, nu și data nașterii
 };
+
+const DOT_COLORS: Record<AvailabilityColor, string> = {
+  green: "bg-emerald-400 shadow-emerald-400/70",
+  yellow: "bg-yellow-300 shadow-yellow-300/70",
+  red: "bg-red-500 shadow-red-500/70",
+};
+
+// Bulina de disponibilitate; `label` o explică la trecerea cu mouse-ul și pentru cititoarele de ecran.
+function AvailabilityDot({ color, label }: { color: AvailabilityColor; label?: string }) {
+  return (
+    <span
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      title={label}
+      className={`inline-block size-3.5 shrink-0 rounded-full shadow-[0_0_8px] ${DOT_COLORS[color]}`}
+    />
+  );
+}
 
 type Certificates = { worker_id: string; certificates: string; files: number };
 
@@ -330,31 +354,41 @@ function Aziende() {
   }
 
   function renderWorker(w: Worker) {
+    const color = availabilityColor(w);
+    const when = color === "red" ? t.notAvailable : availabilityText(t, language, w);
+    // O singură bulină pe cartelă: lângă nume sau, cât numele e ascuns, lângă meserie.
+    const dot = color && (
+      <span className="flex h-[1.375em] shrink-0 items-center">
+        <AvailabilityDot color={color} label={when ?? undefined} />
+      </span>
+    );
     return (
       <div
         key={w.id}
-        className="flex h-full flex-col rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900/90 to-slate-950/85 p-5 shadow-lg shadow-black/10 backdrop-blur transition hover:border-violet-300/25 hover:shadow-xl"
+        className="flex h-full flex-col rounded-2xl border border-sky-200/30 bg-gradient-to-br from-[#2b4468] to-[#1d3050] p-5 shadow-lg shadow-black/40 transition hover:border-sky-200/60"
       >
         {contacts[w.id] && (
           <div className="mb-4 rounded-xl border border-emerald-300/20 bg-emerald-500/10 px-4 py-3">
-            <p className="break-words text-lg font-bold leading-snug text-white sm:text-xl">
-              {contacts[w.id].full_name}
+            <p className="flex gap-2.5 text-lg font-bold leading-snug text-white sm:text-xl">
+              {dot}
+              <span className="min-w-0 break-words">{contacts[w.id].full_name}</span>
             </p>
             <p className="mt-1 text-sm font-medium text-emerald-200">{contacts[w.id].phone}</p>
           </div>
         )}
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="basis-full break-words text-lg font-bold leading-snug text-violet-100 sm:text-xl">
-            {w.field}
+          <h3 className="flex basis-full gap-2.5 text-lg font-bold leading-snug text-violet-100 sm:text-xl">
+            {!contacts[w.id] && dot}
+            <span className="min-w-0 break-words">{w.field}</span>
           </h3>
-          <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">{w.city}</span>
+          <span className="rounded-full border border-white/15 bg-slate-950/35 px-3 py-1.5 text-xs font-medium text-slate-100">{w.city}</span>
           {w.age != null && (
-            <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">{t.ageYears(w.age)}</span>
+            <span className="rounded-full border border-white/15 bg-slate-950/35 px-3 py-1.5 text-xs font-medium text-slate-100">{t.ageYears(w.age)}</span>
           )}
-          <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">
+          <span className="rounded-full border border-white/15 bg-slate-950/35 px-3 py-1.5 text-xs font-medium text-slate-100">
             {categoryLabel(t, categories[w.id] ?? "altele")}
           </span>
-          <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">
+          <span className="rounded-full border border-white/15 bg-slate-950/35 px-3 py-1.5 text-xs font-medium text-slate-100">
             {t.yearsOfExperience(w.experience_years)}
           </span>
           {chosen && (
@@ -368,9 +402,10 @@ function Aziende() {
             </button>
           )}
         </div>
-        {(w.start_type || w.employed) && (
-          <p className="mt-3 text-sm text-emerald-200">
-            {[availabilityText(t, language, w), w.employed && t.hasContract]
+        {/* La verde și roșu ajunge bulina; la galben firma are nevoie și de zile sau de dată. */}
+        {(color === "yellow" || w.employed) && (
+          <p className="mt-3 text-sm text-slate-100">
+            {[color === "yellow" && when, w.employed && t.hasContract]
               .filter(Boolean)
               .join(" · ")}
           </p>
@@ -433,7 +468,7 @@ function Aziende() {
           ) : (
             <button
               onClick={() => openStripe("/api/checkout", { workerId: w.id })}
-              className="btn btn-primary w-full px-5 py-3"
+              className="btn btn-primary w-full px-2 py-3"
             >
               {t.unlockContact(CONTACT_PRICE_EUR)}
             </button>
@@ -530,6 +565,14 @@ function Aziende() {
               <div className="mt-5">
               <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                 <h1 className="text-3xl font-bold">{t.availableWorkers}</h1>
+                <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300">
+                  <li className="flex items-center gap-2">
+                    <AvailabilityDot color="green" /> {t.availableNow}
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <AvailabilityDot color="yellow" /> {t.availableLater}
+                  </li>
+                </ul>
               </div>
 
               <div className="mb-4 grid gap-2 sm:grid-cols-2">

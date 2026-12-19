@@ -263,6 +263,8 @@ export const ro = {
   passwordChanged: "Parola a fost schimbată.",
   hasContract: "Are acum un contract de muncă",
   availableNow: "Disponibil imediat",
+  availableLater: "După preaviz sau de la o dată",
+  notAvailable: "Indisponibil",
   hello: (name: string) => `Bună, ${name}!`,
   availableAfterNotice: (n: number) => `Disponibil după preaviz: ${n} ${n === 1 ? "zi" : "zile"}`,
   availableFromDate: (date: string) => `Disponibil din ${date}`,

@@ -263,6 +263,8 @@ export const en: Texts = {
   passwordChanged: "The password has been changed.",
   hasContract: "Currently has an employment contract",
   availableNow: "Available immediately",
+  availableLater: "After notice or from a date",
+  notAvailable: "Not available",
   hello: (name) => `Hello, ${name}!`,
   availableAfterNotice: (n) => `Available after notice: ${n} ${n === 1 ? "day" : "days"}`,
   availableFromDate: (date) => `Available from ${date}`,
