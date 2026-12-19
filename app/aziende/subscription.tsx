@@ -3,7 +3,7 @@
 import { useLanguage, useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
 import { PLANS } from "../i18n/plans";
-import { PlanCards } from "../plans";
+import { OfferCard, PlanCards } from "../plans";
 import { BASIC_CONTACTS, freeUntil, PLAN_PRICES, type Plan } from "../prices";
 import { cardClass } from "../ui";
 
@@ -59,17 +59,16 @@ export function SubscriptionSection({ subscription: s, error, openStripe }: {
       )}
 
       {s?.offer && (
-        <div className={`${box} border-emerald-300/40 bg-emerald-500/10 text-center`}>
-          <p className="text-lg font-bold text-emerald-100">{p.offerTitle}</p>
-          <p className="mx-auto mt-1 max-w-2xl text-slate-200">
-            {s.offer === "ready" ? p.offerReady(date(freeUntil()), PLAN_PRICES.premium) : p.offerWaiting}
-          </p>
-          <p className="mx-auto mt-2 max-w-2xl text-amber-100">{p.offerLost}</p>
-          {s.offer === "ready" && (
-            <button type="button" onClick={() => openStripe("/api/checkout", { plan: "premium", trial: true })} className="btn btn-primary mt-4 px-6 py-3">
-              {p.offerButton}
-            </button>
-          )}
+        <div className="mt-5">
+          <OfferCard step={s.offer === "ready" ? 2 : 1}>
+            <p>{s.offer === "ready" ? p.offerReady(date(freeUntil()), PLAN_PRICES.premium) : p.offerWaiting}</p>
+            {s.offer === "ready" && (
+              <button type="button" onClick={() => openStripe("/api/checkout", { plan: "premium", trial: true })} className="btn btn-company my-5 w-full px-6 py-3.5 text-base sm:w-auto">
+                {p.offerButton}
+              </button>
+            )}
+            <p className="mt-2 text-xs text-slate-400">{p.offerLost}</p>
+          </OfferCard>
         </div>
       )}
 

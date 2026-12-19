@@ -16,21 +16,75 @@ function useLaunchOffer() {
   return open;
 }
 
+const gold = "bg-gradient-to-br from-[#f6ebcd] via-[#d9c28c] to-[#b3975d]";
+const goldText = `${gold} bg-clip-text text-transparent`;
+
+// Cartela ofertei, în auriul butoanelor pentru firme. `step`: la ce pas a ajuns firma (0, 1 sau 2).
+export function OfferCard({ step, children }: { step: number; children?: React.ReactNode }) {
+  const p = PLANS[useLanguage()];
+  return (
+    <section className={`rounded-3xl p-px shadow-xl shadow-black/50 ${gold}`}>
+      <div className="relative overflow-hidden rounded-[calc(1.5rem-1px)] bg-[#0b1020] px-5 py-6 text-center sm:px-7">
+        {/* O lumină caldă, din colțul de sus. */}
+        <div aria-hidden className="pointer-events-none absolute -top-28 left-1/2 h-56 w-[26rem] max-w-full -translate-x-1/2 rounded-full bg-[#d3bd88]/25 blur-3xl" />
+        <div className="relative">
+          <p className={`mx-auto w-fit rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#1c1508] ${gold}`}>{p.offerBadge}</p>
+          <h3 className="mt-4 text-balance font-bold leading-none text-white">
+            <span className={`block pb-1 text-5xl sm:text-6xl ${goldText}`}>{p.offerBig}</span>
+            <span className="mt-1 block text-2xl sm:text-3xl">{p.offerFree}</span>
+          </h3>
+          <p className="mx-auto mt-3 max-w-md text-balance text-sm leading-relaxed text-slate-200 sm:text-base">{p.offerLine}</p>
+
+          <dl className="mx-auto mt-5 grid max-w-md grid-cols-2 divide-x divide-white/15 rounded-2xl border border-white/10 bg-white/5 py-3">
+            {[[p.offerFirst, 0], [p.offerThen, PLAN_PRICES.premium]].map(([label, eur]) => (
+              <div key={label} className="px-2">
+                <dt className="text-xs text-slate-300">{label}</dt>
+                <dd className={`mt-0.5 text-2xl font-bold leading-tight ${eur === 0 ? goldText : "text-white"}`}>
+                  {eur} €{eur !== 0 && <> <span className="inline-block whitespace-nowrap text-sm font-medium text-slate-300">{p.offerPerMonth}</span></>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <ol className="mx-auto mt-5 grid max-w-lg grid-cols-3 gap-2 text-xs text-slate-200 sm:text-sm">
+            {p.offerSteps.map((text, i) => (
+              <li key={text} aria-current={i === step ? "step" : undefined} className="relative flex min-w-0 flex-col items-center gap-1.5">
+                {i > 0 && <span aria-hidden className="absolute right-[calc(50%+1.25rem)] top-4 h-px w-[calc(100%-2rem)] bg-[#d3bd88]/40" />}
+                <span className={`grid size-8 place-items-center rounded-full text-sm font-bold ${i <= step ? `text-[#1c1508] ${gold}` : "border border-[#d3bd88]/60 text-[#ecdfbd]"}`}>
+                  {i < step ? "✓" : i + 1}
+                </span>
+                <span className={`max-w-full text-balance leading-snug ${i === step ? "font-semibold text-white" : ""}`}>{text}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-slate-300">{children ?? p.offerNote}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // Anunțul promoției, pentru cine nu are încă firmă înscrisă.
 export function LaunchOffer({ short = false }: { short?: boolean }) {
   const p = PLANS[useLanguage()];
   if (!useLaunchOffer()) return null;
   if (short) {
     return (
-      <Link href="/aziende?nou" className="mx-auto mb-3 block w-fit rounded-full border border-emerald-300/40 bg-emerald-500/15 px-4 py-1.5 text-center text-sm font-semibold text-emerald-100 app:mb-2 app:py-1 app-low:mb-0 app-low:py-0.5 app-low:text-xs">
-        {p.offerShort}
+      <Link
+        href="/aziende?nou"
+        className={`mx-auto mb-3 block w-fit rounded-full p-px shadow-lg shadow-black/50 transition hover:brightness-110 app:mb-2 app-low:mb-0 ${gold}`}
+      >
+        <span className="flex items-center gap-2 rounded-full bg-[#0b1020]/95 px-4 py-1.5 text-sm font-semibold leading-snug app:py-1 app-low:py-0.5 app-low:text-xs">
+          <span aria-hidden className={goldText}>✦</span>
+          <span className={goldText}>{p.offerShort}</span>
+          <span aria-hidden className={goldText}>›</span>
+        </span>
       </Link>
     );
   }
   return (
-    <div className="mb-5 rounded-2xl border border-emerald-300/40 bg-emerald-500/10 p-4 text-center">
-      <p className="text-lg font-bold text-emerald-100">{p.offerTitle}</p>
-      <p className="mx-auto mt-1 max-w-2xl text-sm text-slate-200">{p.offerText(PLAN_PRICES.premium)}</p>
+    <div className="mb-5">
+      <OfferCard step={0} />
     </div>
   );
 }
