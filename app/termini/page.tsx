@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "../legal-page";
 
 export const metadata: Metadata = {
-  title: "Termeni și condiții | Fidelis Workforce",
+  title: "Termeni și condiții | Fidelis WorkForce",
 };
 
 export default function Termini() {

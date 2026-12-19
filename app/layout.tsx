@@ -8,13 +8,13 @@ import { startupImages } from "./startup-images";
 const font = Outfit({ subsets: ["latin", "latin-ext"], variable: "--font-site" });
 
 export const metadata: Metadata = {
-  title: "Fidelis Workforce",
+  title: "Fidelis WorkForce",
   description: "Găsește personal și locuri de muncă în toată Europa.",
-  applicationName: "Fidelis Workforce",
+  applicationName: "Fidelis WorkForce",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Fidelis Workforce",
+    title: "Fidelis WorkForce",
     startupImage: startupImages,
   },
   // Next trimite doar varianta nouă a semnului; iPhone-ul o cere și pe aceasta pentru imaginea de pornire.

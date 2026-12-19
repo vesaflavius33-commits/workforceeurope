@@ -307,7 +307,7 @@ export const ro = {
       sections: [
         {
           heading: "",
-          text: ["Operator de date: Fidelis Workforce, contact: {email}."],
+          text: ["Operator de date: Fidelis WorkForce, contact: {email}."],
         },
         {
           heading: "Ce date colectăm",
@@ -359,7 +359,7 @@ export const ro = {
         {
           heading: "",
           text: [
-            "Fidelis Workforce pune în legătură muncitori și firme. Nu suntem angajator și nu garantăm angajarea.",
+            "Fidelis WorkForce pune în legătură muncitori și firme. Nu suntem angajator și nu garantăm angajarea.",
           ],
         },
         {
@@ -376,7 +376,7 @@ export const ro = {
             "Abonamentul lunar costă {sub} € pe lună și oferă acces la contactele tuturor muncitorilor disponibili din UE, cât timp este activ. Se reînnoiește automat în fiecare lună, prin Stripe, până când îl anulezi din contul tău, cu butonul „Gestionează abonamentul”. După încheierea abonamentului rămân vizibile doar contactele deblocate individual.",
             "Lista de personal extracomunitar se vede doar cu abonament activ. Contactul lor nu este inclus în abonament și nu poate fi deblocat individual. Firma ne scrie, iar prețul se stabilește separat pentru fiecare muncitor, în scris, înainte de orice plată. Se plătește în trei etape: la contract, la obținerea vizei și la angajare.",
             "Contactele pot fi folosite doar pentru oferte de muncă, nu pentru publicitate sau revânzare.",
-            "Atestatele sunt încărcate de muncitori. Fidelis Workforce nu le verifică; firma trebuie să ceară originalele înainte de angajare.",
+            "Atestatele sunt încărcate de muncitori. Fidelis WorkForce nu le verifică; firma trebuie să ceară originalele înainte de angajare.",
           ],
         },
         {

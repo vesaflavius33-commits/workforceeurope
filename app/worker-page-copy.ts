@@ -29,7 +29,7 @@ export const workerPageCopy: Record<Language, WorkerPageCopy> = {
       { title: "Ești contactat de companii", body: "Companiile interesate te pot contacta prin platformă pentru a discuta despre un interviu și un post." },
       { title: "Stabilești detaliile angajării", body: "Discuți direct cu angajatorul despre contract și pașii următori înainte să începi lucrul." },
     ],
-    whyTitle: "De ce să îți faci profil pe Fidelis Workforce",
+    whyTitle: "De ce să îți faci profil pe Fidelis WorkForce",
     reasons: [
       { title: "Fără taxe pentru candidați", body: "Crearea profilului este gratuită pentru muncitori." },
       { title: "Rapid și simplu", body: "Îți poți crea și actualiza profilul de pe telefon sau calculator." },
@@ -64,7 +64,7 @@ export const workerPageCopy: Record<Language, WorkerPageCopy> = {
       { title: "Companies contact you", body: "Interested companies can contact you through the platform to discuss an interview and a role." },
       { title: "Agree on employment details", body: "Speak directly with the employer about the contract and next steps before starting work." },
     ],
-    whyTitle: "Why create a Fidelis Workforce profile",
+    whyTitle: "Why create a Fidelis WorkForce profile",
     reasons: [
       { title: "No candidate fees", body: "Creating a profile is free for workers." },
       { title: "Fast and simple", body: "Create and update your profile from your phone or computer." },
@@ -98,7 +98,7 @@ export const workerPageCopy: Record<Language, WorkerPageCopy> = {
       { title: "Le aziende ti contattano", body: "Le aziende interessate possono contattarti tramite la piattaforma per parlare di un colloquio e di un ruolo." },
       { title: "Concorda i dettagli dell'assunzione", body: "Parla direttamente con il datore di lavoro del contratto e dei passaggi successivi prima di iniziare." },
     ],
-    whyTitle: "Perché creare un profilo su Fidelis Workforce",
+    whyTitle: "Perché creare un profilo su Fidelis WorkForce",
     reasons: [
       { title: "Nessuna commissione per i candidati", body: "Creare un profilo è gratuito per i lavoratori." },
       { title: "Rapido e semplice", body: "Crea e aggiorna il profilo dal telefono o dal computer." },
@@ -132,7 +132,7 @@ export const workerPageCopy: Record<Language, WorkerPageCopy> = {
       { title: "Unternehmen kontaktieren dich", body: "Interessierte Unternehmen können dich über die Plattform kontaktieren, um ein Gespräch und eine Stelle zu besprechen." },
       { title: "Beschäftigungsdetails vereinbaren", body: "Besprich Vertrag und nächste Schritte direkt mit dem Arbeitgeber, bevor du anfängst." },
     ],
-    whyTitle: "Warum ein Profil bei Fidelis Workforce erstellen",
+    whyTitle: "Warum ein Profil bei Fidelis WorkForce erstellen",
     reasons: [
       { title: "Keine Gebühren für Bewerber", body: "Das Erstellen eines Profils ist für Arbeitnehmer kostenlos." },
       { title: "Schnell und einfach", body: "Erstelle und aktualisiere dein Profil auf dem Smartphone oder Computer." },

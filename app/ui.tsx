@@ -1,5 +1,6 @@
 "use client";
 
+import { Orbitron, Playfair_Display } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -7,6 +8,10 @@ import { useEffect, useState } from "react";
 import { setAdminView, useAccount, useAccountInfo, useHash, type Account } from "./account";
 import { supabase } from "./supabase";
 import { LanguageSwitcher, useTexts } from "./i18n";
+
+// Literele cele mai apropiate de cele din logo. Se încarcă doar unde apare numele scris.
+const fidelisFont = Playfair_Display({ subsets: ["latin"], weight: "700", preload: false });
+const workForceFont = Orbitron({ subsets: ["latin"], weight: "600", preload: false });
 
 export const inputClass =
   "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-slate-400 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-500/40";
@@ -24,7 +29,7 @@ export function Logo() {
   return (
     // Bannerul firmei: globul cu numele pe el. Marginile imaginii sunt transparente și se
     // pierd în fundalul paginii, de aceea imaginea iese puțin din locul ei.
-    <Link href="/" className="relative isolate block size-[9.25rem] lg:size-[7.75rem]" aria-label="Fidelis Workforce">
+    <Link href="/" className="relative isolate block size-[9.25rem] lg:size-[7.75rem]" aria-label="Fidelis WorkForce">
       <Image
         src="/banner-fidelis.webp"
         alt=""
@@ -38,11 +43,23 @@ export function Logo() {
   );
 }
 
+// Numele scris ca în logo: aceleași litere și culori, fără imagine.
+function Wordmark() {
+  return (
+    <Link href="/" aria-label="Fidelis WorkForce" className="flex items-baseline gap-2 whitespace-nowrap leading-none">
+      <span className={`${fidelisFont.className} bg-gradient-to-b from-[#f6f1e6] to-[#d9d0ba] bg-clip-text pb-0.5 text-[1.75rem] text-transparent`}>
+        Fidelis
+      </span>
+      <span className={`${workForceFont.className} text-lg text-[#cdbf9c]`}>WorkForce</span>
+    </Link>
+  );
+}
+
 export function Footer() {
   const t = useTexts();
   return (
     <p className="mt-10 text-center text-sm text-slate-400">
-      © Fidelis Workforce ·{" "}
+      © Fidelis WorkForce ·{" "}
       <Link href="/privacy" className="underline">{t.privacyShort}</Link> ·{" "}
       <Link href="/termini" className="underline">{t.termsShort}</Link> ·{" "}
       <Link href="/contact" className="underline">{t.contactShort}</Link>
@@ -228,8 +245,8 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
     setInstallHelp((value) => !value);
   }
 
-  // Logoul stă pe mijloc, sus pe pagină. În aplicația de pe telefon apare doar aici,
-  // foarte mic, lângă scrisul „Meniu”.
+  // Logoul stă pe mijloc, sus pe pagină. În aplicația de pe telefon imaginea apare doar aici,
+  // foarte mică, lângă scrisul „Meniu”; pe pagină e numele scris.
   function panel(compact: boolean, drawer: boolean) {
     const itemClass = `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${compact ? "justify-center" : ""}`;
     return (
@@ -352,9 +369,12 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
             <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
-        {/* În aplicația instalată pe telefon logoul se vede doar în meniu. */}
+        {/* În aplicația instalată pe telefon, lângă cele trei liniuțe stă doar numele scris, nu logoul. */}
         <div className="flex justify-center [@media(display-mode:standalone)_and_(max-width:1023.98px)]:hidden">
           <Logo />
+        </div>
+        <div className="col-span-2 hidden pl-3 [@media(display-mode:standalone)_and_(max-width:1023.98px)]:block">
+          <Wordmark />
         </div>
       </header>
 

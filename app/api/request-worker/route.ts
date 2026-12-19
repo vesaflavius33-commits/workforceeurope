@@ -102,7 +102,7 @@ export async function POST(request: Request) {
 
   try {
     await transport.sendMail({
-      from: { name: "Fidelis Workforce – cereri", address: CONTACT_EMAIL },
+      from: { name: "Fidelis WorkForce – cereri", address: CONTACT_EMAIL },
       to: CONTACT_EMAIL,
       // „Răspunde” scrie direct firmei.
       replyTo: user.email ? { name: oneLine(company?.name) || user.email, address: user.email } : undefined,

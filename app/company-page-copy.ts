@@ -52,7 +52,7 @@ export const companyPageCopy: Record<Language, CompanyPageCopy> = {
       { title: "Explorezi și salvezi profiluri", body: "Compari meseria, experiența, orașul și disponibilitatea declarate de candidați." },
       { title: "Iei legătura și stabilești pașii", body: "Contactezi direct candidații UE. Pentru personalul non-UE, trimiți o cerere și primești separat condițiile în scris." },
     ],
-    benefitsTitle: "De ce Fidelis Workforce",
+    benefitsTitle: "De ce Fidelis WorkForce",
     benefits: [
       { title: "Costuri vizibile", body: "Prețurile pentru accesul la contacte sunt afișate înainte de plată." },
       { title: "Mai mult control", body: "Cauți după categoriile disponibile, examinezi profilurile și alegi cu cine vrei să discuți." },
@@ -100,7 +100,7 @@ export const companyPageCopy: Record<Language, CompanyPageCopy> = {
       { title: "Explore and save profiles", body: "Compare trades, experience, cities, and availability as declared by candidates." },
       { title: "Make contact and agree next steps", body: "Contact EU candidates directly. For non-EU workers, submit a request and receive the terms separately in writing." },
     ],
-    benefitsTitle: "Why Fidelis Workforce",
+    benefitsTitle: "Why Fidelis WorkForce",
     benefits: [
       { title: "Visible pricing", body: "Prices for contact access are shown before payment." },
       { title: "More control", body: "Browse available categories, review profiles, and choose who you want to speak with." },
@@ -148,7 +148,7 @@ export const companyPageCopy: Record<Language, CompanyPageCopy> = {
       { title: "Esplora e salva i profili", body: "Confronta mestiere, esperienza, città e disponibilità dichiarati dai candidati." },
       { title: "Contatta e concorda i passaggi", body: "Contatta direttamente i candidati UE. Per il personale non UE, invia una richiesta e ricevi separatamente le condizioni per iscritto." },
     ],
-    benefitsTitle: "Perché Fidelis Workforce",
+    benefitsTitle: "Perché Fidelis WorkForce",
     benefits: [
       { title: "Prezzi visibili", body: "I prezzi per l'accesso ai contatti sono mostrati prima del pagamento." },
       { title: "Più controllo", body: "Esplora le categorie disponibili, consulta i profili e scegli con chi parlare." },
@@ -196,7 +196,7 @@ export const companyPageCopy: Record<Language, CompanyPageCopy> = {
       { title: "Profile ansehen und speichern", body: "Vergleichen Sie Beruf, Erfahrung, Ort und die von Bewerbern angegebene Verfügbarkeit." },
       { title: "Kontakt aufnehmen und Schritte vereinbaren", body: "Kontaktieren Sie EU-Bewerber direkt. Für Arbeitskräfte aus Drittstaaten senden Sie eine Anfrage und erhalten die Bedingungen separat schriftlich." },
     ],
-    benefitsTitle: "Warum Fidelis Workforce",
+    benefitsTitle: "Warum Fidelis WorkForce",
     benefits: [
       { title: "Klare Preise", body: "Die Preise für den Kontaktzugang werden vor der Zahlung angezeigt." },
       { title: "Mehr Kontrolle", body: "Durchsuchen Sie verfügbare Kategorien, prüfen Sie Profile und wählen Sie Ihre Gesprächspartner selbst." },

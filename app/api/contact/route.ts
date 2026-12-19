@@ -54,7 +54,7 @@ export async function POST(request: Request) {
 
   try {
     await transport.sendMail({
-      from: { name: "Fidelis Workforce – formular", address: CONTACT_EMAIL },
+      from: { name: "Fidelis WorkForce – formular", address: CONTACT_EMAIL },
       to: CONTACT_EMAIL,
       // „Răspunde” din căsuța de mail scrie direct persoanei care a trimis mesajul.
       replyTo: { name, address: email },

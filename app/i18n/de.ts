@@ -317,7 +317,7 @@ export const de: Texts = {
       sections: [
         {
           heading: "",
-          text: ["Verantwortlicher: Fidelis Workforce, Kontakt: {email}."],
+          text: ["Verantwortlicher: Fidelis WorkForce, Kontakt: {email}."],
         },
         {
           heading: "Welche Daten wir erheben",
@@ -369,7 +369,7 @@ export const de: Texts = {
         {
           heading: "",
           text: [
-            "Fidelis Workforce bringt Arbeitskräfte und Firmen zusammen. Wir sind kein Arbeitgeber und garantieren keine Anstellung.",
+            "Fidelis WorkForce bringt Arbeitskräfte und Firmen zusammen. Wir sind kein Arbeitgeber und garantieren keine Anstellung.",
           ],
         },
         {
@@ -386,7 +386,7 @@ export const de: Texts = {
             "Das Monatsabo kostet {sub} € pro Monat und bietet Zugang zu den Kontakten aller verfügbaren Arbeitskräfte aus der EU, solange es aktiv ist. Es verlängert sich automatisch jeden Monat über Stripe, bis Sie es in Ihrem Konto über die Schaltfläche „Abo verwalten“ kündigen. Nach dem Ende des Abos bleiben nur die einzeln freigeschalteten Kontakte sichtbar.",
             "Die Liste des Personals aus Drittstaaten ist nur mit aktivem Abo sichtbar. Dessen Kontaktdaten sind nicht im Abo enthalten und können nicht einzeln freigeschaltet werden. Die Firma schreibt uns, und der Preis wird für jede Arbeitskraft einzeln und vor jeder Zahlung schriftlich vereinbart. Gezahlt wird in drei Etappen: bei Vertragsabschluss, bei Erteilung des Visums und bei der Einstellung.",
             "Die Kontakte dürfen nur für Stellenangebote verwendet werden, nicht für Werbung oder Weiterverkauf.",
-            "Die Nachweise werden von den Arbeitskräften hochgeladen. Fidelis Workforce prüft sie nicht; die Firma muss vor der Einstellung die Originale verlangen.",
+            "Die Nachweise werden von den Arbeitskräften hochgeladen. Fidelis WorkForce prüft sie nicht; die Firma muss vor der Einstellung die Originale verlangen.",
           ],
         },
         {
