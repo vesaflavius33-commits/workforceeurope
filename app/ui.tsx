@@ -228,14 +228,18 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
     setInstallHelp((value) => !value);
   }
 
-  // Logoul stă pe mijloc, sus pe pagină; în meniu rămân doar opțiunile.
+  // Logoul stă pe mijloc, sus pe pagină. În aplicația de pe telefon apare doar aici,
+  // foarte mic, lângă scrisul „Meniu”.
   function panel(compact: boolean, drawer: boolean) {
     const itemClass = `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${compact ? "justify-center" : ""}`;
     return (
       <div className="flex h-full flex-col gap-4 p-4">
         {drawer && (
         <div className="flex items-center justify-between">
-          <span className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">{t.menuOpen}</span>
+          <span className="flex items-center gap-2.5 text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">
+            <Image src="/aplicatie/glob-192.png" alt="" width={28} height={28} className="size-7" />
+            {t.menuOpen}
+          </span>
           <button
             type="button"
             onClick={() => setOpen(false)}
@@ -348,7 +352,8 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
             <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
-        <div className="flex justify-center">
+        {/* În aplicația instalată pe telefon logoul se vede doar în meniu. */}
+        <div className="flex justify-center [@media(display-mode:standalone)_and_(max-width:1023.98px)]:hidden">
           <Logo />
         </div>
       </header>
