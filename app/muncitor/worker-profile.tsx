@@ -258,8 +258,17 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
                   <label className="flex items-start gap-3">
                     <input
                       type="checkbox"
-                      checked={form.available}
-                      onChange={(e) => change({ available: e.target.checked })}
+                      checked={form.start_type !== "unavailable"}
+                      onChange={(e) =>
+                        change({
+                          // La bifare revine alegerea dinainte; dacă nu era una, o alege acum.
+                          start_type: !e.target.checked
+                            ? "unavailable"
+                            : saved.start_type === "unavailable"
+                              ? null
+                              : saved.start_type,
+                        })
+                      }
                       className="mt-0.5 size-5 shrink-0 accent-violet-500"
                     />
                     <span>
@@ -278,6 +287,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
                     {t.employedNow}
                   </label>
 
+                  {form.start_type !== "unavailable" && (
                   <fieldset className="grid gap-3">
                     <legend className="mb-3 font-semibold">{t.whenCanYouStart}</legend>
                     {(
@@ -285,7 +295,6 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
                         ["now", t.startNow],
                         ["notice", t.startAfterNotice],
                         ["date", t.startFromDate],
-                        ["unavailable", t.notAvailable],
                       ] as const
                     ).map(([key, label]) => (
                       <label key={key} className="flex items-center gap-3">
@@ -297,12 +306,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
                           onChange={() => change({ start_type: key })}
                           className="size-5 shrink-0 accent-violet-500"
                         />
-                        <span>
-                          {label}
-                          {key === "unavailable" && (
-                            <span className="block text-sm text-slate-300">{t.notAvailableHelp}</span>
-                          )}
-                        </span>
+                        {label}
                       </label>
                     ))}
                     {form.start_type === "notice" && (
@@ -335,6 +339,20 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
                       </label>
                     )}
                   </fieldset>
+                  )}
+
+                  <label className="flex items-start gap-3 border-t border-white/10 pt-4">
+                    <input
+                      type="checkbox"
+                      checked={!form.available}
+                      onChange={(e) => change({ available: !e.target.checked })}
+                      className="mt-0.5 size-5 shrink-0 accent-violet-500"
+                    />
+                    <span>
+                      {t.hideProfile}
+                      <span className="block text-sm text-slate-300">{t.hideProfileHelp}</span>
+                    </span>
+                  </label>
                   {saveButton("availability")}
                 </form>
               </Collapse>

@@ -112,12 +112,12 @@ export async function POST(request: Request) {
   if (nonEu.length > 0) {
     return NextResponse.json({ error: "Preț la cerere" }, { status: 403 });
   }
-  // Pagina firmei poate fi deschisă de mult: între timp omul s-a ascuns sau nu mai e disponibil.
+  // Pagina firmei poate fi deschisă de mult: între timp omul și-a ascuns profilul.
   if (listError) {
     console.error("Worker lookup error:", listError.message);
     return NextResponse.json({ error: "Eroare internă" }, { status: 500 });
   }
-  if (listed.length === 0 || listed[0].start_type === "unavailable") {
+  if (listed.length === 0) {
     return NextResponse.json({ error: "Indisponibil" }, { status: 403 });
   }
 

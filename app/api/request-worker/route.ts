@@ -70,9 +70,6 @@ export async function POST(request: Request) {
   if (!worker || !nonEu.some((r) => r.worker_id === workerId)) {
     return NextResponse.json({ error: "not_found" }, { status: 404 });
   }
-  if (worker.start_type === "unavailable") {
-    return NextResponse.json({ error: "unavailable" }, { status: 409 });
-  }
   const category =
     ((categoriesRes.data as { worker_id: string; category: string }[] | null) ?? []).find(
       (r) => r.worker_id === workerId
@@ -97,9 +94,11 @@ export async function POST(request: Request) {
       ? `după un preaviz de ${worker.notice_days} zile`
       : worker.start_type === "date" && worker.available_from
         ? `de la ${worker.available_from}`
-        : worker.start_type
-          ? "imediat"
-          : "-";
+        : worker.start_type === "unavailable"
+          ? "nu caută acum de lucru"
+          : worker.start_type
+            ? "imediat"
+            : "-";
 
   try {
     await transport.sendMail({

@@ -402,10 +402,11 @@ function Aziende() {
             </button>
           )}
         </div>
-        {/* La verde și roșu ajunge bulina; la galben firma are nevoie și de zile sau de dată. */}
-        {(color === "yellow" || w.employed) && (
+        {/* La verde ajunge bulina. La galben se văd zilele sau data; la roșu firma știe, înainte
+            să plătească, că omul nu caută acum, dar îi poate face o ofertă. */}
+        {(color === "yellow" || color === "red" || w.employed) && (
           <p className="mt-3 text-sm text-slate-100">
-            {[color === "yellow" && when, w.employed && t.hasContract]
+            {[color === "yellow" ? when : color === "red" && t.offerAnyway, w.employed && t.hasContract]
               .filter(Boolean)
               .join(" · ")}
           </p>
@@ -444,12 +445,7 @@ function Aziende() {
           </div>
         )}
         <div className="mt-auto pt-5">
-          {color === "red" && !contacts[w.id] ? (
-            // Nu se poate cere sau plăti contactul cuiva care nu e disponibil.
-            <p className="rounded-xl border border-red-300/25 bg-red-500/10 px-4 py-3 text-center text-sm font-medium text-red-200">
-              {t.notAvailable}
-            </p>
-          ) : nonEuIds.has(w.id) ? (
+          {nonEuIds.has(w.id) ? (
             requests[w.id] === "sent" ? (
               <p className="rounded-xl border border-emerald-300/20 bg-emerald-500/10 px-4 py-3 text-center text-sm font-medium text-emerald-200">{t.requestSent}</p>
             ) : (
