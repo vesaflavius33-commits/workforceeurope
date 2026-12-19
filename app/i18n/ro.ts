@@ -341,6 +341,7 @@ export const ro = {
           text: [
             "Datele muncitorilor: pentru a te pune în legătură cu firme care caută angajați. Pe pagina principală apare public doar numărul total al persoanelor înregistrate. Firmele cu cont văd doar categoria, meseria, orașul, vârsta (nu și data nașterii), experiența și disponibilitatea ta. Văd și ce atestate declari și dacă ești cetățean din UE sau din afara UE. Numele, telefonul și fișierele atestatelor devin vizibile doar firmelor care plătesc pentru deblocarea contactului tău sau care au un abonament activ. Dacă ești cetățean din afara UE, profilul tău îl văd doar firmele cu abonament activ, iar numele, telefonul și fișierele le dăm doar firmelor care cer să te angajeze și cu care stabilim un preț.",
             "Datele firmelor: pentru autentificare, plată și acces la contactele deblocate. Pe site apare public doar numărul firmelor înregistrate; datele firmei nu se afișează.",
+            "La „Parteneriate”, celelalte firme cu cont văd domeniul, orașul și textul anunțului tău și dacă firma este verificată. Numele firmei, persoana de contact, telefonul și e-mailul le vede doar firma cu care ai acceptat legătura, iar tu le vezi pe ale ei. Anunțurile și cererile se păstrează cât timp există contul, și după ce un anunț este scos, pentru a ține socoteala celor gratuite.",
           ],
         },
         {
@@ -396,6 +397,15 @@ export const ro = {
             "Lista de personal extracomunitar se vede doar cu abonament activ. Contactul lor nu este inclus în abonament și nu poate fi deblocat individual. Firma ne scrie, iar prețul se stabilește separat pentru fiecare muncitor, în scris, înainte de orice plată. Se plătește în trei etape: la contract, la obținerea vizei și la angajare.",
             "Contactele pot fi folosite doar pentru oferte de muncă, nu pentru publicitate sau revânzare.",
             "Atestatele sunt încărcate de muncitori. Fidelis WorkForce nu le verifică; firma trebuie să ceară originalele înainte de angajare.",
+          ],
+        },
+        {
+          heading: "Parteneriate între firme",
+          text: [
+            "Firmele cu cont pot publica anunțuri prin care caută sau oferă lucrări și servicii. Fidelis WorkForce doar face legătura: nu este parte în înțelegerile dintre firme, nu ia comision și nu garantează lucrările, plata sau seriozitatea vreunei firme.",
+            "Gratuit, fiecare firmă poate publica în total 3 anunțuri și poate deschide în total 3 anunțuri ale altor firme, o singură dată; anunțurile scoase rămân socotite. Cu abonamentul lunar activ, accesul la anunțuri și publicarea continuă peste această limită, cel mult 20 de anunțuri și 20 de cereri pe zi.",
+            "Anunțurile apar după ce verificăm firma pe baza codului fiscal. „Firmă verificată” înseamnă doar atât, nu o garanție.",
+            "Nu sunt permise anunțurile prin care o firmă pune la dispoziția alteia personalul ei, datele false, publicitatea sau datele de contact scrise în anunț. Putem scoate orice anunț care încalcă aceste reguli. Datele primite de la altă firmă pot fi folosite doar pentru colaborarea respectivă.",
           ],
         },
         {

@@ -1,4 +1,4 @@
-// E-mailul unei cereri: aceleași rânduri, o dată frumos aranjate (HTML) și o dată ca text simplu.
+// E-mailurile site-ului: aceleași rânduri, o dată frumos aranjate (HTML) și o dată ca text simplu.
 // Stilurile stau pe fiecare element, pentru că programele de e-mail ignoră foile de stil.
 
 type Row = { label: string; value: string; href?: string };
@@ -26,30 +26,47 @@ function sectionHtml({ title, heading, rows }: Section) {
 </td></tr>`;
 }
 
-export function requestEmail(sections: Section[], replyEmail: string | undefined, footer: string) {
+export function siteEmail({
+  title,
+  intro = "",
+  sections,
+  button: action,
+  footer,
+  language = "ro",
+}: {
+  title: string;
+  intro?: string;
+  sections: Section[];
+  button?: { href: string; label: string };
+  footer: string;
+  language?: string;
+}) {
   // Rândurile necompletate nu se mai arată.
   const filled = sections.map((s) => ({ ...s, rows: s.rows.filter((r) => r.value) }));
 
   const text = [
-    "Cerere nouă: personal extracomunitar",
+    title,
+    ...(intro ? ["", intro] : []),
     ...filled.flatMap((s) => ["", `${s.title}: ${s.heading}`, ...s.rows.map((r) => `${r.label}: ${r.value}`)]),
+    ...(action ? ["", `${action.label}: ${action.href.replace("mailto:", "")}`] : []),
     "",
     footer,
   ].join("\n");
 
-  const button = replyEmail
-    ? `<tr><td align="center" style="padding:20px 24px 4px"><a href="mailto:${escape(replyEmail)}" style="display:inline-block;background:#4f46e5;color:#ffffff;font-size:16px;font-weight:700;text-decoration:none;padding:13px 28px;border-radius:999px">Scrie firmei</a></td></tr>`
+  const button = action
+    ? `<tr><td align="center" style="padding:20px 24px 4px"><a href="${escape(action.href)}" style="display:inline-block;background:#4f46e5;color:#ffffff;font-size:16px;font-weight:700;text-decoration:none;padding:13px 28px;border-radius:999px">${escape(action.label)}</a></td></tr>`
     : "";
 
   const html = `<!DOCTYPE html>
-<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#eef2f7">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef2f7"><tr><td align="center" style="padding:20px 10px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px;font-family:Arial,Helvetica,sans-serif">
 <tr><td bgcolor="#0b1226" style="background:#0b1226;border-radius:14px 14px 0 0;padding:20px 24px">
 <div style="color:#e9d9b6;font-size:15px;font-weight:700">Fidelis WorkForce</div>
-<div style="margin-top:6px;color:#ffffff;font-size:20px;font-weight:700">Cerere nouă: personal extracomunitar</div>
+<div style="margin-top:6px;color:#ffffff;font-size:20px;font-weight:700">${escape(title)}</div>
 </td></tr>
+${intro ? `<tr><td style="padding:20px 24px 0;color:#0f172a;font-size:15px;line-height:1.55">${escape(intro)}</td></tr>` : ""}
 ${filled.map(sectionHtml).join("\n")}
 ${button}
 <tr><td style="padding:18px 24px 22px;color:#64748b;font-size:12px;line-height:1.5">${escape(footer)}</td></tr>

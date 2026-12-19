@@ -1,0 +1,212 @@
+import { createClient } from "@supabase/supabase-js";
+import nodemailer from "nodemailer";
+import { NextResponse } from "next/server";
+import { CONTACT_EMAIL } from "../../contact";
+import { PARTNERS } from "../../i18n/partners";
+import { industryName } from "../../industries";
+import { DEFAULT_LANGUAGE, isLanguage } from "../../languages";
+import { countryName } from "../../vat";
+import { siteEmail } from "../email";
+
+// Pașii unui parteneriat care trimit și un e-mail. Regulile (limite, cine ce are voie) stau
+// în baza de date (supabase/parteneriate.sql); aici doar chemăm funcția în numele firmei,
+// iar după ce a reușit, anunțăm cealaltă firmă sau pe noi.
+
+const ACCOUNT_URL = "https://www.fidelisworkforce.com/aziende#parteneriate";
+const oneLine = (v: unknown) => String(v ?? "").replace(/[\r\n]+/g, " ").trim();
+const text = (v: unknown) => (typeof v === "string" ? v : "");
+
+// Funcția din baza de date și datele ei, pentru fiecare pas.
+function rpcFor(action: unknown, body: Record<string, unknown>): [string, Record<string, unknown>] | null {
+  const language = isLanguage(body.language) ? body.language : DEFAULT_LANGUAGE;
+  switch (action) {
+    case "publish":
+      return ["partner_publish", {
+        p_kind: text(body.kind), p_title: text(body.title), p_industry: text(body.industry),
+        p_city: text(body.city), p_period: text(body.period), p_details: text(body.details),
+        p_phone: text(body.phone), p_email: text(body.email), p_language: language,
+      }];
+    case "request":
+      return ["partner_request", { p_ad: text(body.id), p_language: language }];
+    case "answer":
+      return ["partner_answer", { p_request: text(body.id), p_accept: body.accept === true }];
+    case "report":
+      return ["partner_report", { p_ad: text(body.id) }];
+    case "verify":
+      return ["partner_admin_verify", { p_company: text(body.id) }];
+    default:
+      return null;
+  }
+}
+
+export async function POST(request: Request) {
+  const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+  const call = body && rpcFor(body.action, body);
+  if (!call || typeof body.accessToken !== "string") {
+    return NextResponse.json({ error: "invalid" }, { status: 400 });
+  }
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+  const asCompany = createClient(url, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+    global: { headers: { Authorization: `Bearer ${body.accessToken}` } },
+  });
+  const { data: userData, error: userError } = await asCompany.auth.getUser(body.accessToken);
+  const user = userData?.user;
+  if (userError || !user) return NextResponse.json({ error: "not_company" }, { status: 401 });
+
+  const { data: result, error } = await asCompany.rpc(call[0], call[1]);
+  if (error) {
+    console.error("partners:", body.action, error.code);
+    return NextResponse.json({ error: "failed" }, { status: 500 });
+  }
+  if (result !== "ok") return NextResponse.json({ result });
+
+  // Pasul este deja salvat: dacă e-mailul nu pleacă, firma nu trebuie să o ia de la capăt.
+  try {
+    await notify(body, user.id);
+  } catch (e) {
+    const { code, responseCode } = e as { code?: string; responseCode?: number };
+    console.error("partners: mail failed", body.action, [code, responseCode].filter(Boolean).join(" ") || "unknown");
+  }
+  return NextResponse.json({ result });
+}
+
+async function notify(body: Record<string, unknown>, userId: string) {
+  const server = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
+  const company = async (id: string) => {
+    const { data } = await server
+      .from("companies")
+      .select("name, country, vat, address, postal_code, city, contact_person, phone, fields, field, verified_at")
+      .eq("company_id", id)
+      .single()
+      .throwOnError();
+    return data;
+  };
+  // Scriem mereu la e-mailul confirmat al contului, nu la cel scris în anunț.
+  const emailOf = async (id: string) => (await server.auth.admin.getUserById(id)).data.user?.email;
+  const fieldsOf = (c: Awaited<ReturnType<typeof company>>, language: Parameters<typeof industryName>[1]) =>
+    ((c.fields as string[] | null) ?? []).map((id) => industryName(id, language)).join(", ") || oneLine(c.field);
+
+  const transport = nodemailer.createTransport({
+    host: "mail.privateemail.com",
+    port: 465,
+    secure: true,
+    auth: { user: CONTACT_EMAIL, pass: process.env.SMTP_PASSWORD },
+  });
+  const send = (to: string | undefined, mail: Parameters<typeof siteEmail>[0]) =>
+    to
+      ? transport.sendMail({
+          from: { name: "Fidelis WorkForce", address: CONTACT_EMAIL },
+          to,
+          subject: oneLine(mail.title),
+          ...siteEmail(mail),
+        })
+      : undefined;
+
+  // Pentru noi: datele firmei, ca să o putem căuta după codul fiscal.
+  async function tellUs(title: string, companyId: string, ad?: string) {
+    const c = await company(companyId);
+    await send(CONTACT_EMAIL, {
+      title,
+      sections: [{
+        title: "FIRMA",
+        heading: oneLine(c.name) || "-",
+        rows: [
+          { label: "Partita IVA / CUI", value: oneLine(c.vat) },
+          { label: "Țară", value: countryName(oneLine(c.country), "ro") },
+          { label: "Adresă", value: [c.address, c.postal_code, c.city].map(oneLine).filter(Boolean).join(", ") },
+          { label: "Persoană de contact", value: oneLine(c.contact_person) },
+          { label: "Telefon", value: oneLine(c.phone) },
+          { label: "E-mail", value: (await emailOf(companyId)) ?? "" },
+          { label: "Domenii", value: fieldsOf(c, "ro") },
+          { label: "Anunț", value: oneLine(ad) },
+        ],
+      }],
+      button: { href: ACCOUNT_URL, label: "Deschide verificările" },
+      footer: "Verifică firma după codul fiscal, apoi aprob-o în cont, la Parteneriate → Verificări.",
+    });
+  }
+
+  if (body.action === "publish") {
+    const c = await company(userId);
+    if (!c.verified_at) await tellUs("Firmă de verificat: a publicat un anunț", userId, text(body.title));
+    return;
+  }
+
+  if (body.action === "verify") {
+    const id = text(body.id);
+    const { data: ads } = await server
+      .from("partner_ads").select("language").eq("company_id", id).is("removed_at", null)
+      .order("created_at", { ascending: false }).limit(1);
+    if (!ads?.length) return; // a trimis doar cereri; nu are anunțuri care să devină vizibile
+    const language = isLanguage(ads[0].language) ? ads[0].language : DEFAULT_LANGUAGE;
+    const m = PARTNERS[language].mail;
+    await send(await emailOf(id), {
+      language, title: m.verifiedTitle, intro: m.verifiedText, sections: [],
+      button: { href: ACCOUNT_URL, label: m.button }, footer: m.footer,
+    });
+    return;
+  }
+
+  // Cererea nouă se găsește după anunț și firmă; cea la care s-a răspuns, după codul ei.
+  let requester = userId;
+  let adId = text(body.id);
+  let requestLanguage: unknown;
+  if (body.action === "answer") {
+    const { data } = await server
+      .from("partner_requests").select("ad_id, company_id, language").eq("id", text(body.id)).single().throwOnError();
+    requester = data.company_id;
+    adId = data.ad_id;
+    requestLanguage = data.language;
+  }
+  const { data: ad } = await server
+    .from("partner_ads").select("company_id, title, city, industry, language").eq("id", adId).single().throwOnError();
+
+  if (body.action === "report") return tellUs("Anunț raportat", ad.company_id, ad.title);
+
+  const wanted = body.action === "answer" ? requestLanguage : ad.language;
+  const language = isLanguage(wanted) ? wanted : DEFAULT_LANGUAGE;
+  const m = PARTNERS[language].mail;
+  const button = { href: ACCOUNT_URL, label: m.button };
+
+  if (body.action === "answer") {
+    const accepted = body.accept === true;
+    await send(await emailOf(requester), {
+      language,
+      title: accepted ? m.acceptedTitle : m.refusedTitle,
+      intro: accepted ? m.acceptedText : m.refusedText,
+      sections: [{
+        title: m.ad,
+        heading: oneLine(ad.title),
+        rows: [
+          { label: m.industries, value: industryName(ad.industry, language) },
+          { label: m.city, value: oneLine(ad.city) },
+        ],
+      }],
+      button,
+      footer: m.footer,
+    });
+    return;
+  }
+
+  // Cerere nouă: fără numele sau telefonul firmei care cere, până la acceptare.
+  const c = await company(requester);
+  await send(await emailOf(ad.company_id), {
+    language,
+    title: m.requestTitle,
+    intro: m.requestText,
+    sections: [
+      { title: m.ad, heading: oneLine(ad.title), rows: [] },
+      {
+        title: m.firm,
+        heading: c.verified_at ? PARTNERS[language].verified : PARTNERS[language].unverified,
+        rows: [
+          { label: m.industries, value: fieldsOf(c, language) },
+          { label: m.city, value: oneLine(c.city) },
+        ],
+      },
+    ],
+    button,
+    footer: m.footer,
+  });
+  if (!c.verified_at) await tellUs("Firmă de verificat: a trimis o cerere", requester);
+}

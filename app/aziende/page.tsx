@@ -29,6 +29,8 @@ import {
   secondaryButton,
 } from "../ui";
 import { CompanyFields, CompanyProfile, emptyProfile } from "./company-profile";
+import { Partnerships } from "./partnerships";
+import { PARTNERS } from "../i18n/partners";
 import { ContactForm } from "../contact/contact-content";
 import { Field, RequiredMark } from "../field";
 
@@ -90,7 +92,7 @@ function Aziende() {
   // Fără alegere se vede pagina de bun venit; din linkurile de categorii, direct personalul.
   const section = ["datele-firmei", "parola"].includes(hash)
     ? "profil"
-    : ["personal", "personal-ales", "contact-firma"].includes(hash)
+    : ["personal", "personal-ales", "parteneriate", "contact-firma"].includes(hash)
       ? hash
       : searchParams.has("categorie")
         ? "personal"
@@ -221,7 +223,7 @@ function Aziende() {
 
   // Trimite o cerere către server în numele firmei. Dacă sesiunea nu mai este valabilă,
   // o reînnoiește și încearcă încă o dată; dacă nu se poate, cere conectarea din nou.
-  async function postAsCompany(path: string, body: Record<string, string>) {
+  async function postAsCompany(path: string, body: Record<string, unknown>) {
     const send = (accessToken?: string) =>
       fetch(path, {
         method: "POST",
@@ -566,6 +568,7 @@ function Aziende() {
               tiles={[
                 { href: "#personal", icon: "search", label: t.findStaffSection, text: t.tileFindStaff },
                 { href: "#personal-ales", icon: "star", label: t.chosenSection, text: t.tileChosen },
+                { href: "#parteneriate", icon: "partners", label: PARTNERS[language].menu, text: PARTNERS[language].tile },
                 { href: "#datele-firmei", icon: "building", label: t.companyProfile, text: t.tileProfile },
                 { href: "#contact-firma", icon: "chat", label: t.contactSection, text: t.tileContact },
               ]}
@@ -698,6 +701,10 @@ function Aziende() {
                 </div>
               </div>
             </div>
+          )}
+
+          {section === "parteneriate" && (
+            <Partnerships post={postAsCompany} onSubscribe={() => openStripe("/api/checkout", { plan: "monthly" })} />
           )}
 
           {section === "contact-firma" && (

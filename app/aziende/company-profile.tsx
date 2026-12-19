@@ -158,6 +158,7 @@ export function CompanyFields({ profile, onChange }: { profile: Profile; onChang
       </Field>
       <Field label={t.companyField} required group>
         <IndustryPicker
+          required
           label={t.companyField}
           value={profile.fields}
           onChange={(fields) => onChange({ ...profile, fields })}

@@ -343,6 +343,7 @@ export const it: Texts = {
           text: [
             "Dati dei lavoratori: per metterti in contatto con aziende che cercano personale. Nella pagina principale compare pubblicamente solo il numero totale delle persone registrate. Le aziende con un account vedono solo categoria, mestiere, città, età (non la data di nascita), esperienza e disponibilità. Vedono anche quali attestati dichiari e se sei cittadino UE o extracomunitario. Nome, telefono e file degli attestati diventano visibili solo alle aziende che pagano per sbloccare il tuo contatto o che hanno un abbonamento attivo. Se sei cittadino extracomunitario, il tuo profilo lo vedono solo le aziende con abbonamento attivo, e diamo nome, telefono e file solo alle aziende che chiedono di assumerti e con cui concordiamo un prezzo.",
             "Dati delle aziende: per l'accesso, il pagamento e la consultazione dei contatti sbloccati. Sul sito compare pubblicamente solo il numero delle aziende registrate; i dati dell'azienda non vengono mostrati.",
+            "In «Partnership», le altre aziende con un account vedono il settore, la città e il testo del tuo annuncio e se l'azienda è verificata. Il nome dell'azienda, la persona di contatto, il telefono e l'email li vede solo l'azienda con cui hai accettato il contatto, e tu vedi i suoi. Annunci e richieste si conservano finché esiste l'account, anche dopo che un annuncio è stato tolto, per contare quelli gratuiti.",
           ],
         },
         {
@@ -398,6 +399,15 @@ export const it: Texts = {
             "L'elenco del personale extracomunitario è visibile solo con un abbonamento attivo. Il loro contatto non è incluso nell'abbonamento e non si può sbloccare singolarmente. L'azienda ci scrive e il prezzo si concorda separatamente per ogni lavoratore, per iscritto, prima di qualsiasi pagamento. Si paga in tre tappe: al contratto, all'ottenimento del visto e all'assunzione.",
             "I contatti possono essere usati solo per offerte di lavoro, non per pubblicità o rivendita.",
             "Gli attestati sono caricati dai lavoratori. Fidelis WorkForce non li verifica; l'azienda deve chiedere gli originali prima dell'assunzione.",
+          ],
+        },
+        {
+          heading: "Partnership tra aziende",
+          text: [
+            "Le aziende con un account possono pubblicare annunci per cercare o offrire lavori e servizi. Fidelis WorkForce mette solo in contatto: non è parte degli accordi tra aziende, non prende commissioni e non garantisce i lavori, il pagamento o la serietà di alcuna azienda.",
+            "Gratis, ogni azienda può pubblicare in totale 3 annunci e aprire in totale 3 annunci di altre aziende, una sola volta; gli annunci tolti contano comunque. Con l'abbonamento mensile attivo, l'accesso agli annunci e la pubblicazione continuano oltre questo limite, al massimo 20 annunci e 20 richieste al giorno.",
+            "Gli annunci compaiono dopo che abbiamo verificato l'azienda in base alla Partita IVA. «Azienda verificata» significa solo questo, non una garanzia.",
+            "Non sono ammessi annunci con cui un'azienda mette a disposizione di un'altra il proprio personale, dati falsi, pubblicità o contatti scritti nell'annuncio. Possiamo togliere qualsiasi annuncio che viola queste regole. I dati ricevuti da un'altra azienda si possono usare solo per quella collaborazione.",
           ],
         },
         {

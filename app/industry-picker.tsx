@@ -13,10 +13,16 @@ export function IndustryPicker({
   value,
   onChange,
   label,
+  placeholder,
+  single = false,
+  required = false,
 }: {
   value: string[];
   onChange: (value: string[]) => void;
   label: string;
+  placeholder?: string;
+  single?: boolean; // o singură alegere: lista se închide singură
+  required?: boolean;
 }) {
   const t = useTexts();
   const language = useLanguage();
@@ -35,6 +41,12 @@ export function IndustryPicker({
   })).filter(({ items }) => items.length > 0);
 
   function toggle(id: string) {
+    if (single) {
+      onChange([id]);
+      setOpen(false);
+      button.current?.focus();
+      return;
+    }
     onChange(value.includes(id) ? value.filter((v) => v !== id) : [...value, id]);
   }
 
@@ -59,15 +71,17 @@ export function IndustryPicker({
     };
   }, [open]);
 
+  const chosen = single && value[0] ? industryName(value[0], language) : t.industriesChosen(value.length);
+
   return (
-    <div className="grid gap-2">
+    <div className="grid min-w-0 gap-2">
       <div ref={root} className={`relative text-base ${open ? "z-40" : "z-10"}`}>
         {/* Câmp ascuns: dacă nu s-a ales nimic, browserul arată aici mesajul. */}
         <input
           tabIndex={-1}
           aria-hidden
           name="fields"
-          required
+          required={required}
           value={value.join(",")}
           onChange={() => {}}
           onFocus={() => button.current?.focus()}
@@ -76,7 +90,7 @@ export function IndustryPicker({
         <button
           ref={button}
           type="button"
-          aria-label={value.length ? `${label}: ${t.industriesChosen(value.length)}` : label}
+          aria-label={value.length ? `${label}: ${chosen}` : label}
           aria-haspopup="listbox"
           aria-expanded={open}
           onClick={() => {
@@ -86,7 +100,7 @@ export function IndustryPicker({
           className={`${inputClass} flex items-center justify-between gap-3 text-left`}
         >
           <span className={value.length ? "" : "text-slate-400"}>
-            {value.length ? t.industriesChosen(value.length) : t.industriesChoose}
+            {value.length ? chosen : placeholder ?? t.industriesChoose}
           </span>
           <svg aria-hidden viewBox="0 0 12 12" className={`size-3 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}>
             <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -109,7 +123,7 @@ export function IndustryPicker({
                 className={inputClass}
               />
             </div>
-            <div role="listbox" aria-multiselectable aria-label={label} className="max-h-64 overflow-y-auto p-1.5">
+            <div role="listbox" aria-multiselectable={!single} aria-label={label} className="max-h-64 overflow-y-auto p-1.5">
               {groups.map(({ group, items }) => (
                 <div key={group || "alt"} role="group" aria-label={group || undefined} className="mb-1">
                   {group && <p aria-hidden className="px-3 pb-1 pt-2 text-xs font-semibold text-slate-400">{group}</p>}
@@ -139,7 +153,7 @@ export function IndustryPicker({
                 <p role="status" className="px-3 py-3 text-sm text-slate-300">{t.industriesNone}</p>
               )}
             </div>
-            <div className="border-t border-white/10 p-1.5">
+            <div className={`border-t border-white/10 p-1.5 ${single ? "hidden" : ""}`}>
               <button
                 type="button"
                 onClick={() => {
@@ -154,7 +168,7 @@ export function IndustryPicker({
           </div>
         )}
       </div>
-      {value.length > 0 && (
+      {!single && value.length > 0 && (
         <ul className="flex flex-wrap gap-2">
           {value.map((id) => (
             <li key={id} className="max-w-full">

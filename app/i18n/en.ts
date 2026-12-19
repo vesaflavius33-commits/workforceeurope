@@ -341,6 +341,7 @@ export const en: Texts = {
           text: [
             "Workers' data: to put you in touch with companies looking for employees. The home page publicly shows only the total number of registered people. Companies with an account see only your category, trade, city, age (not your date of birth), experience and availability. They also see which certificates you declare and whether you are an EU or non-EU citizen. Your name, phone number and certificate files become visible only to companies that pay to unlock your contact or have an active subscription. If you are a non-EU citizen, only companies with an active subscription see your profile, and we give your name, phone number and files only to companies that ask to hire you and with which we agree a price.",
             "Companies' data: for sign-in, payment and access to unlocked contacts. The site publicly shows only the number of registered companies; company details are not shown.",
+            "In “Partnerships”, other companies with an account see the industry, city and text of your listing and whether your company is verified. The company name, contact person, phone and email are seen only by a company with which you accepted the connection, and you see theirs. Listings and requests are kept as long as the account exists, even after a listing is removed, to keep count of the free ones.",
           ],
         },
         {
@@ -396,6 +397,15 @@ export const en: Texts = {
             "The list of non-EU staff is visible only with an active subscription. Their contact details are not included in the subscription and cannot be unlocked individually. The company writes to us and the price is agreed separately for each worker, in writing, before any payment. It is paid in three stages: on signing the contract, when the visa is obtained and on hiring.",
             "Contacts may be used only for job offers, not for advertising or resale.",
             "Certificates are uploaded by workers. Fidelis WorkForce does not verify them; the company must ask for the originals before hiring.",
+          ],
+        },
+        {
+          heading: "Partnerships between companies",
+          text: [
+            "Companies with an account can publish listings to look for or offer work and services. Fidelis WorkForce only makes the introduction: it is not a party to agreements between companies, takes no commission and does not guarantee the work, the payment or the reliability of any company.",
+            "For free, each company can publish 3 listings in total and open 3 listings of other companies in total, once only; removed listings still count. With an active monthly subscription, viewing and publishing continue beyond this limit, up to 20 listings and 20 requests per day.",
+            "Listings appear after we verify the company by its VAT number. “Verified company” means only that; it is not a guarantee.",
+            "Listings in which a company makes its staff available to another, false information, advertising and contact details written in the listing are not allowed. We may remove any listing that breaks these rules. Details received from another company may be used only for that collaboration.",
           ],
         },
         {

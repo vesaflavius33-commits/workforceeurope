@@ -5,7 +5,7 @@ import { CONTACT_EMAIL } from "../../contact";
 import { countryName } from "../../vat";
 import { industryName } from "../../industries";
 import { ro } from "../../i18n/ro";
-import { requestEmail } from "./email";
+import { siteEmail } from "../email";
 
 // O firmă abonată cere o persoană extracomunitară: trimitem direct un e-mail
 // la contact@, cu datele firmei și ale persoanei, fără să mai deschidă alt program.
@@ -110,8 +110,9 @@ export async function POST(request: Request) {
             : "";
 
   const phone = oneLine(company?.phone);
-  const { text, html } = requestEmail(
-    [
+  const { text, html } = siteEmail({
+    title: "Cerere nouă: personal extracomunitar",
+    sections: [
       {
         title: "PERSOANA CERUTĂ",
         heading: oneLine(worker.field) || "-",
@@ -151,9 +152,9 @@ export async function POST(request: Request) {
         ],
       },
     ],
-    user.email,
-    `Cerere trimisă de pe site de o firmă cu abonament. Limba folosită de firmă: ${oneLine(language) || "-"}.`
-  );
+    button: user.email ? { href: `mailto:${user.email}`, label: "Scrie firmei" } : undefined,
+    footer: `Cerere trimisă de pe site de o firmă cu abonament. Limba folosită de firmă: ${oneLine(language) || "-"}.`,
+  });
 
   try {
     await transport.sendMail({

@@ -351,6 +351,7 @@ export const de: Texts = {
           text: [
             "Daten der Arbeitskräfte: um Sie mit Firmen in Kontakt zu bringen, die Personal suchen. Auf der Startseite ist öffentlich nur die Gesamtzahl der registrierten Personen zu sehen. Firmen mit Konto sehen nur Ihre Kategorie, Ihren Beruf, Ihre Stadt, Ihr Alter (nicht Ihr Geburtsdatum), Ihre Erfahrung und Ihre Verfügbarkeit. Sie sehen auch, welche Nachweise Sie angeben und ob Sie aus der EU oder einem Drittstaat kommen. Name, Telefonnummer und die Dateien der Nachweise werden nur für Firmen sichtbar, die für die Freischaltung Ihres Kontakts bezahlen oder ein aktives Abo haben. Wenn Sie aus einem Drittstaat kommen, sehen nur Firmen mit aktivem Abo Ihr Profil. Name, Telefonnummer und Dateien geben wir nur an Firmen weiter, die Sie einstellen möchten und mit denen wir einen Preis vereinbaren.",
             "Daten der Firmen: für Anmeldung, Zahlung und Zugang zu den freigeschalteten Kontakten. Auf der Website ist öffentlich nur die Anzahl der registrierten Firmen zu sehen; Firmendaten werden nicht angezeigt.",
+            "Unter „Partnerschaften“ sehen andere Firmen mit Konto die Branche, die Stadt und den Text Ihrer Anzeige und ob Ihre Firma geprüft ist. Firmenname, Ansprechperson, Telefon und E-Mail sieht nur die Firma, deren Kontakt Sie angenommen haben, und Sie sehen deren Daten. Anzeigen und Anfragen werden gespeichert, solange das Konto besteht, auch nach dem Entfernen einer Anzeige, um die kostenlosen zu zählen.",
           ],
         },
         {
@@ -406,6 +407,15 @@ export const de: Texts = {
             "Die Liste des Personals aus Drittstaaten ist nur mit aktivem Abo sichtbar. Dessen Kontaktdaten sind nicht im Abo enthalten und können nicht einzeln freigeschaltet werden. Die Firma schreibt uns, und der Preis wird für jede Arbeitskraft einzeln und vor jeder Zahlung schriftlich vereinbart. Gezahlt wird in drei Etappen: bei Vertragsabschluss, bei Erteilung des Visums und bei der Einstellung.",
             "Die Kontakte dürfen nur für Stellenangebote verwendet werden, nicht für Werbung oder Weiterverkauf.",
             "Die Nachweise werden von den Arbeitskräften hochgeladen. Fidelis WorkForce prüft sie nicht; die Firma muss vor der Einstellung die Originale verlangen.",
+          ],
+        },
+        {
+          heading: "Partnerschaften zwischen Firmen",
+          text: [
+            "Firmen mit Konto können Anzeigen veröffentlichen, um Arbeiten und Dienstleistungen zu suchen oder anzubieten. Fidelis WorkForce stellt nur den Kontakt her: Wir sind nicht Partei der Vereinbarungen zwischen Firmen, nehmen keine Provision und garantieren weder die Arbeiten noch die Zahlung oder die Seriosität einer Firma.",
+            "Kostenlos kann jede Firma insgesamt 3 Anzeigen veröffentlichen und insgesamt 3 Anzeigen anderer Firmen öffnen, einmalig; entfernte Anzeigen zählen mit. Mit aktivem Monatsabo sind Ansehen und Veröffentlichen über diese Grenze hinaus möglich, höchstens 20 Anzeigen und 20 Anfragen pro Tag.",
+            "Anzeigen erscheinen, nachdem wir die Firma anhand der USt-IdNr. geprüft haben. „Geprüfte Firma“ bedeutet nur das und ist keine Garantie.",
+            "Nicht erlaubt sind Anzeigen, in denen eine Firma einer anderen ihr Personal überlässt, falsche Angaben, Werbung oder Kontaktdaten in der Anzeige. Wir können jede Anzeige entfernen, die gegen diese Regeln verstößt. Von einer anderen Firma erhaltene Daten dürfen nur für diese Zusammenarbeit verwendet werden.",
           ],
         },
         {

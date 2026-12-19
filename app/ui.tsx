@@ -7,7 +7,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { setAdminView, useAccount, useAccountInfo, useHash, type Account } from "./account";
 import { supabase } from "./supabase";
-import { LanguageSwitcher, useTexts } from "./i18n";
+import { LanguageSwitcher, useLanguage, useTexts } from "./i18n";
+import { PARTNERS } from "./i18n/partners";
 
 // Literele cele mai apropiate de cele din logo. Se încarcă doar unde apare numele scris.
 const fidelisFont = Playfair_Display({ subsets: ["latin"], weight: "700", preload: false });
@@ -78,6 +79,7 @@ const ICONS = {
   star: "M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z",
   key: "M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z",
   calendar: "M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5",
+  partners: "M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5",
   chat: "M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.076-4.076a1.526 1.526 0 0 1 1.037-.443 48.282 48.282 0 0 0 5.68-.494c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z",
   install: "M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3",
   logout: "M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75",
@@ -148,6 +150,7 @@ export function Header() {
 
 export function SideMenu({ account, admin = false }: { account: Account; admin?: boolean }) {
   const t = useTexts();
+  const language = useLanguage();
   const pathname = usePathname();
   const hash = useHash();
   const [open, setOpen] = useState(false);
@@ -204,6 +207,7 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
           { href: "/aziende", icon: "home", label: t.accountHome },
           { href: "/aziende#personal", icon: "search", label: t.findStaffSection },
           { href: "/aziende#personal-ales", icon: "star", label: t.chosenSection },
+          { href: "/aziende#parteneriate", icon: "partners", label: PARTNERS[language].menu },
           { href: "/aziende#datele-firmei", icon: "building", label: t.companyProfile },
           { href: "/aziende#contact-firma", icon: "chat", label: t.contactSection },
         ]
