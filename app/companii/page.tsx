@@ -117,7 +117,7 @@ export default function CompaniesPage() {
               <h3 className="text-lg font-semibold text-white">{copy.individualTitle}</h3>
               <p className="mt-3 text-2xl font-bold text-violet-200">{copy.individualPrice(CONTACT_PRICE_EUR)}</p>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">{copy.individualBody}</p>
-              <Link href="/aziende?nou" className="btn btn-primary mt-5 w-full px-5 py-3">
+              <Link href="/aziende?nou" className="btn btn-company mt-5 w-full px-5 py-3">
                 {copy.createAccount}
               </Link>
             </section>
@@ -125,7 +125,7 @@ export default function CompaniesPage() {
               <h3 className="text-lg font-semibold text-white">{copy.subscriptionTitle}</h3>
               <p className="mt-3 text-2xl font-bold text-sky-200">{copy.subscriptionPrice(SUBSCRIPTION_PRICE_EUR)}</p>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">{copy.subscriptionBody}</p>
-              <Link href="/aziende?nou" className="btn btn-primary mt-5 w-full px-5 py-3">
+              <Link href="/aziende?nou" className="btn btn-company mt-5 w-full px-5 py-3">
                 {copy.createAccount}
               </Link>
             </section>
@@ -156,7 +156,7 @@ export default function CompaniesPage() {
           <h2 className="text-2xl font-bold text-white sm:text-3xl">{copy.finalTitle}</h2>
           <p className="mx-auto mt-3 max-w-2xl text-slate-200">{copy.finalIntro}</p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href="/aziende?nou" className="btn btn-primary px-6 py-3">
+            <Link href="/aziende?nou" className="btn btn-company px-6 py-3">
               {copy.createAccount}
             </Link>
             <Link href="/contact" className="btn btn-ghost px-6 py-3">

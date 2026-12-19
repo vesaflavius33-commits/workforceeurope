@@ -21,7 +21,7 @@ export default function WorkersPage() {
           <h1 className="mx-auto max-w-3xl text-center text-balance text-3xl font-bold leading-tight text-white sm:text-5xl">{copy.title}</h1>
           <p className="mx-auto mt-5 max-w-3xl text-pretty leading-relaxed text-slate-200 sm:text-lg">{copy.intro}</p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href="/inregistrare" className="btn btn-primary px-6 py-3">{copy.signup}</Link>
+            <Link href="/inregistrare" className="btn btn-worker px-6 py-3">{copy.signup}</Link>
             <Link href="#cum-functioneaza" className="btn btn-ghost px-6 py-3">{copy.howItWorks}</Link>
           </div>
         </section>
@@ -95,7 +95,7 @@ export default function WorkersPage() {
         <section className="rounded-3xl border border-sky-300/20 bg-gradient-to-r from-violet-950/75 to-sky-950/75 p-6 text-center shadow-xl sm:p-9">
           <h2 className="text-2xl font-bold text-white sm:text-3xl">{copy.finalTitle}</h2>
           <p className="mx-auto mt-3 max-w-2xl text-slate-200">{copy.finalIntro}</p>
-          <Link href="/inregistrare" className="btn btn-primary mt-6 px-6 py-3">{copy.finalCta}</Link>
+          <Link href="/inregistrare" className="btn btn-worker mt-6 px-6 py-3">{copy.finalCta}</Link>
         </section>
       </article>
     </PageShell>
