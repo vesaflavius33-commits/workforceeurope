@@ -381,54 +381,48 @@ function Aziende() {
     return (
       <div
         key={w.id}
-        className="flex h-full flex-col rounded-2xl border border-sky-200/30 bg-gradient-to-br from-[#2b4468] to-[#1d3050] p-5 shadow-lg shadow-black/40 transition hover:border-sky-200/60"
+        className="flex h-full min-w-0 flex-col rounded-2xl border border-sky-200/30 bg-gradient-to-br from-[#2b4468] to-[#1d3050] p-4 max-[359px]:p-3 shadow-lg shadow-black/40 transition hover:border-sky-200/60"
       >
-        {contacts[w.id] && (
-          <div className="mb-4 rounded-xl border border-emerald-300/20 bg-emerald-500/10 px-4 py-3">
-            <p className="flex gap-2.5 text-lg font-bold leading-snug text-white sm:text-xl">
-              {dot}
-              <span className="min-w-0 break-words">{contacts[w.id].full_name}</span>
-            </p>
-            <p className="mt-1 text-sm font-medium text-emerald-200">{contacts[w.id].phone}</p>
+        {/* Sus: cine este; dedesubt, pe un rând, datele lui. */}
+        <div className="flex items-start gap-2">
+          {dot}
+          <div className="min-w-0 flex-1">
+            <h3 className="break-words text-base font-semibold leading-snug text-white max-[359px]:text-sm">
+              {contacts[w.id]?.full_name ?? w.field}
+            </h3>
+            {contacts[w.id] && (
+              <p className="mt-0.5 break-words text-sm font-medium text-violet-200">{w.field}</p>
+            )}
+            <p className="mt-0.5 text-xs text-slate-300">{categoryLabel(t, categories[w.id] ?? "altele")}</p>
           </div>
-        )}
-        <div className="flex flex-wrap items-center gap-2">
-          <h3 className="flex basis-full gap-2.5 text-lg font-bold leading-snug text-violet-100 sm:text-xl">
-            {!contacts[w.id] && dot}
-            <span className="min-w-0 break-words">{w.field}</span>
-          </h3>
-          <span className="rounded-full border border-white/15 bg-slate-950/35 px-3 py-1.5 text-xs font-medium text-slate-100">{w.city}</span>
-          {w.age != null && (
-            <span className="rounded-full border border-white/15 bg-slate-950/35 px-3 py-1.5 text-xs font-medium text-slate-100">{t.ageYears(w.age)}</span>
-          )}
-          <span className="rounded-full border border-white/15 bg-slate-950/35 px-3 py-1.5 text-xs font-medium text-slate-100">
-            {categoryLabel(t, categories[w.id] ?? "altele")}
-          </span>
-          <span className="rounded-full border border-white/15 bg-slate-950/35 px-3 py-1.5 text-xs font-medium text-slate-100">
-            {t.yearsOfExperience(w.experience_years)}
-          </span>
           {chosen && (
             <button
               type="button"
               aria-pressed={chosen.has(w.id)}
               onClick={() => toggleChosen(w.id)}
-              className={`btn ml-auto px-3 py-1 text-sm ${chosen.has(w.id) ? "btn-primary" : "btn-ghost"}`}
+              className={`btn shrink-0 whitespace-nowrap px-3 py-1 text-xs ${chosen.has(w.id) ? "btn-primary" : "btn-ghost"}`}
             >
               {chosen.has(w.id) ? t.chosenWorker : t.chooseWorker}
             </button>
           )}
         </div>
+        <p className="mt-3 border-t border-white/10 pt-3 text-sm text-slate-100">
+          {[w.city, w.age != null && t.ageYears(w.age)].filter(Boolean).join(" · ")}
+          {/* Pe telefon experiența are rândul ei, ca să nu se rupă la mijloc. */}
+          <span className="max-sm:hidden"> · </span>
+          <span className="max-sm:mt-0.5 max-sm:block">{t.yearsOfExperience(w.experience_years)}</span>
+        </p>
         {/* La verde ajunge bulina. La galben se văd zilele sau data; la roșu firma știe, înainte
             să plătească, că omul nu caută acum, dar îi poate face o ofertă. */}
         {(color === "yellow" || color === "red" || w.employed) && (
-          <p className="mt-3 text-sm text-slate-100">
+          <p className="mt-1.5 text-sm text-slate-300">
             {[color === "yellow" ? when : color === "red" && t.offerAnyway, w.employed && t.hasContract]
               .filter(Boolean)
               .join(" · ")}
           </p>
         )}
         {certificates[w.id] && (
-          <div className="mt-3 text-sm text-slate-200">
+          <div className="mt-1.5 text-sm text-slate-300">
             <p className="break-words">
               <span className="font-semibold">{t.declaredCertificates}</span>{" "}
               {certificates[w.id].certificates || t.seeFiles}
@@ -460,7 +454,7 @@ function Aziende() {
               ))}
           </div>
         )}
-        <div className="mt-auto pt-5">
+        <div className="mt-auto pt-4">
           {nonEuIds.has(w.id) ? (
             requests[w.id] === "sent" ? (
               <p className="rounded-xl border border-emerald-300/20 bg-emerald-500/10 px-4 py-3 text-center text-sm font-medium text-emerald-200">{t.requestSent}</p>
@@ -481,13 +475,16 @@ function Aziende() {
               </>
             )
           ) : contacts[w.id] ? (
-            <div className="rounded-xl border border-emerald-300/20 bg-emerald-500/10 px-4 py-2 text-center text-sm font-medium text-emerald-200">
-              {t.contactSection}
-            </div>
+            <a
+              href={`tel:${contacts[w.id].phone.replace(/[^\d+]/g, "")}`}
+              className="block rounded-xl border border-emerald-300/30 bg-emerald-500/10 px-4 py-2.5 text-center text-base font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
+            >
+              {contacts[w.id].phone}
+            </a>
           ) : (
             <button
               onClick={() => openStripe("/api/checkout", { workerId: w.id })}
-              className="btn btn-primary w-full px-2 py-3"
+              className="btn btn-primary w-full px-2 py-3 max-[359px]:text-xs"
             >
               {t.unlockContact(CONTACT_PRICE_EUR)}
             </button>
@@ -606,31 +603,17 @@ function Aziende() {
                 ))}
               </div>
 
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                {category ? (
-                  // Într-o categorie, titlul este chiar numele ei, ca firma să știe unde se află.
-                  <h1 className="text-xl font-bold max-[359px]:text-lg sm:text-2xl">
-                    {categoryLabel(t, category)}
-                  </h1>
-                ) : (
-                  // Pe ecran rămâne doar legenda; titlul îl aud cei care folosesc un cititor de ecran.
-                  <h1 className="sr-only">{t.availableWorkers}</h1>
-                )}
-                <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300">
-                  <li className="flex items-center gap-2">
-                    <AvailabilityDot color="green" /> {t.availableNow}
-                  </li>
-                  {/* Pe telefon rândul lung trece ultimul, ca legenda să ocupe doar două rânduri. */}
-                  <li className="flex items-center gap-2 max-sm:order-last">
-                    <AvailabilityDot color="yellow" /> {t.availableLater}
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <AvailabilityDot color="red" /> {t.notAvailable}
-                  </li>
-                </ul>
-              </div>
+              {category ? (
+                // Într-o categorie, titlul este chiar numele ei, ca firma să știe unde se află.
+                <h1 className="mb-4 text-xl font-bold sm:mb-2 max-[359px]:text-lg sm:text-2xl">
+                  {categoryLabel(t, category)}
+                </h1>
+              ) : (
+                // Nu se vede pe ecran; îl aud cei care folosesc un cititor de ecran.
+                <h1 className="sr-only">{t.availableWorkers}</h1>
+              )}
 
-              <div className="mb-4">
+              <div className="mb-4 sm:mb-3">
                 <Dropdown
                   label={t.category}
                   value={category}
@@ -649,7 +632,7 @@ function Aziende() {
                 placeholder={t.searchTrade}
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
-                className={inputClass + " mb-6"}
+                className={inputClass + " mb-6 sm:mb-3"}
               />
               {status && <p className="mb-4 text-rose-300">{t.messages[status]}</p>}
 
@@ -675,6 +658,20 @@ function Aziende() {
                 )}
                 {shown.map(renderWorker)}
               </div>
+
+              {/* Ce înseamnă bulinele de pe cartele. */}
+              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300 sm:justify-center">
+                <li className="flex items-center gap-2">
+                  <AvailabilityDot color="green" /> {t.availableNow}
+                </li>
+                {/* Pe telefon rândul lung trece ultimul, ca legenda să ocupe doar două rânduri. */}
+                <li className="flex items-center gap-2 max-sm:order-last">
+                  <AvailabilityDot color="yellow" /> {t.availableLater}
+                </li>
+                <li className="flex items-center gap-2">
+                  <AvailabilityDot color="red" /> {t.notAvailable}
+                </li>
+              </ul>
               </div>
             </div>
           </div>
