@@ -2,6 +2,8 @@ import { createClient } from "@supabase/supabase-js";
 import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
 import { CONTACT_EMAIL } from "../../contact";
+import { ro } from "../../i18n/ro";
+import { requestEmail } from "./email";
 
 // O firmă abonată cere o persoană extracomunitară: trimitem direct un e-mail
 // la contact@, cu datele firmei și ale persoanei, fără să mai deschidă alt program.
@@ -28,6 +30,11 @@ function tooMany(key: string) {
   recent.set(key, times);
   return times.length > 10;
 }
+
+// „1 an”, „5 ani”, „34 de ani”.
+const years = (n: number) => (n === 1 ? "1 an" : n % 100 >= 1 && n % 100 < 20 || n === 0 ? `${n} ani` : `${n} de ani`);
+
+const categoryName = (key: string) => ro.categories[key as keyof typeof ro.categories]?.label ?? key;
 
 const oneLine = (v: unknown) => String(v ?? "").replace(/[\r\n]+/g, " ").trim();
 
@@ -93,12 +100,54 @@ export async function POST(request: Request) {
     worker.start_type === "notice" && worker.notice_days
       ? `după un preaviz de ${worker.notice_days} zile`
       : worker.start_type === "date" && worker.available_from
-        ? `de la ${worker.available_from}`
+        ? `de la ${worker.available_from.split("-").reverse().join(".")}`
         : worker.start_type === "unavailable"
           ? "nu caută acum de lucru"
           : worker.start_type
             ? "imediat"
-            : "-";
+            : "";
+
+  const phone = oneLine(company?.phone);
+  const { text, html } = requestEmail(
+    [
+      {
+        title: "PERSOANA CERUTĂ",
+        heading: oneLine(worker.field) || "-",
+        rows: [
+          { label: "Categorie", value: oneLine(categoryName(category)) },
+          { label: "Oraș", value: oneLine(worker.city) },
+          { label: "Vârstă", value: worker.age == null ? "" : years(worker.age) },
+          { label: "Experiență", value: years(worker.experience_years) },
+          { label: "Disponibil", value: availability },
+          { label: "Are contract acum", value: worker.employed ? "da" : "nu" },
+          {
+            label: "Atestate",
+            value: certificates?.files
+              ? `${oneLine(certificates.certificates)} (fișiere: ${certificates.files})`.trim()
+              : oneLine(certificates?.certificates),
+          },
+          { label: "Cod", value: worker.id },
+        ],
+      },
+      {
+        title: "FIRMA CARE CERE",
+        heading: oneLine(company?.name) || user.email || "-",
+        rows: [
+          { label: "Telefon", value: phone, href: `tel:${phone.replace(/[^\d+]/g, "")}` },
+          { label: "E-mail", value: user.email ?? "", href: `mailto:${user.email}` },
+          { label: "Oraș", value: oneLine(company?.city) },
+          { label: "Domeniu", value: oneLine(company?.field) },
+          {
+            label: "Caută",
+            value: ((company?.hiring_categories as string[] | null) ?? []).map(categoryName).join("; "),
+          },
+          { label: "Detalii", value: oneLine(company?.hiring_details) },
+        ],
+      },
+    ],
+    user.email,
+    `Cerere trimisă de pe site de o firmă cu abonament. Limba folosită de firmă: ${oneLine(language) || "-"}.`
+  );
 
   try {
     await transport.sendMail({
@@ -107,31 +156,8 @@ export async function POST(request: Request) {
       // „Răspunde” scrie direct firmei.
       replyTo: user.email ? { name: oneLine(company?.name) || user.email, address: user.email } : undefined,
       subject: `Cerere personal extracomunitar: ${oneLine(worker.field)}, ${oneLine(worker.city)} – de la ${oneLine(company?.name) || user.email}`,
-      text: [
-        "O firmă abonată cere această persoană extracomunitară.",
-        "",
-        "PERSOANA",
-        `Cod: ${worker.id}`,
-        `Meserie: ${oneLine(worker.field)}`,
-        `Categorie: ${oneLine(category)}`,
-        `Oraș: ${oneLine(worker.city)}`,
-        `Vârstă: ${worker.age ?? "-"}`,
-        `Experiență: ${worker.experience_years} ani`,
-        `Disponibil: ${availability}`,
-        `Are contract acum: ${worker.employed ? "da" : "nu"}`,
-        `Atestate: ${oneLine(certificates?.certificates) || "-"}${certificates?.files ? ` (${certificates.files} fișiere)` : ""}`,
-        "",
-        "FIRMA",
-        `Nume: ${oneLine(company?.name) || "-"}`,
-        `E-mail: ${user.email ?? "-"}`,
-        `Telefon: ${oneLine(company?.phone) || "-"}`,
-        `Oraș: ${oneLine(company?.city) || "-"}`,
-        `Domeniu: ${oneLine(company?.field) || "-"}`,
-        `Caută: ${oneLine(company?.hiring_categories) || "-"}`,
-        `Detalii: ${oneLine(company?.hiring_details) || "-"}`,
-        "",
-        `Limba site-ului: ${oneLine(language) || "-"}`,
-      ].join("\n"),
+      text,
+      html,
     });
   } catch (error) {
     // Doar codul refuzului (ex. EAUTH 535 = parola căsuței), fără datele firmei sau ale persoanei.
