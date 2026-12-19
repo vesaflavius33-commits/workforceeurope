@@ -270,11 +270,26 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
         </div>
         )}
 
-        {account && !compact && (
-          <span className="flex items-center gap-2 self-start rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
-            <span aria-hidden className="size-2 rounded-full bg-emerald-400" />
-            {t.signedIn}
-          </span>
+        {account && (
+          // Ieșirea din cont stă lângă „Conectat”; în meniul strâns rămâne doar iconița ei.
+          <div className={`flex h-9 shrink-0 items-center gap-2 ${compact ? "justify-center" : "justify-between"}`}>
+            {!compact && (
+              <span className="flex items-center gap-2 whitespace-nowrap rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
+                <span aria-hidden className="size-2 rounded-full bg-emerald-400" />
+                {t.signedIn}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={signOut}
+              title={compact ? t.signOut : undefined}
+              aria-label={t.signOut}
+              className={`flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl text-sm font-medium text-rose-300 transition hover:bg-white/10 ${compact ? "px-3" : "px-2"}`}
+            >
+              <Icon name="logout" />
+              {!compact && <span>{t.signOut}</span>}
+            </button>
+          </div>
         )}
 
         {admin && !compact && (
@@ -341,15 +356,11 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
           )}
         </div>
 
-        <div className="mt-auto flex flex-col gap-2 border-t border-white/10 pt-4">
-          {!compact && <LanguageSwitcher up />}
-          {account && (
-            <button type="button" onClick={signOut} title={compact ? t.signOut : undefined} className={`${itemClass} text-rose-300 hover:bg-white/10`}>
-              <Icon name="logout" />
-              {!compact && <span>{t.signOut}</span>}
-            </button>
-          )}
-        </div>
+        {!compact && (
+          <div className="mt-auto border-t border-white/10 pt-4">
+            <LanguageSwitcher up />
+          </div>
+        )}
       </div>
     );
   }
