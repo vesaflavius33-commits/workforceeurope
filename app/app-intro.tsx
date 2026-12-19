@@ -1,24 +1,28 @@
+import { Cinzel } from "next/font/google";
 import { DEFAULT_LANGUAGE, LANGUAGES, type Language } from "./languages";
+
+const titleFont = Cinzel({ subsets: ["latin", "latin-ext"], weight: "700" });
 
 // Ecranul de deschidere al aplicației instalate pe telefon: imaginea firmei, pe tot ecranul,
 // cu un mesaj scurt dedesubt. Apare doar în aplicație (nu în browser), o singură dată la fiecare
 // pornire; o atingere îl închide mai repede. Stilul și durata sunt în globals.css.
+// Titlul se adresează firmelor, rândul de sub el oamenilor care caută de lucru.
 const MESSAGES: Record<Language, { title: string; text: string }> = {
   ro: {
-    title: "Munca bună începe cu încredere",
-    text: "Aducem împreună oamenii harnici și firmele serioase",
+    title: "Oameni de încredere pentru firma ta",
+    text: "Munca ta merită o firmă serioasă",
   },
   en: {
-    title: "Good work starts with trust",
-    text: "We bring hard-working people and reliable companies together",
+    title: "People you can trust for your company",
+    text: "Your work deserves a reliable company",
   },
   it: {
-    title: "Il buon lavoro nasce dalla fiducia",
-    text: "Uniamo persone capaci e aziende serie",
+    title: "Persone di fiducia per la tua azienda",
+    text: "Il tuo lavoro merita un’azienda seria",
   },
   de: {
-    title: "Gute Arbeit beginnt mit Vertrauen",
-    text: "Wir bringen fleißige Menschen und seriöse Firmen zusammen",
+    title: "Zuverlässige Menschen für Ihre Firma",
+    text: "Deine Arbeit verdient eine seriöse Firma",
   },
 };
 
@@ -43,7 +47,7 @@ export function AppIntro() {
       <div className="app-intro" aria-hidden>
         {Object.entries(MESSAGES).map(([language, message]) => (
           <div key={language} data-language={language} className="app-intro-message">
-            <p className="app-intro-title">{message.title}</p>
+            <p className={`app-intro-title ${titleFont.className}`}>{message.title}</p>
             <p className="app-intro-text">{message.text}</p>
           </div>
         ))}

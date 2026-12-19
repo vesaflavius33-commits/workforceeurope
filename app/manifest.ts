@@ -13,19 +13,19 @@ export default function manifest(): MetadataRoute.Manifest {
     // Logoul întreg (Pământul cu numele): Android îl arată la pornirea aplicației.
     icons: [
       {
-        src: "/aplicatie/logo-192.png",
+        src: "/aplicatie/glob-192.png",
         sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/aplicatie/logo-512.png",
+        src: "/aplicatie/glob-512.png",
         sizes: "512x512",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/aplicatie/logo-plin-512.png",
+        src: "/aplicatie/glob-plin-512.png",
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",
