@@ -4,10 +4,14 @@ import type { AuthError } from "@supabase/supabase-js";
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "../supabase";
 import { cardClass, Icon, inputClass } from "../ui";
+import { clockOffset } from "./totp";
 
 // Codul de 6 cifre dintr-o aplicație de coduri (Google Authenticator și altele).
 // Fiecare telefon legat este un „factor” în Supabase; oricare dintre ele deschide panoul.
 type Phone = { id: string; name: string; since: string };
+// Legarea începută se ține minte în fila aceasta: la reîncărcare rămâne același desen,
+// ca să nu se adune în aplicație rânduri cu chei vechi.
+const SETUP_KEY = "fidelis-phone-setup";
 type Setup = { id: string; qr: string; secret: string; uri: string };
 
 function codeMessage(error: AuthError | null) {
@@ -18,6 +22,19 @@ function codeMessage(error: AuthError | null) {
   if (error.code === "mfa_totp_enroll_not_enabled") return "Codurile de pe telefon sunt oprite în Supabase (Authentication → Multi-Factor).";
   console.error("MFA:", error.code);
   return "Nu a mers. Încearcă din nou.";
+}
+
+// La legare, spune de ce nu e bun codul.
+async function whyWrong(secret: string, code: string) {
+  const offset = await clockOffset(secret, code).catch(() => undefined);
+  if (offset === undefined) return "";
+  if (offset === null) {
+    return "Codul este de la alt rând din aplicație. Șterge toate rândurile „Fidelis WorkForce”, scanează din nou desenul de pe această pagină și scrie codul rândului rămas.";
+  }
+  if (Math.abs(offset) <= 30) return "Codul tocmai s-a schimbat. Scrie-l pe cel care se vede acum în aplicație.";
+  const minutes = Math.max(1, Math.round(Math.abs(offset) / 60));
+  const size = minutes === 1 ? "un minut" : minutes < 20 ? `${minutes} minute` : `${minutes} de minute`;
+  return `Cheia este bună, dar ceasul telefonului și cel al calculatorului diferă cu ${size}. Pornește ora automată pe amândouă, apoi scrie codul nou.`;
 }
 
 async function listPhones(): Promise<{ phones: Phone[]; pending: string[]; error: AuthError | null }> {
@@ -36,6 +53,11 @@ async function listPhones(): Promise<{ phones: Phone[]; pending: string[]; error
 async function startSetup(): Promise<{ setup: Setup | null; error: AuthError | null }> {
   const { phones, pending, error: listError } = await listPhones();
   if (listError) return { setup: null, error: listError };
+  const saved = sessionStorage.getItem(SETUP_KEY);
+  if (saved) {
+    const setup = JSON.parse(saved) as Setup;
+    if (pending.includes(setup.id)) return { setup, error: null };
+  }
   for (const id of pending) await supabase.auth.mfa.unenroll({ factorId: id });
   let n = 1;
   while (phones.some((p) => p.name === `Telefon ${n}`)) n++;
@@ -46,7 +68,10 @@ async function startSetup(): Promise<{ setup: Setup | null; error: AuthError | n
   });
   // Desenul este foarte des: margini tăiate drept, ca să rămână clar la orice mărime.
   const qr = data?.totp.qr_code.replace("<svg ", '<svg shape-rendering="crispEdges" viewBox="0 0 231 231" ');
-  return { setup: data && qr ? { id: data.id, qr, secret: data.totp.secret, uri: data.totp.uri } : null, error };
+  if (!data || !qr) return { setup: null, error };
+  const setup = { id: data.id, qr, secret: data.totp.secret, uri: data.totp.uri };
+  sessionStorage.setItem(SETUP_KEY, JSON.stringify(setup));
+  return { setup, error: null };
 }
 
 // Codul poate veni de pe oricare telefon legat: se încearcă pe rând.
@@ -61,7 +86,7 @@ async function checkCode(ids: string[], code: string) {
   return last;
 }
 
-function CodeForm({ ids, button, onDone }: { ids: string[]; button: string; onDone: () => void }) {
+function CodeForm({ ids, secret, button, onDone }: { ids: string[]; secret?: string; button: string; onDone: () => void }) {
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -71,10 +96,14 @@ function CodeForm({ ids, button, onDone }: { ids: string[]; button: string; onDo
     setBusy(true);
     setMessage("");
     const error = await checkCode(ids, code);
+    const why = secret && error?.code === "mfa_verification_failed" ? await whyWrong(secret, code) : "";
     setBusy(false);
-    if (!error) return onDone();
+    if (!error) {
+      sessionStorage.removeItem(SETUP_KEY); // cheia nu mai este necesară
+      return onDone();
+    }
     setCode("");
-    setMessage(codeMessage(error));
+    setMessage(why || codeMessage(error));
   }
 
   return (
@@ -126,9 +155,9 @@ function SetupSteps({ setup, button, onDone }: { setup: Setup; button: string; o
         <p className="text-xs text-slate-400">Nu trimite nimănui cheia sau desenul.</p>
       </div>
       <p>
-        <strong>3.</strong> Scrie cele 6 cifre care apar în aplicație. Nu reîncărca pagina până atunci: desenul se schimbă.
+        <strong>3.</strong> Scrie cele 6 cifre care apar în aplicație. Trebuie să ai un singur rând „Fidelis WorkForce”.
       </p>
-      <CodeForm ids={[setup.id]} button={button} onDone={onDone} />
+      <CodeForm ids={[setup.id]} secret={setup.secret} button={button} onDone={onDone} />
     </div>
   );
 }
