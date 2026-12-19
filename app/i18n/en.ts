@@ -37,7 +37,7 @@ export const en: Texts = {
   tilePassword: "Choose a new password",
   tileContact: "Write to us with any question",
   tileAvailability: "Tell companies when you can start",
-  tileDetails: "Phone, city, trade, experience",
+  tileDetails: "Trade, experience, certificates",
   contactBadge: "We are here for you",
   contactTitle: "Contact us",
   contactIntro: "Do you have a question about the site, your account or hiring? Write to us here and we will reply as soon as we can.",
@@ -123,6 +123,10 @@ export const en: Texts = {
   registerTitleAccent: "are in demand",
   registerIntro:
     "Fill in the form and companies looking for people like you will contact you directly.",
+  lastName: "Last name",
+  firstName: "First name",
+  requiredFields: "Fields marked with an asterisk are required.",
+  phoneHint: "Enter a valid phone number with at least 6 digits.",
   fullName: "Full name",
   birthDate: "Date of birth",
   birthDateHint: "You must be between 16 and 80 years old.",
@@ -131,7 +135,7 @@ export const en: Texts = {
   birthDateFailed: "The date of birth was not saved. Check the date and try again.",
   ageYears: (n: number) => `${n} years old`,
   workerFixedNote: (email: string) =>
-    `Your name, date of birth and email address cannot be changed. If they need correcting, write to us at ${email}.`,
+    `Your personal details cannot be changed. If they need correcting, write to us at ${email}.`,
   phone: "Phone",
   city: "City",
   citizenship: "Citizenship",
@@ -186,8 +190,9 @@ export const en: Texts = {
   companyName: "Company name",
   companyPhone: "Company phone (only we see it)",
   fixedDetailsNote: (email: string) =>
-    `The name, city and phone cannot be changed after sign-up. If they need correcting, write to us at ${email}.`,
-  companyField: "Company industry (e.g. construction)",
+    `The company details cannot be changed after sign-up; you can only change which staff you are looking for. If they need correcting, write to us at ${email}.`,
+  companyField: "Company industry",
+  companyFieldExample: "E.g. construction",
   minTwoCharacters: "At least 2 characters",
   whoDoYouNeed: "Who are you looking for?",
   hiringDetails: "Details (e.g. 3 bricklayers and 2 electricians)",
@@ -197,6 +202,7 @@ export const en: Texts = {
   companyProfile: "Company profile",
   saving: "Saving...",
   saveProfile: "Save profile",
+  saveHiring: "Save which staff you need",
 
   availableWorkers: "Available workers",
   findStaffSection: "Find staff",
@@ -260,7 +266,7 @@ export const en: Texts = {
   noticeDays: "How many days of notice?",
   startDate: "Available from",
   myDetails: "My details",
-  editDetails: "Edit my details",
+  editDetails: "Edit my work details",
   editAvailability: "Change availability",
   cancel: "Cancel",
   saveChanges: "Save",
@@ -345,7 +351,7 @@ export const en: Texts = {
         {
           heading: "Your rights",
           text: [
-            "You can request access to, correction of or deletion of your data by writing to the contact address above. Workers can correct their data and hide their profile directly from their account. You have the right to lodge a complaint with the Romanian data protection authority, ANSPDCP (dataprotection.ro).",
+            "You can request access to, correction of or deletion of your data by writing to the contact address above. Workers can correct their work details and hide their profile directly from their account; for personal details they can write to us. You have the right to lodge a complaint with the Romanian data protection authority, ANSPDCP (dataprotection.ro).",
           ],
         },
         {

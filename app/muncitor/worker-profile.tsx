@@ -6,6 +6,7 @@ import { useHash, useHashTarget } from "../account";
 import { CATEGORIES } from "../categories";
 import { ChangePassword } from "../change-password";
 import { CONTACT_EMAIL } from "../contact";
+import { TextInput } from "../field";
 import { useLanguage, useTexts } from "../i18n";
 import { Dropdown } from "../dropdown";
 import { supabase } from "../supabase";
@@ -45,7 +46,7 @@ function saveSample(worker: MyWorker) {
 type Part = "availability" | "details";
 const PART_FIELDS = {
   availability: ["available", "employed", "start_type", "notice_days", "available_from"],
-  details: ["phone", "city", "category", "field", "experience_years", "certificates"],
+  details: ["category", "field", "experience_years", "certificates"],
 } as const satisfies Record<Part, readonly (keyof MyWorker)[]>;
 
 function Chevron({ open }: { open: boolean }) {
@@ -163,7 +164,8 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
       }
       setSaving(part);
       const { data, error } = await supabase.rpc("save_my_worker", {
-        p_full_name: saved.full_name, // numele nu se mai schimbă (vezi supabase/nume-fix.sql)
+        // Datele personale nu se mai schimbă (vezi supabase/date-blocate.sql).
+        p_full_name: saved.full_name,
         p_phone: next.phone,
         p_city: next.city,
         p_category: next.category,
@@ -396,27 +398,21 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
                       />
                     )}
                     <DetailRow label={t.email} value={email} />
-                    {(
-                      [
-                        ["phone", t.phone, 40],
-                        ["city", t.city, 100],
-                        ["field", t.trade, 100],
-                      ] as const
-                    ).map(([key, label, max]) => (
-                      <DetailRow key={key} label={label} value={saved[key]} editing={editing}>
-                        <input
-                          required
-                          minLength={2}
-                          maxLength={max}
-                          pattern=".*\S.*\S.*"
-                          title={t.minTwoCharacters}
-                          aria-label={label}
-                          value={form[key]}
-                          onChange={(e) => change({ [key]: e.target.value })}
-                          className={inputClass}
-                        />
-                      </DetailRow>
-                    ))}
+                    <DetailRow label={t.phone} value={saved.phone} />
+                    <DetailRow label={t.city} value={saved.city} />
+                    <DetailRow label={t.trade} value={saved.field} editing={editing}>
+                      <TextInput
+                        caps="first"
+                        required
+                        minLength={2}
+                        maxLength={100}
+                        pattern=".*\S.*\S.*"
+                        title={t.minTwoCharacters}
+                        aria-label={t.trade}
+                        value={form.field}
+                        onValue={(field) => change({ field })}
+                      />
+                    </DetailRow>
                     <DetailRow
                       label={t.category}
                       value={t.categories[saved.category as keyof typeof t.categories]?.label ?? saved.category}
@@ -441,13 +437,13 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
                       />
                     </DetailRow>
                     <DetailRow label={t.certificatesTitle} value={saved.certificates} editing={editing}>
-                      <input
+                      <TextInput
+                        caps="first"
                         maxLength={200}
                         placeholder={t.certificatesPlaceholder}
                         aria-label={t.certificatesTitle}
                         value={form.certificates}
-                        onChange={(e) => change({ certificates: e.target.value })}
-                        className={inputClass}
+                        onValue={(certificates) => change({ certificates })}
                       />
                     </DetailRow>
                   </dl>

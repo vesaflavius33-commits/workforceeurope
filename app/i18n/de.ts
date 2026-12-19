@@ -37,7 +37,7 @@ export const de: Texts = {
   tilePassword: "Neues Passwort wählen",
   tileContact: "Schreiben Sie uns bei Fragen",
   tileAvailability: "Sagen Sie Firmen, wann Sie anfangen können",
-  tileDetails: "Telefon, Stadt, Beruf, Erfahrung",
+  tileDetails: "Beruf, Erfahrung, Nachweise",
   contactBadge: "Wir sind für Sie da",
   contactTitle: "Kontaktieren Sie uns",
   contactIntro: "Haben Sie eine Frage zur Website, zu Ihrem Konto oder zur Einstellung? Schreiben Sie uns hier, wir antworten so schnell wie möglich.",
@@ -123,6 +123,10 @@ export const de: Texts = {
   registerTitleAccent: "ist gefragt",
   registerIntro:
     "Füllen Sie das Formular aus. Firmen, die Personal wie Sie suchen, melden sich direkt bei Ihnen.",
+  lastName: "Nachname",
+  firstName: "Vorname",
+  requiredFields: "Felder mit Sternchen sind Pflichtfelder.",
+  phoneHint: "Geben Sie eine gültige Telefonnummer mit mindestens 6 Ziffern ein.",
   fullName: "Vor- und Nachname",
   birthDate: "Geburtsdatum",
   birthDateHint: "Sie müssen zwischen 16 und 80 Jahre alt sein.",
@@ -131,7 +135,7 @@ export const de: Texts = {
   birthDateFailed: "Das Geburtsdatum wurde nicht gespeichert. Prüfen Sie das Datum und versuchen Sie es erneut.",
   ageYears: (n: number) => `${n} Jahre`,
   workerFixedNote: (email: string) =>
-    `Name, Geburtsdatum und E-Mail-Adresse können nicht geändert werden. Falls sie korrigiert werden müssen, schreiben Sie uns an ${email}.`,
+    `Persönliche Daten können nicht geändert werden. Falls sie korrigiert werden müssen, schreiben Sie uns an ${email}.`,
   phone: "Telefon",
   city: "Stadt",
   citizenship: "Staatsangehörigkeit",
@@ -187,8 +191,9 @@ export const de: Texts = {
   companyName: "Name der Firma",
   companyPhone: "Telefon der Firma (sehen nur wir)",
   fixedDetailsNote: (email: string) =>
-    `Name, Stadt und Telefon können nach der Anmeldung nicht mehr geändert werden. Falls sie korrigiert werden müssen, schreiben Sie uns an ${email}.`,
-  companyField: "Branche der Firma (z. B. Bau)",
+    `Die Firmendaten können nach der Anmeldung nicht mehr geändert werden; Sie können nur ändern, welches Personal Sie suchen. Falls sie korrigiert werden müssen, schreiben Sie uns an ${email}.`,
+  companyField: "Branche der Firma",
+  companyFieldExample: "Z. B. Bau",
   minTwoCharacters: "Mindestens 2 Zeichen",
   whoDoYouNeed: "Wen suchen Sie?",
   hiringDetails: "Details (z. B. 3 Maurer und 2 Elektriker)",
@@ -199,6 +204,7 @@ export const de: Texts = {
   companyProfile: "Firmenprofil",
   saving: "Wird gespeichert...",
   saveProfile: "Profil speichern",
+  saveHiring: "Gesuchtes Personal speichern",
 
   availableWorkers: "Verfügbare Arbeitskräfte",
   findStaffSection: "Personal suchen",
@@ -264,7 +270,7 @@ export const de: Texts = {
   noticeDays: "Wie viele Tage Kündigungsfrist?",
   startDate: "Verfügbar ab",
   myDetails: "Meine Daten",
-  editDetails: "Daten ändern",
+  editDetails: "Berufliche Daten ändern",
   editAvailability: "Verfügbarkeit ändern",
   cancel: "Abbrechen",
   saveChanges: "Speichern",
@@ -355,7 +361,7 @@ export const de: Texts = {
         {
           heading: "Ihre Rechte",
           text: [
-            "Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, indem Sie an die oben genannte Kontaktadresse schreiben. Arbeitskräfte können ihre Daten direkt in ihrem Konto korrigieren und ihr Profil verbergen. Sie haben das Recht, eine Beschwerde bei der rumänischen Datenschutzbehörde ANSPDCP (dataprotection.ro) einzureichen.",
+            "Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, indem Sie an die oben genannte Kontaktadresse schreiben. Arbeitskräfte können ihre beruflichen Daten direkt in ihrem Konto korrigieren und ihr Profil verbergen; wegen persönlicher Daten können sie uns schreiben. Sie haben das Recht, eine Beschwerde bei der rumänischen Datenschutzbehörde ANSPDCP (dataprotection.ro) einzureichen.",
           ],
         },
         {

@@ -30,6 +30,7 @@ import {
 } from "../ui";
 import { CompanyFields, CompanyProfile, emptyProfile } from "./company-profile";
 import { ContactForm } from "../contact/contact-content";
+import { Field, RequiredMark } from "../field";
 
 type Worker = Availability & {
   id: string;
@@ -318,25 +319,30 @@ function Aziende() {
           }}
           className="grid gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur"
         >
-          <input
-            type="email"
-            required
-            autoComplete="email"
-            placeholder={t.email}
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className={inputClass}
-          />
-          <input
-            type="password"
-            required
-            minLength={6}
-            autoComplete="new-password"
-            placeholder={t.password}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className={inputClass}
-          />
+          <p className="text-sm text-slate-300">
+            <RequiredMark /> {t.requiredFields}
+          </p>
+          <Field label={t.email} required>
+            <input
+              type="email"
+              required
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className={inputClass}
+            />
+          </Field>
+          <Field label={t.password} required>
+            <input
+              type="password"
+              required
+              minLength={6}
+              autoComplete="new-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={inputClass}
+            />
+          </Field>
           <CompanyFields profile={company} onChange={setCompany} />
           <button type="submit" disabled={busy} className={primaryButton}>
             {t.createAccount}

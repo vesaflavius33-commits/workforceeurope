@@ -37,7 +37,7 @@ export const it: Texts = {
   tilePassword: "Scegli una nuova password",
   tileContact: "Scrivici per qualsiasi domanda",
   tileAvailability: "Di' alle aziende quando puoi iniziare",
-  tileDetails: "Telefono, città, mestiere, esperienza",
+  tileDetails: "Mestiere, esperienza, attestati",
   contactBadge: "Siamo qui per te",
   contactTitle: "Contattaci",
   contactIntro: "Hai una domanda sul sito, sul tuo account o sulle assunzioni? Scrivici qui e ti risponderemo il prima possibile.",
@@ -123,6 +123,10 @@ export const it: Texts = {
   registerTitleAccent: "è richiesto",
   registerIntro:
     "Compila il modulo e le aziende che cercano persone come te ti contatteranno direttamente.",
+  lastName: "Cognome",
+  firstName: "Nome",
+  requiredFields: "I campi con l'asterisco sono obbligatori.",
+  phoneHint: "Scrivi un numero di telefono valido, con almeno 6 cifre.",
   fullName: "Nome e cognome",
   birthDate: "Data di nascita",
   birthDateHint: "Devi avere tra 16 e 80 anni.",
@@ -131,7 +135,7 @@ export const it: Texts = {
   birthDateFailed: "La data di nascita non è stata salvata. Controlla la data e riprova.",
   ageYears: (n: number) => `${n} anni`,
   workerFixedNote: (email: string) =>
-    `Nome, data di nascita e indirizzo email non si possono cambiare. Se vanno corretti, scrivici a ${email}.`,
+    `I dati personali non si possono cambiare. Se vanno corretti, scrivici a ${email}.`,
   phone: "Telefono",
   city: "Città",
   citizenship: "Cittadinanza",
@@ -186,8 +190,9 @@ export const it: Texts = {
   companyName: "Nome dell'azienda",
   companyPhone: "Telefono dell’azienda (lo vediamo solo noi)",
   fixedDetailsNote: (email: string) =>
-    `Nome, città e telefono non si possono più cambiare dopo l’iscrizione. Se vanno corretti, scrivici a ${email}.`,
-  companyField: "Settore dell'azienda (es. edilizia)",
+    `I dati dell'azienda non si possono più cambiare dopo l'iscrizione; puoi modificare solo quale personale cerchi. Se vanno corretti, scrivici a ${email}.`,
+  companyField: "Settore dell'azienda",
+  companyFieldExample: "Es. edilizia",
   minTwoCharacters: "Minimo 2 caratteri",
   whoDoYouNeed: "Chi cerchi?",
   hiringDetails: "Dettagli (es. 3 muratori e 2 elettricisti)",
@@ -197,6 +202,7 @@ export const it: Texts = {
   companyProfile: "Profilo dell'azienda",
   saving: "Salvataggio...",
   saveProfile: "Salva il profilo",
+  saveHiring: "Salva il personale che cerchi",
 
   availableWorkers: "Lavoratori disponibili",
   findStaffSection: "Cerca personale",
@@ -261,7 +267,7 @@ export const it: Texts = {
   noticeDays: "Quanti giorni di preavviso?",
   startDate: "Disponibile dal",
   myDetails: "I miei dati",
-  editDetails: "Modifica i dati",
+  editDetails: "Modifica i dati di lavoro",
   editAvailability: "Modifica disponibilità",
   cancel: "Annulla",
   saveChanges: "Salva",
@@ -347,7 +353,7 @@ export const it: Texts = {
         {
           heading: "I tuoi diritti",
           text: [
-            "Puoi chiedere l'accesso, la correzione o la cancellazione dei dati scrivendo all'indirizzo di contatto qui sopra. I lavoratori possono correggere i propri dati e nascondere il profilo direttamente dal loro account. Hai il diritto di presentare un reclamo all'autorità rumena per la protezione dei dati, ANSPDCP (dataprotection.ro).",
+            "Puoi chiedere l'accesso, la correzione o la cancellazione dei dati scrivendo all'indirizzo di contatto qui sopra. I lavoratori possono correggere i propri dati di lavoro e nascondere il profilo direttamente dal loro account; per i dati personali possono scriverci. Hai il diritto di presentare un reclamo all'autorità rumena per la protezione dei dati, ANSPDCP (dataprotection.ro).",
           ],
         },
         {

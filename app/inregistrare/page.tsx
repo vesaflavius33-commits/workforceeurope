@@ -14,6 +14,7 @@ import {
 import { useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
 import { Dropdown } from "../dropdown";
+import { capitalize, Field, PHONE_PATTERN, RequiredMark, TextInput } from "../field";
 import { FilePicker } from "../file-picker";
 import { shrinkImage } from "../shrink-image";
 import { supabase } from "../supabase";
@@ -70,7 +71,9 @@ export default function Inregistrare() {
       return;
     }
 
-    const certificates = String(form.get("certificates")).trim();
+    const text = (name: string, caps: "words" | "first") =>
+      capitalize(String(form.get(name) ?? "").trim(), caps);
+    const certificates = text("certificates", "first");
     setStatus("");
     setLoading(true);
     const paths = files.length > 0 ? await uploadCertificates(files) : [];
@@ -81,13 +84,13 @@ export default function Inregistrare() {
     }
     // Profilul se creează din aceste date la prima intrare în cont.
     const worker = {
-      full_name: form.get("full_name"),
+      full_name: `${text("first_name", "words")} ${text("last_name", "words")}`,
       birth_date: form.get("birth_date"),
       phone: form.get("phone"),
-      city: form.get("city"),
+      city: text("city", "words"),
       non_eu: form.get("citizenship") === "non_eu",
       category: form.get("category"),
-      field: form.get("field"),
+      field: text("field", "first"),
       experience_years: Number(form.get("experience_years")) || 0,
       certificates,
       certificate_paths: paths,
@@ -149,28 +152,16 @@ export default function Inregistrare() {
         onSubmit={handleSubmit}
         className="grid gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur"
       >
-        <input
-          name="email"
-          type="email"
-          required
-          autoComplete="email"
-          placeholder={t.email}
-          aria-label={t.email}
-          className={inputClass}
-        />
-        <input
-          name="password"
-          type="password"
-          required
-          minLength={6}
-          autoComplete="new-password"
-          placeholder={t.password}
-          aria-label={t.password}
-          className={inputClass}
-        />
-        <input name="full_name" placeholder={t.fullName} required className={inputClass} />
-        <label className="grid gap-1 text-sm text-slate-300">
-          {t.birthDate}
+        <p className="text-sm text-slate-300">
+          <RequiredMark /> {t.requiredFields}
+        </p>
+        <Field label={t.lastName} required>
+          <TextInput caps="words" name="last_name" required minLength={2} maxLength={49} pattern=".*\S.*\S.*" title={t.minTwoCharacters} autoComplete="family-name" />
+        </Field>
+        <Field label={t.firstName} required>
+          <TextInput caps="words" name="first_name" required minLength={2} maxLength={49} pattern=".*\S.*\S.*" title={t.minTwoCharacters} autoComplete="given-name" />
+        </Field>
+        <Field label={t.birthDate} required>
           <input
             name="birth_date"
             type="date"
@@ -182,44 +173,56 @@ export default function Inregistrare() {
             title={t.birthDateHint}
             className={`${inputClass} scheme-dark`}
           />
-        </label>
-        <input name="phone" placeholder={t.phone} required className={inputClass} />
-        <input name="city" placeholder={t.city} required className={inputClass} />
-        <Dropdown
-          name="citizenship"
-          required
-          label={t.citizenship}
-          placeholder={t.chooseCitizenship}
-          options={[
-            { value: "eu", label: t.citizenEu },
-            { value: "non_eu", label: t.citizenNonEu },
-          ]}
-        />
-        <Dropdown
-          name="category"
-          required
-          label={t.category}
-          placeholder={t.chooseCategory}
-          options={CATEGORIES.map((key) => ({ value: key, label: t.categories[key].label }))}
-        />
-        <input name="field" placeholder={t.trade} required className={inputClass} />
-        <input
-          name="experience_years"
-          type="number"
-          min="0"
-          placeholder={t.experienceYears}
-          className={inputClass}
-        />
+        </Field>
+        <Field label={t.email} required>
+          <input name="email" type="email" required autoComplete="email" className={inputClass} />
+        </Field>
+        <Field label={t.phone} required>
+          <input name="phone" type="tel" required pattern={PHONE_PATTERN} title={t.phoneHint} maxLength={40} autoComplete="tel" className={inputClass} />
+        </Field>
+        <Field label={t.password} required>
+          <input name="password" type="password" required minLength={6} autoComplete="new-password" className={inputClass} />
+        </Field>
+        <Field label={t.city} required>
+          <TextInput caps="words" name="city" required minLength={2} maxLength={100} pattern=".*\S.*\S.*" title={t.minTwoCharacters} />
+        </Field>
+        <Field label={t.citizenship} required group>
+          <Dropdown
+            name="citizenship"
+            required
+            label={t.citizenship}
+            placeholder={t.chooseCitizenship}
+            options={[
+              { value: "eu", label: t.citizenEu },
+              { value: "non_eu", label: t.citizenNonEu },
+            ]}
+          />
+        </Field>
+        <Field label={t.category} required group>
+          <Dropdown
+            name="category"
+            required
+            label={t.category}
+            placeholder={t.chooseCategory}
+            options={CATEGORIES.map((key) => ({ value: key, label: t.categories[key].label }))}
+          />
+        </Field>
+        <Field label={t.trade} required>
+          <TextInput caps="first" name="field" required minLength={2} maxLength={100} pattern=".*\S.*\S.*" title={t.minTwoCharacters} />
+        </Field>
+        <Field label={t.experienceYears}>
+          <input name="experience_years" type="number" min="0" max="70" className={inputClass} />
+        </Field>
         <fieldset className="grid min-w-0 grid-cols-1 gap-3 rounded-xl border border-white/10 p-4">
           <legend className="px-1 text-sm font-semibold">
             {t.certificatesTitle}
           </legend>
-          <input
+          <TextInput
+            caps="first"
             name="certificates"
             maxLength={200}
             placeholder={t.certificatesPlaceholder}
             aria-label={t.certificatesWhich}
-            className={inputClass}
           />
           <FilePicker
             name="certificate_files"
@@ -242,7 +245,7 @@ export default function Inregistrare() {
             <Link href="/privacy" target="_blank" className="text-violet-300 underline">
               {t.consentLink}
             </Link>
-            .
+            .<RequiredMark />
           </span>
         </label>
         <button

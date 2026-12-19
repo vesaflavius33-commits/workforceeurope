@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { CATEGORIES } from "../categories";
 import { CONTACT_EMAIL } from "../contact";
+import { capitalize, Field, PHONE_PATTERN, RequiredMark, TextInput } from "../field";
 import { useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
 import { supabase } from "../supabase";
@@ -28,23 +29,23 @@ export const emptyProfile: Profile = {
 
 const COLUMNS = "name, city, phone, field, hiring_categories, hiring_details";
 
-// Numele, orașul și telefonul se scriu o singură dată, la prima salvare.
-// Apoi baza de date nu le mai lasă schimbate (vezi supabase/firma-date-fixe.sql).
+// Datele firmei se scriu o singură dată, la prima salvare. Apoi baza de date lasă
+// schimbat doar ce personal caută (vezi supabase/date-blocate.sql).
 async function saveProfile(p: Profile, isNew: boolean) {
   const { data } = await supabase.auth.getSession();
   const editable = {
-    field: p.field.trim(),
     hiring_categories: p.hiring_categories,
-    hiring_details: p.hiring_details.trim(),
+    hiring_details: capitalize(p.hiring_details.trim(), "first"),
     visible: true,
     updated_at: new Date().toISOString(),
   };
   const { error } = isNew
     ? await supabase.from("companies").insert({
         company_id: data.session?.user.id,
-        name: p.name.trim(),
-        city: p.city.trim(),
+        name: capitalize(p.name.trim(), "first"),
+        city: capitalize(p.city.trim(), "words"),
         phone: p.phone.trim(),
+        field: capitalize(p.field.trim(), "first"),
         ...editable,
       })
     : await supabase
@@ -61,7 +62,7 @@ export function CompanyFields({
 }: {
   profile: Profile;
   onChange: (p: Profile) => void;
-  // După înscriere numele, orașul și telefonul doar se afișează.
+  // După înscriere datele firmei doar se afișează.
   locked?: boolean;
 }) {
   const t = useTexts();
@@ -69,6 +70,7 @@ export function CompanyFields({
     ["name", t.companyName],
     ["city", t.city],
     ["phone", t.companyPhone],
+    ["field", t.companyField],
   ] as const;
   return (
     <>
@@ -86,35 +88,35 @@ export function CompanyFields({
         </div>
       ) : (
         fixed.map(([key, label]) => (
-          <input
-            key={key}
-            required
-            type={key === "phone" ? "tel" : "text"}
-            autoComplete={key === "phone" ? "tel" : undefined}
-            minLength={key === "phone" ? 6 : 2}
-            maxLength={key === "phone" ? 40 : 100}
-            pattern=".*\S.*\S.*"
-            title={t.minTwoCharacters}
-            placeholder={label}
-            aria-label={label}
-            value={profile[key]}
-            onChange={(e) => onChange({ ...profile, [key]: e.target.value })}
-            className={inputClass}
-          />
+          <Field key={key} label={label} required>
+            {key === "phone" ? (
+              <input
+                required
+                type="tel"
+                autoComplete="tel"
+                pattern={PHONE_PATTERN}
+                title={t.phoneHint}
+                maxLength={40}
+                value={profile.phone}
+                onChange={(e) => onChange({ ...profile, phone: e.target.value })}
+                className={inputClass}
+              />
+            ) : (
+              <TextInput
+                caps={key === "city" ? "words" : "first"}
+                required
+                minLength={2}
+                maxLength={100}
+                pattern=".*\S.*\S.*"
+                title={t.minTwoCharacters}
+                placeholder={key === "field" ? t.companyFieldExample : undefined}
+                value={profile[key]}
+                onValue={(value) => onChange({ ...profile, [key]: value })}
+              />
+            )}
+          </Field>
         ))
       )}
-      <input
-        required
-        minLength={2}
-        maxLength={100}
-        pattern=".*\S.*\S.*"
-        title={t.minTwoCharacters}
-        placeholder={t.companyField}
-        aria-label={t.companyField}
-        value={profile.field}
-        onChange={(e) => onChange({ ...profile, field: e.target.value })}
-        className={inputClass}
-      />
       <fieldset className="grid gap-2 text-sm">
         <legend className="mb-2 font-semibold">{t.whoDoYouNeed}</legend>
         {CATEGORIES.map((key) => (
@@ -136,14 +138,14 @@ export function CompanyFields({
           </label>
         ))}
       </fieldset>
-      <input
-        maxLength={200}
-        placeholder={t.hiringDetails}
-        aria-label={t.hiringDetails}
-        value={profile.hiring_details}
-        onChange={(e) => onChange({ ...profile, hiring_details: e.target.value })}
-        className={inputClass}
-      />
+      <Field label={t.hiringDetails}>
+        <TextInput
+          caps="first"
+          maxLength={200}
+          value={profile.hiring_details}
+          onValue={(hiring_details) => onChange({ ...profile, hiring_details })}
+        />
+      </Field>
       <p className="text-sm text-slate-300">
         {t.publicNotice}
       </p>
@@ -216,9 +218,14 @@ export function CompanyProfile({
 
   const form = (
     <form onSubmit={handleSubmit} className="mt-4 grid gap-4">
+      {state === "missing" && (
+        <p className="text-sm text-slate-300">
+          <RequiredMark /> {t.requiredFields}
+        </p>
+      )}
       <CompanyFields profile={profile} onChange={setProfile} locked={state === "saved"} />
       <button type="submit" disabled={saving} className={primaryButton}>
-        {saving ? t.saving : t.saveProfile}
+        {saving ? t.saving : state === "saved" ? t.saveHiring : t.saveProfile}
       </button>
     </form>
   );

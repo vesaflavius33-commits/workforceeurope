@@ -37,7 +37,7 @@ export const ro = {
   tilePassword: "Alege o parolă nouă",
   tileContact: "Scrie-ne pentru orice întrebare",
   tileAvailability: "Spune firmelor când poți începe",
-  tileDetails: "Telefonul, orașul, meseria, experiența",
+  tileDetails: "Meseria, experiența, atestatele",
   contactBadge: "Suntem aici pentru tine",
   contactTitle: "Contactează-ne",
   contactIntro: "Ai o întrebare despre site, contul tău sau angajare? Scrie-ne aici și îți răspundem cât de repede putem.",
@@ -124,6 +124,10 @@ export const ro = {
   registerTitleAccent: "are căutare",
   registerIntro:
     "Completează formularul și firmele care caută oameni ca tine te vor contacta direct.",
+  lastName: "Nume",
+  firstName: "Prenume",
+  requiredFields: "Câmpurile cu steluță sunt obligatorii.",
+  phoneHint: "Scrie un număr de telefon valid, cu cel puțin 6 cifre.",
   fullName: "Nume complet",
   birthDate: "Data nașterii",
   birthDateHint: "Trebuie să ai între 16 și 80 de ani.",
@@ -132,7 +136,7 @@ export const ro = {
   birthDateFailed: "Data nașterii nu s-a salvat. Verifică data și încearcă din nou.",
   ageYears: (n: number) => n >= 20 ? `${n} de ani` : `${n} ani`,
   workerFixedNote: (email: string) =>
-    `Numele, data nașterii și adresa de e-mail nu se pot schimba. Dacă trebuie corectate, scrie-ne la ${email}.`,
+    `Datele personale nu se pot schimba. Dacă trebuie corectate, scrie-ne la ${email}.`,
   phone: "Telefon",
   city: "Oraș",
   citizenship: "Cetățenie",
@@ -187,8 +191,9 @@ export const ro = {
   companyName: "Numele firmei",
   companyPhone: "Telefonul firmei (îl vedem doar noi)",
   fixedDetailsNote: (email: string) =>
-    `Numele, orașul și telefonul nu se mai pot schimba după înscriere. Dacă trebuie corectate, scrie-ne la ${email}.`,
-  companyField: "Domeniul firmei (ex: construcții)",
+    `Datele firmei nu se mai pot schimba după înscriere; poți modifica doar ce personal cauți. Dacă trebuie corectate, scrie-ne la ${email}.`,
+  companyField: "Domeniul firmei",
+  companyFieldExample: "Ex: construcții",
   minTwoCharacters: "Minim 2 caractere",
   whoDoYouNeed: "Ce oameni cauți?",
   hiringDetails: "Detalii (ex: 3 zidari și 2 electricieni)",
@@ -198,6 +203,7 @@ export const ro = {
   companyProfile: "Profilul firmei",
   saving: "Se salvează...",
   saveProfile: "Salvează profilul",
+  saveHiring: "Salvează ce personal cauți",
 
   availableWorkers: "Personal disponibil",
   findStaffSection: "Caută personal",
@@ -261,7 +267,7 @@ export const ro = {
   noticeDays: "Câte zile de preaviz?",
   startDate: "Disponibil de la",
   myDetails: "Datele mele",
-  editDetails: "Modifică datele",
+  editDetails: "Modifică datele despre muncă",
   editAvailability: "Modifică disponibilitatea",
   cancel: "Renunță",
   saveChanges: "Salvează",
@@ -345,7 +351,7 @@ export const ro = {
         {
           heading: "Drepturile tale",
           text: [
-            "Poți cere accesul, corectarea sau ștergerea datelor, scriind la adresa de contact de mai sus. Muncitorii își pot corecta datele și își pot ascunde profilul direct din contul lor. Ai dreptul să depui o plângere la ANSPDCP (dataprotection.ro).",
+            "Poți cere accesul, corectarea sau ștergerea datelor, scriind la adresa de contact de mai sus. Muncitorii își pot corecta datele despre muncă și își pot ascunde profilul direct din contul lor; pentru datele personale ne pot scrie. Ai dreptul să depui o plângere la ANSPDCP (dataprotection.ro).",
           ],
         },
         {
