@@ -288,6 +288,7 @@ export const it: Texts = {
     weakPassword: "La password è troppo debole. Scegline una più lunga.",
     tooManyAttempts: "Troppi tentativi. Aspetta un momento e riprova.",
     authFailed: "Non ha funzionato. Riprova.",
+    sessionExpired: "La sessione è scaduta. Accedi di nuovo.",
     connectionFailed: "Non siamo riusciti a connetterci. Controlla internet o disattiva il blocco pubblicità per questo sito, poi riprova.",
     emailInvalid: "L’indirizzo email non è valido. Controllalo e riprova.",
     workersFailed:

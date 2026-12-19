@@ -218,15 +218,31 @@ function Aziende() {
     });
   }, [router]);
 
+  // Trimite o cerere către server în numele firmei. Dacă sesiunea nu mai este valabilă,
+  // o reînnoiește și încearcă încă o dată; dacă nu se poate, cere conectarea din nou.
+  async function postAsCompany(path: string, body: Record<string, string>) {
+    const send = (accessToken?: string) =>
+      fetch(path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...body, language, accessToken }),
+      }).catch(() => null);
+    const { data } = await supabase.auth.getSession();
+    const res = await send(data.session?.access_token);
+    if (res?.status !== 401) return res;
+    const renewed = await supabase.auth.refreshSession();
+    if (renewed.data.session) return send(renewed.data.session.access_token);
+    if (renewed.error?.name === "AuthRetryableFetchError") return res; // fără internet: rămâne conectat
+    await supabase.auth.signOut({ scope: "local" });
+    setStatus("sessionExpired");
+    setLoggedIn(false);
+    return null;
+  }
+
   // Cererea pentru o persoană extracomunitară pleacă direct de pe site, ca e-mail la contact@.
   async function requestWorker(id: string) {
     setRequests((r) => ({ ...r, [id]: "sending" }));
-    const { data } = await supabase.auth.getSession();
-    const res = await fetch("/api/request-worker", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ workerId: id, language, accessToken: data.session?.access_token }),
-    }).catch(() => null);
+    const res = await postAsCompany("/api/request-worker", { workerId: id });
     if (!res?.ok) {
       // Codul de lângă mesaj arată unde s-a oprit cererea.
       const json = await res?.json().catch(() => null);
@@ -236,13 +252,8 @@ function Aziende() {
   }
 
   async function openStripe(path: string, body: Record<string, string>) {
-    const { data } = await supabase.auth.getSession();
-    const token = data.session?.access_token;
-    const res = await fetch(path, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...body, language, accessToken: token }),
-    });
+    const res = await postAsCompany(path, body);
+    if (!res) return setStatus((s) => s || "paymentFailed");
     const json = await res.json().catch(() => ({}));
     if (json.url) {
       window.location.assign(json.url);
@@ -252,12 +263,8 @@ function Aziende() {
   }
 
   async function showCertificates(id: string) {
-    const { data } = await supabase.auth.getSession();
-    const res = await fetch("/api/certificates", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ workerId: id, accessToken: data.session?.access_token }),
-    });
+    const res = await postAsCompany("/api/certificates", { workerId: id });
+    if (!res) return setStatus((s) => s || "certificatesFailed");
     const json = await res.json().catch(() => ({}));
     if (json.urls) setCertificateUrls((all) => ({ ...all, [id]: json.urls }));
     else setStatus("certificatesFailed");
@@ -279,6 +286,9 @@ function Aziende() {
     if (!creating) {
       return (
         <PageShell width="max-w-md" homeLink>
+          {status === "sessionExpired" && (
+            <p role="alert" className="mb-4 text-center text-amber-200">{t.messages[status]}</p>
+          )}
           <LoginForm />
           <Link href="/aziende?nou" className={`${secondaryButton} mt-4 block`}>{t.createAccount}</Link>
         </PageShell>

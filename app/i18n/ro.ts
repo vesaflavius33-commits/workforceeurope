@@ -288,6 +288,7 @@ export const ro = {
     weakPassword: "Parola este prea slabă. Alege una mai lungă.",
     tooManyAttempts: "Prea multe încercări. Așteaptă puțin și încearcă din nou.",
     authFailed: "Nu a mers. Încearcă din nou.",
+    sessionExpired: "Sesiunea a expirat. Conectează-te din nou.",
     connectionFailed: "Nu ne-am putut conecta. Verifică internetul sau oprește blocantul de reclame pentru acest site, apoi încearcă din nou.",
     emailInvalid: "Adresa de e-mail nu este validă. Verific-o și încearcă din nou.",
     workersFailed: "Lista personalului nu s-a putut încărca. Reîncarcă pagina.",

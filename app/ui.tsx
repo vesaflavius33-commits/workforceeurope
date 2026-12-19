@@ -223,7 +223,8 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
           ];
 
   async function signOut() {
-    await supabase.auth.signOut();
+    // Doar pe acest dispozitiv; altfel s-ar închide contul și pe telefon, și pe calculator.
+    await supabase.auth.signOut({ scope: "local" });
     // Pagina se reîncarcă, ca să nu rămână date din cont pe ecran.
     window.location.replace(window.location.origin);
   }
