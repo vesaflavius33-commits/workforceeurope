@@ -140,8 +140,8 @@ export default function Inregistrare() {
           </span>
         </h1>
         <p className="mt-3 text-slate-300">{t.registerIntro}</p>
-        <Link href="/muncitor" className="mt-3 inline-block text-sm text-violet-300 underline">
-          {t.haveWorkerAccount}
+        <Link href="/login" className="mt-3 inline-block text-sm text-violet-300 underline">
+          {t.homeLoginTitle}
         </Link>
       </div>
 

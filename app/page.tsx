@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useAccount } from "./account";
-import { HomeLogin } from "./home-login";
+import { LoginForm } from "./login-form";
 import { useTexts } from "./i18n";
 import { Offer } from "./offer";
 import { PageShell } from "./ui";
@@ -33,7 +33,7 @@ export default function Home() {
           </span>
         </h1>
         <p className="mt-3 whitespace-pre-line text-slate-200">{t.homeIntro}</p>
-        {!account && <div className="mt-5"><HomeLogin /></div>}
+        {!account && <div className="mt-5"><LoginForm /></div>}
         <div className={`grid gap-3 ${account ? "" : "sm:grid-cols-2"}`}>
           {account !== "company" && (
             <div className="grid content-start gap-3">

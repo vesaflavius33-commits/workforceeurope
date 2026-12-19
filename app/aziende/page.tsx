@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { authMessage } from "../auth-message";
 import { availabilityText, type Availability } from "../availability";
@@ -13,6 +14,7 @@ import { categoryLabel, useLanguage, useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
 import { Dropdown } from "../dropdown";
 import { supabase } from "../supabase";
+import { LoginForm } from "../login-form";
 import {
   AccountWelcome,
   cardClass,
@@ -179,24 +181,6 @@ function Aziende() {
     }
   }
 
-  async function signIn() {
-    setBusy(true);
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-    setBusy(false);
-    if (error) {
-      setStatus(authMessage(error));
-    } else if (data.user.user_metadata.worker) {
-      router.replace("/muncitor");
-    } else {
-      setStatus("");
-      setLoggedIn(true);
-      loadWorkers();
-    }
-  }
-
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
       // Aici ajung și muncitorii, din linkul de confirmare primit pe e-mail.
@@ -262,6 +246,14 @@ function Aziende() {
   }
 
   if (!loggedIn) {
+    if (!creating) {
+      return (
+        <PageShell width="max-w-md" homeLink>
+          <LoginForm />
+          <Link href="/aziende?nou" className={`${secondaryButton} mt-4 block`}>{t.createAccount}</Link>
+        </PageShell>
+      );
+    }
     return (
       <PageShell width="max-w-md" homeLink>
         <div className="mb-8 text-center">
@@ -282,8 +274,7 @@ function Aziende() {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            if (creating) signUp();
-            else signIn();
+            signUp();
           }}
           className="grid gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur"
         >
@@ -300,28 +291,17 @@ function Aziende() {
             type="password"
             required
             minLength={6}
-            autoComplete={creating ? "new-password" : "current-password"}
+            autoComplete="new-password"
             placeholder={t.password}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className={inputClass}
           />
-          {creating && (
-            <CompanyFields profile={company} onChange={setCompany} />
-          )}
+          <CompanyFields profile={company} onChange={setCompany} />
           <button type="submit" disabled={busy} className={primaryButton}>
-            {creating ? t.createAccount : t.signIn}
+            {t.createAccount}
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              setCreating(!creating);
-              setStatus("");
-            }}
-            className={secondaryButton}
-          >
-            {creating ? t.haveAccount : t.createAccount}
-          </button>
+          <Link href="/login" className={`${secondaryButton} text-center`}>{t.haveAccount}</Link>
           {status && (
             <p className="text-center text-sm text-rose-300">{t.messages[status]}</p>
           )}
