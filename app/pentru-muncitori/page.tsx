@@ -32,8 +32,10 @@ export default function WorkersPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             {copy.benefits.map((benefit, index) => (
               <section key={benefit.title} className="rounded-2xl border border-white/10 bg-slate-950/65 p-5 shadow-lg backdrop-blur">
-                <span className="mb-4 grid size-11 place-items-center rounded-xl bg-gradient-to-br from-violet-500/80 to-sky-500/80 text-white"><Icon name={BENEFIT_ICONS[index]} /></span>
-                <h3 className="text-lg font-semibold text-white">{benefit.title}</h3>
+                <div className="mb-4 flex min-h-11 items-center gap-3">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-500/80 to-sky-500/80 text-white"><Icon name={BENEFIT_ICONS[index]} /></span>
+                  <h3 className="text-lg font-semibold text-white">{benefit.title}</h3>
+                </div>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">{benefit.body}</p>
               </section>
             ))}
@@ -41,10 +43,10 @@ export default function WorkersPage() {
         </section>
 
         <section aria-labelledby="worker-sectors-title" className="rounded-2xl border border-white/10 bg-slate-950/55 p-5 sm:p-7">
-          <h2 id="worker-sectors-title" className="text-2xl font-bold text-white">{copy.sectorsTitle}</h2>
+          <h2 id="worker-sectors-title" className="text-center text-2xl font-bold text-white">{copy.sectorsTitle}</h2>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {INDUSTRY_KEYS.map((key) => (
-              <div key={key} className="rounded-xl border border-white/10 bg-white/5 p-4">
+              <div key={key} className="rounded-xl border border-white/10 bg-white/5 p-4 text-center">
                 <h3 className="font-semibold text-sky-100">{t.categories[key].label}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-slate-300">{t.categories[key].examples}</p>
               </div>
@@ -56,7 +58,7 @@ export default function WorkersPage() {
           <h2 id="worker-process-title" className="mb-5 text-2xl font-bold text-white sm:text-3xl">{copy.stepsTitle}</h2>
           <ol className="grid gap-4 sm:grid-cols-2">
             {copy.steps.map((step, index) => (
-              <li key={step.title} className="flex gap-4 rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+              <li key={step.title} className="flex flex-col items-center gap-3 rounded-2xl border border-white/10 bg-slate-950/60 p-5 text-center">
                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sky-400/15 font-bold text-sky-200 ring-1 ring-sky-300/25">{index + 1}</span>
                 <div><h3 className="font-semibold text-white">{step.title}</h3><p className="mt-1 text-sm leading-relaxed text-slate-300">{step.body}</p></div>
               </li>
@@ -69,8 +71,10 @@ export default function WorkersPage() {
           <div className="grid gap-4 sm:grid-cols-3">
             {copy.reasons.map((reason, index) => (
               <section key={reason.title} className="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
-                <span className="mb-3 inline-flex text-sky-200"><Icon name={REASON_ICONS[index]} /></span>
-                <h3 className="font-semibold text-white">{reason.title}</h3>
+                <div className="mb-3 flex min-h-6 items-center gap-2">
+                  <span className="inline-flex shrink-0 text-sky-200"><Icon name={REASON_ICONS[index]} /></span>
+                  <h3 className="font-semibold text-white">{reason.title}</h3>
+                </div>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">{reason.body}</p>
               </section>
             ))}
@@ -82,7 +86,7 @@ export default function WorkersPage() {
           <div className="space-y-3">
             {copy.faqs.map((faq) => (
               <details key={faq.question} className="group rounded-xl border border-white/10 bg-slate-950/60 p-4 open:bg-slate-950/80">
-                <summary className="cursor-pointer list-none pr-6 font-semibold text-white marker:hidden"><span>{faq.question}</span><span aria-hidden className="float-right text-sky-300 transition group-open:rotate-45">+</span></summary>
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-white marker:hidden"><span>{faq.question}</span><span aria-hidden className="shrink-0 text-xl leading-none text-sky-300 transition group-open:rotate-45">+</span></summary>
                 <p className="mt-3 text-sm leading-relaxed text-slate-300">{faq.answer}</p>
               </details>
             ))}
