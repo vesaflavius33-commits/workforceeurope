@@ -206,6 +206,7 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
             { href: "/", icon: "home", label: t.homeShort },
             { href: "/muncitor", icon: "user", label: t.navWorker },
             { href: "/aziende", icon: "building", label: t.navAccount },
+            { href: "/companii", icon: "building", label: t.companiesInfo },
             { href: "/contact", icon: "mail", label: t.contactShort },
           ];
 

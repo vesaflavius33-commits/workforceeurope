@@ -6,6 +6,7 @@ export const ro = {
   signedIn: "Conectat",
   myAccountDetails: "Contul meu (disponibilitate și date)",
   navAccount: "Cont firmă",
+  companiesInfo: "Pentru companii",
   privacyShort: "Confidențialitate",
   termsShort: "Termeni",
   contactShort: "Contact",
