@@ -610,11 +610,11 @@ function Aziende() {
                 {category ? (
                   // Într-o categorie, titlul este chiar numele ei, ca firma să știe unde se află.
                   <h1 className="text-xl font-bold max-[359px]:text-lg sm:text-2xl">
-                    <span className="mr-3 text-sm font-semibold text-sky-300 max-sm:block">{t.availableWorkers}</span>{" "}
                     {categoryLabel(t, category)}
                   </h1>
                 ) : (
-                  <h1 className="whitespace-nowrap text-xl font-bold max-[359px]:text-lg sm:text-2xl">{t.availableWorkers}</h1>
+                  // Pe ecran rămâne doar legenda; titlul îl aud cei care folosesc un cititor de ecran.
+                  <h1 className="sr-only">{t.availableWorkers}</h1>
                 )}
                 <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300">
                   <li className="flex items-center gap-2">
