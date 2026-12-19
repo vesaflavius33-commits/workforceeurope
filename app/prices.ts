@@ -1,3 +1,3 @@
-// Prețuri în RON. Se schimbă doar aici.
-export const CONTACT_PRICE_RON = 99;
-export const SUBSCRIPTION_PRICE_RON = 899;
+// Prețuri în euro. Se schimbă doar aici.
+export const CONTACT_PRICE_EUR = 29;
+export const SUBSCRIPTION_PRICE_EUR = 199;

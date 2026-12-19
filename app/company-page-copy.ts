@@ -16,10 +16,10 @@ type CompanyPageCopy = {
   pricingTitle: string;
   pricingIntro: string;
   individualTitle: string;
-  individualPrice: (ron: number) => string;
+  individualPrice: (eur: number) => string;
   individualBody: string;
   subscriptionTitle: string;
-  subscriptionPrice: (ron: number) => string;
+  subscriptionPrice: (eur: number) => string;
   subscriptionBody: string;
   pricingNote: string;
   faqTitle: string;
@@ -61,10 +61,10 @@ export const companyPageCopy: Record<Language, CompanyPageCopy> = {
     pricingTitle: "Opțiuni și prețuri",
     pricingIntro: "Alege cum vrei să accesezi datele de contact ale candidaților.",
     individualTitle: "Deblocare individuală",
-    individualPrice: (ron) => `${ron} RON / contact UE`,
+    individualPrice: (eur) => `${eur} € / contact UE`,
     individualBody: "Plată unică pentru a debloca datele de contact ale unui candidat disponibil din UE.",
     subscriptionTitle: "Abonament lunar",
-    subscriptionPrice: (ron) => `${ron} RON / lună`,
+    subscriptionPrice: (eur) => `${eur} € / lună`,
     subscriptionBody: "Contacte nelimitate pentru personalul disponibil din UE și acces la lista de personal non-UE cât timp abonamentul este activ.",
     pricingNote: "Abonamentul se reînnoiește automat lunar și îl poți anula oricând din cont. Contactele non-UE nu sunt incluse: prețul și condițiile se stabilesc separat, în scris, înainte de plată.",
     faqTitle: "Întrebări frecvente",
@@ -109,10 +109,10 @@ export const companyPageCopy: Record<Language, CompanyPageCopy> = {
     pricingTitle: "Access options and pricing",
     pricingIntro: "Choose how you want to access candidate contact details.",
     individualTitle: "Single contact unlock",
-    individualPrice: (ron) => `${ron} RON / EU contact`,
+    individualPrice: (eur) => `€${eur} / EU contact`,
     individualBody: "One-time payment to unlock the contact details of one available EU candidate.",
     subscriptionTitle: "Monthly subscription",
-    subscriptionPrice: (ron) => `${ron} RON / month`,
+    subscriptionPrice: (eur) => `€${eur} / month`,
     subscriptionBody: "Unlimited contacts for available EU workers and access to the non-EU worker list while your subscription is active.",
     pricingNote: "The subscription renews automatically each month and can be cancelled at any time from your account. Non-EU contacts are not included: their price and terms are agreed separately in writing before payment.",
     faqTitle: "Frequently asked questions",
@@ -157,10 +157,10 @@ export const companyPageCopy: Record<Language, CompanyPageCopy> = {
     pricingTitle: "Opzioni e prezzi",
     pricingIntro: "Scegli come accedere ai contatti dei candidati.",
     individualTitle: "Sblocco singolo contatto",
-    individualPrice: (ron) => `${ron} RON / contatto UE`,
+    individualPrice: (eur) => `${eur} € / contatto UE`,
     individualBody: "Pagamento una tantum per sbloccare i contatti di un candidato UE disponibile.",
     subscriptionTitle: "Abbonamento mensile",
-    subscriptionPrice: (ron) => `${ron} RON / mese`,
+    subscriptionPrice: (eur) => `${eur} € / mese`,
     subscriptionBody: "Contatti illimitati dei lavoratori UE disponibili e accesso all'elenco non UE mentre l'abbonamento è attivo.",
     pricingNote: "L'abbonamento si rinnova automaticamente ogni mese e può essere annullato in qualsiasi momento dal tuo account. I contatti non UE non sono inclusi: prezzo e condizioni vengono concordati separatamente per iscritto prima del pagamento.",
     faqTitle: "Domande frequenti",
@@ -205,10 +205,10 @@ export const companyPageCopy: Record<Language, CompanyPageCopy> = {
     pricingTitle: "Zugangsoptionen und Preise",
     pricingIntro: "Wählen Sie, wie Sie auf die Kontaktdaten der Bewerber zugreifen möchten.",
     individualTitle: "Einzelnen Kontakt freischalten",
-    individualPrice: (ron) => `${ron} RON / EU-Kontakt`,
+    individualPrice: (eur) => `${eur} € / EU-Kontakt`,
     individualBody: "Einmalige Zahlung, um die Kontaktdaten einer verfügbaren EU-Arbeitskraft freizuschalten.",
     subscriptionTitle: "Monatsabo",
-    subscriptionPrice: (ron) => `${ron} RON / Monat`,
+    subscriptionPrice: (eur) => `${eur} € / Monat`,
     subscriptionBody: "Unbegrenzte Kontakte verfügbarer EU-Arbeitskräfte und Zugang zur Liste aus Drittstaaten, solange das Abo aktiv ist.",
     pricingNote: "Das Abo verlängert sich automatisch monatlich und kann jederzeit im Konto gekündigt werden. Kontakte aus Drittstaaten sind nicht enthalten: Preis und Bedingungen werden vor der Zahlung separat schriftlich vereinbart.",
     faqTitle: "Häufige Fragen",

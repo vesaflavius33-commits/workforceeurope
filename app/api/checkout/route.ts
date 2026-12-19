@@ -2,7 +2,7 @@ import Stripe from "stripe";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { DEFAULT_LANGUAGE, isLanguage, type Language } from "../../languages";
-import { CONTACT_PRICE_RON, SUBSCRIPTION_PRICE_RON } from "../../prices";
+import { CONTACT_PRICE_EUR, SUBSCRIPTION_PRICE_EUR } from "../../prices";
 
 // Numele produselor, așa cum apar pe pagina de plată Stripe.
 const PRODUCTS: Record<Language, { contact: string; subscription: string }> = {
@@ -73,9 +73,9 @@ export async function POST(request: Request) {
       line_items: [
         {
           price_data: {
-            currency: "ron",
+            currency: "eur",
             product_data: { name: PRODUCTS[locale].subscription },
-            unit_amount: SUBSCRIPTION_PRICE_RON * 100,
+            unit_amount: SUBSCRIPTION_PRICE_EUR * 100,
             recurring: { interval: "month" },
           },
           quantity: 1,
@@ -118,9 +118,9 @@ export async function POST(request: Request) {
     line_items: [
       {
         price_data: {
-          currency: "ron",
+          currency: "eur",
           product_data: { name: PRODUCTS[locale].contact },
-          unit_amount: CONTACT_PRICE_RON * 100,
+          unit_amount: CONTACT_PRICE_EUR * 100,
         },
         quantity: 1,
       },

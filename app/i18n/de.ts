@@ -85,8 +85,8 @@ export const de: Texts = {
   offerCompaniesBadge: "Personal nach Kategorie",
   offerCompaniesPoints: (contact, sub) => [
     `Personal nach Kategorie, mit Beruf, Stadt, Alter, Erfahrung und Verfügbarkeit`,
-    `Einen Kontakt für ${contact} RON freischalten`,
-    `Oder unbegrenzte Kontakte im Abo für ${sub} RON im Monat`,
+    `Einen Kontakt für ${contact} € freischalten`,
+    `Oder unbegrenzte Kontakte im Abo für ${sub} € im Monat`,
     `Personal aus Drittstaaten: wir helfen bei Vertrag, Visum und Einstellung`,
   ],
   workersByCategory: "Arbeitskräfte nach Kategorie",
@@ -210,12 +210,12 @@ export const de: Texts = {
   searchTrade: "Nach Beruf suchen (z. B. Maurer)",
   subscriptionActive: "Abo aktiv: Sie sehen alle Kontakte von Arbeitskräften aus der EU.",
   subscriptionActiveShort: "Abo aktiv",
-  subscribeFor: (ron: number) => `Abonnieren · ${ron} RON / Monat`,
+  subscribeFor: (eur: number) => `Abonnieren · ${eur} € / Monat`,
   subscriptionUnpaidShort: "Abo-Zahlung fehlgeschlagen",
   subscriptionUnpaid:
     "Die Abo-Zahlung ist fehlgeschlagen. Aktualisieren Sie Ihre Karte.",
   manageSubscription: "Abo verwalten",
-  subscriptionPrice: (ron) => `Monatsabo: ${ron} RON / Monat`,
+  subscriptionPrice: (eur) => `Monatsabo: ${eur} € / Monat`,
   subscriptionIntro:
     "Unbegrenzte Kontakte von Arbeitskräften aus der EU und die Liste des Personals aus Drittstaaten, solange das Abo aktiv ist. Es verlängert sich automatisch jeden Monat und ist jederzeit kündbar.",
   subscribe: "Abonnieren",
@@ -230,7 +230,7 @@ export const de: Texts = {
   filesChosen: (n: number) => `${n} Dateien gewählt`,
   certificate: "Nachweis",
   viewCertificates: "Nachweise ansehen",
-  unlockContact: (ron) => `Kontakt freischalten (${ron} RON)`,
+  unlockContact: (eur) => `Kontakt freischalten (${eur} €)`,
 
   workerAccount: "Mein Konto als Arbeitskraft",
   noWorkerAccount: "Noch kein Konto? Registrieren",
@@ -376,8 +376,8 @@ export const de: Texts = {
           heading: "Für Firmen",
           text: [
             "Bei der Kontoerstellung gibt die Firma echte Daten an: Name, Stadt, Branche und gesuchtes Personal. Auf der Website ist öffentlich nur die Anzahl der registrierten Firmen zu sehen; Firmendaten werden nicht angezeigt.",
-            "Die Freischaltung eines Kandidatenkontakts kostet {contact} RON als einmalige Zahlung über Stripe.",
-            "Das Monatsabo kostet {sub} RON pro Monat und bietet Zugang zu den Kontakten aller verfügbaren Arbeitskräfte aus der EU, solange es aktiv ist. Es verlängert sich automatisch jeden Monat über Stripe, bis Sie es in Ihrem Konto über die Schaltfläche „Abo verwalten“ kündigen. Nach dem Ende des Abos bleiben nur die einzeln freigeschalteten Kontakte sichtbar.",
+            "Die Freischaltung eines Kandidatenkontakts kostet {contact} € als einmalige Zahlung über Stripe.",
+            "Das Monatsabo kostet {sub} € pro Monat und bietet Zugang zu den Kontakten aller verfügbaren Arbeitskräfte aus der EU, solange es aktiv ist. Es verlängert sich automatisch jeden Monat über Stripe, bis Sie es in Ihrem Konto über die Schaltfläche „Abo verwalten“ kündigen. Nach dem Ende des Abos bleiben nur die einzeln freigeschalteten Kontakte sichtbar.",
             "Die Liste des Personals aus Drittstaaten ist nur mit aktivem Abo sichtbar. Dessen Kontaktdaten sind nicht im Abo enthalten und können nicht einzeln freigeschaltet werden. Die Firma schreibt uns, und der Preis wird für jede Arbeitskraft einzeln und vor jeder Zahlung schriftlich vereinbart. Gezahlt wird in drei Etappen: bei Vertragsabschluss, bei Erteilung des Visums und bei der Einstellung.",
             "Die Kontakte dürfen nur für Stellenangebote verwendet werden, nicht für Werbung oder Weiterverkauf.",
             "Die Nachweise werden von den Arbeitskräften hochgeladen. Fidelis Workforce prüft sie nicht; die Firma muss vor der Einstellung die Originale verlangen.",

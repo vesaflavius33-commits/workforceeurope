@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { CONTACT_EMAIL } from "./contact";
 import { useTexts } from "./i18n";
-import { CONTACT_PRICE_RON, SUBSCRIPTION_PRICE_RON } from "./prices";
+import { CONTACT_PRICE_EUR, SUBSCRIPTION_PRICE_EUR } from "./prices";
 import { Header } from "./ui";
 
 const linkClass = "text-violet-300 underline";
@@ -28,9 +28,9 @@ export function LegalPage({ page }: { page: "privacy" | "termini" }) {
           );
         }
         case "{contact}":
-          return CONTACT_PRICE_RON;
+          return CONTACT_PRICE_EUR;
         case "{sub}":
-          return SUBSCRIPTION_PRICE_RON;
+          return SUBSCRIPTION_PRICE_EUR;
         default:
           return part;
       }

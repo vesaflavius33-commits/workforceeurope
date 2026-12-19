@@ -85,8 +85,8 @@ export const it: Texts = {
   offerCompaniesBadge: "Personale per categoria",
   offerCompaniesPoints: (contact, sub) => [
     `Vedi il personale per categoria, con mestiere, città, età, esperienza e disponibilità`,
-    `Sblocchi un contatto con ${contact} RON`,
-    `Oppure hai contatti illimitati con l’abbonamento da ${sub} RON al mese`,
+    `Sblocchi un contatto con ${contact} €`,
+    `Oppure hai contatti illimitati con l’abbonamento da ${sub} € al mese`,
     `Personale extracomunitario: ti aiutiamo con contratto, visto e assunzione`,
   ],
   workersByCategory: "Lavoratori per categoria",
@@ -208,12 +208,12 @@ export const it: Texts = {
   searchTrade: "Cerca per mestiere (es. muratore)",
   subscriptionActive: "Abbonamento attivo: vedi tutti i contatti dei lavoratori UE.",
   subscriptionActiveShort: "Abbonamento attivo",
-  subscribeFor: (ron: number) => `Abbonati · ${ron} RON / mese`,
+  subscribeFor: (eur: number) => `Abbonati · ${eur} € / mese`,
   subscriptionUnpaidShort: "Pagamento dell'abbonamento non riuscito",
   subscriptionUnpaid:
     "Il pagamento dell'abbonamento non è riuscito. Aggiorna la carta.",
   manageSubscription: "Gestisci l'abbonamento",
-  subscriptionPrice: (ron) => `Abbonamento mensile: ${ron} RON / mese`,
+  subscriptionPrice: (eur) => `Abbonamento mensile: ${eur} € / mese`,
   subscriptionIntro:
     "Contatti illimitati dei lavoratori UE ed elenco del personale extracomunitario finché l'abbonamento è attivo. Si rinnova automaticamente ogni mese e puoi annullarlo quando vuoi.",
   subscribe: "Abbonati",
@@ -228,7 +228,7 @@ export const it: Texts = {
   filesChosen: (n: number) => `${n} file scelti`,
   certificate: "Attestato",
   viewCertificates: "Vedi gli attestati",
-  unlockContact: (ron) => `Sblocca il contatto (${ron} RON)`,
+  unlockContact: (eur) => `Sblocca il contatto (${eur} €)`,
 
   workerAccount: "Il mio account lavoratore",
   noWorkerAccount: "Non hai un account? Registrati",
@@ -369,8 +369,8 @@ export const it: Texts = {
           heading: "Per le aziende",
           text: [
             "Alla creazione dell'account l'azienda inserisce dati reali: nome, città, settore e personale cercato. Sul sito compare pubblicamente solo il numero delle aziende registrate; i dati dell'azienda non vengono mostrati.",
-            "Sbloccare il contatto di un candidato costa {contact} RON, pagamento unico, tramite Stripe.",
-            "L'abbonamento mensile costa {sub} RON al mese e dà accesso ai contatti di tutti i lavoratori UE disponibili finché è attivo. Si rinnova automaticamente ogni mese, tramite Stripe, finché non lo annulli dal tuo account con il pulsante «Gestisci l'abbonamento». Dopo la fine dell'abbonamento restano visibili solo i contatti sbloccati singolarmente.",
+            "Sbloccare il contatto di un candidato costa {contact} €, pagamento unico, tramite Stripe.",
+            "L'abbonamento mensile costa {sub} € al mese e dà accesso ai contatti di tutti i lavoratori UE disponibili finché è attivo. Si rinnova automaticamente ogni mese, tramite Stripe, finché non lo annulli dal tuo account con il pulsante «Gestisci l'abbonamento». Dopo la fine dell'abbonamento restano visibili solo i contatti sbloccati singolarmente.",
             "L'elenco del personale extracomunitario è visibile solo con un abbonamento attivo. Il loro contatto non è incluso nell'abbonamento e non si può sbloccare singolarmente. L'azienda ci scrive e il prezzo si concorda separatamente per ogni lavoratore, per iscritto, prima di qualsiasi pagamento. Si paga in tre tappe: al contratto, all'ottenimento del visto e all'assunzione.",
             "I contatti possono essere usati solo per offerte di lavoro, non per pubblicità o rivendita.",
             "Gli attestati sono caricati dai lavoratori. Fidelis Workforce non li verifica; l'azienda deve chiedere gli originali prima dell'assunzione.",

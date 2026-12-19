@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { authMessage } from "../auth-message";
 import { availabilityText, type Availability } from "../availability";
-import { CONTACT_PRICE_RON, SUBSCRIPTION_PRICE_RON } from "../prices";
+import { CONTACT_PRICE_EUR, SUBSCRIPTION_PRICE_EUR } from "../prices";
 import { useHash, useHashTarget } from "../account";
 import { CATEGORIES, NON_EU } from "../categories";
 import { ChangePassword } from "../change-password";
@@ -428,7 +428,7 @@ function Aziende() {
               onClick={() => openStripe("/api/checkout", { workerId: w.id })}
               className="btn btn-primary px-5 py-2"
             >
-              {t.unlockContact(CONTACT_PRICE_RON)}
+              {t.unlockContact(CONTACT_PRICE_EUR)}
             </button>
           )}
         </div>
@@ -475,7 +475,7 @@ function Aziende() {
                 onClick={() => openStripe("/api/checkout", { plan: "monthly" })}
                 className="btn btn-primary px-4 py-1.5 text-xs"
               >
-                {t.subscribeFor(SUBSCRIPTION_PRICE_RON)}
+                {t.subscribeFor(SUBSCRIPTION_PRICE_EUR)}
               </button>
             )}
             {(subscribed || hasSubscription) && (
