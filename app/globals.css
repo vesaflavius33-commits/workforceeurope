@@ -173,8 +173,8 @@ details[open] > .section-title::after {
 /* Listele de personal: chenar cu derulare, cam două persoane la vedere. */
 .worker-scroll {
   /* Încape în ecran împreună cu titlul și filtrele, ca pagina să nu se mai miște. */
-  max-height: max(15rem, calc(100dvh - 35.5rem));
-  min-height: 15rem;
+  max-height: max(14.25rem, calc(100dvh - 36.25rem));
+  min-height: 14.25rem;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 0.25rem 0.5rem 0.25rem 0;
