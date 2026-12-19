@@ -18,14 +18,14 @@ export default function CompaniesPage() {
   return (
     <PageShell width="max-w-4xl">
       <article className="space-y-12 pb-6">
-        <section className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-slate-950/95 via-indigo-950/80 to-slate-950/90 p-6 shadow-2xl backdrop-blur sm:p-10">
+        <section className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-slate-950/95 via-indigo-950/80 to-slate-950/90 p-6 text-center shadow-2xl backdrop-blur sm:p-10">
           <h1 className="mx-auto max-w-3xl text-center text-balance text-3xl font-bold leading-tight text-white sm:text-5xl">
             {copy.title}
           </h1>
-          <p className="mt-5 max-w-3xl text-pretty leading-relaxed text-slate-200 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-3xl text-pretty leading-relaxed text-slate-200 sm:text-lg">
             {copy.intro}
           </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="#preturi" className="btn btn-primary px-6 py-3">
               {copy.plansCta}
             </Link>
