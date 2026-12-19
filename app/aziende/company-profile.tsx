@@ -305,9 +305,9 @@ export function CompanyProfile({
         <>
           <h2 className="section-title no-toggle">Cont de administrator</h2>
           <p className="mt-2 text-sm text-slate-300">
-            Contul nu are o firmă. Verificarea firmelor este la „Parteneriate”.
+            Contul nu are o firmă. Verificările, telefoanele legate și parola sunt în{" "}
+            <a href="/admin" className="text-sky-200 underline">Panoul admin</a>.
           </p>
-          {children && <div className="mt-6 border-t border-white/10 pt-4">{children}</div>}
         </>
       )}
       {state === "saved" && (

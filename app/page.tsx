@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { useAccount } from "./account";
+import { useAccountInfo } from "./account";
 import { LoginForm } from "./login-form";
 import { useTexts } from "./i18n";
 import { Offer } from "./offer";
@@ -15,13 +15,13 @@ const heroButton =
 
 export default function Home() {
   const t = useTexts();
-  const account = useAccount();
+  const { account, admin } = useAccountInfo();
   const router = useRouter();
 
   // Cine e conectat nu mai vede pagina de prezentare: ajunge direct în contul lui.
   useEffect(() => {
-    if (account) router.replace(account === "worker" ? "/muncitor" : "/aziende");
-  }, [account, router]);
+    if (account) router.replace(admin ? "/admin" : account === "worker" ? "/muncitor" : "/aziende");
+  }, [account, admin, router]);
 
   return (
     <PageShell fit>

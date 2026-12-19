@@ -33,7 +33,9 @@ export function LoginForm() {
       setBusy(false);
       return;
     }
-    window.location.replace(data.user.user_metadata.worker ? "/muncitor" : "/aziende");
+    window.location.replace(
+      data.user.app_metadata.admin === true ? "/admin" : data.user.user_metadata.worker ? "/muncitor" : "/aziende"
+    );
   }
 
   async function resetPassword(e: React.FormEvent<HTMLFormElement>) {

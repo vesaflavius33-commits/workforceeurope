@@ -61,7 +61,8 @@ export default function Muncitor() {
       const fromReset = new URLSearchParams(window.location.search).has("parola");
       if (data.session && fromReset) {
         const admin = data.session.user.app_metadata?.admin === true;
-        window.location.replace(admin ? "/aziende#parola" : "/muncitor#parola");
+        // Adminul trece prin codul de pe telefon: fără el, Supabase nu schimbă parola.
+        window.location.replace(admin ? "/admin#parola" : "/muncitor#parola");
       } else if (data.session) openProfile();
       else {
         if (fromReset) setStatus("resetLinkExpired");

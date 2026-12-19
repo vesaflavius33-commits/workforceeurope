@@ -11,7 +11,6 @@ import { industryName } from "../industries";
 import { SUBSCRIPTION_PRICE_EUR } from "../prices";
 import { supabase } from "../supabase";
 import { cardClass, inputClass } from "../ui";
-import { PartnerAdmin, type AdminData } from "./partner-admin";
 
 // Aceeași limită ca în supabase/parteneriate.sql, care o și aplică.
 const FREE = 3;
@@ -133,12 +132,12 @@ export function Partnerships({
   const language = useLanguage();
   const p = PARTNERS[language];
   const { admin } = useAccountInfo();
-  const [tab, setTab] = useState<"ads" | "mine" | "sent" | "admin">("ads");
-  const [overview, setOverview] = useState<Overview | null>(null);
+  const [tab, setTab] = useState<"ads" | "mine" | "sent">("ads");
+  const [overview, setOverview] = useState<Overview | null>(null); // null și pentru un cont fără firmă
+  const [loaded, setLoaded] = useState(false);
   const [ads, setAds] = useState<Ad[]>([]);
   const [mine, setMine] = useState<MyAd[]>([]);
   const [sent, setSent] = useState<Sent[]>([]);
-  const [adminData, setAdminData] = useState<AdminData | null>(null);
   const [accountEmail, setAccountEmail] = useState("");
   const [error, setError] = useState<ErrorKey | "">("");
   const [busy, setBusy] = useState(false);
@@ -155,25 +154,24 @@ export function Partnerships({
   const [removing, setRemoving] = useState("");
 
   const load = useCallback(async () => {
-    const [o, a, m, s, v, session] = await Promise.all([
+    const [o, a, m, s, session] = await Promise.all([
       supabase.rpc("partner_overview"),
       supabase.rpc("partner_list"),
       supabase.rpc("partner_mine"),
       supabase.rpc("partner_sent"),
-      admin ? supabase.rpc("partner_admin_list") : null,
       supabase.auth.getSession(),
     ]);
-    if (o.error || a.error || m.error || s.error || v?.error || (!o.data && !v?.data)) {
+    if (o.error || a.error || m.error || s.error) {
       setError("failed");
       return;
     }
     setOverview(o.data as Overview | null);
+    setLoaded(true);
     setAds(a.data as Ad[]);
     setMine(m.data as MyAd[]);
     setSent(s.data as Sent[]);
-    setAdminData((v?.data as AdminData | null) ?? null);
     setAccountEmail(session.data.session?.user.email ?? "");
-  }, [admin]);
+  }, []);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- datele se cer la deschidere
@@ -227,21 +225,15 @@ export function Partnerships({
       <p className="mt-2 text-sm text-slate-300">{p.intro}</p>
     </>
   );
-  const verifications = adminData && (
-    <PartnerAdmin
-      data={adminData}
-      busy={busy}
-      onVerify={(id) => server({ action: "verify", id })}
-      onReport={(id, remove) => rpc("partner_admin_report", { p_ad: id, p_remove: remove })}
-    />
-  );
-  // Administratorul fără firmă are doar verificările.
-  if (!overview && verifications) {
+  // Administratorul fără firmă nu are anunțuri; verificările lui sunt în panou.
+  if (!overview && loaded && admin) {
     return (
       <div id="parteneriate" className={`${cardClass} mb-6 scroll-mt-4`}>
         {heading}
-        {error && <p role="alert" className="mt-4 text-sm text-rose-300">{p.errors[error]}</p>}
-        {verifications}
+        <p className="mt-5 text-slate-300">
+          Contul de administrator nu are o firmă. Verificările sunt în{" "}
+          <a href="/admin" className="text-sky-200 underline">Panoul admin</a>.
+        </p>
       </div>
     );
   }
@@ -249,18 +241,16 @@ export function Partnerships({
     return (
       <div id="parteneriate" className={`${cardClass} mb-6 scroll-mt-4`}>
         {heading}
-        <p role="status" className="mt-5 text-slate-300">{error ? p.errors[error] : t.loading}</p>
+        <p role="status" className="mt-5 text-slate-300">{error || loaded ? p.errors[error || "failed"] : t.loading}</p>
       </div>
     );
   }
 
   const waiting = mine.reduce((n, ad) => n + ad.requests.filter((r) => r.status === "pending").length, 0);
-  const toCheck = adminData ? adminData.companies.length + adminData.reports.length : 0;
   const tabs = [
     ["ads", p.tabAds, 0],
     ["mine", p.tabMine, waiting],
     ["sent", p.tabSent, 0],
-    ...(adminData ? [["admin", "Verificări", toCheck] as const] : []),
   ] as const;
   const shown = ads.filter((ad) => (!kind || ad.kind === kind) && (!industries.length || industries.includes(ad.industry)));
   const canOpen = overview.unlimited || overview.opened < FREE;
@@ -284,7 +274,7 @@ export function Partnerships({
     <div id="parteneriate" className={`${cardClass} mb-6 scroll-mt-4`}>
       {heading}
 
-      <div className={`mt-5 grid gap-2 ${adminData ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"}`}>
+      <div className="mt-5 grid grid-cols-3 gap-2">
         {tabs.map(([value, label, count]) => (
           <button
             key={value}
@@ -521,7 +511,6 @@ export function Partnerships({
         </div>
       )}
 
-      {tab === "admin" && verifications}
     </div>
   );
 }

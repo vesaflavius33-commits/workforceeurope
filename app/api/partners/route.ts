@@ -13,6 +13,7 @@ import { siteEmail } from "../email";
 // iar după ce a reușit, anunțăm cealaltă firmă sau pe noi.
 
 const ACCOUNT_URL = "https://www.fidelisworkforce.com/aziende#parteneriate";
+const ADMIN_URL = "https://www.fidelisworkforce.com/admin";
 const oneLine = (v: unknown) => String(v ?? "").replace(/[\r\n]+/g, " ").trim();
 const text = (v: unknown) => (typeof v === "string" ? v : "");
 
@@ -121,8 +122,8 @@ async function notify(body: Record<string, unknown>, userId: string) {
           { label: "Anunț", value: oneLine(ad) },
         ],
       }],
-      button: { href: ACCOUNT_URL, label: "Deschide verificările" },
-      footer: "Verifică firma după codul fiscal, apoi aprob-o în cont, la Parteneriate → Verificări.",
+      button: { href: ADMIN_URL, label: "Deschide panoul" },
+      footer: "Verifică firma după codul fiscal, apoi aprob-o în Panoul admin, la Verificări.",
     });
   }
 
