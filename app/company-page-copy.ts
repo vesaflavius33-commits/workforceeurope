@@ -1,18 +1,34 @@
 import type { Language } from "./languages";
 
+type Item = { title: string; body: string };
+
 type CompanyPageCopy = {
-  title: string;
+  titlePeople: string;
+  titlePartners: string;
   intro: string;
   plansCta: string;
   contactCta: string;
-  servicesTitle: string;
-  servicesIntro: string;
-  services: { title: string; body: string }[];
+  example: string;
+  peopleName: string;
+  peopleTitle: string;
+  peopleBody: string;
+  peoplePoints: string[];
+  worker: { trade: string; place: string; years: string; available: string; phone: string };
+  nonEuTitle: string;
+  nonEuBody: string;
+  partnersName: string;
+  partnersTitle: string;
+  partnersBody: string;
+  ads: { title: string; place: string; period: string }[]; // prima caută, a doua oferă
+  yourFirm: string;
+  otherFirm: string;
+  partnerSteps: Item[];
+  privacy: string;
+  partnersIncluded: string;
+  partnersCta: string;
   sectorsTitle: string;
   stepsTitle: string;
-  steps: { title: string; body: string }[];
-  benefitsTitle: string;
-  benefits: { title: string; body: string }[];
+  steps: Item[];
   pricingTitle: string;
   pricingIntro: string;
   individualTitle: string;
@@ -23,36 +39,46 @@ type CompanyPageCopy = {
   finalTitle: string;
   finalIntro: string;
   createAccount: string;
-  finalContact: string;
 };
 
 export const companyPageCopy: Record<Language, CompanyPageCopy> = {
   ro: {
-    title: "Recrutare simplificată de personal pentru compania ta, din UE și din afara UE",
-    intro: "Răsfoiește profiluri de muncitori înscriși și consultă meseria, experiența, disponibilitatea și atestatele declarate. Accesezi datele de contact conform opțiunii de plată alese; pentru personalul din afara UE, echipa noastră îți comunică separat pașii și condițiile.",
+    titlePeople: "Oameni pentru echipa ta.",
+    titlePartners: "Parteneri pentru lucrările tale.",
+    intro: "Găsești personal din UE și din afara UE și firme cu care să colaborezi. Totul dintr-un singur cont.",
     plansCta: "Vezi prețurile",
     contactCta: "Contactează-ne",
-    servicesTitle: "Ce oferim companiilor",
-    servicesIntro: "Instrumente clare pentru a găsi profiluri potrivite și a lua legătura direct cu oamenii.",
-    services: [
-      { title: "Profiluri cu detalii utile", body: "Vezi categoria, meseria, orașul, experiența și disponibilitatea. Profilurile pot include atestate declarate și fișiere încărcate de candidat." },
-      { title: "Căutare și selecție", body: "Explorează personalul pe categorii, filtrează după meserie și salvează profilurile care te interesează pentru a le găsi ușor." },
-      { title: "Acces transparent la contacte", body: "Deblochează un contact individual sau alege un abonament: Basic, cu 10 contacte pe lună, sau Premium, cu acces nelimitat la personalul disponibil din UE." },
-      { title: "Cereri pentru personal non-UE", body: "Cu abonament activ poți vedea lista de personal non-UE și trimite o cerere echipei noastre. Condițiile și costurile se stabilesc separat, în scris." },
+    example: "Exemplu",
+    peopleName: "Personal",
+    peopleTitle: "Omul potrivit, la un telefon distanță",
+    peopleBody: "Cauți după meserie, alegi profilul și suni direct.",
+    peoplePoints: ["Meserie, oraș, experiență și disponibilitate", "Filtre pe categorii și listă cu preferații tăi", "Atestate declarate de candidat"],
+    worker: { trade: "Electrician", place: "Cluj-Napoca", years: "8 ani experiență", available: "Disponibil acum", phone: "Vezi contactul" },
+    nonEuTitle: "Cauți personal din afara UE?",
+    nonEuBody: "Cu abonament vezi lista și ne trimiți o cerere. Condițiile și prețul le stabilim separat, în scris.",
+    partnersName: "Parteneriate",
+    partnersTitle: "O lucrare prea mare? Găsește un partener.",
+    partnersBody: "Pui un anunț, alegi firma care ți se potrivește, iar noi vă facem legătura.",
+    ads: [
+      { title: "Firmă de instalații", place: "Milano", period: "din martie, 3 luni" },
+      { title: "Rigips și finisaje", place: "München", period: "din aprilie, 6 săptămâni" },
     ],
-    sectorsTitle: "Domenii și meserii",
-    stepsTitle: "Cum funcționează",
+    yourFirm: "Firma ta",
+    otherFirm: "Partenerul tău",
+    partnerSteps: [
+      { title: "Pui anunțul", body: "Spui ce firmă cauți sau ce lucrări oferi." },
+      { title: "Alegi partenerul", body: "Primești cereri și accepți doar firma care îți convine." },
+      { title: "Vă înțelegeți direct", body: "După accept, fiecare vede datele celeilalte." },
+    ],
+    privacy: "Numele, telefonul și e-mailul firmei tale le vede doar firma pe care o accepți.",
+    partnersIncluded: "Parteneriatele sunt incluse în ambele abonamente, Basic și Premium.",
+    partnersCta: "Înscrie-ți firma",
+    sectorsTitle: "Orice domeniu, aceeași platformă",
+    stepsTitle: "Începi în 3 pași",
     steps: [
-      { title: "Creezi contul firmei", body: "Îți completezi profilul companiei și ne spui ce categorii de personal cauți." },
-      { title: "Alegi opțiunea de acces", body: "Deblochezi un contact UE sau alegi un abonament dacă ai nevoie de acces repetat la profiluri." },
-      { title: "Explorezi și salvezi profiluri", body: "Compari meseria, experiența, orașul și disponibilitatea declarate de candidați." },
-      { title: "Iei legătura și stabilești pașii", body: "Contactezi direct candidații UE. Pentru personalul non-UE, trimiți o cerere și primești separat condițiile în scris." },
-    ],
-    benefitsTitle: "De ce Fidelis WorkForce",
-    benefits: [
-      { title: "Costuri vizibile", body: "Prețurile pentru accesul la contacte sunt afișate înainte de plată." },
-      { title: "Mai mult control", body: "Cauți după categoriile disponibile, examinezi profilurile și alegi cu cine vrei să discuți." },
-      { title: "Contact direct", body: "După deblocarea contactului, discuți nemijlocit cu candidatul despre experiență și condițiile postului." },
+      { title: "Creezi contul firmei", body: "Completezi datele firmei și domeniile care te interesează." },
+      { title: "Alegi cum plătești", body: "Un singur contact sau un abonament lunar." },
+      { title: "Iei legătura direct", body: "Cu omul pe care îl cauți sau cu firma parteneră." },
     ],
     pricingTitle: "Opțiuni și prețuri",
     pricingIntro: "Alege abonamentul potrivit pentru firma ta sau plătește doar un contact.",
@@ -61,42 +87,53 @@ export const companyPageCopy: Record<Language, CompanyPageCopy> = {
     individualBody: "Plată unică pentru a debloca datele de contact ale unui candidat disponibil din UE.",
     faqTitle: "Întrebări frecvente",
     faqs: [
+      { question: "Ce pot căuta la Parteneriate?", answer: "Firme pentru lucrări și servicii: cauți o firmă care să preia o parte din lucrare sau oferi tu lucrări. Parteneriatele nu sunt pentru împrumut de personal între firme. Anunțul tău devine vizibil după ce îți verificăm firma." },
       { question: "Cine plătește accesul la platformă?", answer: "Înregistrarea candidaților este gratuită. Companiile plătesc pentru deblocarea individuală a unui contact UE sau aleg un abonament lunar. Pentru personalul non-UE, costurile se comunică separat, în scris." },
       { question: "Cât durează angajarea unui candidat non-UE?", answer: "Nu există un termen unic pe care să îl putem garanta. Durata depinde de situația candidatului, documente și procedurile autorităților. Contactează-ne pentru a discuta pașii și așteptările pentru cazul tău." },
       { question: "Candidații sunt verificați independent?", answer: "Profilurile sunt completate de candidați și pot include experiență și atestate declarate. Nu prezentăm aceste informații ca verificări independente; recomandăm să discuți direct cu persoana și să verifici documentele relevante înainte de angajare." },
       { question: "Pot anula abonamentul?", answer: "Da. Abonamentul se reînnoiește lunar și îl poți anula oricând din cont, folosind opțiunea «Gestionează abonamentul». După încheiere, rămân accesibile contactele deblocate individual și cele deschise cu Basic." },
     ],
-    finalTitle: "Ești pregătit să-ți completezi echipa?",
-    finalIntro: "Creează un cont de companie pentru a explora profilurile sau scrie-ne pentru informații despre recrutarea personalului non-UE.",
+    finalTitle: "Echipa și partenerii tăi, la un cont distanță",
+    finalIntro: "Înscrie-ți firma acum sau scrie-ne dacă ai întrebări.",
     createAccount: "Creează cont de companie",
-    finalContact: "Solicită o discuție",
   },
   en: {
-    title: "Simpler recruitment for your company, with workers from the EU and beyond",
-    intro: "Browse registered worker profiles and review their trade, experience, availability, and declared certificates. Contact details are available according to the access option you choose; for non-EU workers, our team will share the next steps and terms separately.",
+    titlePeople: "People for your team.",
+    titlePartners: "Partners for your projects.",
+    intro: "Find workers from the EU and beyond, and companies to work with. All from one account.",
     plansCta: "View pricing",
     contactCta: "Contact us",
-    servicesTitle: "What we offer companies",
-    servicesIntro: "Clear tools to find relevant profiles and contact people directly.",
-    services: [
-      { title: "Profiles with useful details", body: "Review category, trade, city, experience, and availability. Profiles may include declared certificates and files uploaded by the candidate." },
-      { title: "Search and shortlist", body: "Explore workers by category, filter by trade, and save profiles you are interested in so you can find them again easily." },
-      { title: "Transparent contact access", body: "Unlock one contact at a time or choose a subscription: Basic, with 10 contacts a month, or Premium, with unlimited contacts of available EU workers." },
-      { title: "Requests for non-EU workers", body: "With an active subscription, view the non-EU worker list and send our team a request. Terms and costs are agreed separately in writing." },
+    example: "Example",
+    peopleName: "Workers",
+    peopleTitle: "The right person, one call away",
+    peopleBody: "Search by trade, choose a profile and call directly.",
+    peoplePoints: ["Trade, city, experience and availability", "Filters by category and a list of your favourites", "Certificates declared by the candidate"],
+    worker: { trade: "Electrician", place: "Dublin", years: "8 years of experience", available: "Available now", phone: "See contact" },
+    nonEuTitle: "Looking for workers from outside the EU?",
+    nonEuBody: "With a subscription you see the list and send us a request. Terms and price are agreed separately, in writing.",
+    partnersName: "Partnerships",
+    partnersTitle: "Job too big for one company? Find your partner.",
+    partnersBody: "Post an ad, choose the company that suits you, and we put you in touch.",
+    ads: [
+      { title: "Plumbing and heating company", place: "Milan", period: "from March, 3 months" },
+      { title: "Drywall and finishing", place: "Munich", period: "from April, 6 weeks" },
     ],
-    sectorsTitle: "Industries and trades",
-    stepsTitle: "How it works",
+    yourFirm: "Your company",
+    otherFirm: "Your partner",
+    partnerSteps: [
+      { title: "Post your ad", body: "Say which company you need or what work you offer." },
+      { title: "Choose your partner", body: "Receive requests and accept only the company you want." },
+      { title: "Agree directly", body: "Once accepted, each of you sees the other's details." },
+    ],
+    privacy: "Your company's name, phone and email are seen only by the company you accept.",
+    partnersIncluded: "Partnerships are included in both subscriptions, Basic and Premium.",
+    partnersCta: "Register your company",
+    sectorsTitle: "Every industry, one platform",
+    stepsTitle: "Start in 3 steps",
     steps: [
-      { title: "Create a company account", body: "Complete your company profile and tell us what categories of workers you need." },
-      { title: "Choose your access option", body: "Unlock one EU contact or select a subscription if you need ongoing access to profiles." },
-      { title: "Explore and save profiles", body: "Compare trades, experience, cities, and availability as declared by candidates." },
-      { title: "Make contact and agree next steps", body: "Contact EU candidates directly. For non-EU workers, submit a request and receive the terms separately in writing." },
-    ],
-    benefitsTitle: "Why Fidelis WorkForce",
-    benefits: [
-      { title: "Visible pricing", body: "Prices for contact access are shown before payment." },
-      { title: "More control", body: "Browse available categories, review profiles, and choose who you want to speak with." },
-      { title: "Direct contact", body: "After unlocking a contact, talk directly with the candidate about experience and job conditions." },
+      { title: "Create a company account", body: "Enter your company details and the industries you care about." },
+      { title: "Choose how to pay", body: "A single contact or a monthly subscription." },
+      { title: "Get in touch directly", body: "With the worker you need or with your partner company." },
     ],
     pricingTitle: "Access options and pricing",
     pricingIntro: "Choose the right subscription for your company or pay for a single contact.",
@@ -105,42 +142,53 @@ export const companyPageCopy: Record<Language, CompanyPageCopy> = {
     individualBody: "One-time payment to unlock the contact details of one available EU candidate.",
     faqTitle: "Frequently asked questions",
     faqs: [
+      { question: "What can I look for under Partnerships?", answer: "Companies for works and services: find a company to take on part of a job, or offer work yourself. Partnerships are not for lending staff between companies. Your ad becomes visible once we have verified your company." },
       { question: "Who pays for platform access?", answer: "Candidates can register for free. Companies pay to unlock an individual EU contact or choose a monthly subscription. Costs for non-EU workers are shared separately in writing." },
       { question: "How long does hiring a non-EU candidate take?", answer: "There is no single timeline we can guarantee. It depends on the candidate's situation, documents, and the authorities' procedures. Contact us to discuss the steps and expectations for your case." },
       { question: "Are candidates independently verified?", answer: "Profiles are completed by candidates and may include declared experience and certificates. We do not present this information as independently verified; we recommend speaking directly with the person and checking relevant documents before hiring." },
       { question: "Can I cancel the subscription?", answer: "Yes. The subscription renews monthly and can be cancelled at any time from your account using “Manage subscription”. Individually unlocked contacts and those opened with Basic remain accessible after it ends." },
     ],
-    finalTitle: "Ready to grow your team?",
-    finalIntro: "Create a company account to explore profiles, or contact us for information about recruiting non-EU workers.",
+    finalTitle: "Your team and your partners, one account away",
+    finalIntro: "Register your company now, or write to us if you have questions.",
     createAccount: "Create a company account",
-    finalContact: "Request a conversation",
   },
   it: {
-    title: "Reclutamento più semplice per la tua azienda, con lavoratori UE e non UE",
-    intro: "Consulta i profili dei lavoratori registrati e valuta mestiere, esperienza, disponibilità e attestati dichiarati. I contatti sono accessibili secondo l'opzione scelta; per i lavoratori non UE, il nostro team ti comunica separatamente i passaggi e le condizioni.",
+    titlePeople: "Persone per la tua squadra.",
+    titlePartners: "Partner per i tuoi lavori.",
+    intro: "Trovi lavoratori UE e non UE e aziende con cui collaborare. Tutto da un unico account.",
     plansCta: "Vedi i prezzi",
     contactCta: "Contattaci",
-    servicesTitle: "Cosa offriamo alle aziende",
-    servicesIntro: "Strumenti chiari per trovare profili pertinenti e contattare direttamente le persone.",
-    services: [
-      { title: "Profili con dettagli utili", body: "Consulta categoria, mestiere, città, esperienza e disponibilità. I profili possono includere attestati dichiarati e file caricati dal candidato." },
-      { title: "Ricerca e selezione", body: "Esplora i lavoratori per categoria, filtra per mestiere e salva i profili che ti interessano per ritrovarli facilmente." },
-      { title: "Accesso trasparente ai contatti", body: "Sblocca un contatto alla volta oppure scegli un abbonamento: Basic, con 10 contatti al mese, o Premium, con contatti illimitati dei lavoratori UE disponibili." },
-      { title: "Richieste per lavoratori non UE", body: "Con un abbonamento attivo puoi vedere l'elenco non UE e inviare una richiesta al nostro team. Condizioni e costi vengono concordati separatamente per iscritto." },
+    example: "Esempio",
+    peopleName: "Personale",
+    peopleTitle: "La persona giusta, a una telefonata da te",
+    peopleBody: "Cerchi per mestiere, scegli il profilo e chiami direttamente.",
+    peoplePoints: ["Mestiere, città, esperienza e disponibilità", "Filtri per categoria ed elenco dei tuoi preferiti", "Attestati dichiarati dal candidato"],
+    worker: { trade: "Elettricista", place: "Bologna", years: "8 anni di esperienza", available: "Disponibile subito", phone: "Vedi il contatto" },
+    nonEuTitle: "Cerchi personale extra UE?",
+    nonEuBody: "Con un abbonamento vedi l'elenco e ci invii una richiesta. Condizioni e prezzo si concordano a parte, per iscritto.",
+    partnersName: "Partnership",
+    partnersTitle: "Un lavoro troppo grande? Trova il tuo partner.",
+    partnersBody: "Pubblichi un annuncio, scegli l'azienda adatta e noi vi mettiamo in contatto.",
+    ads: [
+      { title: "Azienda di impianti", place: "Milano", period: "da marzo, 3 mesi" },
+      { title: "Cartongesso e finiture", place: "Monaco di Baviera", period: "da aprile, 6 settimane" },
     ],
-    sectorsTitle: "Settori e professioni",
-    stepsTitle: "Come funziona",
+    yourFirm: "La tua azienda",
+    otherFirm: "Il tuo partner",
+    partnerSteps: [
+      { title: "Pubblichi l'annuncio", body: "Dici quale azienda cerchi o quali lavori offri." },
+      { title: "Scegli il partner", body: "Ricevi richieste e accetti solo l'azienda che preferisci." },
+      { title: "Vi accordate direttamente", body: "Dopo il sì, ognuno vede i dati dell'altro." },
+    ],
+    privacy: "Nome, telefono ed e-mail della tua azienda li vede solo l'azienda che accetti.",
+    partnersIncluded: "Le partnership sono incluse in entrambi gli abbonamenti, Basic e Premium.",
+    partnersCta: "Registra l'azienda",
+    sectorsTitle: "Ogni settore, una sola piattaforma",
+    stepsTitle: "Inizi in 3 passi",
     steps: [
-      { title: "Crea l'account aziendale", body: "Completa il profilo della tua azienda e indica le categorie di personale che cerchi." },
-      { title: "Scegli l'accesso", body: "Sblocca un contatto UE oppure scegli l'abbonamento se hai bisogno di accesso continuativo ai profili." },
-      { title: "Esplora e salva i profili", body: "Confronta mestiere, esperienza, città e disponibilità dichiarati dai candidati." },
-      { title: "Contatta e concorda i passaggi", body: "Contatta direttamente i candidati UE. Per il personale non UE, invia una richiesta e ricevi separatamente le condizioni per iscritto." },
-    ],
-    benefitsTitle: "Perché Fidelis WorkForce",
-    benefits: [
-      { title: "Prezzi visibili", body: "I prezzi per l'accesso ai contatti sono mostrati prima del pagamento." },
-      { title: "Più controllo", body: "Esplora le categorie disponibili, consulta i profili e scegli con chi parlare." },
-      { title: "Contatto diretto", body: "Dopo aver sbloccato il contatto, parli direttamente con il candidato di esperienza e condizioni di lavoro." },
+      { title: "Crei l'account aziendale", body: "Inserisci i dati dell'azienda e i settori che ti interessano." },
+      { title: "Scegli come pagare", body: "Un singolo contatto o un abbonamento mensile." },
+      { title: "Parli direttamente", body: "Con la persona che cerchi o con l'azienda partner." },
     ],
     pricingTitle: "Opzioni e prezzi",
     pricingIntro: "Scegli l'abbonamento giusto per la tua azienda o paga un solo contatto.",
@@ -149,42 +197,53 @@ export const companyPageCopy: Record<Language, CompanyPageCopy> = {
     individualBody: "Pagamento una tantum per sbloccare i contatti di un candidato UE disponibile.",
     faqTitle: "Domande frequenti",
     faqs: [
+      { question: "Cosa posso cercare nelle Partnership?", answer: "Aziende per lavori e servizi: cerchi un'azienda che prenda una parte del lavoro oppure offri tu dei lavori. Le partnership non servono per prestare personale tra aziende. Il tuo annuncio diventa visibile dopo la verifica della tua azienda." },
       { question: "Chi paga l'accesso alla piattaforma?", answer: "I candidati possono registrarsi gratuitamente. Le aziende pagano per sbloccare un singolo contatto UE oppure scelgono un abbonamento mensile. I costi per i lavoratori non UE vengono comunicati separatamente per iscritto." },
       { question: "Quanto dura l'assunzione di un candidato non UE?", answer: "Non possiamo garantire una tempistica unica. Dipende dalla situazione del candidato, dai documenti e dalle procedure delle autorità. Contattaci per discutere i passaggi e le aspettative del tuo caso." },
       { question: "I candidati sono verificati in modo indipendente?", answer: "I profili sono compilati dai candidati e possono contenere esperienza e attestati dichiarati. Non presentiamo queste informazioni come verifiche indipendenti; consigliamo di parlare direttamente con la persona e controllare i documenti pertinenti prima dell'assunzione." },
       { question: "Posso annullare l'abbonamento?", answer: "Sì. L'abbonamento si rinnova ogni mese e può essere annullato in qualsiasi momento dall'account, usando “Gestisci abbonamento”. I contatti sbloccati singolarmente e quelli aperti con Basic restano accessibili dopo la scadenza." },
     ],
-    finalTitle: "Pronto a completare il tuo team?",
-    finalIntro: "Crea un account aziendale per esplorare i profili oppure contattaci per informazioni sul reclutamento di lavoratori non UE.",
+    finalTitle: "La tua squadra e i tuoi partner, con un solo account",
+    finalIntro: "Registra ora la tua azienda o scrivici se hai domande.",
     createAccount: "Crea un account aziendale",
-    finalContact: "Richiedi un colloquio",
   },
   de: {
-    title: "Einfachere Personalsuche für Ihr Unternehmen – aus der EU und aus Drittstaaten",
-    intro: "Durchsuchen Sie registrierte Profile und sehen Sie Beruf, Erfahrung, Verfügbarkeit und angegebene Nachweise. Kontaktdaten erhalten Sie je nach gewählter Zugangsoption. Für Arbeitskräfte aus Drittstaaten informiert Sie unser Team separat über die nächsten Schritte und Bedingungen.",
+    titlePeople: "Personal für Ihr Team.",
+    titlePartners: "Partner für Ihre Aufträge.",
+    intro: "Sie finden Arbeitskräfte aus der EU und aus Drittstaaten und Firmen für die Zusammenarbeit. Alles in einem Konto.",
     plansCta: "Preise ansehen",
     contactCta: "Kontaktieren Sie uns",
-    servicesTitle: "Unser Angebot für Unternehmen",
-    servicesIntro: "Klare Werkzeuge, um passende Profile zu finden und direkt Kontakt aufzunehmen.",
-    services: [
-      { title: "Profile mit hilfreichen Angaben", body: "Sehen Sie Kategorie, Beruf, Ort, Erfahrung und Verfügbarkeit. Profile können angegebene Nachweise und vom Bewerber hochgeladene Dateien enthalten." },
-      { title: "Suchen und vormerken", body: "Durchsuchen Sie Arbeitskräfte nach Kategorien, filtern Sie nach Beruf und speichern Sie interessante Profile für später." },
-      { title: "Transparenter Kontaktzugang", body: "Schalten Sie einen Kontakt einzeln frei oder wählen Sie ein Abo: Basic mit 10 Kontakten pro Monat oder Premium mit unbegrenzten Kontakten verfügbarer EU-Arbeitskräfte." },
-      { title: "Anfragen für Arbeitskräfte aus Drittstaaten", body: "Mit einem aktiven Abo sehen Sie die Liste aus Drittstaaten und können unserem Team eine Anfrage senden. Bedingungen und Kosten werden separat schriftlich vereinbart." },
+    example: "Beispiel",
+    peopleName: "Personal",
+    peopleTitle: "Die richtige Person, nur einen Anruf entfernt",
+    peopleBody: "Sie suchen nach Beruf, wählen ein Profil und rufen direkt an.",
+    peoplePoints: ["Beruf, Ort, Erfahrung und Verfügbarkeit", "Filter nach Kategorien und Ihre Merkliste", "Vom Bewerber angegebene Nachweise"],
+    worker: { trade: "Elektriker", place: "Stuttgart", years: "8 Jahre Erfahrung", available: "Sofort verfügbar", phone: "Kontakt ansehen" },
+    nonEuTitle: "Sie suchen Personal aus Drittstaaten?",
+    nonEuBody: "Mit einem Abo sehen Sie die Liste und senden uns eine Anfrage. Bedingungen und Preis vereinbaren wir separat und schriftlich.",
+    partnersName: "Partnerschaften",
+    partnersTitle: "Auftrag zu groß? Finden Sie Ihren Partner.",
+    partnersBody: "Sie veröffentlichen eine Anzeige, wählen die passende Firma, und wir stellen den Kontakt her.",
+    ads: [
+      { title: "Firma für Haustechnik", place: "Mailand", period: "ab März, 3 Monate" },
+      { title: "Trockenbau und Ausbau", place: "München", period: "ab April, 6 Wochen" },
     ],
-    sectorsTitle: "Branchen und Berufe",
-    stepsTitle: "So funktioniert es",
+    yourFirm: "Ihre Firma",
+    otherFirm: "Ihr Partner",
+    partnerSteps: [
+      { title: "Anzeige veröffentlichen", body: "Sie sagen, welche Firma Sie suchen oder welche Arbeiten Sie anbieten." },
+      { title: "Partner wählen", body: "Sie erhalten Anfragen und nehmen nur die Firma an, die Ihnen passt." },
+      { title: "Direkt absprechen", body: "Danach sehen beide Firmen die Kontaktdaten der anderen." },
+    ],
+    privacy: "Name, Telefon und E-Mail Ihrer Firma sieht nur die Firma, die Sie annehmen.",
+    partnersIncluded: "Partnerschaften sind in beiden Abos enthalten, Basic und Premium.",
+    partnersCta: "Firma registrieren",
+    sectorsTitle: "Jede Branche, eine Plattform",
+    stepsTitle: "In 3 Schritten starten",
     steps: [
-      { title: "Firmenkonto erstellen", body: "Vervollständigen Sie Ihr Firmenprofil und geben Sie an, welche Kategorien Sie suchen." },
-      { title: "Zugangsoption wählen", body: "Schalten Sie einen EU-Kontakt frei oder wählen Sie ein Abo für wiederkehrenden Profilzugang." },
-      { title: "Profile ansehen und speichern", body: "Vergleichen Sie Beruf, Erfahrung, Ort und die von Bewerbern angegebene Verfügbarkeit." },
-      { title: "Kontakt aufnehmen und Schritte vereinbaren", body: "Kontaktieren Sie EU-Bewerber direkt. Für Arbeitskräfte aus Drittstaaten senden Sie eine Anfrage und erhalten die Bedingungen separat schriftlich." },
-    ],
-    benefitsTitle: "Warum Fidelis WorkForce",
-    benefits: [
-      { title: "Klare Preise", body: "Die Preise für den Kontaktzugang werden vor der Zahlung angezeigt." },
-      { title: "Mehr Kontrolle", body: "Durchsuchen Sie verfügbare Kategorien, prüfen Sie Profile und wählen Sie Ihre Gesprächspartner selbst." },
-      { title: "Direkter Kontakt", body: "Nach Freischaltung sprechen Sie direkt mit dem Bewerber über Erfahrung und Arbeitsbedingungen." },
+      { title: "Firmenkonto erstellen", body: "Sie geben Ihre Firmendaten und Ihre Branchen an." },
+      { title: "Zahlung wählen", body: "Ein einzelner Kontakt oder ein Monatsabo." },
+      { title: "Direkt Kontakt aufnehmen", body: "Mit der gesuchten Person oder mit der Partnerfirma." },
     ],
     pricingTitle: "Zugangsoptionen und Preise",
     pricingIntro: "Wählen Sie das passende Abo für Ihre Firma oder zahlen Sie nur einen Kontakt.",
@@ -193,14 +252,14 @@ export const companyPageCopy: Record<Language, CompanyPageCopy> = {
     individualBody: "Einmalige Zahlung, um die Kontaktdaten einer verfügbaren EU-Arbeitskraft freizuschalten.",
     faqTitle: "Häufige Fragen",
     faqs: [
+      { question: "Was kann ich unter Partnerschaften suchen?", answer: "Firmen für Arbeiten und Dienstleistungen: Sie suchen eine Firma für einen Teil des Auftrags oder bieten selbst Arbeiten an. Partnerschaften sind nicht für die Überlassung von Personal gedacht. Ihre Anzeige wird sichtbar, sobald wir Ihre Firma geprüft haben." },
       { question: "Wer bezahlt den Plattformzugang?", answer: "Bewerber können sich kostenlos registrieren. Unternehmen bezahlen für die Freischaltung eines einzelnen EU-Kontakts oder wählen ein Monatsabo. Kosten für Arbeitskräfte aus Drittstaaten werden separat schriftlich mitgeteilt." },
       { question: "Wie lange dauert die Einstellung einer Arbeitskraft aus einem Drittstaat?", answer: "Eine einheitliche Dauer können wir nicht garantieren. Sie hängt von der Situation, den Unterlagen und den Verfahren der Behörden ab. Kontaktieren Sie uns, um die Schritte und Erwartungen für Ihren Fall zu besprechen." },
       { question: "Werden Bewerber unabhängig überprüft?", answer: "Die Profile werden von den Bewerbern erstellt und können angegebene Erfahrung und Nachweise enthalten. Wir stellen diese Angaben nicht als unabhängig überprüft dar. Wir empfehlen, direkt mit der Person zu sprechen und relevante Dokumente vor der Einstellung zu prüfen." },
       { question: "Kann ich das Abo kündigen?", answer: "Ja. Das Abo verlängert sich monatlich und kann jederzeit im Konto über „Abo verwalten“ gekündigt werden. Einzeln freigeschaltete und mit Basic geöffnete Kontakte bleiben danach zugänglich." },
     ],
-    finalTitle: "Möchten Sie Ihr Team verstärken?",
-    finalIntro: "Erstellen Sie ein Firmenkonto, um Profile anzusehen, oder kontaktieren Sie uns für Informationen zur Vermittlung von Arbeitskräften aus Drittstaaten.",
+    finalTitle: "Ihr Team und Ihre Partner in einem Konto",
+    finalIntro: "Registrieren Sie jetzt Ihre Firma oder schreiben Sie uns bei Fragen.",
     createAccount: "Firmenkonto erstellen",
-    finalContact: "Gespräch anfragen",
   },
 };

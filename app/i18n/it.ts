@@ -409,7 +409,7 @@ export const it: Texts = {
           heading: "Partnership tra aziende",
           text: [
             "Le aziende con un account possono pubblicare annunci per cercare o offrire lavori e servizi. Fidelis WorkForce mette solo in contatto: non è parte degli accordi tra aziende, non prende commissioni e non garantisce i lavori, il pagamento o la serietà di alcuna azienda.",
-            "Gratis, ogni azienda può pubblicare in totale 3 annunci e aprire in totale 3 annunci di altre aziende, una sola volta; gli annunci tolti contano comunque. Con Basic il limite è di 5 annunci aperti e 5 pubblicati per ogni mese pagato. Con Premium non c'è limite mensile. In ogni caso si possono pubblicare e inviare al massimo 20 annunci e 20 richieste al giorno.",
+            "Per aprire e pubblicare annunci serve un abbonamento attivo o il periodo gratuito Premium. Con Basic il limite è di 5 annunci aperti e 5 pubblicati per ogni mese pagato; gli annunci tolti contano comunque. Con Premium non c'è limite mensile. In ogni caso si possono pubblicare e inviare al massimo 20 annunci e 20 richieste al giorno.",
             "Gli annunci compaiono dopo che abbiamo verificato l'azienda in base alla Partita IVA. «Azienda verificata» significa solo questo, non una garanzia.",
             "Non sono ammessi annunci con cui un'azienda mette a disposizione di un'altra il proprio personale, dati falsi, pubblicità o contatti scritti nell'annuncio. Possiamo togliere qualsiasi annuncio che viola queste regole. I dati ricevuti da un'altra azienda si possono usare solo per quella collaborazione.",
           ],

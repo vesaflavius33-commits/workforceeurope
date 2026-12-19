@@ -407,7 +407,7 @@ export const en: Texts = {
           heading: "Partnerships between companies",
           text: [
             "Companies with an account can publish listings to look for or offer work and services. Fidelis WorkForce only makes the introduction: it is not a party to agreements between companies, takes no commission and does not guarantee the work, the payment or the reliability of any company.",
-            "For free, each company can publish 3 listings in total and open 3 listings of other companies in total, once only; removed listings still count. With Basic, the limit is 5 listings opened and 5 published in each paid month. With Premium there is no monthly limit. In all cases, up to 20 listings can be published and 20 requests sent per day.",
+            "Opening and publishing listings requires an active subscription or the free Premium period. With Basic, the limit is 5 listings opened and 5 published in each paid month; removed listings still count. With Premium there is no monthly limit. In all cases, up to 20 listings can be published and 20 requests sent per day.",
             "Listings appear after we verify the company by its VAT number. “Verified company” means only that; it is not a guarantee.",
             "Listings in which a company makes its staff available to another, false information, advertising and contact details written in the listing are not allowed. We may remove any listing that breaks these rules. Details received from another company may be used only for that collaboration.",
           ],

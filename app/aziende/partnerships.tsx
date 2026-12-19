@@ -45,7 +45,7 @@ type MyAd = Omit<Ad, "opened" | "request"> & {
   requests: Received[];
 };
 type Sent = { id: string; status: Status; title: string; industry: string; city: string; kind: Kind; contact: Contact | null };
-// max: 3 în total fără abonament, 5 pe lună cu Basic (monthly).
+// max: 5 pe lună cu Basic (monthly); fără abonament, niciunul.
 type Overview = { verified: boolean; unlimited: boolean; monthly: boolean; max: number; published: number; opened: number; phone: string };
 type ErrorKey = keyof PartnerTexts["errors"];
 
@@ -251,17 +251,19 @@ export function Partnerships({
     ["sent", p.tabSent, 0],
   ] as const;
   const shown = ads.filter((ad) => (!kind || ad.kind === kind) && (!industries.length || industries.includes(ad.industry)));
-  const canOpen = overview.unlimited || overview.opened < overview.max;
-  const canPublish = overview.unlimited || overview.published < overview.max;
+  const hasPlan = overview.unlimited || overview.monthly;
+  const canOpen = overview.unlimited || (overview.monthly && overview.opened < overview.max);
+  const canPublish = overview.unlimited || (overview.monthly && overview.published < overview.max);
   const liveAds = mine.filter((ad) => !ad.removed);
   const showForm = canPublish && (adding || liveAds.length === 0);
 
-  const freeNote = (text: string, limit: string, free: boolean) =>
-    overview.unlimited ? null : free ? (
+  // Cât a folosit din luna aceasta sau, fără abonament, că are nevoie de unul.
+  const usageNote = (text: string, limit: string, left: boolean) =>
+    overview.unlimited ? null : left ? (
       <p role="status" className={`${box} border-white/15 bg-white/5 text-center text-slate-200`}>{text}</p>
     ) : (
       <div role="status" className={`${box} border-amber-200/40 bg-amber-200/10 text-center text-amber-50`}>
-        <p>{limit}</p>
+        <p>{hasPlan ? limit : p.needPlan}</p>
         <Link href="/aziende#abonament" className="btn btn-primary mt-3 px-5 py-2.5">
           {PLANS[language].seePlans}
         </Link>
@@ -318,7 +320,7 @@ export function Partnerships({
               }}
             />
           </div>
-          {freeNote((overview.monthly ? p.monthSeen : p.freeSeen)(overview.opened, overview.max), (overview.monthly ? p.monthSeenLimit : p.seenLimit)(overview.max), canOpen)}
+          {usageNote(p.monthSeen(overview.opened, overview.max), p.monthSeenLimit(overview.max), canOpen)}
           {shown.length === 0 && <p className="text-slate-300">{p.noAds}</p>}
           <div className="grid gap-4 md:grid-cols-2">
             {shown.slice(0, visible).map((ad) => (
@@ -373,11 +375,8 @@ export function Partnerships({
 
       {tab === "mine" && (
         <div className="mt-5 grid gap-4">
-          {freeNote((overview.monthly ? p.monthPublished : p.freePublished)(overview.published, overview.max), (overview.monthly ? p.monthPublishedLimit : p.publishedLimit)(overview.max), canPublish)}
-          {!overview.unlimited && !overview.monthly && canPublish && (
-            <p className="-mt-2 text-center text-xs text-slate-300">{p.removedCounts(overview.max)}</p>
-          )}
-          {!overview.verified && (
+          {usageNote(p.monthPublished(overview.published, overview.max), p.monthPublishedLimit(overview.max), canPublish)}
+          {!overview.verified && (hasPlan || liveAds.length > 0) && (
             <p className={`${box} border-amber-200/40 bg-amber-200/10 text-amber-50`}>{p.waiting}</p>
           )}
 
@@ -442,7 +441,7 @@ export function Partnerships({
                     </div>
                     {removing === ad.id ? (
                       <div className="grid gap-2 text-center text-sm">
-                        <p>{p.removeSure}{!overview.unlimited && <span className="block text-xs text-slate-300">{(overview.monthly ? p.removedMonth : p.removedCounts)(overview.max)}</span>}</p>
+                        <p>{p.removeSure}{overview.monthly && <span className="block text-xs text-slate-300">{p.removedMonth(overview.max)}</span>}</p>
                         <div className="grid grid-cols-2 gap-2">
                           <button type="button" onClick={() => setRemoving("")} className="btn btn-ghost px-2 py-2.5 text-sm">{p.cancel}</button>
                           <button type="button" disabled={busy} onClick={() => rpc("partner_remove", { p_ad: ad.id })} className="btn btn-primary px-2 py-2.5 text-sm">{p.remove}</button>

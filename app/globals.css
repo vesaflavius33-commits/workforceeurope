@@ -290,3 +290,18 @@ html[data-intro-lang="de"] .app-intro-message[data-language="de"] {
     transform: none;
   }
 }
+
+/* Pagina pentru firme: lumina care trece de la o firmă la cealaltă. */
+.bridge-light {
+  animation: bridge-light 3.2s ease-in-out infinite alternate;
+}
+@keyframes bridge-light {
+  to {
+    left: calc(100% - 0.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bridge-light {
+    display: none;
+  }
+}

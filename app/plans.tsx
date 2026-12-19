@@ -16,8 +16,8 @@ function useLaunchOffer() {
   return open;
 }
 
-const gold = "bg-gradient-to-br from-[#f6ebcd] via-[#d9c28c] to-[#b3975d]";
-const goldText = `${gold} bg-clip-text text-transparent`;
+export const gold = "bg-gradient-to-br from-[#f6ebcd] via-[#d9c28c] to-[#b3975d]";
+export const goldText = `${gold} bg-clip-text text-transparent`;
 
 // Cartela ofertei, în auriul butoanelor pentru firme. `step`: la ce pas a ajuns firma (0, 1 sau 2).
 export function OfferCard({ step, children }: { step: number; children?: React.ReactNode }) {
@@ -46,7 +46,7 @@ export function OfferCard({ step, children }: { step: number; children?: React.R
             ))}
           </dl>
 
-          <ol className="mx-auto mt-5 grid max-w-lg grid-cols-3 gap-2 text-xs text-slate-200 sm:text-sm">
+          <ol className="mx-auto mt-5 grid max-w-lg grid-cols-3 gap-2 max-[400px]:-mx-3 text-xs text-slate-200 sm:text-sm">
             {p.offerSteps.map((text, i) => (
               <li key={text} aria-current={i === step ? "step" : undefined} className="relative flex min-w-0 flex-col items-center gap-1.5">
                 {i > 0 && <span aria-hidden className="absolute right-[calc(50%+1.25rem)] top-4 h-px w-[calc(100%-2rem)] bg-[#d3bd88]/40" />}

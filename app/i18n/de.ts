@@ -417,7 +417,7 @@ export const de: Texts = {
           heading: "Partnerschaften zwischen Firmen",
           text: [
             "Firmen mit Konto können Anzeigen veröffentlichen, um Arbeiten und Dienstleistungen zu suchen oder anzubieten. Fidelis WorkForce stellt nur den Kontakt her: Wir sind nicht Partei der Vereinbarungen zwischen Firmen, nehmen keine Provision und garantieren weder die Arbeiten noch die Zahlung oder die Seriosität einer Firma.",
-            "Kostenlos kann jede Firma insgesamt 3 Anzeigen veröffentlichen und insgesamt 3 Anzeigen anderer Firmen öffnen, einmalig; entfernte Anzeigen zählen mit. Mit Basic liegt die Grenze bei 5 geöffneten und 5 veröffentlichten Anzeigen in jedem bezahlten Monat. Mit Premium gibt es keine monatliche Grenze. In jedem Fall sind höchstens 20 veröffentlichte Anzeigen und 20 Anfragen pro Tag möglich.",
+            "Um Anzeigen zu öffnen und zu veröffentlichen, ist ein aktives Abo oder der kostenlose Premium-Zeitraum nötig. Mit Basic liegt die Grenze bei 5 geöffneten und 5 veröffentlichten Anzeigen in jedem bezahlten Monat; entfernte Anzeigen zählen mit. Mit Premium gibt es keine monatliche Grenze. In jedem Fall sind höchstens 20 veröffentlichte Anzeigen und 20 Anfragen pro Tag möglich.",
             "Anzeigen erscheinen, nachdem wir die Firma anhand der USt-IdNr. geprüft haben. „Geprüfte Firma“ bedeutet nur das und ist keine Garantie.",
             "Nicht erlaubt sind Anzeigen, in denen eine Firma einer anderen ihr Personal überlässt, falsche Angaben, Werbung oder Kontaktdaten in der Anzeige. Wir können jede Anzeige entfernen, die gegen diese Regeln verstößt. Von einer anderen Firma erhaltene Daten dürfen nur für diese Zusammenarbeit verwendet werden.",
           ],

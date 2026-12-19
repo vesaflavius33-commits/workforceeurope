@@ -407,7 +407,7 @@ export const ro = {
           heading: "Parteneriate între firme",
           text: [
             "Firmele cu cont pot publica anunțuri prin care caută sau oferă lucrări și servicii. Fidelis WorkForce doar face legătura: nu este parte în înțelegerile dintre firme, nu ia comision și nu garantează lucrările, plata sau seriozitatea vreunei firme.",
-            "Gratuit, fiecare firmă poate publica în total 3 anunțuri și poate deschide în total 3 anunțuri ale altor firme, o singură dată; anunțurile scoase rămân socotite. Cu Basic, limita este de 5 anunțuri deschise și 5 publicate în fiecare lună plătită. Cu Premium nu există limită lunară. În toate cazurile se pot publica și trimite cel mult 20 de anunțuri și 20 de cereri pe zi.",
+            "Pentru a deschide și a publica anunțuri este nevoie de un abonament activ sau de perioada gratuită Premium. Cu Basic, limita este de 5 anunțuri deschise și 5 publicate în fiecare lună plătită; anunțurile scoase rămân socotite. Cu Premium nu există limită lunară. În toate cazurile se pot publica și trimite cel mult 20 de anunțuri și 20 de cereri pe zi.",
             "Anunțurile apar după ce verificăm firma pe baza codului fiscal. „Firmă verificată” înseamnă doar atât, nu o garanție.",
             "Nu sunt permise anunțurile prin care o firmă pune la dispoziția alteia personalul ei, datele false, publicitatea sau datele de contact scrise în anunț. Putem scoate orice anunț care încalcă aceste reguli. Datele primite de la altă firmă pot fi folosite doar pentru colaborarea respectivă.",
           ],
