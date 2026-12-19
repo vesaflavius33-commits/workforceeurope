@@ -56,7 +56,7 @@ export default function Muncitor() {
       setPreview(true);
       setWorker(SAMPLE_WORKER);
     } else {
-      router.replace("/aziende"); // este un cont de firmă
+      router.replace(`/aziende${window.location.hash}`); // este un cont de firmă; păstrează și secțiunea cerută
       return;
     }
     setChecking(false);

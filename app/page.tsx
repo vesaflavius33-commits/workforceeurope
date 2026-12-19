@@ -33,10 +33,10 @@ export default function Home() {
           </span>
         </h1>
         <p className="mt-3 whitespace-pre-line text-slate-200">{t.homeIntro}</p>
-        <div className={`mt-5 grid gap-3 ${account ? "" : "sm:grid-cols-2"}`}>
+        {!account && <div className="mt-5"><HomeLogin /></div>}
+        <div className={`grid gap-3 ${account ? "" : "sm:grid-cols-2"}`}>
           {account !== "company" && (
             <div className="grid content-start gap-3">
-              {!account && <HomeLogin kind="worker" />}
               <Link
                 href={account ? "/muncitor" : "/inregistrare"}
                 className={`${heroButton} btn-worker`}
@@ -47,7 +47,6 @@ export default function Home() {
           )}
           {account !== "worker" && (
             <div className="grid content-start gap-3">
-              {!account && <HomeLogin kind="company" />}
               <Link href={account ? "/aziende" : "/aziende?nou"} className={`${heroButton} btn-company`}>
                 {account ? t.findWorkers : t.registerCompany}
               </Link>

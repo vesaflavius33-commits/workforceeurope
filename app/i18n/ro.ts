@@ -11,6 +11,7 @@ export const ro = {
   contactShort: "Contact",
   loginWorkerTitle: "Ai cont de muncitor? Conectează-te",
   loginCompanyTitle: "Ai cont de firmă? Conectează-te",
+  homeLoginTitle: "Ai deja un cont? Conectează-te",
   adminViewAs: "Vezi ca",
   adminCompany: "Firmă",
   adminWorker: "Muncitor",

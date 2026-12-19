@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { authMessage } from "./auth-message";
 import { useTexts } from "./i18n";
@@ -8,35 +7,45 @@ import type { Message } from "./i18n/ro";
 import { supabase } from "./supabase";
 import { inputClass } from "./ui";
 
-// Conectarea direct de pe pagina principală, deasupra butonului mare de înregistrare.
-// După conectare, pagina principală trimite singură omul în contul lui.
-export function HomeLogin({ kind }: { kind: "worker" | "company" }) {
+// Un singur formular pentru ambele tipuri de cont; pagina principală redirecționează după login.
+export function HomeLogin() {
   const t = useTexts();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<Message | "">("");
-  const worker = kind === "worker";
+  const [sent, setSent] = useState(false);
 
   async function signIn(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
     setStatus("");
+    setSent(false);
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) setStatus(authMessage(error));
     setBusy(false);
   }
 
+  async function resetPassword() {
+    setStatus("");
+    setSent(false);
+    if (!email) {
+      setStatus("emailNeeded");
+      return;
+    }
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/muncitor#parola`,
+    });
+    if (error) setStatus(authMessage(error));
+    else setSent(true);
+  }
+
   return (
     <form
       onSubmit={signIn}
-      className={`grid gap-3 rounded-2xl border p-4 text-left shadow-xl backdrop-blur ${
-        worker ? "border-violet-400/30 bg-violet-950/40" : "border-sky-400/30 bg-sky-950/40"
-      }`}
+      className="grid gap-3 rounded-2xl border border-white/10 bg-slate-950/70 p-4 text-left shadow-xl backdrop-blur"
     >
-      <h2 className={`text-center text-base font-semibold ${worker ? "text-violet-100" : "text-sky-100"}`}>
-        {worker ? t.loginWorkerTitle : t.loginCompanyTitle}
-      </h2>
+      <h2 className="text-center text-base font-semibold text-slate-100">{t.homeLoginTitle}</h2>
       <input
         type="email"
         required
@@ -64,13 +73,11 @@ export function HomeLogin({ kind }: { kind: "worker" | "company" }) {
       >
         {t.signIn}
       </button>
-      <Link
-        href={worker ? "/muncitor" : "/aziende"}
-        className={`text-center text-sm underline ${worker ? "text-violet-200" : "text-sky-200"}`}
-      >
+      <button type="button" onClick={resetPassword} className="text-center text-sm text-sky-200 underline">
         {t.forgotPassword}
-      </Link>
+      </button>
       {status && <p className="text-center text-sm text-rose-300">{t.messages[status]}</p>}
+      {sent && <p className="text-center text-sm text-emerald-300">{t.resetSent}</p>}
     </form>
   );
 }

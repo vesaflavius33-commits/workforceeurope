@@ -11,6 +11,7 @@ export const en: Texts = {
   contactShort: "Contact",
   loginWorkerTitle: "Have a worker account? Sign in",
   loginCompanyTitle: "Have a company account? Sign in",
+  homeLoginTitle: "Already have an account? Sign in",
   adminViewAs: "View as",
   adminCompany: "Company",
   adminWorker: "Worker",

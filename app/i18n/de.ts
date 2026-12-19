@@ -11,6 +11,7 @@ export const de: Texts = {
   contactShort: "Kontakt",
   loginWorkerTitle: "Arbeiterkonto? Anmelden",
   loginCompanyTitle: "Firmenkonto? Anmelden",
+  homeLoginTitle: "Haben Sie bereits ein Konto? Anmelden",
   adminViewAs: "Ansicht als",
   adminCompany: "Firma",
   adminWorker: "Arbeiter",
