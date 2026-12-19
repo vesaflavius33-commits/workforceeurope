@@ -110,6 +110,7 @@ function Aziende() {
   useHashTarget(profileReady);
   const [workers, setWorkers] = useState<Worker[]>([]);
   const [contacts, setContacts] = useState<Record<string, Contact>>({});
+  const [requestCode, setRequestCode] = useState("");
   const [requests, setRequests] = useState<Record<string, "sending" | "sent" | "failed">>({});
   const [filter, setFilter] = useState("");
   const [category, setCategory] = useState("");
@@ -226,6 +227,11 @@ function Aziende() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ workerId: id, language, accessToken: data.session?.access_token }),
     }).catch(() => null);
+    if (!res?.ok) {
+      // Codul de lângă mesaj arată unde s-a oprit cererea.
+      const json = await res?.json().catch(() => null);
+      setRequestCode([res?.status ?? "offline", json?.reason ?? json?.error].filter(Boolean).join(" "));
+    }
     setRequests((r) => ({ ...r, [id]: res?.ok ? "sent" : "failed" }));
   }
 
@@ -458,7 +464,9 @@ function Aziende() {
                   {requests[w.id] === "sending" ? t.requestSending : t.requestWorker}
                 </button>
                 {requests[w.id] === "failed" && (
-                  <p className="mt-2 text-sm text-red-300">{t.requestFailed}</p>
+                  <p role="alert" className="mt-2 text-sm text-red-300">
+                    {t.requestFailed} <span className="whitespace-nowrap text-xs opacity-80">({requestCode})</span>
+                  </p>
                 )}
               </>
             )

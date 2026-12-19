@@ -133,8 +133,12 @@ export async function POST(request: Request) {
         `Limba site-ului: ${oneLine(language) || "-"}`,
       ].join("\n"),
     });
-  } catch {
-    return NextResponse.json({ error: "send_failed" }, { status: 502 });
+  } catch (error) {
+    // Doar codul refuzului (ex. EAUTH 535 = parola căsuței), fără datele firmei sau ale persoanei.
+    const { code, responseCode } = error as { code?: string; responseCode?: number };
+    const reason = [code, responseCode].filter(Boolean).join(" ") || "unknown";
+    console.error("request-worker: send failed", reason);
+    return NextResponse.json({ error: "send_failed", reason }, { status: 502 });
   }
   return NextResponse.json({ ok: true });
 }
