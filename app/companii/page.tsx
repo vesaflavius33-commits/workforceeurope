@@ -37,7 +37,7 @@ export default function CompaniesPage() {
 
         <section aria-labelledby="company-services-title">
           <div className="mb-5 max-w-2xl">
-            <h2 id="company-services-title" className="text-2xl font-bold text-white sm:text-3xl">
+            <h2 id="company-services-title" className="text-center text-2xl font-bold text-white sm:text-3xl">
               {copy.servicesTitle}
             </h2>
             <p className="mt-2 text-slate-300">{copy.servicesIntro}</p>
@@ -70,7 +70,7 @@ export default function CompaniesPage() {
         </section>
 
         <section aria-labelledby="company-process-title">
-          <h2 id="company-process-title" className="mb-5 text-2xl font-bold text-white sm:text-3xl">
+          <h2 id="company-process-title" className="mb-5 text-center text-2xl font-bold text-white sm:text-3xl">
             {copy.stepsTitle}
           </h2>
           <ol className="grid gap-4 sm:grid-cols-2">
@@ -89,7 +89,7 @@ export default function CompaniesPage() {
         </section>
 
         <section aria-labelledby="company-benefits-title">
-          <h2 id="company-benefits-title" className="mb-5 text-2xl font-bold text-white sm:text-3xl">
+          <h2 id="company-benefits-title" className="mb-5 text-center text-2xl font-bold text-white sm:text-3xl">
             {copy.benefitsTitle}
           </h2>
           <div className="grid gap-4 sm:grid-cols-3">
@@ -107,7 +107,7 @@ export default function CompaniesPage() {
 
         <section id="preturi" aria-labelledby="company-pricing-title" className="scroll-mt-6 rounded-3xl border border-white/10 bg-slate-950/70 p-5 shadow-xl backdrop-blur sm:p-8">
           <div className="mx-auto mb-6 max-w-2xl text-center">
-            <h2 id="company-pricing-title" className="text-2xl font-bold text-white sm:text-3xl">
+            <h2 id="company-pricing-title" className="text-center text-2xl font-bold text-white sm:text-3xl">
               {copy.pricingTitle}
             </h2>
             <p className="mt-2 text-slate-300">{copy.pricingIntro}</p>
@@ -136,7 +136,7 @@ export default function CompaniesPage() {
         </section>
 
         <section aria-labelledby="company-faq-title">
-          <h2 id="company-faq-title" className="mb-5 text-2xl font-bold text-white sm:text-3xl">
+          <h2 id="company-faq-title" className="mb-5 text-center text-2xl font-bold text-white sm:text-3xl">
             {copy.faqTitle}
           </h2>
           <div className="space-y-3">

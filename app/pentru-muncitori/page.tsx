@@ -27,7 +27,7 @@ export default function WorkersPage() {
         </section>
 
         <section aria-labelledby="worker-benefits-title">
-          <h2 id="worker-benefits-title" className="mb-5 text-2xl font-bold text-white sm:text-3xl">{copy.benefitsTitle}</h2>
+          <h2 id="worker-benefits-title" className="mb-5 text-center text-2xl font-bold text-white sm:text-3xl">{copy.benefitsTitle}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {copy.benefits.map((benefit, index) => (
               <section key={benefit.title} className="rounded-2xl border border-white/10 bg-slate-950/65 p-5 shadow-lg backdrop-blur">
@@ -54,7 +54,7 @@ export default function WorkersPage() {
         </section>
 
         <section id="cum-functioneaza" aria-labelledby="worker-process-title" className="scroll-mt-6">
-          <h2 id="worker-process-title" className="mb-5 text-2xl font-bold text-white sm:text-3xl">{copy.stepsTitle}</h2>
+          <h2 id="worker-process-title" className="mb-5 text-center text-2xl font-bold text-white sm:text-3xl">{copy.stepsTitle}</h2>
           <ol className="grid gap-4 sm:grid-cols-2">
             {copy.steps.map((step, index) => (
               <li key={step.title} className="flex flex-col items-center gap-3 rounded-2xl border border-white/10 bg-slate-950/60 p-5 text-center">
@@ -66,7 +66,7 @@ export default function WorkersPage() {
         </section>
 
         <section aria-labelledby="worker-reasons-title">
-          <h2 id="worker-reasons-title" className="mb-5 text-2xl font-bold text-white sm:text-3xl">{copy.whyTitle}</h2>
+          <h2 id="worker-reasons-title" className="mb-5 text-center text-2xl font-bold text-white sm:text-3xl">{copy.whyTitle}</h2>
           <div className="grid gap-4 sm:grid-cols-3">
             {copy.reasons.map((reason, index) => (
               <section key={reason.title} className="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
@@ -81,7 +81,7 @@ export default function WorkersPage() {
         </section>
 
         <section aria-labelledby="worker-faq-title">
-          <h2 id="worker-faq-title" className="mb-5 text-2xl font-bold text-white sm:text-3xl">{copy.faqTitle}</h2>
+          <h2 id="worker-faq-title" className="mb-5 text-center text-2xl font-bold text-white sm:text-3xl">{copy.faqTitle}</h2>
           <div className="space-y-3">
             {copy.faqs.map((faq) => (
               <details key={faq.question} className="group rounded-xl border border-white/10 bg-slate-950/60 p-4 open:bg-slate-950/80">
