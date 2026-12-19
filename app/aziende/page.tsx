@@ -333,21 +333,29 @@ function Aziende() {
     return (
       <div
         key={w.id}
-        className="rounded-2xl border border-white/10 bg-white/5 p-5 shadow-xl backdrop-blur"
+        className="flex h-full flex-col rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900/90 to-slate-950/85 p-5 shadow-lg shadow-black/10 backdrop-blur transition hover:border-violet-300/25 hover:shadow-xl"
       >
+        {contacts[w.id] && (
+          <div className="mb-4 rounded-xl border border-emerald-300/20 bg-emerald-500/10 px-4 py-3">
+            <p className="break-words text-lg font-bold leading-snug text-white sm:text-xl">
+              {contacts[w.id].full_name}
+            </p>
+            <p className="mt-1 text-sm font-medium text-emerald-200">{contacts[w.id].phone}</p>
+          </div>
+        )}
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-violet-500/20 px-3 py-1 text-sm font-semibold text-violet-200">
+          <h3 className="basis-full break-words text-lg font-bold leading-snug text-violet-100 sm:text-xl">
             {w.field}
-          </span>
-          <span className="text-slate-300">{w.city}</span>
+          </h3>
+          <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">{w.city}</span>
           {w.age != null && (
-            <span className="text-slate-400">· {t.ageYears(w.age)}</span>
+            <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">{t.ageYears(w.age)}</span>
           )}
-          <span className="text-slate-400">
-            · {categoryLabel(t, categories[w.id] ?? "altele")}
+          <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">
+            {categoryLabel(t, categories[w.id] ?? "altele")}
           </span>
-          <span className="text-slate-400">
-            · {t.yearsOfExperience(w.experience_years)}
+          <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">
+            {t.yearsOfExperience(w.experience_years)}
           </span>
           {chosen && (
             <button
@@ -400,16 +408,16 @@ function Aziende() {
               ))}
           </div>
         )}
-        <div className="mt-4">
+        <div className="mt-auto pt-5">
           {nonEuIds.has(w.id) ? (
             requests[w.id] === "sent" ? (
-              <p className="rounded-xl bg-emerald-500/10 px-4 py-3 text-emerald-200">{t.requestSent}</p>
+              <p className="rounded-xl border border-emerald-300/20 bg-emerald-500/10 px-4 py-3 text-center text-sm font-medium text-emerald-200">{t.requestSent}</p>
             ) : (
               <>
                 <button
                   onClick={() => requestWorker(w.id)}
                   disabled={requests[w.id] === "sending"}
-                  className="btn btn-primary px-5 py-2 disabled:opacity-60"
+                  className="btn btn-primary w-full px-5 py-3 disabled:opacity-60"
                 >
                   {requests[w.id] === "sending" ? t.requestSending : t.requestWorker}
                 </button>
@@ -419,14 +427,13 @@ function Aziende() {
               </>
             )
           ) : contacts[w.id] ? (
-            <div className="rounded-xl bg-emerald-500/10 px-4 py-3 text-emerald-200">
-              <div className="font-semibold">{contacts[w.id].full_name}</div>
-              <div>{contacts[w.id].phone}</div>
+            <div className="rounded-xl border border-emerald-300/20 bg-emerald-500/10 px-4 py-2 text-center text-sm font-medium text-emerald-200">
+              {t.contactSection}
             </div>
           ) : (
             <button
               onClick={() => openStripe("/api/checkout", { workerId: w.id })}
-              className="btn btn-primary px-5 py-2"
+              className="btn btn-primary w-full px-5 py-3"
             >
               {t.unlockContact(CONTACT_PRICE_EUR)}
             </button>
