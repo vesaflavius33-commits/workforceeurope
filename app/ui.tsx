@@ -22,22 +22,18 @@ export const cardClass =
 
 export function Logo() {
   return (
-    // Pământul în spatele numelui; scrisul e argintiu („Workforce” mai închis), cu contur închis.
-    <Link href="/" className="relative isolate flex items-center px-4 py-2" aria-label="Fidelis Workforce">
+    // Bannerul firmei: globul cu numele pe el. Marginile imaginii sunt transparente și se
+    // pierd în fundalul paginii, de aceea imaginea iese puțin din locul ei.
+    <Link href="/" className="relative isolate block size-[9.25rem] lg:size-[7.75rem]" aria-label="Fidelis Workforce">
       <Image
-        src="/pamant.webp"
+        src="/banner-fidelis.webp"
         alt=""
-        width={224}
-        height={224}
+        width={960}
+        height={750}
+        sizes="320px"
         priority
-        className="absolute left-1/2 top-1/2 -z-10 h-28 w-28 max-w-none -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_0_28px_rgba(56,189,248,0.55)]"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[133%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2"
       />
-      <span className="flex flex-col items-center leading-none text-[#dbe2ec] [text-shadow:0_0_2px_#020617,0_1px_3px_#020617,0_0_8px_rgba(2,6,23,0.95),0_0_14px_rgba(2,6,23,0.7)]">
-        <span className="block text-center font-logo text-[1.85rem] font-bold tracking-[0.06em]">Fidelis</span>
-        <span className="mt-1 block text-center text-[0.8rem] font-bold tracking-[0.3em] text-[#a3afc0]">
-          WORKFORCE
-        </span>
-      </span>
     </Link>
   );
 }
@@ -340,7 +336,7 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
   return (
     <>
       {/* Sus pe fiecare pagină: Pământul cu numele, pe mijloc; pe telefon, ☰ în stânga. */}
-      <header className="mb-9 grid grid-cols-[3rem_1fr_3rem] items-center text-white">
+      <header className="-mt-4 mb-3 grid lg:-mt-6 grid-cols-[3rem_1fr_3rem] items-center text-white">
         <button
           type="button"
           onClick={() => setOpen(true)}

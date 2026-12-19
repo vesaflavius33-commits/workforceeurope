@@ -25,7 +25,7 @@ export default function Home() {
 
   return (
     <PageShell>
-      <section className="mx-auto mb-4 max-w-2xl text-center sm:mb-10 lg:mb-6 lg:max-w-4xl">
+      <section className="mx-auto mb-4 max-w-2xl text-center sm:mb-10 lg:mb-5 lg:max-w-4xl">
         <h1 className="text-[2rem] font-bold leading-tight sm:text-5xl lg:text-[2.5rem]">
           {t.homeTitle}{" "}
           <span className="inline-block bg-gradient-to-r from-violet-400 to-sky-400 bg-clip-text text-transparent">

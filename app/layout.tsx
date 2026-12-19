@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { Cinzel, Outfit } from "next/font/google";
+import { Outfit } from "next/font/google";
 import "./globals.css";
+import { startupImages } from "./startup-images";
 
 // latin-ext conține literele românești (ă, ș, ț).
 const font = Outfit({ subsets: ["latin", "latin-ext"], variable: "--font-site" });
-// Scrisul elegant din sigla „Fidelis”.
-const brandFont = Cinzel({ subsets: ["latin"], weight: "700", variable: "--font-brand" });
 
 export const metadata: Metadata = {
   title: "Fidelis Workforce",
@@ -15,7 +14,10 @@ export const metadata: Metadata = {
     capable: true,
     statusBarStyle: "default",
     title: "Fidelis Workforce",
+    startupImage: startupImages,
   },
+  // Next trimite doar varianta nouă a semnului; iPhone-ul o cere și pe aceasta pentru imaginea de pornire.
+  other: { "apple-mobile-web-app-capable": "yes" },
 };
 
 export const viewport = {
@@ -28,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ro" className={`${font.variable} ${brandFont.variable}`}>
+    <html lang="ro" className={font.variable}>
       <body>{children}</body>
     </html>
   );
