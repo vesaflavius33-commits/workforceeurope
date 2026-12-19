@@ -11,7 +11,7 @@ import {
   PageShell,
   secondaryButton,
 } from "../ui";
-import { WorkerProfile, type MyWorker } from "./worker-profile";
+import { loadSample, WorkerProfile, type MyWorker } from "./worker-profile";
 
 // Ce vede adminul în contul de muncitor: un om inventat, nimic nu se salvează.
 const SAMPLE_WORKER: MyWorker = {
@@ -47,7 +47,7 @@ export default function Muncitor() {
     else if (admin) {
       // Adminul nu are profil de muncitor: vede pagina cu date de exemplu.
       setPreview(true);
-      setWorker(SAMPLE_WORKER);
+      setWorker(loadSample(SAMPLE_WORKER));
     } else {
       router.replace(`/aziende${window.location.hash}`); // este un cont de firmă; păstrează și secțiunea cerută
       return;

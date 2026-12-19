@@ -25,6 +25,23 @@ export type MyWorker = Availability & {
 
 const labelClass = "grid gap-1 text-sm text-slate-300";
 
+// Omul de exemplu al adminului: ce schimbă la el se ține minte doar în browserul lui.
+const SAMPLE_KEY = "fidelis-admin-sample";
+
+export function loadSample(sample: MyWorker): MyWorker {
+  try {
+    return { ...sample, ...JSON.parse(localStorage.getItem(SAMPLE_KEY) ?? "{}") };
+  } catch {
+    return sample;
+  }
+}
+
+function saveSample(worker: MyWorker) {
+  try {
+    localStorage.setItem(SAMPLE_KEY, JSON.stringify(worker));
+  } catch {}
+}
+
 type Part = "availability" | "details";
 const PART_FIELDS = {
   availability: ["available", "employed", "start_type", "notice_days", "available_from"],
@@ -136,7 +153,8 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
       const next: MyWorker = { ...saved };
       for (const key of PART_FIELDS[part]) Object.assign(next, { [key]: form[key] });
       if (preview) {
-        // Adminul vede doar cum arată: se schimbă pe ecran, nu și în baza de date.
+        // Adminul vede doar cum arată: se schimbă la el în browser, nu și în baza de date.
+        saveSample(next);
         setSaved(next);
         setResult({ part, ok: true });
         if (part === "availability") setEditingAvailability(false);
