@@ -6,9 +6,10 @@ import { countryName } from "../../vat";
 import { industryName } from "../../industries";
 import { ro } from "../../i18n/ro";
 import { siteEmail } from "../email";
+import { saveRequest } from "../save-request";
 
-// O firmă abonată cere o persoană extracomunitară: trimitem direct un e-mail
-// la contact@, cu datele firmei și ale persoanei, fără să mai deschidă alt program.
+// O firmă abonată cere o persoană extracomunitară: păstrăm cererea în Panoul admin → Cereri
+// și trimitem direct un e-mail la contact@, cu datele firmei și ale persoanei, fără să mai deschidă alt program.
 
 type Worker = {
   id: string;
@@ -89,8 +90,18 @@ export async function POST(request: Request) {
     );
   const company = companyRes.data;
 
+  const saved = await saveRequest({
+    kind: "non_eu",
+    name: oneLine(company?.name),
+    email: user.email ?? "",
+    phone: oneLine(company?.phone),
+    language: oneLine(language).slice(0, 5),
+    company_id: company ? user.id : undefined,
+    worker_id: worker.id,
+  });
+
   const password = process.env.SMTP_PASSWORD;
-  if (!password) return NextResponse.json({ error: "not_configured" }, { status: 503 });
+  if (!password && !saved) return NextResponse.json({ error: "not_configured" }, { status: 503 });
   const transport = nodemailer.createTransport({
     host: "mail.privateemail.com",
     port: 465,
@@ -153,7 +164,7 @@ export async function POST(request: Request) {
       },
     ],
     button: user.email ? { href: `mailto:${user.email}`, label: "Scrie firmei" } : undefined,
-    footer: `Cerere trimisă de pe site de o firmă cu abonament. Limba folosită de firmă: ${oneLine(language) || "-"}.`,
+    footer: `Cerere trimisă de pe site de o firmă cu abonament. Limba folosită de firmă: ${oneLine(language) || "-"}.${saved ? " O găsești și în Panoul admin, la Cereri." : ""}`,
   });
 
   try {
@@ -171,7 +182,8 @@ export async function POST(request: Request) {
     const { code, responseCode } = error as { code?: string; responseCode?: number };
     const reason = [code, responseCode].filter(Boolean).join(" ") || "unknown";
     console.error("request-worker: send failed", reason);
-    return NextResponse.json({ error: "send_failed", reason }, { status: 502 });
+    // Cererea este deja în panou, deci nu s-a pierdut.
+    if (!saved) return NextResponse.json({ error: "send_failed", reason }, { status: 502 });
   }
   return NextResponse.json({ ok: true });
 }

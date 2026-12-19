@@ -12,6 +12,7 @@ import { cardClass, Icon, PageShell, type IconName } from "../ui";
 import { Log } from "./log";
 import { People, verifyCompany } from "./people";
 import { PhoneCode, Phones } from "./phone-code";
+import { Requests, type RequestCounts } from "./requests";
 
 // Panoul administratorului, doar în română. Datele vin numai după parolă și codul de pe
 // telefon; regula stă în baza de date (supabase/panou-admin.sql), nu aici.
@@ -63,19 +64,26 @@ function Bars({ title, rows }: { title: string; rows: [string, number][] }) {
 }
 
 function Panel() {
-  const [tab, setTab] = useState<"acasa" | "verificari" | "firme" | "muncitori" | "jurnal" | "siguranta">(() =>
+  const [tab, setTab] = useState<"acasa" | "verificari" | "cereri" | "firme" | "muncitori" | "siguranta">(() =>
     // Din e-mailul „Am uitat parola”.
     window.location.hash === "#parola" ? "siguranta" : "acasa"
   );
   const [overview, setOverview] = useState<Overview | null>(null);
   const [checks, setChecks] = useState<AdminData | null>(null);
+  const [requests, setRequests] = useState<RequestCounts | null>(null);
+  const [openId, setOpenId] = useState<string>(); // fișa deschisă dintr-o cerere
   const [days, setDays] = useState<(typeof DAYS)[number]>(7);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
   const load = useCallback(async () => {
-    const [o, c] = await Promise.all([supabase.rpc("admin_overview"), supabase.rpc("partner_admin_list")]);
-    if (o.error || c.error || !o.data || !c.data) return setFailed(true);
+    const [o, c, r] = await Promise.all([
+      supabase.rpc("admin_overview"),
+      supabase.rpc("partner_admin_list"),
+      supabase.rpc("admin_requests", { p_status: "new", p_offset: 0 }),
+    ]);
+    if (!o.data || !c.data || !r.data) return setFailed(true);
+    setRequests(r.data.counts);
     setOverview(o.data as Overview);
     setChecks(c.data as AdminData);
   }, []);
@@ -106,9 +114,11 @@ function Panel() {
   );
 
   const toCheck = checks ? checks.companies.length + checks.reports.length : 0;
+  const newRequests = requests?.new ?? 0;
   const todo: { icon: IconName; n: number; label: string; text: string; go?: () => void }[] =
     overview && checks
       ? [
+          { icon: "chat", n: newRequests, label: "Cereri și mesaje noi", text: "Așteaptă răspunsul tău", go: () => setTab("cereri") },
           { icon: "building", n: checks.companies.length, label: "Firme de verificat", text: "Așteaptă aprobarea ta", go: () => setTab("verificari") },
           { icon: "partners", n: checks.reports.length, label: "Anunțuri raportate", text: "Le păstrezi sau le scoți", go: () => setTab("verificari") },
           { icon: "mail", n: overview.unpaid.length, label: "Abonamente neplătite", text: overview.unpaid.map((u) => `${u.name} (din ${dateTime(u.since)})`).join("; ") },
@@ -121,12 +131,15 @@ function Panel() {
     <>
       <h1 className="text-center text-2xl font-bold sm:text-3xl">Panou admin</h1>
       <div className="mx-auto mt-5 grid max-w-lg grid-cols-3 gap-2 md:max-w-none md:grid-cols-6">
-        {([["acasa", "Acasă", 0], ["verificari", "Verificări", toCheck], ["firme", "Firme", 0], ["muncitori", "Muncitori", 0], ["jurnal", "Jurnal", 0], ["siguranta", "Siguranță", 0]] as const).map(([value, label, count]) => (
+        {([["acasa", "Acasă", 0], ["verificari", "Verificări", toCheck], ["cereri", "Cereri", newRequests], ["firme", "Firme", 0], ["muncitori", "Muncitori", 0], ["siguranta", "Siguranță", 0]] as const).map(([value, label, count]) => (
           <button
             key={value}
             type="button"
             aria-pressed={tab === value}
-            onClick={() => setTab(value)}
+            onClick={() => {
+              setOpenId(undefined);
+              setTab(value);
+            }}
             className={`btn min-w-0 gap-1 px-1.5 py-2.5 text-sm max-[359px]:text-xs sm:gap-1.5 ${tab === value ? "btn-primary" : "btn-ghost"}`}
           >
             {label}
@@ -141,12 +154,21 @@ function Panel() {
         <div className="mt-6 grid gap-2">
           <Phones />
           <ChangePassword />
+          <Log />
         </div>
       )}
 
-      {tab === "firme" && <People key="firme" kind="company" onChanged={load} />}
-      {tab === "muncitori" && <People key="muncitori" kind="worker" onChanged={load} />}
-      {tab === "jurnal" && <Log />}
+      {tab === "firme" && <People key="firme" kind="company" initialId={openId} onChanged={load} />}
+      {tab === "muncitori" && <People key="muncitori" kind="worker" initialId={openId} onChanged={load} />}
+      {tab === "cereri" && (
+        <Requests
+          onChanged={load}
+          onOpen={(kind, id) => {
+            setOpenId(id);
+            setTab(kind === "company" ? "firme" : "muncitori");
+          }}
+        />
+      )}
 
       {tab === "verificari" && checks && (
         <section className={`${cardClass} mt-6`}>

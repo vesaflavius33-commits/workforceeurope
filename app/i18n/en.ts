@@ -335,6 +335,7 @@ export const en: Texts = {
           text: [
             "From workers: name, date of birth, phone, city, citizenship (EU or non-EU), category, trade and years of experience, entered by you in the form, the account email address and password, the availability you choose (when you can start, your notice period and whether you currently have an employment contract), plus the date and time you gave your consent. Optionally, the certificates and qualifications you upload.",
             "From companies: the account email address and password, plus the list of unlocked contacts and the subscription status. When the account is created we also ask for the company profile: name, VAT number, registered address, contact person, phone and industry. Card details are entered directly with Stripe; we do not see or store them.",
+            "From the contact form: your name, email address and message. When a company requests a non-EU person, we keep the request.",
             "The language you choose is stored only in your browser.",
           ],
         },
@@ -358,6 +359,7 @@ export const en: Texts = {
           text: [
             "Workers' data: for as long as you are interested in a job or until you ask for deletion.",
             "Companies' data: for as long as the account is active or until you ask for deletion.",
+            "Contact form messages and requests for non-EU people: for up to 12 months or until you ask for deletion.",
           ],
         },
         {

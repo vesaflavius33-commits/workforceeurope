@@ -335,6 +335,7 @@ export const ro = {
           text: [
             "De la muncitori: nume, data nașterii, telefon, oraș, cetățenie (din UE sau din afara UE), categorie, meserie și ani de experiență, introduse de tine în formular, adresa de e-mail și parola contului, disponibilitatea pe care o alegi (când poți începe, preavizul și dacă ai acum un contract de muncă), plus data și ora la care ți-ai dat consimțământul. Opțional, atestatele și certificatele pe care le încarci.",
             "De la firme: adresa de e-mail și parola contului, plus lista contactelor deblocate și starea abonamentului. La crearea contului cerem și profilul firmei: nume, Partita IVA (codul fiscal), adresa sediului, persoana de contact, telefon și domeniu. Datele cardului sunt introduse direct la Stripe; noi nu le vedem și nu le stocăm.",
+            "Din formularul de contact: numele, adresa de e-mail și mesajul tău. Când o firmă cere o persoană din afara UE, păstrăm cererea.",
             "Limba aleasă se păstrează doar în browserul tău.",
           ],
         },
@@ -358,6 +359,7 @@ export const ro = {
           text: [
             "Datele muncitorilor: cât timp ești interesat de un loc de muncă sau până când ceri ștergerea.",
             "Datele firmelor: cât timp contul este activ sau până când ceri ștergerea.",
+            "Mesajele din formularul de contact și cererile pentru persoane din afara UE: cel mult 12 luni sau până când ceri ștergerea.",
           ],
         },
         {

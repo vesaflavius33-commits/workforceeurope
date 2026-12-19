@@ -1,8 +1,10 @@
 import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
 import { CONTACT_EMAIL } from "../../contact";
+import { saveRequest } from "../save-request";
 
-// Formularul de pe pagina Contact: mesajul ajunge în căsuța contact@ de pe Namecheap.
+// Formularul de pe pagina Contact: mesajul se păstrează în Panoul admin → Cereri
+// și ajunge în căsuța contact@ de pe Namecheap.
 // Parola căsuței stă doar în Vercel, în variabila SMTP_PASSWORD.
 
 const WHO = { firma: "o firmă", personal: "cineva care caută de lucru" } as const;
@@ -42,8 +44,11 @@ export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
   if (tooMany(ip)) return NextResponse.json({ error: "too_many" }, { status: 429 });
 
+  const language = oneLine(String(body.language ?? "")).slice(0, 5);
+  const saved = await saveRequest({ kind: "contact", name, email, who, language, message });
+
   const password = process.env.SMTP_PASSWORD;
-  if (!password) return NextResponse.json({ error: "not_configured" }, { status: 503 });
+  if (!password && !saved) return NextResponse.json({ error: "not_configured" }, { status: 503 });
 
   const transport = nodemailer.createTransport({
     host: "mail.privateemail.com",
@@ -63,13 +68,17 @@ export async function POST(request: Request) {
         `Nume: ${name}`,
         `Email: ${email}`,
         `Cine scrie: ${WHO[who as keyof typeof WHO]}`,
-        `Limba site-ului: ${oneLine(String(body.language ?? "")) || "-"}`,
+        `Limba site-ului: ${language || "-"}`,
         "",
         message,
+        ...(saved ? ["", "Îl găsești și în Panoul admin, la Cereri: https://www.fidelisworkforce.com/admin"] : []),
       ].join("\n"),
     });
-  } catch {
-    return NextResponse.json({ error: "send_failed" }, { status: 502 });
+  } catch (error) {
+    const { code, responseCode } = error as { code?: string; responseCode?: number };
+    console.error("contact: send failed", [code, responseCode].filter(Boolean).join(" ") || "unknown");
+    // Mesajul este deja în panou, deci nu s-a pierdut.
+    if (!saved) return NextResponse.json({ error: "send_failed" }, { status: 502 });
   }
   return NextResponse.json({ ok: true });
 }

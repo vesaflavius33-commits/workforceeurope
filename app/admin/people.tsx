@@ -81,14 +81,14 @@ function Tag({ tone = "plain", children }: { tone?: "plain" | "good" | "warn" | 
   return <span className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${color}`}>{children}</span>;
 }
 
-export function People({ kind, onChanged }: { kind: Kind; onChanged: () => void }) {
+export function People({ kind, initialId, onChanged }: { kind: Kind; initialId?: string; onChanged: () => void }) {
   const t = TEXTS[kind];
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("");
   const [test, setTest] = useState(false);
   const [list, setList] = useState<{ total: number; rows: Row[] } | null>(null);
   const [failed, setFailed] = useState(false);
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(initialId ?? null);
   const last = useRef(0);
 
   const load = useCallback(async (offset: number) => {

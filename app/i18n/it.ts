@@ -337,6 +337,7 @@ export const it: Texts = {
           text: [
             "Dai lavoratori: nome, data di nascita, telefono, città, cittadinanza (UE o extracomunitaria), categoria, mestiere e anni di esperienza, inseriti da te nel modulo, l'indirizzo email e la password dell'account, la disponibilità che scegli (quando puoi iniziare, il preavviso e se hai attualmente un contratto di lavoro), più la data e l'ora in cui hai dato il consenso. Facoltativamente, gli attestati e i certificati che carichi.",
             "Dalle aziende: l'indirizzo email e la password dell'account, più l'elenco dei contatti sbloccati e lo stato dell'abbonamento. Alla creazione dell'account chiediamo anche il profilo dell'azienda: nome, Partita IVA, indirizzo della sede, persona di contatto, telefono e settore. I dati della carta vengono inseriti direttamente su Stripe; noi non li vediamo e non li conserviamo.",
+            "Dal modulo di contatto: il tuo nome, l'indirizzo email e il messaggio. Quando un'azienda richiede una persona extracomunitaria, conserviamo la richiesta.",
             "La lingua scelta viene salvata solo nel tuo browser.",
           ],
         },
@@ -360,6 +361,7 @@ export const it: Texts = {
           text: [
             "Dati dei lavoratori: finché ti interessa trovare lavoro o finché non ne chiedi la cancellazione.",
             "Dati delle aziende: finché l'account è attivo o finché non ne chiedi la cancellazione.",
+            "I messaggi del modulo di contatto e le richieste di persone extracomunitarie: al massimo 12 mesi o finché non ne chiedi la cancellazione.",
           ],
         },
         {

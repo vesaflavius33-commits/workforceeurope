@@ -345,6 +345,7 @@ export const de: Texts = {
           text: [
             "Von Arbeitskräften: Name, Geburtsdatum, Telefon, Stadt, Staatsangehörigkeit (EU oder Drittstaat), Kategorie, Beruf und Jahre Berufserfahrung, die Sie im Formular angeben, E-Mail-Adresse und Passwort des Kontos, die von Ihnen gewählte Verfügbarkeit (wann Sie anfangen können, Ihre Kündigungsfrist und ob Sie derzeit einen Arbeitsvertrag haben) sowie Datum und Uhrzeit Ihrer Einwilligung. Optional die Nachweise und Zertifikate, die Sie hochladen.",
             "Von Firmen: E-Mail-Adresse und Passwort des Kontos sowie die Liste der freigeschalteten Kontakte und der Status des Abos. Bei der Kontoerstellung fragen wir auch das Firmenprofil ab: Name, USt-IdNr., Firmenadresse, Ansprechperson, Telefon und Branche. Kartendaten werden direkt bei Stripe eingegeben; wir sehen und speichern sie nicht.",
+            "Aus dem Kontaktformular: Ihr Name, Ihre E-Mail-Adresse und Ihre Nachricht. Wenn eine Firma eine Person aus einem Drittstaat anfragt, speichern wir die Anfrage.",
             "Die gewählte Sprache wird nur in Ihrem Browser gespeichert.",
           ],
         },
@@ -368,6 +369,7 @@ export const de: Texts = {
           text: [
             "Daten der Arbeitskräfte: solange Sie an einer Arbeitsstelle interessiert sind oder bis Sie die Löschung verlangen.",
             "Daten der Firmen: solange das Konto aktiv ist oder bis Sie die Löschung verlangen.",
+            "Nachrichten aus dem Kontaktformular und Anfragen zu Personen aus Drittstaaten: höchstens 12 Monate oder bis Sie die Löschung verlangen.",
           ],
         },
         {
