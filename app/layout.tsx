@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
+import { AppIntro } from "./app-intro";
 import "./globals.css";
 import { startupImages } from "./startup-images";
 
@@ -30,8 +31,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ro" className={font.variable}>
-      <body>{children}</body>
+    <html lang="ro" className={font.variable} suppressHydrationWarning>
+      <body>
+        <AppIntro />
+        {children}
+      </body>
     </html>
   );
 }

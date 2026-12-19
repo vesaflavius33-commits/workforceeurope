@@ -180,3 +180,97 @@ details[open] > .section-title::after {
   scrollbar-width: thin;
   scrollbar-color: rgb(148 163 184 / 0.5) transparent;
 }
+
+/* Ecranul de deschidere al aplicației de pe telefon (vezi app/app-intro.tsx). */
+.app-intro {
+  display: none;
+}
+@media (display-mode: standalone) {
+  html:not([data-intro="vazut"]) .app-intro {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #030a14 url("/aplicatie/deschidere.webp") center / cover no-repeat;
+    /* Dacă imaginea nu se încarcă, ecranul se stinge oricum. */
+    animation: app-intro-fallback 0.5s ease 9s forwards;
+  }
+  /* Rămâne 4 secunde după ce s-a încărcat imaginea. */
+  html[data-intro="gata"] .app-intro {
+    animation: app-intro-out 0.6s ease 4s forwards;
+  }
+}
+@media (display-mode: standalone) and (orientation: landscape) {
+  html:not([data-intro="vazut"]) .app-intro {
+    background-image: url("/aplicatie/deschidere-lat.webp");
+  }
+}
+@keyframes app-intro-fallback {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes app-intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.app-intro-message {
+  display: none;
+  position: absolute;
+  inset-inline: 0;
+  /* Chiar sub glob: imaginea e cât lățimea ecranului. */
+  top: calc(50% + max(47vw, 21.5vh));
+  padding-inline: 1.5rem;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 0 4px #020617, 0 2px 12px #020617;
+  opacity: 0;
+  animation: app-intro-in 0.8s ease 0.4s forwards;
+}
+html[data-intro-lang="ro"] .app-intro-message[data-language="ro"],
+html[data-intro-lang="en"] .app-intro-message[data-language="en"],
+html[data-intro-lang="it"] .app-intro-message[data-language="it"],
+html[data-intro-lang="de"] .app-intro-message[data-language="de"] {
+  display: block;
+}
+.app-intro-title {
+  font-size: clamp(1.45rem, 6.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffa347;
+}
+.app-intro-text {
+  margin-top: 0.6rem;
+  font-size: clamp(1rem, 4.1vw, 1.6rem);
+  line-height: 1.35;
+  color: #fff;
+}
+/* Telefonul culcat: globul umple ecranul, deci mesajul stă jos, pe o umbră. */
+@media (orientation: landscape) {
+  .app-intro-message {
+    top: auto;
+    bottom: 0;
+    padding-block: 2.5rem 0.9rem;
+    background: linear-gradient(transparent, rgb(2 6 23 / 0.9) 45%);
+  }
+  .app-intro-title {
+    font-size: clamp(1.2rem, 3vw, 2.5rem);
+  }
+  .app-intro-text {
+    margin-top: 0.25rem;
+    font-size: clamp(0.9rem, 1.8vw, 1.5rem);
+  }
+}
+@keyframes app-intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
