@@ -239,6 +239,9 @@ export const de: Texts = {
     "Sie haben schon ein Konto als Arbeitskraft? Hier anmelden",
   passwordShort: "Passwort",
   forgotPassword: "Passwort vergessen",
+  resetHelp: "Geben Sie die E-Mail-Adresse Ihres Kontos ein. Wir senden Ihnen einen Link, um ein neues Passwort zu wählen.",
+  resetSend: "Senden",
+  backToLogin: "Zurück zur Anmeldung",
   resetSent:
     "Wir haben Ihnen eine E-Mail geschickt. Öffnen Sie den Link und wählen Sie dann auf Ihrer Seite ein neues Passwort.",
   confirmEmail:
@@ -277,7 +280,6 @@ export const de: Texts = {
   availableFromDate: (date) => `Verfügbar ab ${date}`,
 
   messages: {
-    emailNeeded: "Geben Sie zuerst Ihre E-Mail-Adresse ein.",
     registerFailed: "Fehler, bitte versuchen Sie es erneut.",
     filesInvalid:
       "Sie können höchstens 5 PDF-, JPG- oder PNG-Dateien mit je maximal 10 MB hochladen.",

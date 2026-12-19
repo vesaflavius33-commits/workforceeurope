@@ -236,6 +236,9 @@ export const ro = {
   haveWorkerAccount: "Ai deja cont personal? Intră aici",
   passwordShort: "Parolă",
   forgotPassword: "Am uitat parola",
+  resetHelp: "Introdu e-mailul contului tău. Îți trimitem un link ca să alegi o parolă nouă.",
+  resetSend: "Trimite",
+  backToLogin: "Înapoi la conectare",
   resetSent:
     "Ți-am trimis un e-mail. Deschide linkul, apoi alege o parolă nouă în pagina ta.",
   confirmEmail:
@@ -274,7 +277,6 @@ export const ro = {
   availableFromDate: (date: string) => `Disponibil din ${date}`,
 
   messages: {
-    emailNeeded: "Scrie întâi adresa de e-mail.",
     registerFailed: "Eroare, încearcă din nou.",
     filesInvalid:
       "Poți încărca maximum 5 fișiere PDF, JPG sau PNG, de cel mult 10 MB fiecare.",

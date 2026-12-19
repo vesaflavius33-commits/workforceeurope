@@ -236,6 +236,9 @@ export const it: Texts = {
   haveWorkerAccount: "Hai già un account lavoratore? Entra qui",
   passwordShort: "Password",
   forgotPassword: "Ho dimenticato la password",
+  resetHelp: "Inserisci l'email del tuo account. Ti inviamo un link per scegliere una nuova password.",
+  resetSend: "Invia",
+  backToLogin: "Torna all'accesso",
   resetSent:
     "Ti abbiamo inviato un'email. Apri il link, poi scegli una nuova password nella tua pagina.",
   confirmEmail:
@@ -274,7 +277,6 @@ export const it: Texts = {
   availableFromDate: (date) => `Disponibile da: ${date}`,
 
   messages: {
-    emailNeeded: "Prima scrivi l'indirizzo email.",
     registerFailed: "Errore, riprova.",
     filesInvalid:
       "Puoi caricare al massimo 5 file PDF, JPG o PNG, fino a 10 MB ciascuno.",
