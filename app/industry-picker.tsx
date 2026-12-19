@@ -1,0 +1,176 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useLanguage, useTexts } from "./i18n";
+import { INDUSTRIES, industryName } from "./industries";
+import { inputClass } from "./ui";
+
+// Fără diacritice și litere mari: „curatenie” găsește „Curățenie”.
+const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+// Lista domeniilor, în stilul listelor site-ului, cu căutare și mai multe alegeri.
+export function IndustryPicker({
+  value,
+  onChange,
+  label,
+}: {
+  value: string[];
+  onChange: (value: string[]) => void;
+  label: string;
+}) {
+  const t = useTexts();
+  const language = useLanguage();
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+
+  const words = plain(query).split(/\s+/).filter(Boolean);
+  const groups = INDUSTRIES.map(({ group, items }) => ({
+    group: group[language],
+    items: items.filter(({ names }) => {
+      const text = plain(`${names[language]} ${group[language]}`);
+      return words.every((w) => text.includes(w));
+    }),
+  })).filter(({ items }) => items.length > 0);
+
+  function toggle(id: string) {
+    onChange(value.includes(id) ? value.filter((v) => v !== id) : [...value, id]);
+  }
+
+  // Se închide la un clic în afară, la ieșirea cu Tab sau cu Escape; nu și după o alegere.
+  useEffect(() => {
+    if (!open) return;
+    function closeOutside(e: Event) {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    }
+    function closeOnEscape(e: KeyboardEvent) {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open]);
+
+  return (
+    <div className="grid gap-2">
+      <div ref={root} className={`relative text-base ${open ? "z-40" : "z-10"}`}>
+        {/* Câmp ascuns: dacă nu s-a ales nimic, browserul arată aici mesajul. */}
+        <input
+          tabIndex={-1}
+          aria-hidden
+          name="fields"
+          required
+          value={value.join(",")}
+          onChange={() => {}}
+          onFocus={() => button.current?.focus()}
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-px opacity-0"
+        />
+        <button
+          ref={button}
+          type="button"
+          aria-label={value.length ? `${label}: ${t.industriesChosen(value.length)}` : label}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          onClick={() => {
+            setQuery("");
+            setOpen(!open);
+          }}
+          className={`${inputClass} flex items-center justify-between gap-3 text-left`}
+        >
+          <span className={value.length ? "" : "text-slate-400"}>
+            {value.length ? t.industriesChosen(value.length) : t.industriesChoose}
+          </span>
+          <svg aria-hidden viewBox="0 0 12 12" className={`size-3 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}>
+            <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+        {open && (
+          <div className="absolute left-0 top-full mt-2 w-full overflow-hidden rounded-2xl border border-white/15 bg-slate-900 shadow-2xl">
+            <div className="border-b border-white/10 p-1.5">
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                // Enter nu trimite formularul.
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") e.preventDefault();
+                }}
+                autoComplete="off"
+                placeholder={t.industriesSearch}
+                aria-label={t.industriesSearch}
+                className={inputClass}
+              />
+            </div>
+            <div role="listbox" aria-multiselectable aria-label={label} className="max-h-64 overflow-y-auto p-1.5">
+              {groups.map(({ group, items }) => (
+                <div key={group || "alt"} role="group" aria-label={group || undefined} className="mb-1">
+                  {group && <p aria-hidden className="px-3 pb-1 pt-2 text-xs font-semibold text-slate-400">{group}</p>}
+                  {items.map(({ id, names }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      role="option"
+                      aria-selected={value.includes(id)}
+                      onClick={() => toggle(id)}
+                      className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-slate-200 transition hover:bg-white/10 focus:bg-white/10 focus:outline-none"
+                    >
+                      <span
+                        aria-hidden
+                        className={`grid size-5 shrink-0 place-items-center rounded-md border text-xs font-bold ${
+                          value.includes(id) ? "silver border-white/40" : "border-white/30"
+                        }`}
+                      >
+                        {value.includes(id) && "✓"}
+                      </span>
+                      {names[language]}
+                    </button>
+                  ))}
+                </div>
+              ))}
+              {groups.length === 0 && (
+                <p role="status" className="px-3 py-3 text-sm text-slate-300">{t.industriesNone}</p>
+              )}
+            </div>
+            <div className="border-t border-white/10 p-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  button.current?.focus();
+                }}
+                className="btn btn-primary w-full px-4 py-2 text-sm"
+              >
+                {t.industriesDone}
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+      {value.length > 0 && (
+        <ul className="flex flex-wrap gap-2">
+          {value.map((id) => (
+            <li key={id} className="max-w-full">
+              <button
+                type="button"
+                onClick={() => toggle(id)}
+                aria-label={t.industriesRemove(industryName(id, language))}
+                className="flex max-w-full items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-left text-sm text-slate-100 transition hover:bg-white/20"
+              >
+                <span className="min-w-0 break-words">{industryName(id, language)}</span>
+                <span aria-hidden>×</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

@@ -2,6 +2,8 @@ import { createClient } from "@supabase/supabase-js";
 import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
 import { CONTACT_EMAIL } from "../../contact";
+import { countryName } from "../../vat";
+import { industryName } from "../../industries";
 import { ro } from "../../i18n/ro";
 import { requestEmail } from "./email";
 
@@ -61,7 +63,7 @@ export async function POST(request: Request) {
     await Promise.all([
       asCompany
         .from("companies")
-        .select("name, city, phone, field, hiring_categories, hiring_details")
+        .select("name, country, vat, address, postal_code, city, contact_person, phone, fields, field")
         .maybeSingle(),
       asCompany.rpc("my_subscription_status"),
       asCompany.rpc("non_eu_workers"),
@@ -133,15 +135,19 @@ export async function POST(request: Request) {
         title: "FIRMA CARE CERE",
         heading: oneLine(company?.name) || user.email || "-",
         rows: [
+          { label: "Persoană de contact", value: oneLine(company?.contact_person) },
           { label: "Telefon", value: phone, href: `tel:${phone.replace(/[^\d+]/g, "")}` },
           { label: "E-mail", value: user.email ?? "", href: `mailto:${user.email}` },
-          { label: "Oraș", value: oneLine(company?.city) },
-          { label: "Domeniu", value: oneLine(company?.field) },
+          { label: "Partita IVA / CUI", value: oneLine(company?.vat) },
+          { label: "Adresă", value: oneLine(company?.address) },
+          { label: "Oraș", value: [oneLine(company?.postal_code), oneLine(company?.city)].filter(Boolean).join(" ") },
+          { label: "Țară", value: countryName(oneLine(company?.country), "ro") },
           {
-            label: "Caută",
-            value: ((company?.hiring_categories as string[] | null) ?? []).map(categoryName).join("; "),
+            label: "Domenii",
+            value:
+              ((company?.fields as string[] | null) ?? []).map((id) => oneLine(industryName(id, "ro"))).join("; ") ||
+              oneLine(company?.field),
           },
-          { label: "Detalii", value: oneLine(company?.hiring_details) },
         ],
       },
     ],

@@ -191,12 +191,22 @@ export const de: Texts = {
   companyName: "Name der Firma",
   companyPhone: "Telefon der Firma (sehen nur wir)",
   fixedDetailsNote: (email: string) =>
-    `Die Firmendaten können nach der Anmeldung nicht mehr geändert werden; Sie können nur ändern, welches Personal Sie suchen. Falls sie korrigiert werden müssen, schreiben Sie uns an ${email}.`,
-  companyField: "Branche der Firma",
-  companyFieldExample: "Z. B. Bau",
+    `Die Firmendaten können nach der Anmeldung nicht mehr im Konto geändert werden. Für jede Änderung schreiben Sie uns an ${email}.`,
+  companyField: "Branchen der Firma",
+  industriesChosen: (n: number) => n === 1 ? "1 Branche gewählt" : `${n} Branchen gewählt`,
+  industriesChoose: "Eine oder mehrere wählen",
+  industriesSearch: "Branche suchen",
+  industriesNone: "Keine Branche gefunden. Wählen Sie „Andere Branche“.",
+  industriesDone: "Fertig",
+  industriesRemove: (name: string) => `Entfernen: ${name}`,
   minTwoCharacters: "Mindestens 2 Zeichen",
-  whoDoYouNeed: "Wen suchen Sie?",
-  hiringDetails: "Details (z. B. 3 Maurer und 2 Elektriker)",
+  companyCountry: "Land",
+  companyVat: "USt-IdNr.",
+  companyAddress: "Firmenadresse (Straße und Nummer)",
+  companyPostalCode: "PLZ",
+  companyContactPerson: "Ansprechperson (Vor- und Nachname)",
+  vatHint: "Prüfen Sie die Nummer: Sie scheint für das gewählte Land nicht zu stimmen.",
+  requestChange: "Änderung per E-Mail anfragen",
   publicNotice:
     "Die Daten der Firma sind nicht öffentlich. Auf der Website ist nur die Anzahl der registrierten Firmen zu sehen.",
   completeProfile:
@@ -204,7 +214,6 @@ export const de: Texts = {
   companyProfile: "Firmenprofil",
   saving: "Wird gespeichert...",
   saveProfile: "Profil speichern",
-  saveHiring: "Gesuchtes Personal speichern",
 
   availableWorkers: "Verfügbare Arbeitskräfte",
   findStaffSection: "Personal suchen",
@@ -333,7 +342,7 @@ export const de: Texts = {
           heading: "Welche Daten wir erheben",
           text: [
             "Von Arbeitskräften: Name, Geburtsdatum, Telefon, Stadt, Staatsangehörigkeit (EU oder Drittstaat), Kategorie, Beruf und Jahre Berufserfahrung, die Sie im Formular angeben, E-Mail-Adresse und Passwort des Kontos, die von Ihnen gewählte Verfügbarkeit (wann Sie anfangen können, Ihre Kündigungsfrist und ob Sie derzeit einen Arbeitsvertrag haben) sowie Datum und Uhrzeit Ihrer Einwilligung. Optional die Nachweise und Zertifikate, die Sie hochladen.",
-            "Von Firmen: E-Mail-Adresse und Passwort des Kontos sowie die Liste der freigeschalteten Kontakte und der Status des Abos. Bei der Kontoerstellung fragen wir auch das Firmenprofil ab: Name, Stadt, Branche und gesuchtes Personal. Kartendaten werden direkt bei Stripe eingegeben; wir sehen und speichern sie nicht.",
+            "Von Firmen: E-Mail-Adresse und Passwort des Kontos sowie die Liste der freigeschalteten Kontakte und der Status des Abos. Bei der Kontoerstellung fragen wir auch das Firmenprofil ab: Name, USt-IdNr., Firmenadresse, Ansprechperson, Telefon und Branche. Kartendaten werden direkt bei Stripe eingegeben; wir sehen und speichern sie nicht.",
             "Die gewählte Sprache wird nur in Ihrem Browser gespeichert.",
           ],
         },
@@ -391,7 +400,7 @@ export const de: Texts = {
         {
           heading: "Für Firmen",
           text: [
-            "Bei der Kontoerstellung gibt die Firma echte Daten an: Name, Stadt, Branche und gesuchtes Personal. Auf der Website ist öffentlich nur die Anzahl der registrierten Firmen zu sehen; Firmendaten werden nicht angezeigt.",
+            "Bei der Kontoerstellung gibt die Firma echte Daten an: Name, USt-IdNr., Firmenadresse, Ansprechperson, Telefon und Branche. Änderungen werden per E-Mail angefragt. Auf der Website ist öffentlich nur die Anzahl der registrierten Firmen zu sehen; Firmendaten werden nicht angezeigt.",
             "Die Freischaltung eines Kandidatenkontakts kostet {contact} € als einmalige Zahlung über Stripe.",
             "Das Monatsabo kostet {sub} € pro Monat und bietet Zugang zu den Kontakten aller verfügbaren Arbeitskräfte aus der EU, solange es aktiv ist. Es verlängert sich automatisch jeden Monat über Stripe, bis Sie es in Ihrem Konto über die Schaltfläche „Abo verwalten“ kündigen. Nach dem Ende des Abos bleiben nur die einzeln freigeschalteten Kontakte sichtbar.",
             "Die Liste des Personals aus Drittstaaten ist nur mit aktivem Abo sichtbar. Dessen Kontaktdaten sind nicht im Abo enthalten und können nicht einzeln freigeschaltet werden. Die Firma schreibt uns, und der Preis wird für jede Arbeitskraft einzeln und vor jeder Zahlung schriftlich vereinbart. Gezahlt wird in drei Etappen: bei Vertragsabschluss, bei Erteilung des Visums und bei der Einstellung.",

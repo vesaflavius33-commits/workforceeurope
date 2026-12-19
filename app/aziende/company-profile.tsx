@@ -1,155 +1,207 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CATEGORIES } from "../categories";
 import { CONTACT_EMAIL } from "../contact";
+import { Dropdown } from "../dropdown";
 import { capitalize, Field, PHONE_PATTERN, RequiredMark, TextInput } from "../field";
-import { useTexts } from "../i18n";
+import { useLanguage, useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
+import { IndustryPicker } from "../industry-picker";
+import { industryName } from "../industries";
 import { supabase } from "../supabase";
-import { cardClass, inputClass, primaryButton } from "../ui";
+import { cardClass, inputClass, primaryButton, secondaryButton } from "../ui";
+import { cleanVat, COUNTRIES, countryName, validVat } from "../vat";
 
-export type Profile = {
-  name: string;
-  city: string;
-  phone: string;
-  field: string;
-  hiring_categories: string[];
-  hiring_details: string;
-};
-
-export const emptyProfile: Profile = {
+const emptyTexts = {
   name: "",
+  country: "",
+  vat: "",
+  address: "",
+  postal_code: "",
   city: "",
+  contact_person: "",
   phone: "",
-  field: "",
-  hiring_categories: [],
-  hiring_details: "",
 };
 
-const COLUMNS = "name, city, phone, field, hiring_categories, hiring_details";
+export const emptyProfile = {
+  ...emptyTexts,
+  fields: [] as string[], // codurile din app/industries.ts
+};
 
-// Datele firmei se scriu o singură dată, la prima salvare. Apoi baza de date lasă
-// schimbat doar ce personal caută (vezi supabase/date-blocate.sql).
-async function saveProfile(p: Profile, isNew: boolean) {
+export type Profile = typeof emptyProfile;
+
+type TextKey = keyof typeof emptyTexts;
+const KEYS = Object.keys(emptyTexts) as TextKey[];
+
+// Ordinea în care apar, la înscriere și în cont.
+const TEXT_FIELDS = {
+  name: { caps: "first", max: 100, autoComplete: "organization" },
+  address: { caps: "words", max: 150, autoComplete: "street-address" },
+  postal_code: { caps: "words", max: 12, autoComplete: "postal-code" },
+  city: { caps: "words", max: 100, autoComplete: "address-level2" },
+  contact_person: { caps: "words", max: 100, autoComplete: "name" },
+} as const;
+
+function isComplete(p: Profile) {
+  return KEYS.every((key) => p[key].trim()) && p.fields.length > 0 && validVat(p.vat, p.country);
+}
+
+// Datele firmei se scriu o singură dată. Apoi baza de date nu mai lasă firma să le schimbe
+// (vezi supabase/firma-partita-iva.sql); le corectăm noi, la cerere prin e-mail.
+async function saveProfile(p: Profile) {
   const { data } = await supabase.auth.getSession();
-  const editable = {
-    hiring_categories: p.hiring_categories,
-    hiring_details: capitalize(p.hiring_details.trim(), "first"),
+  const { error } = await supabase.from("companies").insert({
+    company_id: data.session?.user.id,
+    name: capitalize(p.name.trim(), "first"),
+    country: p.country,
+    vat: cleanVat(p.vat, p.country),
+    address: capitalize(p.address.trim(), "words"),
+    postal_code: p.postal_code.trim().toUpperCase(),
+    city: capitalize(p.city.trim(), "words"),
+    contact_person: capitalize(p.contact_person.trim(), "words"),
+    phone: p.phone.trim(),
+    fields: p.fields,
+    field: industryName(p.fields[0], "ro"), // coloana veche, obligatorie în baza de date
     visible: true,
-    updated_at: new Date().toISOString(),
-  };
-  const { error } = isNew
-    ? await supabase.from("companies").insert({
-        company_id: data.session?.user.id,
-        name: capitalize(p.name.trim(), "first"),
-        city: capitalize(p.city.trim(), "words"),
-        phone: p.phone.trim(),
-        field: capitalize(p.field.trim(), "first"),
-        ...editable,
-      })
-    : await supabase
-        .from("companies")
-        .update(editable)
-        .eq("company_id", data.session?.user.id);
+  });
   return !error;
 }
 
-export function CompanyFields({
-  profile,
-  onChange,
-  locked = false,
-}: {
-  profile: Profile;
-  onChange: (p: Profile) => void;
-  // După înscriere datele firmei doar se afișează.
-  locked?: boolean;
-}) {
+function useLabels(): Record<TextKey, string> {
   const t = useTexts();
-  const fixed = [
-    ["name", t.companyName],
-    ["city", t.city],
-    ["phone", t.companyPhone],
-    ["field", t.companyField],
-  ] as const;
+  return {
+    name: t.companyName,
+    country: t.companyCountry,
+    vat: t.companyVat,
+    address: t.companyAddress,
+    postal_code: t.companyPostalCode,
+    city: t.city,
+    contact_person: t.companyContactPerson,
+    phone: t.companyPhone,
+  };
+}
+
+// Formularul de la înscriere.
+export function CompanyFields({ profile, onChange }: { profile: Profile; onChange: (p: Profile) => void }) {
+  const t = useTexts();
+  const language = useLanguage();
+  const labels = useLabels();
+  const text = (key: keyof typeof TEXT_FIELDS) => {
+    const { caps, max, autoComplete } = TEXT_FIELDS[key];
+    return (
+      <Field label={labels[key]} required>
+        <TextInput
+          name={key}
+          caps={caps}
+          required
+          minLength={2}
+          maxLength={max}
+          autoComplete={autoComplete}
+          pattern=".*\S.*\S.*"
+          title={t.minTwoCharacters}
+          value={profile[key]}
+          onValue={(value) => onChange({ ...profile, [key]: value })}
+        />
+      </Field>
+    );
+  };
   return (
     <>
-      {locked ? (
-        <div className="rounded-xl border border-white/10 bg-black/20 p-4 text-sm">
-          <dl className="grid gap-2">
-            {fixed.map(([key, label]) => (
-              <div key={key} className="flex flex-wrap justify-between gap-x-4">
-                <dt className="text-slate-400">{label}</dt>
-                <dd className="font-semibold break-words">{profile[key] || "—"}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-3 text-slate-300">{t.fixedDetailsNote(CONTACT_EMAIL)}</p>
-        </div>
-      ) : (
-        fixed.map(([key, label]) => (
-          <Field key={key} label={label} required>
-            {key === "phone" ? (
-              <input
-                required
-                type="tel"
-                autoComplete="tel"
-                pattern={PHONE_PATTERN}
-                title={t.phoneHint}
-                maxLength={40}
-                value={profile.phone}
-                onChange={(e) => onChange({ ...profile, phone: e.target.value })}
-                className={inputClass}
-              />
-            ) : (
-              <TextInput
-                caps={key === "city" ? "words" : "first"}
-                required
-                minLength={2}
-                maxLength={100}
-                pattern=".*\S.*\S.*"
-                title={t.minTwoCharacters}
-                placeholder={key === "field" ? t.companyFieldExample : undefined}
-                value={profile[key]}
-                onValue={(value) => onChange({ ...profile, [key]: value })}
-              />
-            )}
-          </Field>
-        ))
-      )}
-      <fieldset className="grid gap-2 text-sm">
-        <legend className="mb-2 font-semibold">{t.whoDoYouNeed}</legend>
-        {CATEGORIES.map((key) => (
-          <label key={key} className="flex items-center gap-3">
-            <input
-              type="checkbox"
-              checked={profile.hiring_categories.includes(key)}
-              onChange={(e) =>
-                onChange({
-                  ...profile,
-                  hiring_categories: e.target.checked
-                    ? [...profile.hiring_categories, key]
-                    : profile.hiring_categories.filter((k) => k !== key),
-                })
-              }
-              className="h-5 w-5 shrink-0 accent-violet-500"
-            />
-            {t.categories[key].label}
-          </label>
-        ))}
-      </fieldset>
-      <Field label={t.hiringDetails}>
-        <TextInput
-          caps="first"
-          maxLength={200}
-          value={profile.hiring_details}
-          onValue={(hiring_details) => onChange({ ...profile, hiring_details })}
+      {text("name")}
+      <Field label={labels.country} required group>
+        <Dropdown
+          name="country"
+          required
+          label={labels.country}
+          value={profile.country}
+          onChange={(country) => onChange({ ...profile, country })}
+          options={COUNTRIES.map((code) => ({ value: code, label: countryName(code, language) }))}
+        />
+      </Field>
+      <Field label={labels.vat} required>
+        <input
+          ref={(el) =>
+            el?.setCustomValidity(
+              profile.vat && profile.country && !validVat(profile.vat, profile.country) ? t.vatHint : ""
+            )
+          }
+          type="text"
+          name="vat"
+          required
+          maxLength={25}
+          autoCapitalize="characters"
+          autoComplete="off"
+          value={profile.vat}
+          onChange={(e) => onChange({ ...profile, vat: e.target.value })}
+          className={inputClass}
+        />
+      </Field>
+      {text("address")}
+      <div className="grid grid-cols-[2fr_3fr] items-end gap-3">
+        {text("postal_code")}
+        {text("city")}
+      </div>
+      {text("contact_person")}
+      <Field label={labels.phone} required>
+        <input
+          type="tel"
+          name="phone"
+          required
+          autoComplete="tel"
+          pattern={PHONE_PATTERN}
+          title={t.phoneHint}
+          maxLength={40}
+          value={profile.phone}
+          onChange={(e) => onChange({ ...profile, phone: e.target.value })}
+          className={inputClass}
+        />
+      </Field>
+      <Field label={t.companyField} required group>
+        <IndustryPicker
+          label={t.companyField}
+          value={profile.fields}
+          onChange={(fields) => onChange({ ...profile, fields })}
         />
       </Field>
       <p className="text-sm text-slate-300">
-        {t.publicNotice}
+        {t.publicNotice} {t.fixedDetailsNote(CONTACT_EMAIL)}
       </p>
     </>
+  );
+}
+
+// După înscriere datele doar se citesc; schimbarea se cere prin e-mail.
+function CompanyDetails({ profile }: { profile: Profile & { field?: string } }) {
+  const t = useTexts();
+  const language = useLanguage();
+  const labels = useLabels();
+  return (
+    <div className="mt-4 rounded-xl border border-white/10 bg-black/20 p-4 text-sm">
+      <dl className="grid gap-2">
+        {KEYS.map((key) => (
+          <div key={key} className="flex flex-wrap justify-between gap-x-4">
+            <dt className="text-slate-400">{labels[key]}</dt>
+            <dd className="min-w-0 break-words font-semibold">
+              {(key === "country" ? countryName(profile.country, language) : profile[key]) || "—"}
+            </dd>
+          </div>
+        ))}
+        <div className="flex flex-wrap justify-between gap-x-4">
+          <dt className="text-slate-400">{t.companyField}</dt>
+          {/* Firmele vechi au domeniul scris de ele, nu ales din listă. */}
+          <dd className="min-w-0 break-words font-semibold">
+            {profile.fields.map((id) => industryName(id, language)).join(", ") || profile.field || "—"}
+          </dd>
+        </div>
+      </dl>
+      <p className="mt-4 text-slate-300">{t.fixedDetailsNote(CONTACT_EMAIL)}</p>
+      <a
+        href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${t.requestChange}: ${profile.name}`)}`}
+        className={`${secondaryButton} mt-3 w-full`}
+      >
+        {t.requestChange}
+      </a>
+    </div>
   );
 }
 
@@ -173,7 +225,8 @@ export function CompanyProfile({
     async function load() {
       const { data, error } = await supabase
         .from("companies")
-        .select(COLUMNS)
+        .select([...KEYS, "fields", "field"].join(", "))
+        .returns<Profile[]>()
         .maybeSingle();
       if (error) {
         setMessage("profileLoadFailed");
@@ -192,7 +245,7 @@ export function CompanyProfile({
       if (signup) {
         const fromSignup: Profile = { ...emptyProfile, ...signup };
         setProfile(fromSignup);
-        if (await saveProfile(fromSignup, true)) {
+        if (isComplete(fromSignup) && (await saveProfile(fromSignup))) {
           setState("saved");
           onReady();
           return;
@@ -207,7 +260,7 @@ export function CompanyProfile({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
-    const ok = await saveProfile(profile, state === "missing");
+    const ok = await saveProfile(profile);
     setSaving(false);
     setMessage(ok ? "profileSaved" : "profileSaveFailed");
     if (ok) {
@@ -218,14 +271,12 @@ export function CompanyProfile({
 
   const form = (
     <form onSubmit={handleSubmit} className="mt-4 grid gap-4">
-      {state === "missing" && (
-        <p className="text-sm text-slate-300">
-          <RequiredMark /> {t.requiredFields}
-        </p>
-      )}
-      <CompanyFields profile={profile} onChange={setProfile} locked={state === "saved"} />
+      <p className="text-sm text-slate-300">
+        <RequiredMark /> {t.requiredFields}
+      </p>
+      <CompanyFields profile={profile} onChange={setProfile} />
       <button type="submit" disabled={saving} className={primaryButton}>
-        {saving ? t.saving : state === "saved" ? t.saveHiring : t.saveProfile}
+        {saving ? t.saving : t.saveProfile}
       </button>
     </form>
   );
@@ -246,7 +297,7 @@ export function CompanyProfile({
       {state === "saved" && (
         <>
           <h2 className="section-title no-toggle">{t.companyProfile}</h2>
-          {form}
+          <CompanyDetails profile={profile} />
           {/* Parola, sub datele firmei. */}
           {children && <div className="mt-6 border-t border-white/10 pt-4">{children}</div>}
         </>
