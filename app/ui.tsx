@@ -1,6 +1,5 @@
 "use client";
 
-import { Orbitron } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,10 +9,6 @@ import { supabase } from "./supabase";
 import { LanguageSwitcher, useLanguage, useTexts } from "./i18n";
 import { PARTNERS } from "./i18n/partners";
 import { PLANS } from "./i18n/plans";
-
-// Literele cele mai apropiate de cele din logo. Se încarcă doar unde apare numele scris.
-const fidelisFont = Orbitron({ subsets: ["latin"], weight: "800", preload: false });
-const workForceFont = Orbitron({ subsets: ["latin"], weight: "600", preload: false });
 
 export const inputClass =
   "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-slate-400 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-500/40";
@@ -45,14 +40,11 @@ export function Logo() {
   );
 }
 
-// Numele scris ca în logo: aceleași litere și culori, fără imagine.
+// Numele fără glob, pe un singur rând: chiar literele din banner, decupate din imagine.
 function Wordmark() {
   return (
-    <Link href="/" aria-label="Fidelis WorkForce" className="flex items-baseline gap-2 whitespace-nowrap leading-none">
-      <span className={`${fidelisFont.className} bg-gradient-to-b from-[#f6f1e6] to-[#d9d0ba] bg-clip-text text-2xl text-transparent`}>
-        Fidelis
-      </span>
-      <span className={`${workForceFont.className} text-lg text-[#cdbf9c]`}>WorkForce</span>
+    <Link href="/" aria-label="Fidelis WorkForce" className="block max-w-64">
+      <Image src="/nume-fidelis-workforce.webp" alt="" width={960} height={108} sizes="256px" loading="eager" className="h-auto w-full" />
     </Link>
   );
 }
