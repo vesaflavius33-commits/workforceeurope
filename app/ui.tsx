@@ -66,10 +66,16 @@ const ICONS = {
   key: "M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z",
   calendar: "M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5",
   chat: "M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.076-4.076a1.526 1.526 0 0 1 1.037-.443 48.282 48.282 0 0 0 5.68-.494c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z",
+  install: "M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3",
   logout: "M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75",
 } as const;
 
 export type IconName = keyof typeof ICONS;
+
+type InstallPromptEvent = Event & {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
+};
 
 export function Icon({ name }: { name: IconName }) {
   return (
@@ -139,6 +145,37 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
   const [open, setOpen] = useState(false);
   // Pe calculator meniul stă strâns la iconițe și se deschide singur cât ții mouse-ul pe el.
   const [wide, setWide] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
+  const [installHelp, setInstallHelp] = useState(false);
+  const [installed, setInstalled] = useState(false);
+  const [isIOS, setIsIOS] = useState(false);
+
+  useEffect(() => {
+    setInstalled(
+      window.matchMedia("(display-mode: standalone)").matches ||
+        (navigator as Navigator & { standalone?: boolean }).standalone === true,
+    );
+    setIsIOS(
+      /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1),
+    );
+
+    const onPrompt = (event: Event) => {
+      event.preventDefault();
+      setInstallPrompt(event as InstallPromptEvent);
+    };
+    const onInstalled = () => {
+      setInstalled(true);
+      setInstallPrompt(null);
+      setInstallHelp(false);
+    };
+    window.addEventListener("beforeinstallprompt", onPrompt);
+    window.addEventListener("appinstalled", onInstalled);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onPrompt);
+      window.removeEventListener("appinstalled", onInstalled);
+    };
+  }, []);
 
   // Conținutul paginii lasă loc doar pentru meniul strâns; cel deschis trece peste pagină.
   useEffect(() => {
@@ -181,6 +218,23 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
     await supabase.auth.signOut();
     // Pagina se reîncarcă, ca să nu rămână date din cont pe ecran.
     window.location.replace(window.location.origin);
+  }
+
+  async function handleInstall(compact: boolean) {
+    if (compact) setWide(true);
+    if (installed) {
+      setInstallHelp(true);
+      return;
+    }
+    if (installPrompt) {
+      await installPrompt.prompt();
+      const { outcome } = await installPrompt.userChoice;
+      setInstallPrompt(null);
+      if (outcome === "accepted") setInstalled(true);
+      else setInstallHelp(true);
+      return;
+    }
+    setInstallHelp((value) => !value);
   }
 
   // Logoul stă pe mijloc, sus pe pagină; în meniu rămân doar opțiunile.
@@ -256,6 +310,24 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
             );
           })}
         </nav>
+
+        <div className="flex flex-col gap-1">
+          <button
+            type="button"
+            onClick={() => void handleInstall(compact)}
+            title={compact ? t.installApp : undefined}
+            aria-expanded={!compact && installHelp}
+            className={`${itemClass} text-sky-200 hover:bg-sky-400/10`}
+          >
+            <Icon name="install" />
+            {!compact && <span>{t.installApp}</span>}
+          </button>
+          {!compact && installHelp && (
+            <p className="mx-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs leading-relaxed text-slate-300">
+              {installed ? t.installAlready : isIOS ? t.installIOSHelp : t.installBrowserHelp}
+            </p>
+          )}
+        </div>
 
         <div className="mt-auto flex flex-col gap-2 border-t border-white/10 pt-4">
           {!compact && <LanguageSwitcher up />}
