@@ -1,6 +1,6 @@
 "use client";
 
-import { Orbitron, Playfair_Display } from "next/font/google";
+import { Orbitron } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -12,7 +12,7 @@ import { PARTNERS } from "./i18n/partners";
 import { PLANS } from "./i18n/plans";
 
 // Literele cele mai apropiate de cele din logo. Se încarcă doar unde apare numele scris.
-const fidelisFont = Playfair_Display({ subsets: ["latin"], weight: "700", preload: false });
+const fidelisFont = Orbitron({ subsets: ["latin"], weight: "800", preload: false });
 const workForceFont = Orbitron({ subsets: ["latin"], weight: "600", preload: false });
 
 export const inputClass =
@@ -33,7 +33,7 @@ export function Logo() {
     // pierd în fundalul paginii, de aceea imaginea iese puțin din locul ei.
     <Link href="/" className="relative isolate block size-[9.25rem] lg:size-[7.75rem]" aria-label="Fidelis WorkForce">
       <Image
-        src="/banner-fidelis.webp"
+        src="/banner-fidelis-workforce.webp"
         alt=""
         width={960}
         height={750}
@@ -49,7 +49,7 @@ export function Logo() {
 function Wordmark() {
   return (
     <Link href="/" aria-label="Fidelis WorkForce" className="flex items-baseline gap-2 whitespace-nowrap leading-none">
-      <span className={`${fidelisFont.className} bg-gradient-to-b from-[#f6f1e6] to-[#d9d0ba] bg-clip-text pb-0.5 text-[1.75rem] text-transparent`}>
+      <span className={`${fidelisFont.className} bg-gradient-to-b from-[#f6f1e6] to-[#d9d0ba] bg-clip-text text-2xl text-transparent`}>
         Fidelis
       </span>
       <span className={`${workForceFont.className} text-lg text-[#cdbf9c]`}>WorkForce</span>
