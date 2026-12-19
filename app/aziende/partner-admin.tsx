@@ -1,5 +1,6 @@
 "use client";
 
+import { ViesCheck } from "../admin/vies-check";
 import { industryName } from "../industries";
 import { countryName } from "../vat";
 
@@ -33,15 +34,15 @@ export function PartnerAdmin({
     <div className="mt-5 grid gap-4">
       <h3 className="font-semibold">Firme de verificat ({data.companies.length})</h3>
       <p className="text-sm text-slate-300">
-        Caută codul fiscal în{" "}
+        Codul fiscal se caută singur în{" "}
         <a href="https://ec.europa.eu/taxation_customs/vies/" target="_blank" rel="noreferrer" className="text-sky-200 underline">
           registrul european VIES
-        </a>{" "}
-        și compară numele și adresa. Nu toate firmele apar acolo. Anunțurile firmei devin vizibile abia după ce o aprobi.
+        </a>.{" "}
+        Compară numele și adresa, apoi hotărăști tu. Anunțurile firmei devin vizibile abia după ce o aprobi.
       </p>
       {data.companies.length === 0 && <p className="text-slate-300">Nicio firmă de verificat.</p>}
       <div className="grid gap-4 md:grid-cols-2">
-        {data.companies.map((c) => (
+        {data.companies.map((c, i) => (
           <div key={c.id} className={card}>
             <p className="break-words text-base font-semibold">{c.name}</p>
             <dl className="mt-2 grid gap-1">
@@ -61,6 +62,8 @@ export function PartnerAdmin({
                 </div>
               ))}
             </dl>
+            {/* Primele câteva singure, restul la cerere: registrul nu primește multe întrebări deodată. */}
+            <ViesCheck id={c.id} name={c.name} country={c.country} vat={c.vat} auto={i < 5} />
             <button type="button" disabled={busy} onClick={() => onVerify(c.id)} className="btn btn-primary mt-4 w-full px-4 py-2.5">
               Am verificat-o, aprob firma
             </button>
