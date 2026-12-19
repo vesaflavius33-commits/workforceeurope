@@ -49,7 +49,7 @@ export function LoginForm() {
     else setSent(true);
   }
 
-  const boxClass = "grid gap-3 rounded-2xl border border-white/10 bg-slate-950/70 p-4 text-left shadow-xl backdrop-blur";
+  const boxClass = "grid gap-3 app-low:gap-2 app-low:p-3 app-tiny:gap-1.5 app-tiny:p-2.5 rounded-2xl border border-white/10 bg-slate-950/70 p-4 text-left shadow-xl backdrop-blur";
 
   if (resetting) {
     return (
@@ -62,8 +62,8 @@ export function LoginForm() {
           </p>
         ) : (
           <>
-            <p className="text-center text-sm text-slate-300">{t.resetHelp}</p>
-            <input type="email" required autoFocus autoComplete="email" placeholder={t.email} aria-label={t.email} value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
+            <p className="text-center text-sm text-slate-300 app-tiny:text-xs">{t.resetHelp}</p>
+            <input type="email" required autoFocus autoComplete="email" placeholder={t.email} aria-label={t.email} value={email} onChange={(e) => setEmail(e.target.value)} className={`${inputClass} app-low:py-2`} />
             <button type="submit" disabled={busy} className="btn btn-primary w-full py-2.5 disabled:opacity-60">{t.resetSend}</button>
             {status && <p role="alert" className="text-center text-sm text-rose-300">{t.messages[status]}</p>}
           </>
@@ -75,10 +75,10 @@ export function LoginForm() {
 
   return (
     <form key="login" onSubmit={signIn} className={boxClass}>
-      <h2 className="text-center text-base font-semibold text-slate-100">{t.homeLoginTitle}</h2>
-      <input type="email" required autoComplete="email" placeholder={t.email} aria-label={t.email} value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
-      <input type="password" required autoComplete="current-password" placeholder={t.passwordShort} aria-label={t.passwordShort} value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
-      <button type="submit" disabled={busy} className="btn btn-ghost w-full border border-white/20 py-2.5 font-semibold">{t.signIn}</button>
+      <h2 className="text-center text-base font-semibold text-slate-100 app-tiny:sr-only">{t.homeLoginTitle}</h2>
+      <input type="email" required autoComplete="email" placeholder={t.email} aria-label={t.email} value={email} onChange={(e) => setEmail(e.target.value)} className={`${inputClass} app-low:py-2`} />
+      <input type="password" required autoComplete="current-password" placeholder={t.passwordShort} aria-label={t.passwordShort} value={password} onChange={(e) => setPassword(e.target.value)} className={`${inputClass} app-low:py-2`} />
+      <button type="submit" disabled={busy} className="btn btn-ghost w-full border border-white/20 py-2.5 app-low:py-2 font-semibold">{t.signIn}</button>
       <button type="button" onClick={() => showReset(true)} className="text-center text-sm text-sky-200 underline">{t.forgotPassword}</button>
       {status && <p className="text-center text-sm text-rose-300">{t.messages[status]}</p>}
     </form>

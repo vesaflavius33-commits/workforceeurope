@@ -58,12 +58,12 @@ function Wordmark() {
 export function Footer() {
   const t = useTexts();
   return (
-    <p className="mt-10 text-center text-sm text-slate-400">
+    <footer className="mt-10 text-center text-sm text-slate-400">
       © Fidelis WorkForce ·{" "}
       <Link href="/privacy" className="underline">{t.privacyShort}</Link> ·{" "}
       <Link href="/termini" className="underline">{t.termsShort}</Link> ·{" "}
       <Link href="/contact" className="underline">{t.contactShort}</Link>
-    </p>
+    </footer>
   );
 }
 
@@ -425,8 +425,11 @@ export function PageShell({
   children,
   width = "max-w-4xl",
   homeLink = false,
+  fit = false,
 }: {
   children: React.ReactNode;
+  // În aplicație, pagina încape într-un ecran: conținutul pe mijloc, subsolul jos.
+  fit?: boolean;
   width?: "max-w-md" | "max-w-2xl" | "max-w-4xl";
   // Butonul de întoarcere pe pagina principală, pe paginile de cont.
   homeLink?: boolean;
@@ -440,14 +443,16 @@ export function PageShell({
   const showBack = homeLink && pathname !== accountPage;
   return (
     <main
-      className="side-menu-space min-h-screen bg-cover bg-fixed bg-center px-4 py-8 text-white"
+      className={`side-menu-space min-h-screen bg-cover bg-fixed bg-center px-4 py-8 text-white ${
+        fit ? "app:flex app:min-h-dvh app:flex-col app:pb-3 app:[&_footer]:mt-3 app-tiny:[&_footer]:mt-1 app-tiny:[&_footer]:text-xs" : ""
+      }`}
       style={{
         backgroundImage:
           "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('/sfondo.webp')",
       }}
     >
       <Header />
-      <div className={`mx-auto ${width}`}>
+      <div className={`mx-auto ${width} ${fit ? "app:flex app:w-full app:flex-1 app:flex-col" : ""}`}>
         {children}
         {/* Butonul de întoarcere stă jos, sub conținut, ca să nu strice partea de sus. */}
         {showBack && (
