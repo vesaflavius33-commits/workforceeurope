@@ -19,10 +19,7 @@ export default function CompaniesPage() {
     <PageShell width="max-w-4xl">
       <article className="space-y-12 pb-6">
         <section className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-slate-950/95 via-indigo-950/80 to-slate-950/90 p-6 shadow-2xl backdrop-blur sm:p-10">
-          <span className="inline-flex rounded-full border border-sky-300/25 bg-sky-400/10 px-3 py-1 text-xs font-semibold tracking-wide text-sky-200">
-            {copy.eyebrow}
-          </span>
-          <h1 className="mt-5 max-w-3xl text-balance text-3xl font-bold leading-tight text-white sm:text-5xl">
+          <h1 className="max-w-3xl text-balance text-3xl font-bold leading-tight text-white sm:text-5xl">
             {copy.title}
           </h1>
           <p className="mt-5 max-w-3xl text-pretty leading-relaxed text-slate-200 sm:text-lg">

@@ -1,7 +1,6 @@
 import type { Language } from "./languages";
 
 type CompanyPageCopy = {
-  eyebrow: string;
   title: string;
   intro: string;
   plansCta: string;
@@ -33,7 +32,6 @@ type CompanyPageCopy = {
 
 export const companyPageCopy: Record<Language, CompanyPageCopy> = {
   ro: {
-    eyebrow: "Fidelis Workforce · Soluții pentru angajatori",
     title: "Recrutare simplificată de personal pentru compania ta, din UE și din afara UE",
     intro: "Răsfoiește profiluri de muncitori înscriși și consultă meseria, experiența, disponibilitatea și atestatele declarate. Accesezi datele de contact conform opțiunii de plată alese; pentru personalul din afara UE, echipa noastră îți comunică separat pașii și condițiile.",
     plansCta: "Vezi prețurile",
@@ -82,7 +80,6 @@ export const companyPageCopy: Record<Language, CompanyPageCopy> = {
     finalContact: "Solicită o discuție",
   },
   en: {
-    eyebrow: "Fidelis Workforce · Employer solutions",
     title: "Simpler recruitment for your company, with workers from the EU and beyond",
     intro: "Browse registered worker profiles and review their trade, experience, availability, and declared certificates. Contact details are available according to the access option you choose; for non-EU workers, our team will share the next steps and terms separately.",
     plansCta: "View pricing",
@@ -131,7 +128,6 @@ export const companyPageCopy: Record<Language, CompanyPageCopy> = {
     finalContact: "Request a conversation",
   },
   it: {
-    eyebrow: "Fidelis Workforce · Soluzioni per aziende",
     title: "Reclutamento più semplice per la tua azienda, con lavoratori UE e non UE",
     intro: "Consulta i profili dei lavoratori registrati e valuta mestiere, esperienza, disponibilità e attestati dichiarati. I contatti sono accessibili secondo l'opzione scelta; per i lavoratori non UE, il nostro team ti comunica separatamente i passaggi e le condizioni.",
     plansCta: "Vedi i prezzi",
@@ -180,7 +176,6 @@ export const companyPageCopy: Record<Language, CompanyPageCopy> = {
     finalContact: "Richiedi un colloquio",
   },
   de: {
-    eyebrow: "Fidelis Workforce · Lösungen für Unternehmen",
     title: "Einfachere Personalsuche für Ihr Unternehmen – aus der EU und aus Drittstaaten",
     intro: "Durchsuchen Sie registrierte Profile und sehen Sie Beruf, Erfahrung, Verfügbarkeit und angegebene Nachweise. Kontaktdaten erhalten Sie je nach gewählter Zugangsoption. Für Arbeitskräfte aus Drittstaaten informiert Sie unser Team separat über die nächsten Schritte und Bedingungen.",
     plansCta: "Preise ansehen",

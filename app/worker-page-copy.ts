@@ -1,7 +1,7 @@
 import type { Language } from "./languages";
 
 type WorkerPageCopy = {
-  eyebrow: string; title: string; intro: string; signup: string; howItWorks: string;
+  title: string; intro: string; signup: string; howItWorks: string;
   benefitsTitle: string; benefits: { title: string; body: string }[];
   sectorsTitle: string; stepsTitle: string; steps: { title: string; body: string }[];
   whyTitle: string; reasons: { title: string; body: string }[];
@@ -11,7 +11,6 @@ type WorkerPageCopy = {
 
 export const workerPageCopy: Record<Language, WorkerPageCopy> = {
   ro: {
-    eyebrow: "Fidelis Workforce · Oportunități pentru muncitori",
     title: "Găsește un loc de muncă sigur, direct la angajatori verificați",
     intro: "Înregistrează-te gratuit în câteva minute, creează-ți profilul și intră în contact direct cu companii care caută muncitori calificați și necalificați. Fără comisioane pentru candidați și fără intermediari ascunși.",
     signup: "Creează profil gratuit", howItWorks: "Vezi cum funcționează",
@@ -48,7 +47,6 @@ export const workerPageCopy: Record<Language, WorkerPageCopy> = {
     finalIntro: "Creează-ți profilul gratuit și fă-te vizibil pentru companiile care caută muncitori.", finalCta: "Înregistrează-te gratuit",
   },
   en: {
-    eyebrow: "Fidelis Workforce · Opportunities for workers",
     title: "Find a secure job directly with verified employers",
     intro: "Register for free in just a few minutes, create your profile, and connect directly with companies looking for skilled and unskilled workers. No candidate fees and no hidden intermediaries.",
     signup: "Create a free profile", howItWorks: "See how it works",
@@ -83,7 +81,6 @@ export const workerPageCopy: Record<Language, WorkerPageCopy> = {
     finalTitle: "Ready for your next job?", finalIntro: "Create your free profile and become visible to companies looking for workers.", finalCta: "Register for free",
   },
   it: {
-    eyebrow: "Fidelis Workforce · Opportunità per i lavoratori",
     title: "Trova un lavoro sicuro, direttamente con datori di lavoro verificati",
     intro: "Registrati gratis in pochi minuti, crea il tuo profilo e mettiti in contatto diretto con aziende che cercano lavoratori qualificati e non qualificati. Nessuna commissione per i candidati e nessun intermediario nascosto.",
     signup: "Crea un profilo gratuito", howItWorks: "Scopri come funziona",
@@ -118,7 +115,6 @@ export const workerPageCopy: Record<Language, WorkerPageCopy> = {
     finalTitle: "Pronto per il tuo prossimo lavoro?", finalIntro: "Crea il tuo profilo gratuito e fatti conoscere dalle aziende che cercano lavoratori.", finalCta: "Registrati gratis",
   },
   de: {
-    eyebrow: "Fidelis Workforce · Chancen für Arbeitnehmer",
     title: "Finde eine sichere Stelle direkt bei geprüften Arbeitgebern",
     intro: "Registriere dich in wenigen Minuten kostenlos, erstelle dein Profil und nimm direkten Kontakt zu Unternehmen auf, die qualifizierte und ungelernte Arbeitskräfte suchen. Keine Gebühren für Bewerber und keine versteckten Vermittler.",
     signup: "Kostenloses Profil erstellen", howItWorks: "So funktioniert es",
