@@ -11,7 +11,7 @@ import { PageShell } from "./ui";
 
 // Cele două butoane mari: același stil, culori diferite.
 const heroButton =
-  "btn px-5 py-3";
+  "btn w-full px-5 py-3 sm:h-20";
 
 export default function Home() {
   const t = useTexts();
