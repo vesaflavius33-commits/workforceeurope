@@ -41,8 +41,9 @@ export function LoginForm() {
     setBusy(true);
     setStatus("");
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      // /muncitor detects company accounts too and forwards them to /aziende#parola.
-      redirectTo: `${window.location.origin}/muncitor#parola`,
+      // Fără #: Supabase adaugă el după # datele de intrare, iar cu două # sesiunea nu se mai citește.
+      // /muncitor duce apoi fiecare cont la formularul de parolă.
+      redirectTo: `${window.location.origin}/muncitor?parola`,
     });
     setBusy(false);
     if (error) setStatus(authMessage(error));

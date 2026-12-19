@@ -297,6 +297,7 @@ export const it: Texts = {
     filesInvalid:
       "Puoi caricare al massimo 5 file PDF, JPG o PNG, fino a 10 MB ciascuno.",
     uploadFailed: "Impossibile caricare gli attestati. Riprova.",
+    resetLinkExpired: "Il link dell'email è scaduto o è già stato usato. Premi «Ho dimenticato la password» per riceverne un altro.",
     wrongLogin: "Email o password non corrette.",
     emailNotConfirmed: "Prima conferma l'indirizzo dall'email ricevuta.",
     accountExists: "Esiste già un account con questa email.",

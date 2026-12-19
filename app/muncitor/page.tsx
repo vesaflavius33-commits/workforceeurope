@@ -57,8 +57,16 @@ export default function Muncitor() {
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
-      if (data.session) openProfile();
-      else setChecking(false);
+      // Din e-mailul „Am uitat parola”.
+      const fromReset = new URLSearchParams(window.location.search).has("parola");
+      if (data.session && fromReset) {
+        const admin = data.session.user.app_metadata?.admin === true;
+        window.location.replace(admin ? "/aziende#parola" : "/muncitor#parola");
+      } else if (data.session) openProfile();
+      else {
+        if (fromReset) setStatus("resetLinkExpired");
+        setChecking(false);
+      }
     });
     // Se verifică o singură dată, la deschiderea paginii.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -85,6 +93,11 @@ export default function Muncitor() {
 
   return (
     <PageShell width="max-w-md" homeLink>
+      {status && (
+        <p role="alert" className="mb-4 rounded-xl border border-amber-200/40 bg-slate-950/80 px-4 py-3 text-center text-sm text-amber-50">
+          {t.messages[status]}
+        </p>
+      )}
       <LoginForm />
       <Link href="/inregistrare" className={`${secondaryButton} mt-4 block`}>
         {t.noWorkerAccount}
