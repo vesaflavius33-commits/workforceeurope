@@ -7,6 +7,7 @@ export const ro = {
   myAccountDetails: "Contul meu (disponibilitate și date)",
   navAccount: "Cont firmă",
   companiesInfo: "Pentru companii",
+  workersInfo: "Pentru muncitori",
   privacyShort: "Confidențialitate",
   termsShort: "Termeni",
   contactShort: "Contact",

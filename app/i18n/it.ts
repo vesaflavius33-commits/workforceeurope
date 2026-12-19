@@ -7,6 +7,7 @@ export const it: Texts = {
   myAccountDetails: "Il mio account (disponibilità e dati)",
   navAccount: "Account azienda",
   companiesInfo: "Per le aziende",
+  workersInfo: "Per i lavoratori",
   privacyShort: "Privacy",
   termsShort: "Termini",
   contactShort: "Contatti",
