@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CONTACT_EMAIL } from "../contact";
 import { Dropdown } from "../dropdown";
 import { capitalize, Field, PHONE_PATTERN, RequiredMark, TextInput } from "../field";
 import { useLanguage, useTexts } from "../i18n";
+import { CHANGES } from "../i18n/changes";
 import type { Message } from "../i18n/ro";
 import { IndustryPicker } from "../industry-picker";
 import { industryName } from "../industries";
@@ -47,7 +47,7 @@ function isComplete(p: Profile) {
 }
 
 // Datele firmei se scriu o singură dată. Apoi baza de date nu mai lasă firma să le schimbe
-// (vezi supabase/firma-partita-iva.sql); le corectăm noi, la cerere prin e-mail.
+// (vezi supabase/firma-partita-iva.sql); le schimbă administratorul, când acceptă cererea ei.
 async function saveProfile(p: Profile) {
   const { data } = await supabase.auth.getSession();
   const { error } = await supabase.from("companies").insert({
@@ -81,19 +81,26 @@ function useLabels(): Record<TextKey, string> {
   };
 }
 
-// Formularul de la înscriere.
-export function CompanyFields({ profile, onChange }: { profile: Profile; onChange: (p: Profile) => void }) {
+// Formularul de la înscriere și cel prin care firma cere o modificare. La modificare (`current`),
+// ce lipsește din datele vechi poate rămâne gol, dar ce era completat nu se poate șterge.
+export function CompanyFields({ profile, onChange, current }: {
+  profile: Profile;
+  onChange: (p: Profile) => void;
+  current?: Profile;
+}) {
   const t = useTexts();
   const language = useLanguage();
   const labels = useLabels();
+  const needed = (key: TextKey) => !current || ["name", "city", "phone"].includes(key) || !!current[key];
+  const countryNeeded = needed("country") || !!profile.vat;
   const text = (key: keyof typeof TEXT_FIELDS) => {
     const { caps, max, autoComplete } = TEXT_FIELDS[key];
     return (
-      <Field label={labels[key]} required>
+      <Field label={labels[key]} required={needed(key)}>
         <TextInput
           name={key}
           caps={caps}
-          required
+          required={needed(key)}
           minLength={2}
           maxLength={max}
           autoComplete={autoComplete}
@@ -108,17 +115,17 @@ export function CompanyFields({ profile, onChange }: { profile: Profile; onChang
   return (
     <>
       {text("name")}
-      <Field label={labels.country} required group>
+      <Field label={labels.country} required={countryNeeded} group>
         <Dropdown
           name="country"
-          required
+          required={countryNeeded}
           label={labels.country}
           value={profile.country}
           onChange={(country) => onChange({ ...profile, country })}
           options={COUNTRIES.map((code) => ({ value: code, label: countryName(code, language) }))}
         />
       </Field>
-      <Field label={labels.vat} required>
+      <Field label={labels.vat} required={needed("vat")}>
         <input
           ref={(el) =>
             el?.setCustomValidity(
@@ -127,7 +134,7 @@ export function CompanyFields({ profile, onChange }: { profile: Profile; onChang
           }
           type="text"
           name="vat"
-          required
+          required={needed("vat")}
           maxLength={25}
           autoCapitalize="characters"
           autoComplete="off"
@@ -156,23 +163,143 @@ export function CompanyFields({ profile, onChange }: { profile: Profile; onChang
           className={inputClass}
         />
       </Field>
-      <Field label={t.companyField} required group>
+      <Field label={t.companyField} required={!current || current.fields.length > 0} group>
         <IndustryPicker
-          required
+          required={!current || current.fields.length > 0}
           label={t.companyField}
           value={profile.fields}
           onChange={(fields) => onChange({ ...profile, fields })}
         />
       </Field>
-      <p className="text-sm text-slate-300">
-        {t.publicNotice} {t.fixedDetailsNote(CONTACT_EMAIL)}
-      </p>
+      {!current && <p className="text-sm text-slate-300">{t.publicNotice} {CHANGES[language].note}</p>}
     </>
   );
 }
 
-// După înscriere datele doar se citesc; schimbarea se cere prin e-mail.
-function CompanyDetails({ profile }: { profile: Profile & { field?: string } }) {
+type SavedProfile = Profile & { field?: string };
+type Change = { id: string; status: "pending" | "accepted" | "refused"; changes: Partial<SavedProfile>; reason: string; at: string };
+export type PostAsCompany = (path: string, body: Record<string, unknown>) => Promise<Response | null>;
+
+// După înscriere datele doar se citesc; o modificare se cere de aici și o acceptă administratorul
+// din panou (supabase/modificari-firma.sql).
+function ChangeRequest({ profile, post }: { profile: SavedProfile; post: PostAsCompany }) {
+  const language = useLanguage();
+  const labels = useLabels();
+  const t = useTexts();
+  const c = CHANGES[language];
+  const [change, setChange] = useState<Change | null>(null);
+  const [form, setForm] = useState<Profile | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<keyof typeof c.errors | "">("");
+
+  async function load() {
+    const { data } = await supabase.rpc("company_change_mine");
+    setChange((data as Change | null) ?? null);
+  }
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- cererea se citește la deschidere
+    load();
+  }, []);
+
+  async function send(e: React.FormEvent) {
+    e.preventDefault();
+    if (!form) return;
+    setBusy(true);
+    setError("");
+    const changedFields = form.fields.join() !== profile.fields.join();
+    const res = await post("/api/partners", {
+      action: "change_request",
+      data: {
+        ...form,
+        name: capitalize(form.name.trim(), "first"),
+        vat: cleanVat(form.vat, form.country),
+        postal_code: form.postal_code.trim().toUpperCase(),
+        field: changedFields && form.fields.length ? industryName(form.fields[0], "ro") : profile.field, // coloana veche
+      },
+    });
+    const result: string | undefined = res?.ok ? (await res.json().catch(() => null))?.result : undefined;
+    if (result === "ok" || result === "already") {
+      await load();
+      setForm(null);
+    }
+    if (result !== "ok") setError(result && result in c.errors ? (result as keyof typeof c.errors) : "failed");
+    setBusy(false);
+  }
+
+  async function withdraw() {
+    setBusy(true);
+    setError("");
+    const { data } = await supabase.rpc("company_change_cancel");
+    if (data) await load();
+    else setError("failed");
+    setBusy(false);
+  }
+
+  const alert = error && <p role="alert" className="mt-3 text-rose-300">{c.errors[error]}</p>;
+  if (form) {
+    return (
+      <form onSubmit={send} className="mt-4 grid gap-4 border-t border-white/10 pt-4">
+        <p className="text-slate-300">{c.intro}</p>
+        <CompanyFields profile={form} onChange={setForm} current={profile} />
+        {alert}
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" onClick={() => { setForm(null); setError(""); }} className="btn btn-ghost px-3 py-3">{c.cancel}</button>
+          <button type="submit" disabled={busy} className="btn btn-primary px-3 py-3">{busy ? c.sending : c.send}</button>
+        </div>
+      </form>
+    );
+  }
+  if (change?.status === "pending") {
+    return (
+      <div className="mt-4 rounded-xl border border-amber-200/40 bg-amber-200/10 p-4">
+        <p className="font-semibold text-amber-50">{c.pending}</p>
+        <dl className="mt-2 grid gap-1">
+          {KEYS.filter((key) => key in change.changes).map((key) => (
+            <div key={key} className="flex flex-wrap justify-between gap-x-4">
+              <dt className="text-slate-300">{labels[key]}</dt>
+              <dd className="min-w-0 break-words font-semibold">{key === "country" ? countryName(change.changes.country!, language) : change.changes[key]}</dd>
+            </div>
+          ))}
+          {change.changes.fields && (
+            <div className="flex flex-wrap justify-between gap-x-4">
+              <dt className="text-slate-300">{t.companyField}</dt>
+              <dd className="min-w-0 break-words font-semibold">{change.changes.fields.map((id) => industryName(id, language)).join(", ")}</dd>
+            </div>
+          )}
+        </dl>
+        <p className="mt-3 text-slate-200">{c.pendingText}</p>
+        {alert}
+        <button type="button" disabled={busy} onClick={withdraw} className="btn btn-ghost mt-3 w-full px-4 py-2.5">{c.withdraw}</button>
+      </div>
+    );
+  }
+  return (
+    <>
+      {change?.status === "accepted" && (
+        <p role="status" className="mt-4 rounded-xl border border-emerald-300/30 bg-emerald-500/10 p-3 text-emerald-100">✓ {c.accepted}</p>
+      )}
+      {change?.status === "refused" && (
+        <p role="status" className="mt-4 break-words rounded-xl border border-rose-300/40 bg-rose-500/10 p-3 text-rose-50">
+          {c.refused}{change.reason && ` ${c.reason}: ${change.reason}`}
+        </p>
+      )}
+      <p className="mt-4 text-slate-300">{c.note}</p>
+      {alert}
+      <button
+        type="button"
+        onClick={() => {
+          setError("");
+          setForm({ ...Object.fromEntries(KEYS.map((key) => [key, profile[key] ?? ""])), fields: profile.fields } as Profile);
+        }}
+        className={`${secondaryButton} mt-3 w-full`}
+      >
+        {c.ask}
+      </button>
+    </>
+  );
+}
+
+function CompanyDetails({ profile, post }: { profile: SavedProfile; post: PostAsCompany }) {
   const t = useTexts();
   const language = useLanguage();
   const labels = useLabels();
@@ -195,23 +322,19 @@ function CompanyDetails({ profile }: { profile: Profile & { field?: string } }) 
           </dd>
         </div>
       </dl>
-      <p className="mt-4 text-slate-300">{t.fixedDetailsNote(CONTACT_EMAIL)}</p>
-      <a
-        href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${t.requestChange}: ${profile.name}`)}`}
-        className={`${secondaryButton} mt-3 w-full`}
-      >
-        {t.requestChange}
-      </a>
+      <ChangeRequest profile={profile} post={post} />
     </div>
   );
 }
 
 // Profilul firmei conectate. Fără profil, firma nu vede lista muncitorilor.
 export function CompanyProfile({
+  post,
   onReady,
   badge,
   children,
 }: {
+  post: PostAsCompany;
   onReady: () => void;
   badge?: React.ReactNode; // se vede mereu, sub titlu
   children?: React.ReactNode; // doar când e deschis
@@ -313,7 +436,7 @@ export function CompanyProfile({
       {state === "saved" && (
         <>
           <h2 className="section-title no-toggle">{t.companyProfile}</h2>
-          <CompanyDetails profile={profile} />
+          <CompanyDetails profile={profile} post={post} />
           {/* Parola, sub datele firmei. */}
           {children && <div className="mt-6 border-t border-white/10 pt-4">{children}</div>}
         </>

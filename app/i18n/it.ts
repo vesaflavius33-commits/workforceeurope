@@ -189,8 +189,6 @@ export const it: Texts = {
 
   companyName: "Nome dell'azienda",
   companyPhone: "Telefono dell’azienda (lo vediamo solo noi)",
-  fixedDetailsNote: (email: string) =>
-    `I dati dell'azienda non si possono più cambiare dall'account dopo l'iscrizione. Per qualsiasi modifica, scrivici a ${email}.`,
   companyField: "Settori dell'azienda",
   industriesChosen: (n: number) => n === 1 ? "1 settore scelto" : `${n} settori scelti`,
   industriesChoose: "Scegline uno o più",
@@ -205,7 +203,6 @@ export const it: Texts = {
   companyPostalCode: "CAP",
   companyContactPerson: "Persona di contatto (nome e cognome)",
   vatHint: "Controlla il numero: non sembra corretto per il paese scelto.",
-  requestChange: "Chiedi una modifica via email",
   publicNotice:
     "I dati dell'azienda non sono pubblici. Sul sito si vede solo il numero delle aziende registrate.",
   completeProfile: "Completa il profilo dell'azienda per vedere i lavoratori",
@@ -360,7 +357,7 @@ export const it: Texts = {
           text: [
             "Dati dei lavoratori: finché ti interessa trovare lavoro o finché non ne chiedi la cancellazione.",
             "Dati delle aziende: finché l'account è attivo o finché non ne chiedi la cancellazione.",
-            "I messaggi del modulo di contatto e le richieste di persone extracomunitarie: al massimo 12 mesi o finché non ne chiedi la cancellazione.",
+            "I messaggi del modulo di contatto, le richieste di persone extracomunitarie e le richieste di modifica dei dati dell'azienda: al massimo 12 mesi o finché non ne chiedi la cancellazione.",
           ],
         },
         {
@@ -396,7 +393,7 @@ export const it: Texts = {
         {
           heading: "Per le aziende",
           text: [
-            "Alla creazione dell'account l'azienda inserisce dati reali: nome, Partita IVA, indirizzo della sede, persona di contatto, telefono e settore. Le modifiche si chiedono via email. Sul sito compare pubblicamente solo il numero delle aziende registrate; i dati dell'azienda non vengono mostrati.",
+            "Alla creazione dell'account l'azienda inserisce dati reali: nome, Partita IVA, indirizzo della sede, persona di contatto, telefono e settore. Le modifiche si chiedono dall'account e valgono dopo la nostra conferma. Sul sito compare pubblicamente solo il numero delle aziende registrate; i dati dell'azienda non vengono mostrati.",
             "Sbloccare il contatto di un candidato costa {contact} €, pagamento unico, tramite Stripe.",
             "Gli abbonamenti mensili sono: Basic, {basic} € al mese, con 10 contatti di lavoratori UE, 5 annunci di partnership aperti e 5 pubblicati per ogni mese pagato; Premium, {premium} € al mese, con accesso ai contatti di tutti i lavoratori UE disponibili e alle partnership senza limite mensile. Ciò che non usi in un mese non si somma al mese successivo. Gli abbonamenti si rinnovano automaticamente ogni mese, tramite Stripe, finché non li annulli dal tuo account con il pulsante «Gestisci l'abbonamento». Dopo la fine restano visibili i contatti sbloccati singolarmente e quelli aperti con Basic.",
             "Offerta di lancio: le aziende registrate prima della fine dell'offerta, che non hanno mai avuto un abbonamento, possono attivare 2 mesi di Premium gratis dopo la nostra approvazione. L'offerta vale una sola volta per ogni azienda e partita IVA e richiede una carta. Dopo i 2 mesi l'abbonamento continua automaticamente a {premium} € al mese, se non viene annullato prima dall'account. Possiamo chiudere l'offerta per le nuove aziende in qualsiasi momento; i mesi già attivati restano validi.",

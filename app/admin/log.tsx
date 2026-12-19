@@ -9,7 +9,7 @@ import { countryName } from "../vat";
 
 // Jurnalul: ce s-a schimbat din panou, când și la cine. Se scrie în baza de date, nu de aici.
 export type LogEntry = {
-  action: "edit" | "block" | "unblock" | "verify" | "ad_kept" | "ad_removed" | "offer_on" | "offer_off";
+  action: "edit" | "block" | "unblock" | "verify" | "ad_kept" | "ad_removed" | "offer_on" | "change_refused" | "offer_off";
   kind: "company" | "worker";
   name: string;
   details: Record<string, unknown>;
@@ -21,6 +21,7 @@ const ACTIONS: Record<LogEntry["action"], string> = {
   block: "Blocat",
   unblock: "Deblocat",
   verify: "Firmă aprobată",
+  change_refused: "Modificare cerută de firmă, refuzată",
   ad_kept: "Anunț raportat, păstrat",
   ad_removed: "Anunț raportat, scos",
   offer_on: "Oferta de lansare, pornită",

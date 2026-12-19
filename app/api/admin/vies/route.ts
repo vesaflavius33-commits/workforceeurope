@@ -13,7 +13,7 @@ const clean = (v: unknown) => {
 };
 
 export async function POST(request: Request) {
-  const body = (await request.json().catch(() => null)) as { id?: unknown; accessToken?: unknown } | null;
+  const body = (await request.json().catch(() => null)) as { id?: unknown; change?: unknown; accessToken?: unknown } | null;
   if (typeof body?.id !== "string" || typeof body.accessToken !== "string") {
     return NextResponse.json({ error: "invalid" }, { status: 400 });
   }
@@ -22,7 +22,15 @@ export async function POST(request: Request) {
   });
   const { data, error } = await asAdmin.rpc("admin_card", { p_kind: "company", p_id: body.id });
   if (error || !data) return NextResponse.json({ error: "forbidden" }, { status: 403 });
-  const company = data as { country: string; vat: string };
+  let company = data as { country: string; vat: string };
+  // Codul nou, dintr-o cerere de modificare încă deschisă.
+  if (body.change) {
+    const { data: changes } = await asAdmin.rpc("admin_changes");
+    const asked = ((changes ?? []) as { id: string; company_id: string; country: string; vat: string }[])
+      .find((c) => c.id === body.change && c.company_id === body.id);
+    if (!asked) return NextResponse.json({ error: "gone" }, { status: 404 });
+    company = asked;
+  }
 
   if (!company.vat || !company.country) return NextResponse.json({ status: "missing" });
   if (OUTSIDE.includes(company.country)) return NextResponse.json({ status: "outside" });

@@ -189,8 +189,6 @@ export const en: Texts = {
 
   companyName: "Company name",
   companyPhone: "Company phone (only we see it)",
-  fixedDetailsNote: (email: string) =>
-    `The company details cannot be changed from the account after sign-up. For any change, write to us at ${email}.`,
   companyField: "Company industries",
   industriesChosen: (n: number) => n === 1 ? "1 industry chosen" : `${n} industries chosen`,
   industriesChoose: "Choose one or more",
@@ -205,7 +203,6 @@ export const en: Texts = {
   companyPostalCode: "Postal code",
   companyContactPerson: "Contact person (full name)",
   vatHint: "Check the number: it does not look right for the chosen country.",
-  requestChange: "Request a change by email",
   publicNotice:
     "Your company's details are not public. The site shows only the number of registered companies.",
   completeProfile: "Complete the company profile to see the workers",
@@ -358,7 +355,7 @@ export const en: Texts = {
           text: [
             "Workers' data: for as long as you are interested in a job or until you ask for deletion.",
             "Companies' data: for as long as the account is active or until you ask for deletion.",
-            "Contact form messages and requests for non-EU people: for up to 12 months or until you ask for deletion.",
+            "Contact form messages, requests for non-EU people and requests to change company details: for up to 12 months or until you ask for deletion.",
           ],
         },
         {
@@ -394,7 +391,7 @@ export const en: Texts = {
         {
           heading: "For companies",
           text: [
-            "When creating an account, the company enters real information: name, VAT number, registered address, contact person, phone and industry. Changes are requested by email. The site publicly shows only the number of registered companies; company details are not shown.",
+            "When creating an account, the company enters real information: name, VAT number, registered address, contact person, phone and industry. Changes are requested from the account and apply once we accept them. The site publicly shows only the number of registered companies; company details are not shown.",
             "Unlocking a candidate's contact costs €{contact}, a one-time payment through Stripe.",
             "The monthly subscriptions are: Basic, €{basic} per month, with 10 contacts of EU workers, 5 partnership listings opened and 5 published in each paid month; Premium, €{premium} per month, with access to the contacts of all available EU workers and to partnerships without a monthly limit. Anything unused in a month does not carry over to the next. Subscriptions renew automatically every month, through Stripe, until you cancel from your account using the “Manage subscription” button. After the end, individually unlocked contacts and those opened with Basic remain visible.",
             "Launch offer: companies registered before the offer closes that have never had a subscription can activate 2 free months of Premium once we have approved them. The offer is given once per company and VAT number and requires a card. After the 2 months the subscription continues automatically at €{premium} per month, unless it is cancelled first from the account. We may close the offer to new companies at any time; months already activated remain valid.",

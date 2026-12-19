@@ -63,12 +63,14 @@ const FAILED = "Nu a mers. Verifică internetul și încearcă din nou.";
 const GONE = "Între timp s-a schimbat ceva. Am încărcat datele din nou.";
 
 // Aprobarea trece prin server, care trimite și e-mailul către firmă.
-export async function verifyCompany(id: string): Promise<string | undefined> {
+export const verifyCompany = (id: string) => postAsAdmin({ action: "verify", id });
+
+export async function postAsAdmin(body: Record<string, unknown>): Promise<string | undefined> {
   const { data } = await supabase.auth.getSession(); // reînnoiește singură o sesiune expirată
   const res = await fetch("/api/partners", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ action: "verify", id, accessToken: data.session?.access_token }),
+    body: JSON.stringify({ ...body, accessToken: data.session?.access_token }),
   });
   return (await res.json()).result;
 }

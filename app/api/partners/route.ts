@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
 import { CONTACT_EMAIL } from "../../contact";
+import { CHANGES } from "../../i18n/changes";
 import { PARTNERS } from "../../i18n/partners";
 import { PLANS } from "../../i18n/plans";
 import { industryName } from "../../industries";
@@ -10,12 +11,13 @@ import { PLAN_PRICES } from "../../prices";
 import { countryName } from "../../vat";
 import { siteEmail } from "../email";
 
-// Pașii unui parteneriat care trimit și un e-mail. Regulile (limite, cine ce are voie) stau
-// în baza de date (supabase/parteneriate.sql); aici doar chemăm funcția în numele firmei,
+// Pașii unui parteneriat și ai unei modificări de date care trimit și un e-mail. Regulile (limite,
+// cine ce are voie) stau în baza de date (supabase/parteneriate.sql, modificari-firma.sql); aici doar chemăm funcția în numele firmei,
 // iar după ce a reușit, anunțăm cealaltă firmă sau pe noi.
 
 const ACCOUNT_URL = "https://www.fidelisworkforce.com/aziende#parteneriate";
 const PLANS_URL = "https://www.fidelisworkforce.com/aziende#abonament";
+const PROFILE_URL = "https://www.fidelisworkforce.com/aziende#datele-firmei";
 const ADMIN_URL = "https://www.fidelisworkforce.com/admin";
 const oneLine = (v: unknown) => String(v ?? "").replace(/[\r\n]+/g, " ").trim();
 const text = (v: unknown) => (typeof v === "string" ? v : "");
@@ -38,6 +40,10 @@ function rpcFor(action: unknown, body: Record<string, unknown>): [string, Record
       return ["partner_report", { p_ad: text(body.id) }];
     case "verify":
       return ["partner_admin_verify", { p_company: text(body.id) }];
+    case "change_request":
+      return ["company_change_request", { p_data: body.data ?? null, p_language: language }];
+    case "change_answer":
+      return ["admin_change_answer", { p_id: text(body.id), p_accept: body.accept === true, p_reason: text(body.reason) }];
     default:
       return null;
   }
@@ -107,7 +113,7 @@ async function notify(body: Record<string, unknown>, userId: string) {
       : undefined;
 
   // Pentru noi: datele firmei, ca să o putem căuta după codul fiscal.
-  async function tellUs(title: string, companyId: string, ad?: string) {
+  async function tellUs(title: string, companyId: string, ad?: string, footer = "Verifică firma după codul fiscal, apoi aprob-o în Panoul admin, la Verificări.") {
     const c = await company(companyId);
     await send(CONTACT_EMAIL, {
       title,
@@ -126,13 +132,38 @@ async function notify(body: Record<string, unknown>, userId: string) {
         ],
       }],
       button: { href: ADMIN_URL, label: "Deschide panoul" },
-      footer: "Verifică firma după codul fiscal, apoi aprob-o în Panoul admin, la Verificări.",
+      footer,
     });
   }
 
   if (body.action === "publish") {
     const c = await company(userId);
     if (!c.verified_at) await tellUs("Firmă de verificat: a publicat un anunț", userId, text(body.title));
+    return;
+  }
+
+  if (body.action === "change_request") {
+    return tellUs("O firmă cere să își schimbe datele", userId, "", "Mai sus sunt datele de acum. Cele noi le vezi, le accepți sau le refuzi în Panoul admin, la Cereri.");
+  }
+
+  if (body.action === "change_answer") {
+    const { data: change } = await server
+      .from("company_changes").select("company_id, language, reason").eq("id", text(body.id)).single().throwOnError();
+    const language = isLanguage(change.language) ? change.language : DEFAULT_LANGUAGE;
+    const c = CHANGES[language];
+    const accepted = body.accept === true;
+    await send(await emailOf(change.company_id), {
+      language,
+      title: accepted ? c.mail.acceptedTitle : c.mail.refusedTitle,
+      intro: accepted ? c.mail.acceptedText : c.mail.refusedText,
+      sections: [{
+        title: c.mail.firm,
+        heading: oneLine((await company(change.company_id)).name),
+        rows: [{ label: c.reason, value: oneLine(change.reason) }],
+      }],
+      button: { href: PROFILE_URL, label: c.mail.button },
+      footer: c.mail.footer,
+    });
     return;
   }
 

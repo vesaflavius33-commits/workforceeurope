@@ -558,6 +558,7 @@ function Aziende() {
       {/* Abonamentul activ: un semn mic în chenarul „Profilul firmei”. */}
       <div className={profileReady && section !== "profil" ? "hidden" : ""}>
       <CompanyProfile
+        post={postAsCompany}
         onReady={() => {
           setProfileReady(true);
           loadSubscription();

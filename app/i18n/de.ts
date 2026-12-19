@@ -190,8 +190,6 @@ export const de: Texts = {
 
   companyName: "Name der Firma",
   companyPhone: "Telefon der Firma (sehen nur wir)",
-  fixedDetailsNote: (email: string) =>
-    `Die Firmendaten können nach der Anmeldung nicht mehr im Konto geändert werden. Für jede Änderung schreiben Sie uns an ${email}.`,
   companyField: "Branchen der Firma",
   industriesChosen: (n: number) => n === 1 ? "1 Branche gewählt" : `${n} Branchen gewählt`,
   industriesChoose: "Eine oder mehrere wählen",
@@ -206,7 +204,6 @@ export const de: Texts = {
   companyPostalCode: "PLZ",
   companyContactPerson: "Ansprechperson (Vor- und Nachname)",
   vatHint: "Prüfen Sie die Nummer: Sie scheint für das gewählte Land nicht zu stimmen.",
-  requestChange: "Änderung per E-Mail anfragen",
   publicNotice:
     "Die Daten der Firma sind nicht öffentlich. Auf der Website ist nur die Anzahl der registrierten Firmen zu sehen.",
   completeProfile:
@@ -368,7 +365,7 @@ export const de: Texts = {
           text: [
             "Daten der Arbeitskräfte: solange Sie an einer Arbeitsstelle interessiert sind oder bis Sie die Löschung verlangen.",
             "Daten der Firmen: solange das Konto aktiv ist oder bis Sie die Löschung verlangen.",
-            "Nachrichten aus dem Kontaktformular und Anfragen zu Personen aus Drittstaaten: höchstens 12 Monate oder bis Sie die Löschung verlangen.",
+            "Nachrichten aus dem Kontaktformular, Anfragen zu Personen aus Drittstaaten und Anfragen zur Änderung der Firmendaten: höchstens 12 Monate oder bis Sie die Löschung verlangen.",
           ],
         },
         {
@@ -404,7 +401,7 @@ export const de: Texts = {
         {
           heading: "Für Firmen",
           text: [
-            "Bei der Kontoerstellung gibt die Firma echte Daten an: Name, USt-IdNr., Firmenadresse, Ansprechperson, Telefon und Branche. Änderungen werden per E-Mail angefragt. Auf der Website ist öffentlich nur die Anzahl der registrierten Firmen zu sehen; Firmendaten werden nicht angezeigt.",
+            "Bei der Kontoerstellung gibt die Firma echte Daten an: Name, USt-IdNr., Firmenadresse, Ansprechperson, Telefon und Branche. Änderungen werden im Konto angefragt und gelten nach unserer Bestätigung. Auf der Website ist öffentlich nur die Anzahl der registrierten Firmen zu sehen; Firmendaten werden nicht angezeigt.",
             "Die Freischaltung eines Kandidatenkontakts kostet {contact} € als einmalige Zahlung über Stripe.",
             "Die Monatsabos sind: Basic, {basic} € pro Monat, mit 10 Kontakten von Arbeitskräften aus der EU, 5 geöffneten und 5 veröffentlichten Partnerschaftsanzeigen in jedem bezahlten Monat; Premium, {premium} € pro Monat, mit Zugang zu den Kontakten aller verfügbaren Arbeitskräfte aus der EU und zu Partnerschaften ohne monatliche Grenze. Nicht Genutztes wird nicht in den nächsten Monat übertragen. Die Abos verlängern sich automatisch jeden Monat über Stripe, bis Sie in Ihrem Konto über die Schaltfläche „Abo verwalten“ kündigen. Nach dem Ende bleiben einzeln freigeschaltete und mit Basic geöffnete Kontakte sichtbar.",
             "Startangebot: Firmen, die sich vor dem Ende des Angebots registriert haben und noch nie ein Abo hatten, können nach unserer Freigabe 2 kostenlose Monate Premium aktivieren. Das Angebot gilt einmal pro Firma und Umsatzsteuer-Nummer und erfordert eine Karte. Nach den 2 Monaten läuft das Abo automatisch für {premium} € pro Monat weiter, wenn es nicht vorher im Konto gekündigt wird. Wir können das Angebot für neue Firmen jederzeit beenden; bereits aktivierte Monate bleiben gültig.",

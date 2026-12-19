@@ -21,7 +21,8 @@ function words(name: string) {
 const box = "mt-3 rounded-xl border p-3 text-sm";
 
 // Ce scrie în registrul european despre firmă, direct în caseta ei.
-export function ViesCheck({ id, name, country, vat, auto }: { id: string; name: string; country: string; vat: string; auto: boolean }) {
+// Cu `change`, se caută codul nou din cererea de modificare.
+export function ViesCheck({ id, change, name, country, vat, auto }: { id: string; change?: string; name: string; country: string; vat: string; auto: boolean }) {
   const key = `${id} ${country} ${vat}`;
   const [answer, setAnswer] = useState<Answer | null>(() => answers.get(key) ?? null);
   const [busy, setBusy] = useState(false);
@@ -32,14 +33,14 @@ export function ViesCheck({ id, name, country, vat, auto }: { id: string; name: 
     const result: Answer = await fetch("/api/admin/vies", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, accessToken: data.session?.access_token }),
+      body: JSON.stringify({ id, change, accessToken: data.session?.access_token }),
     })
       .then(async (res) => (res.ok ? await res.json() : { status: "unavailable" }))
       .catch(() => ({ status: "unavailable" }));
     if (result.status !== "unavailable") answers.set(key, result);
     setAnswer(result);
     setBusy(false);
-  }, [id, key]);
+  }, [id, change, key]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- registrul se întreabă la deschidere

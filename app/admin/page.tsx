@@ -9,8 +9,9 @@ import { LoginForm } from "../login-form";
 import { PLAN_KEYS, PLAN_PRICES, type Plan } from "../prices";
 import { supabase } from "../supabase";
 import { cardClass, Icon, PageShell, type IconName } from "../ui";
+import { Changes, type CompanyChange } from "./changes";
 import { Log } from "./log";
-import { People, verifyCompany } from "./people";
+import { People, postAsAdmin, verifyCompany } from "./people";
 import { PhoneCode, Phones } from "./phone-code";
 import { Offer, type Plans } from "./offer";
 import { Requests, type RequestCounts } from "./requests";
@@ -73,20 +74,23 @@ function Panel() {
   const [plans, setPlans] = useState<Plans | null>(null);
   const [checks, setChecks] = useState<AdminData | null>(null);
   const [requests, setRequests] = useState<RequestCounts | null>(null);
+  const [changes, setChanges] = useState<CompanyChange[]>([]);
   const [openId, setOpenId] = useState<string>(); // fișa deschisă dintr-o cerere
   const [days, setDays] = useState<(typeof DAYS)[number]>(7);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
   const load = useCallback(async () => {
-    const [o, c, r, p] = await Promise.all([
+    const [o, c, r, p, h] = await Promise.all([
       supabase.rpc("admin_overview"),
       supabase.rpc("partner_admin_list"),
       supabase.rpc("admin_requests", { p_status: "new", p_offset: 0 }),
       supabase.rpc("admin_plans"),
+      supabase.rpc("admin_changes"),
     ]);
-    if (!o.data || !c.data || !r.data || !p.data) return setFailed(true);
+    if (!o.data || !c.data || !r.data || !p.data || !h.data) return setFailed(true);
     setRequests(r.data.counts);
+    setChanges(h.data as CompanyChange[]);
     setPlans(p.data as Plans);
     setOverview(o.data as Overview);
     setChecks(c.data as AdminData);
@@ -110,6 +114,11 @@ function Panel() {
   const closeReport = (id: string, remove: boolean) =>
     run(async () => (await supabase.rpc("partner_admin_report", { p_ad: id, p_remove: remove })).data);
 
+  function openCard(kind: "company" | "worker", id: string) {
+    setOpenId(id);
+    setTab(kind === "company" ? "firme" : "muncitori");
+  }
+
   const alert = failed && (
     <div role="alert" className="mt-5 rounded-xl border border-rose-300/40 bg-rose-500/10 px-4 py-3 text-center text-sm text-rose-100">
       <p>Nu a mers. Verifică internetul și încearcă din nou.</p>
@@ -123,6 +132,7 @@ function Panel() {
     overview && checks
       ? [
           { icon: "chat", n: newRequests, label: "Cereri și mesaje noi", text: "Așteaptă răspunsul tău", go: () => setTab("cereri") },
+          { icon: "key", n: changes.length, label: "Modificări cerute de firme", text: "Le accepți sau le refuzi", go: () => setTab("cereri") },
           { icon: "building", n: checks.companies.length, label: "Firme de verificat", text: "Așteaptă aprobarea ta", go: () => setTab("verificari") },
           { icon: "partners", n: checks.reports.length, label: "Anunțuri raportate", text: "Le păstrezi sau le scoți", go: () => setTab("verificari") },
           { icon: "mail", n: overview.unpaid.length, label: "Abonamente neplătite", text: overview.unpaid.map((u) => `${u.name} (din ${dateTime(u.since)})`).join("; ") },
@@ -136,7 +146,7 @@ function Panel() {
     <>
       <h1 className="text-center text-2xl font-bold sm:text-3xl">Panou admin</h1>
       <div className="mx-auto mt-5 grid max-w-lg grid-cols-3 gap-2 md:max-w-none md:grid-cols-6">
-        {([["acasa", "Acasă", 0], ["verificari", "Verificări", toCheck], ["cereri", "Cereri", newRequests], ["firme", "Firme", 0], ["muncitori", "Muncitori", 0], ["siguranta", "Siguranță", 0]] as const).map(([value, label, count]) => (
+        {([["acasa", "Acasă", 0], ["verificari", "Verificări", toCheck], ["cereri", "Cereri", newRequests + changes.length], ["firme", "Firme", 0], ["muncitori", "Muncitori", 0], ["siguranta", "Siguranță", 0]] as const).map(([value, label, count]) => (
           <button
             key={value}
             type="button"
@@ -166,13 +176,15 @@ function Panel() {
       {tab === "firme" && <People key="firme" kind="company" initialId={openId} onChanged={load} />}
       {tab === "muncitori" && <People key="muncitori" kind="worker" initialId={openId} onChanged={load} />}
       {tab === "cereri" && (
-        <Requests
-          onChanged={load}
-          onOpen={(kind, id) => {
-            setOpenId(id);
-            setTab(kind === "company" ? "firme" : "muncitori");
-          }}
-        />
+        <>
+          <Changes
+            rows={changes}
+            busy={busy}
+            onAnswer={(id, accept, reason) => run(() => postAsAdmin({ action: "change_answer", id, accept, reason }))}
+            onOpen={(id) => openCard("company", id)}
+          />
+          <Requests onChanged={load} onOpen={openCard} />
+        </>
       )}
 
       {tab === "verificari" && checks && (

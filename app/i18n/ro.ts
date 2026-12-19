@@ -190,8 +190,6 @@ export const ro = {
 
   companyName: "Numele firmei",
   companyPhone: "Telefonul firmei (îl vedem doar noi)",
-  fixedDetailsNote: (email: string) =>
-    `Datele firmei nu se mai pot schimba din cont după înscriere. Pentru orice modificare, scrie-ne la ${email}.`,
   companyField: "Domeniile firmei",
   industriesChosen: (n: number) => n === 1 ? "1 domeniu ales" : `${n}${n % 100 === 0 || n % 100 > 19 ? " de" : ""} domenii alese`,
   industriesChoose: "Alege unul sau mai multe",
@@ -206,7 +204,6 @@ export const ro = {
   companyPostalCode: "Cod poștal",
   companyContactPerson: "Persoana de contact (nume și prenume)",
   vatHint: "Verifică numărul: nu pare corect pentru țara aleasă.",
-  requestChange: "Cere o modificare prin e-mail",
   publicNotice:
     "Datele firmei nu apar public. Pe site se vede doar numărul firmelor înregistrate.",
   completeProfile: "Completează profilul firmei ca să vezi personalul",
@@ -358,7 +355,7 @@ export const ro = {
           text: [
             "Datele muncitorilor: cât timp ești interesat de un loc de muncă sau până când ceri ștergerea.",
             "Datele firmelor: cât timp contul este activ sau până când ceri ștergerea.",
-            "Mesajele din formularul de contact și cererile pentru persoane din afara UE: cel mult 12 luni sau până când ceri ștergerea.",
+            "Mesajele din formularul de contact, cererile pentru persoane din afara UE și cererile de modificare a datelor firmei: cel mult 12 luni sau până când ceri ștergerea.",
           ],
         },
         {
@@ -394,7 +391,7 @@ export const ro = {
         {
           heading: "Pentru firme",
           text: [
-            "La crearea contului, firma completează date reale: nume, Partita IVA (codul fiscal), adresa sediului, persoana de contact, telefon și domeniu. Modificările se cer prin e-mail. Pe site apare public doar numărul firmelor înregistrate; datele firmei nu se afișează.",
+            "La crearea contului, firma completează date reale: nume, Partita IVA (codul fiscal), adresa sediului, persoana de contact, telefon și domeniu. Modificările se cer din cont și se aplică după ce le acceptăm. Pe site apare public doar numărul firmelor înregistrate; datele firmei nu se afișează.",
             "Deblocarea contactului unui candidat costă {contact} €, plată unică, prin Stripe.",
             "Abonamentele lunare sunt: Basic, {basic} € pe lună, cu 10 contacte de muncitori din UE, 5 anunțuri de parteneriat deschise și 5 publicate în fiecare lună plătită; Premium, {premium} € pe lună, cu acces la contactele tuturor muncitorilor disponibili din UE și la parteneriate fără limită lunară. Ce nu se folosește într-o lună nu se adună la luna următoare. Abonamentele se reînnoiesc automat în fiecare lună, prin Stripe, până când le anulezi din contul tău, cu butonul „Gestionează abonamentul”. După încheiere rămân vizibile contactele deblocate individual și cele deschise cu Basic.",
             "Oferta de lansare: firmele înscrise înainte de încheierea ofertei, care nu au mai avut abonament, pot activa 2 luni Premium gratuite după ce le aprobăm. Oferta se dă o singură dată pentru fiecare firmă și cod fiscal și cere un card. După cele 2 luni, abonamentul continuă automat cu {premium} € pe lună, dacă nu este anulat înainte din cont. Putem încheia oferta pentru firmele noi oricând; lunile deja activate rămân valabile.",
