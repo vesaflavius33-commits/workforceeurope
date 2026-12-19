@@ -198,6 +198,12 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
     );
   }
 
+  const statusColor = !saved.available
+    ? "text-amber-300"
+    : saved.start_type === "unavailable"
+      ? "text-red-300"
+      : "text-emerald-300";
+
   return (
     <>
       {preview && (
@@ -206,7 +212,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
         </p>
       )}
       <h1 className="text-3xl font-bold">{t.hello(saved.full_name)}</h1>
-      <p className={`mb-6 mt-2 font-semibold ${saved.available ? "text-emerald-300" : "text-amber-300"}`}>
+      <p className={`mb-6 mt-2 font-semibold ${statusColor}`}>
         {saved.available
           ? availabilityText(t, language, saved) ?? t.chooseAvailability
           : t.profileHidden}
@@ -232,7 +238,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
             <div className="grid gap-4 pt-4">
               {/* Situația de acum, într-un chenar. */}
               <div className="grid gap-2 rounded-xl border border-white/10 bg-black/20 p-4 text-sm">
-                <p className={`font-semibold ${saved.available ? "text-emerald-300" : "text-amber-300"}`}>
+                <p className={`font-semibold ${statusColor}`}>
                   {saved.available
                     ? availabilityText(t, language, saved) ?? t.chooseAvailability
                     : t.profileHidden}
@@ -279,6 +285,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
                         ["now", t.startNow],
                         ["notice", t.startAfterNotice],
                         ["date", t.startFromDate],
+                        ["unavailable", t.notAvailable],
                       ] as const
                     ).map(([key, label]) => (
                       <label key={key} className="flex items-center gap-3">
@@ -290,7 +297,12 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
                           onChange={() => change({ start_type: key })}
                           className="size-5 shrink-0 accent-violet-500"
                         />
-                        {label}
+                        <span>
+                          {label}
+                          {key === "unavailable" && (
+                            <span className="block text-sm text-slate-300">{t.notAvailableHelp}</span>
+                          )}
+                        </span>
                       </label>
                     ))}
                     {form.start_type === "notice" && (

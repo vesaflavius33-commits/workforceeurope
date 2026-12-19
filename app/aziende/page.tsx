@@ -355,7 +355,7 @@ function Aziende() {
 
   function renderWorker(w: Worker) {
     const color = availabilityColor(w);
-    const when = color === "red" ? t.notAvailable : availabilityText(t, language, w);
+    const when = availabilityText(t, language, w);
     // O singură bulină pe cartelă: lângă nume sau, cât numele e ascuns, lângă meserie.
     const dot = color && (
       <span className="flex h-[1.375em] shrink-0 items-center">
@@ -444,7 +444,12 @@ function Aziende() {
           </div>
         )}
         <div className="mt-auto pt-5">
-          {nonEuIds.has(w.id) ? (
+          {color === "red" && !contacts[w.id] ? (
+            // Nu se poate cere sau plăti contactul cuiva care nu e disponibil.
+            <p className="rounded-xl border border-red-300/25 bg-red-500/10 px-4 py-3 text-center text-sm font-medium text-red-200">
+              {t.notAvailable}
+            </p>
+          ) : nonEuIds.has(w.id) ? (
             requests[w.id] === "sent" ? (
               <p className="rounded-xl border border-emerald-300/20 bg-emerald-500/10 px-4 py-3 text-center text-sm font-medium text-emerald-200">{t.requestSent}</p>
             ) : (
@@ -569,8 +574,12 @@ function Aziende() {
                   <li className="flex items-center gap-2">
                     <AvailabilityDot color="green" /> {t.availableNow}
                   </li>
-                  <li className="flex items-center gap-2">
+                  {/* Pe telefon rândul lung trece ultimul, ca legenda să ocupe doar două rânduri. */}
+                  <li className="flex items-center gap-2 max-sm:order-last">
                     <AvailabilityDot color="yellow" /> {t.availableLater}
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <AvailabilityDot color="red" /> {t.notAvailable}
                   </li>
                 </ul>
               </div>

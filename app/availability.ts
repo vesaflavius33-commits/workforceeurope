@@ -3,7 +3,7 @@ import type { Texts } from "./i18n/ro";
 
 export type Availability = {
   employed: boolean;
-  start_type: "now" | "notice" | "date" | null;
+  start_type: "now" | "notice" | "date" | "unavailable" | null;
   notice_days: number | null;
   available_from: string | null; // AAAA-LL-ZZ
 };
@@ -26,8 +26,8 @@ export function birthDateLimits() {
 // null dacă muncitorul nu a ales încă.
 export type AvailabilityColor = "green" | "yellow" | "red";
 
-export function availabilityColor(a: Availability & { available: boolean }): AvailabilityColor | null {
-  if (a.available === false) return "red";
+export function availabilityColor(a: Availability): AvailabilityColor | null {
+  if (a.start_type === "unavailable") return "red";
   if (!a.start_type) return null;
   const later =
     (a.start_type === "notice" && a.notice_days) ||
@@ -37,6 +37,7 @@ export function availabilityColor(a: Availability & { available: boolean }): Ava
 
 // Textul pe care îl văd firmele; null dacă muncitorul nu a ales încă.
 export function availabilityText(t: Texts, language: Language, a: Availability) {
+  if (a.start_type === "unavailable") return t.notAvailable;
   if (a.start_type === "notice" && a.notice_days) {
     return t.availableAfterNotice(a.notice_days);
   }

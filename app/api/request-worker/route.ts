@@ -70,6 +70,9 @@ export async function POST(request: Request) {
   if (!worker || !nonEu.some((r) => r.worker_id === workerId)) {
     return NextResponse.json({ error: "not_found" }, { status: 404 });
   }
+  if (worker.start_type === "unavailable") {
+    return NextResponse.json({ error: "unavailable" }, { status: 409 });
+  }
   const category =
     ((categoriesRes.data as { worker_id: string; category: string }[] | null) ?? []).find(
       (r) => r.worker_id === workerId

@@ -101,15 +101,24 @@ export async function POST(request: Request) {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     { global: { headers: { Authorization: `Bearer ${accessToken}` } } }
   );
-  const { data: nonEu, error: nonEuError } = await asCompany
-    .rpc("non_eu_workers")
-    .eq("worker_id", workerId);
+  const [{ data: nonEu, error: nonEuError }, { data: listed, error: listError }] = await Promise.all([
+    asCompany.rpc("non_eu_workers").eq("worker_id", workerId),
+    asCompany.rpc("list_workers").eq("id", workerId),
+  ]);
   if (nonEuError) {
     console.error("Non-EU lookup error:", nonEuError.message);
     return NextResponse.json({ error: "Eroare internă" }, { status: 500 });
   }
   if (nonEu.length > 0) {
     return NextResponse.json({ error: "Preț la cerere" }, { status: 403 });
+  }
+  // Pagina firmei poate fi deschisă de mult: între timp omul s-a ascuns sau nu mai e disponibil.
+  if (listError) {
+    console.error("Worker lookup error:", listError.message);
+    return NextResponse.json({ error: "Eroare internă" }, { status: 500 });
+  }
+  if (listed.length === 0 || listed[0].start_type === "unavailable") {
+    return NextResponse.json({ error: "Indisponibil" }, { status: 403 });
   }
 
   const session = await stripe.checkout.sessions.create({
