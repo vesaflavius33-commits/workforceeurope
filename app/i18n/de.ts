@@ -138,6 +138,8 @@ export const de: Texts = {
   chooseCitizenship: "Staatsangehörigkeit wählen",
   citizenEu: "EU, EWR oder Schweiz",
   citizenNonEu: "Außerhalb der EU (Drittstaat)",
+  euWorkersShort: "EU", // pe telefon
+  nonEuWorkersShort: "Nicht-EU",
   euWorkers: "Arbeitskräfte aus der EU",
   nonEuWorkers: "Personal aus Drittstaaten",
   nonEuIntro: "Die Liste ist nur für Firmen mit Abo verfügbar.",

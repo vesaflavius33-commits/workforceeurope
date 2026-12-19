@@ -139,6 +139,8 @@ export const ro = {
   chooseCitizenship: "Alege cetățenia",
   citizenEu: "Cetățean UE, SEE sau Elveția",
   citizenNonEu: "Cetățean din afara UE (extracomunitar)",
+  euWorkersShort: "Din UE", // pe telefon
+  nonEuWorkersShort: "Non-UE",
   euWorkers: "Personal din UE",
   nonEuWorkers: "Personal extracomunitar",
   nonEuIntro: "Lista este disponibilă doar firmelor cu abonament.",

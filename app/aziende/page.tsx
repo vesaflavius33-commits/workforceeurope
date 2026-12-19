@@ -564,8 +564,32 @@ function Aziende() {
                 )}
               </h2>
               <div className="mt-5">
-              <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                <h1 className="text-3xl font-bold">{t.availableWorkers}</h1>
+              <div className="mb-5 grid grid-cols-2 gap-2">
+                {[false, true].map((nonEu) => (
+                  <button
+                    key={String(nonEu)}
+                    aria-pressed={showNonEu === nonEu}
+                    onClick={() => setShowNonEu(nonEu)}
+                    aria-label={nonEu ? t.nonEuWorkers : t.euWorkers}
+                    className={`btn whitespace-nowrap px-2 py-3 max-[359px]:gap-1 max-[359px]:text-sm sm:px-4 ${
+                      showNonEu === nonEu
+                        ? "btn-primary"
+                        : "btn-ghost"
+                    }`}
+                  >
+                    <span className="sm:hidden">{nonEu ? t.nonEuWorkersShort : t.euWorkersShort}</span>
+                    <span className="max-sm:hidden">{nonEu ? t.nonEuWorkers : t.euWorkers}</span>
+                    {counts && (
+                      <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-sm font-bold tabular-nums max-[359px]:px-1.5 max-[359px]:text-xs">
+                        {nonEu ? counts.nonEu : counts.eu}
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
+
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                <h1 className="whitespace-nowrap text-xl font-bold max-[359px]:text-lg sm:text-2xl">{t.availableWorkers}</h1>
                 <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300">
                   <li className="flex items-center gap-2">
                     <AvailabilityDot color="green" /> {t.availableNow}
@@ -578,28 +602,6 @@ function Aziende() {
                     <AvailabilityDot color="red" /> {t.notAvailable}
                   </li>
                 </ul>
-              </div>
-
-              <div className="mb-4 grid gap-2 sm:grid-cols-2">
-                {[false, true].map((nonEu) => (
-                  <button
-                    key={String(nonEu)}
-                    aria-pressed={showNonEu === nonEu}
-                    onClick={() => setShowNonEu(nonEu)}
-                    className={`btn px-4 py-3 ${
-                      showNonEu === nonEu
-                        ? "btn-primary"
-                        : "btn-ghost"
-                    }`}
-                  >
-                    {nonEu ? t.nonEuWorkers : t.euWorkers}
-                    {counts && (
-                      <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-sm font-bold tabular-nums">
-                        {nonEu ? counts.nonEu : counts.eu}
-                      </span>
-                    )}
-                  </button>
-                ))}
               </div>
 
               <div className="mb-4">

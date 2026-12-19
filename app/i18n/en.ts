@@ -138,6 +138,8 @@ export const en: Texts = {
   chooseCitizenship: "Choose your citizenship",
   citizenEu: "EU, EEA or Swiss citizen",
   citizenNonEu: "Non-EU citizen",
+  euWorkersShort: "EU", // pe telefon
+  nonEuWorkersShort: "Non-EU",
   euWorkers: "EU workers",
   nonEuWorkers: "Non-EU staff",
   nonEuIntro: "The list is available only to companies with a subscription.",
