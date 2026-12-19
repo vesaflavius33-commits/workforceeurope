@@ -206,11 +206,6 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
 
   return (
     <>
-      {preview && (
-        <p className="mb-4 rounded-xl border border-amber-400/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
-          {t.adminPreview}
-        </p>
-      )}
       <h1 className="text-3xl font-bold">{t.hello(saved.full_name)}</h1>
       <p className={`mb-6 mt-2 font-semibold ${statusColor}`}>
         {saved.available
