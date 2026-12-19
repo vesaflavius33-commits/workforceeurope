@@ -38,7 +38,7 @@ export function PartnerAdmin({
         <a href="https://ec.europa.eu/taxation_customs/vies/" target="_blank" rel="noreferrer" className="text-sky-200 underline">
           registrul european VIES
         </a>.{" "}
-        Compară numele și adresa, apoi hotărăști tu. Anunțurile firmei devin vizibile abia după ce o aprobi.
+        Compară numele și adresa, apoi hotărăști tu. Abia după ce o aprobi, anunțurile ei devin vizibile și poate activa cele 2 luni gratuite.
       </p>
       {data.companies.length === 0 && <p className="text-slate-300">Nicio firmă de verificat.</p>}
       <div className="grid gap-4 md:grid-cols-2">

@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { CONTACT_PRICE_EUR, SUBSCRIPTION_PRICE_EUR } from "../prices";
+import { PLANS } from "../i18n/plans";
+import { LaunchOffer, PlanCards } from "../plans";
+import { CONTACT_PRICE_EUR } from "../prices";
 import { useLanguage, useTexts } from "../i18n";
 import { companyPageCopy } from "../company-page-copy";
 import { Icon, PageShell, type IconName } from "../ui";
@@ -14,6 +16,7 @@ export default function CompaniesPage() {
   const language = useLanguage();
   const t = useTexts();
   const copy = companyPageCopy[language];
+  const p = PLANS[language];
 
   return (
     <PageShell width="max-w-4xl">
@@ -112,26 +115,23 @@ export default function CompaniesPage() {
             </h2>
             <p className="mt-2 text-slate-300">{copy.pricingIntro}</p>
           </div>
-          <div className="grid gap-4 md:grid-cols-2">
-            <section className="flex flex-col rounded-2xl border border-violet-300/20 bg-violet-950/30 p-5 sm:p-6">
+          <LaunchOffer />
+          <PlanCards
+            action={() => (
+              <Link href="/aziende?nou" className="btn btn-company w-full px-5 py-3">
+                {copy.createAccount}
+              </Link>
+            )}
+          />
+          <section className="mt-4 flex flex-col gap-x-6 gap-y-3 rounded-2xl border border-violet-300/20 bg-violet-950/30 p-5 sm:flex-row sm:items-center">
+            <div className="min-w-0 flex-1">
               <h3 className="text-lg font-semibold text-white">{copy.individualTitle}</h3>
-              <p className="mt-3 text-2xl font-bold text-violet-200">{copy.individualPrice(CONTACT_PRICE_EUR)}</p>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">{copy.individualBody}</p>
-              <Link href="/aziende?nou" className="btn btn-company mt-5 w-full px-5 py-3">
-                {copy.createAccount}
-              </Link>
-            </section>
-            <section className="flex flex-col rounded-2xl border border-sky-300/30 bg-sky-950/35 p-5 shadow-lg shadow-sky-950/20 sm:p-6">
-              <h3 className="text-lg font-semibold text-white">{copy.subscriptionTitle}</h3>
-              <p className="mt-3 text-2xl font-bold text-sky-200">{copy.subscriptionPrice(SUBSCRIPTION_PRICE_EUR)}</p>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">{copy.subscriptionBody}</p>
-              <Link href="/aziende?nou" className="btn btn-company mt-5 w-full px-5 py-3">
-                {copy.createAccount}
-              </Link>
-            </section>
-          </div>
+              <p className="mt-1 text-sm leading-relaxed text-slate-300">{copy.individualBody}</p>
+            </div>
+            <p className="shrink-0 text-2xl font-bold text-violet-200">{copy.individualPrice(CONTACT_PRICE_EUR)}</p>
+          </section>
           <p className="mx-auto mt-5 max-w-3xl text-center text-sm leading-relaxed text-slate-400">
-            {copy.pricingNote}
+            {p.renewNote} {p.nonEuNote}
           </p>
         </section>
 

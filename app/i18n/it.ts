@@ -224,7 +224,6 @@ export const it: Texts = {
   searchTrade: "Cerca per mestiere (es. muratore)",
   subscriptionActive: "Abbonamento attivo: vedi tutti i contatti dei lavoratori UE.",
   subscriptionActiveShort: "Abbonamento attivo",
-  subscribeFor: (eur: number) => `Abbonati · ${eur} € / mese`,
   subscriptionUnpaidShort: "Pagamento dell'abbonamento non riuscito",
   subscriptionUnpaid:
     "Il pagamento dell'abbonamento non è riuscito. Aggiorna la carta.",
@@ -399,7 +398,8 @@ export const it: Texts = {
           text: [
             "Alla creazione dell'account l'azienda inserisce dati reali: nome, Partita IVA, indirizzo della sede, persona di contatto, telefono e settore. Le modifiche si chiedono via email. Sul sito compare pubblicamente solo il numero delle aziende registrate; i dati dell'azienda non vengono mostrati.",
             "Sbloccare il contatto di un candidato costa {contact} €, pagamento unico, tramite Stripe.",
-            "L'abbonamento mensile costa {sub} € al mese e dà accesso ai contatti di tutti i lavoratori UE disponibili finché è attivo. Si rinnova automaticamente ogni mese, tramite Stripe, finché non lo annulli dal tuo account con il pulsante «Gestisci l'abbonamento». Dopo la fine dell'abbonamento restano visibili solo i contatti sbloccati singolarmente.",
+            "Gli abbonamenti mensili sono: Basic, {basic} € al mese, con 10 contatti di lavoratori UE, 5 annunci di partnership aperti e 5 pubblicati per ogni mese pagato; Premium, {premium} € al mese, con accesso ai contatti di tutti i lavoratori UE disponibili e alle partnership senza limite mensile. Ciò che non usi in un mese non si somma al mese successivo. Gli abbonamenti si rinnovano automaticamente ogni mese, tramite Stripe, finché non li annulli dal tuo account con il pulsante «Gestisci l'abbonamento». Dopo la fine restano visibili i contatti sbloccati singolarmente e quelli aperti con Basic.",
+            "Offerta di lancio: le aziende registrate prima della fine dell'offerta, che non hanno mai avuto un abbonamento, possono attivare 2 mesi di Premium gratis dopo la nostra approvazione. L'offerta vale una sola volta per ogni azienda e partita IVA e richiede una carta. Dopo i 2 mesi l'abbonamento continua automaticamente a {premium} € al mese, se non viene annullato prima dall'account. Possiamo chiudere l'offerta per le nuove aziende in qualsiasi momento; i mesi già attivati restano validi.",
             "L'elenco del personale extracomunitario è visibile solo con un abbonamento attivo. Il loro contatto non è incluso nell'abbonamento e non si può sbloccare singolarmente. L'azienda ci scrive e il prezzo si concorda separatamente per ogni lavoratore, per iscritto, prima di qualsiasi pagamento. Si paga in tre tappe: al contratto, all'ottenimento del visto e all'assunzione.",
             "I contatti possono essere usati solo per offerte di lavoro, non per pubblicità o rivendita.",
             "Gli attestati sono caricati dai lavoratori. Fidelis WorkForce non li verifica; l'azienda deve chiedere gli originali prima dell'assunzione.",
@@ -409,7 +409,7 @@ export const it: Texts = {
           heading: "Partnership tra aziende",
           text: [
             "Le aziende con un account possono pubblicare annunci per cercare o offrire lavori e servizi. Fidelis WorkForce mette solo in contatto: non è parte degli accordi tra aziende, non prende commissioni e non garantisce i lavori, il pagamento o la serietà di alcuna azienda.",
-            "Gratis, ogni azienda può pubblicare in totale 3 annunci e aprire in totale 3 annunci di altre aziende, una sola volta; gli annunci tolti contano comunque. Con l'abbonamento mensile attivo, l'accesso agli annunci e la pubblicazione continuano oltre questo limite, al massimo 20 annunci e 20 richieste al giorno.",
+            "Gratis, ogni azienda può pubblicare in totale 3 annunci e aprire in totale 3 annunci di altre aziende, una sola volta; gli annunci tolti contano comunque. Con Basic il limite è di 5 annunci aperti e 5 pubblicati per ogni mese pagato. Con Premium non c'è limite mensile. In ogni caso si possono pubblicare e inviare al massimo 20 annunci e 20 richieste al giorno.",
             "Gli annunci compaiono dopo che abbiamo verificato l'azienda in base alla Partita IVA. «Azienda verificata» significa solo questo, non una garanzia.",
             "Non sono ammessi annunci con cui un'azienda mette a disposizione di un'altra il proprio personale, dati falsi, pubblicità o contatti scritti nell'annuncio. Possiamo togliere qualsiasi annuncio che viola queste regole. I dati ricevuti da un'altra azienda si possono usare solo per quella collaborazione.",
           ],

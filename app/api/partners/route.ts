@@ -3,8 +3,10 @@ import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
 import { CONTACT_EMAIL } from "../../contact";
 import { PARTNERS } from "../../i18n/partners";
+import { PLANS } from "../../i18n/plans";
 import { industryName } from "../../industries";
 import { DEFAULT_LANGUAGE, isLanguage } from "../../languages";
+import { PLAN_PRICES } from "../../prices";
 import { countryName } from "../../vat";
 import { siteEmail } from "../email";
 
@@ -13,6 +15,7 @@ import { siteEmail } from "../email";
 // iar după ce a reușit, anunțăm cealaltă firmă sau pe noi.
 
 const ACCOUNT_URL = "https://www.fidelisworkforce.com/aziende#parteneriate";
+const PLANS_URL = "https://www.fidelisworkforce.com/aziende#abonament";
 const ADMIN_URL = "https://www.fidelisworkforce.com/admin";
 const oneLine = (v: unknown) => String(v ?? "").replace(/[\r\n]+/g, " ").trim();
 const text = (v: unknown) => (typeof v === "string" ? v : "");
@@ -138,12 +141,23 @@ async function notify(body: Record<string, unknown>, userId: string) {
     const { data: ads } = await server
       .from("partner_ads").select("language").eq("company_id", id).is("removed_at", null)
       .order("created_at", { ascending: false }).limit(1);
-    if (!ads?.length) return; // a trimis doar cereri; nu are anunțuri care să devină vizibile
-    const language = isLanguage(ads[0].language) ? ads[0].language : DEFAULT_LANGUAGE;
+    const { data: offer } = await server.rpc("company_offer", { p_company: id });
+    const free = offer === "ready";
+    if (!ads?.length && !free) return; // nu are nimic nou de făcut în cont
+    const { data: account } = await server.auth.admin.getUserById(id);
+    // Limba anunțului, apoi cea de la înscriere, apoi cea a țării.
+    const country = oneLine((await company(id)).country).toLowerCase();
+    const language =
+      [ads?.[0]?.language, account.user?.user_metadata.language, country === "at" ? "de" : country].find(isLanguage) ?? DEFAULT_LANGUAGE;
     const m = PARTNERS[language].mail;
-    await send(await emailOf(id), {
-      language, title: m.verifiedTitle, intro: m.verifiedText, sections: [],
-      button: { href: ACCOUNT_URL, label: m.button }, footer: m.footer,
+    const p = PLANS[language];
+    await send(account.user?.email, {
+      language,
+      title: free ? p.mailTitle : m.verifiedTitle,
+      intro: [free && p.mailText(PLAN_PRICES.premium), ads?.length && m.verifiedText].filter(Boolean).join(" "),
+      sections: [],
+      button: free ? { href: PLANS_URL, label: p.mailButton } : { href: ACCOUNT_URL, label: m.button },
+      footer: m.footer,
     });
     return;
   }

@@ -226,7 +226,6 @@ export const de: Texts = {
   searchTrade: "Nach Beruf suchen (z. B. Maurer)",
   subscriptionActive: "Abo aktiv: Sie sehen alle Kontakte von Arbeitskräften aus der EU.",
   subscriptionActiveShort: "Abo aktiv",
-  subscribeFor: (eur: number) => `Abonnieren · ${eur} € / Monat`,
   subscriptionUnpaidShort: "Abo-Zahlung fehlgeschlagen",
   subscriptionUnpaid:
     "Die Abo-Zahlung ist fehlgeschlagen. Aktualisieren Sie Ihre Karte.",
@@ -407,7 +406,8 @@ export const de: Texts = {
           text: [
             "Bei der Kontoerstellung gibt die Firma echte Daten an: Name, USt-IdNr., Firmenadresse, Ansprechperson, Telefon und Branche. Änderungen werden per E-Mail angefragt. Auf der Website ist öffentlich nur die Anzahl der registrierten Firmen zu sehen; Firmendaten werden nicht angezeigt.",
             "Die Freischaltung eines Kandidatenkontakts kostet {contact} € als einmalige Zahlung über Stripe.",
-            "Das Monatsabo kostet {sub} € pro Monat und bietet Zugang zu den Kontakten aller verfügbaren Arbeitskräfte aus der EU, solange es aktiv ist. Es verlängert sich automatisch jeden Monat über Stripe, bis Sie es in Ihrem Konto über die Schaltfläche „Abo verwalten“ kündigen. Nach dem Ende des Abos bleiben nur die einzeln freigeschalteten Kontakte sichtbar.",
+            "Die Monatsabos sind: Basic, {basic} € pro Monat, mit 10 Kontakten von Arbeitskräften aus der EU, 5 geöffneten und 5 veröffentlichten Partnerschaftsanzeigen in jedem bezahlten Monat; Premium, {premium} € pro Monat, mit Zugang zu den Kontakten aller verfügbaren Arbeitskräfte aus der EU und zu Partnerschaften ohne monatliche Grenze. Nicht Genutztes wird nicht in den nächsten Monat übertragen. Die Abos verlängern sich automatisch jeden Monat über Stripe, bis Sie in Ihrem Konto über die Schaltfläche „Abo verwalten“ kündigen. Nach dem Ende bleiben einzeln freigeschaltete und mit Basic geöffnete Kontakte sichtbar.",
+            "Startangebot: Firmen, die sich vor dem Ende des Angebots registriert haben und noch nie ein Abo hatten, können nach unserer Freigabe 2 kostenlose Monate Premium aktivieren. Das Angebot gilt einmal pro Firma und Umsatzsteuer-Nummer und erfordert eine Karte. Nach den 2 Monaten läuft das Abo automatisch für {premium} € pro Monat weiter, wenn es nicht vorher im Konto gekündigt wird. Wir können das Angebot für neue Firmen jederzeit beenden; bereits aktivierte Monate bleiben gültig.",
             "Die Liste des Personals aus Drittstaaten ist nur mit aktivem Abo sichtbar. Dessen Kontaktdaten sind nicht im Abo enthalten und können nicht einzeln freigeschaltet werden. Die Firma schreibt uns, und der Preis wird für jede Arbeitskraft einzeln und vor jeder Zahlung schriftlich vereinbart. Gezahlt wird in drei Etappen: bei Vertragsabschluss, bei Erteilung des Visums und bei der Einstellung.",
             "Die Kontakte dürfen nur für Stellenangebote verwendet werden, nicht für Werbung oder Weiterverkauf.",
             "Die Nachweise werden von den Arbeitskräften hochgeladen. Fidelis WorkForce prüft sie nicht; die Firma muss vor der Einstellung die Originale verlangen.",
@@ -417,7 +417,7 @@ export const de: Texts = {
           heading: "Partnerschaften zwischen Firmen",
           text: [
             "Firmen mit Konto können Anzeigen veröffentlichen, um Arbeiten und Dienstleistungen zu suchen oder anzubieten. Fidelis WorkForce stellt nur den Kontakt her: Wir sind nicht Partei der Vereinbarungen zwischen Firmen, nehmen keine Provision und garantieren weder die Arbeiten noch die Zahlung oder die Seriosität einer Firma.",
-            "Kostenlos kann jede Firma insgesamt 3 Anzeigen veröffentlichen und insgesamt 3 Anzeigen anderer Firmen öffnen, einmalig; entfernte Anzeigen zählen mit. Mit aktivem Monatsabo sind Ansehen und Veröffentlichen über diese Grenze hinaus möglich, höchstens 20 Anzeigen und 20 Anfragen pro Tag.",
+            "Kostenlos kann jede Firma insgesamt 3 Anzeigen veröffentlichen und insgesamt 3 Anzeigen anderer Firmen öffnen, einmalig; entfernte Anzeigen zählen mit. Mit Basic liegt die Grenze bei 5 geöffneten und 5 veröffentlichten Anzeigen in jedem bezahlten Monat. Mit Premium gibt es keine monatliche Grenze. In jedem Fall sind höchstens 20 veröffentlichte Anzeigen und 20 Anfragen pro Tag möglich.",
             "Anzeigen erscheinen, nachdem wir die Firma anhand der USt-IdNr. geprüft haben. „Geprüfte Firma“ bedeutet nur das und ist keine Garantie.",
             "Nicht erlaubt sind Anzeigen, in denen eine Firma einer anderen ihr Personal überlässt, falsche Angaben, Werbung oder Kontaktdaten in der Anzeige. Wir können jede Anzeige entfernen, die gegen diese Regeln verstößt. Von einer anderen Firma erhaltene Daten dürfen nur für diese Zusammenarbeit verwendet werden.",
           ],

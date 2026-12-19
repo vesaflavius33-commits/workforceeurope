@@ -10,7 +10,8 @@ import {
   type Availability,
   type AvailabilityColor,
 } from "../availability";
-import { CONTACT_PRICE_EUR, SUBSCRIPTION_PRICE_EUR } from "../prices";
+import { BASIC_CONTACTS, CONTACT_PRICE_EUR } from "../prices";
+import { LaunchOffer } from "../plans";
 import { useHash, useHashTarget } from "../account";
 import { CATEGORIES, NON_EU } from "../categories";
 import { ChangePassword } from "../change-password";
@@ -30,7 +31,9 @@ import {
 } from "../ui";
 import { CompanyFields, CompanyProfile, emptyProfile } from "./company-profile";
 import { Partnerships } from "./partnerships";
+import { activePlan, isOpen, SubscriptionSection, type Subscription } from "./subscription";
 import { PARTNERS } from "../i18n/partners";
+import { PLANS } from "../i18n/plans";
 import { ContactForm } from "../contact/contact-content";
 import { Field, RequiredMark } from "../field";
 
@@ -92,7 +95,7 @@ function Aziende() {
   // Fără alegere se vede pagina de bun venit; din linkurile de categorii, direct personalul.
   const section = ["datele-firmei", "parola"].includes(hash)
     ? "profil"
-    : ["personal", "personal-ales", "parteneriate", "contact-firma"].includes(hash)
+    : ["personal", "personal-ales", "parteneriate", "abonament", "contact-firma"].includes(hash)
       ? hash
       : searchParams.has("categorie")
         ? "personal"
@@ -123,7 +126,9 @@ function Aziende() {
   const [certificates, setCertificates] = useState<Record<string, Certificates>>({});
   const [certificateUrls, setCertificateUrls] = useState<Record<string, string[]>>({});
   const [listReady, setListReady] = useState(false);
-  const [subStatus, setSubStatus] = useState<string | null>(null);
+  const [subscription, setSubscription] = useState<Subscription | null>(null);
+  const [opening, setOpening] = useState("");
+  const [subMessage, setSubMessage] = useState<Message | "">("");
   // Personalul ales de firmă; null cât nu e încărcat (sau dacă tabelul lipsește).
   const [chosen, setChosen] = useState<Set<string> | null>(null);
   // Câți sunt în total, scris pe butoanele UE / extracomunitari.
@@ -136,7 +141,7 @@ function Aziende() {
       email,
       password,
       options: {
-        data: { company },
+        data: { company, language },
         emailRedirectTo: `${window.location.origin}/aziende`,
       },
     });
@@ -162,8 +167,7 @@ function Aziende() {
       return;
     }
     const list = (data as Worker[]) ?? [];
-    const params = new URLSearchParams(window.location.search);
-    const wanted = params.get("categorie");
+    const wanted = new URLSearchParams(window.location.search).get("categorie");
     // Pagina rămâne în memorie: fără resetare, filtrul de la vizita trecută ascunde muncitori.
     setCategory(CATEGORIES.find((key) => key === wanted) ?? "");
     setShowNonEu(wanted === NON_EU);
@@ -180,14 +184,13 @@ function Aziende() {
       setCounts({ eu: rows.reduce((sum, r) => sum + Number(r.total), 0), nonEu: Number(nonEu.data) });
     });
 
-    const [contactsRes, subRes, categoriesRes, certificatesRes, nonEuRes] = await Promise.all([
+    const [contactsRes, categoriesRes, certificatesRes, nonEuRes] = await Promise.all([
       supabase.rpc("list_contacts"),
-      supabase.rpc("my_subscription_status"),
       supabase.rpc("worker_categories"),
       supabase.rpc("worker_certificates"),
       supabase.rpc("non_eu_workers"),
     ]);
-    if (contactsRes.error || subRes.error || categoriesRes.error || nonEuRes.error) {
+    if (contactsRes.error || categoriesRes.error || nonEuRes.error) {
       setStatus("contactsFailed");
       return;
     }
@@ -199,14 +202,20 @@ function Aziende() {
     const loaded: Record<string, Contact> = {};
     for (const c of contactsRes.data as Contact[]) loaded[c.worker_id] = c;
     setContacts(loaded);
-    setSubStatus(subRes.data);
     const certs = (certificatesRes.data as Certificates[]) ?? [];
     setCertificates(Object.fromEntries(certs.map((c) => [c.worker_id, c])));
     const rows = categoriesRes.data as { worker_id: string; category: string }[];
     setCategories(Object.fromEntries(rows.map((r) => [r.worker_id, r.category])));
-    if (params.has("subscribed") && subRes.data !== "active") {
-      setStatus("subscriptionPending");
-    }
+  }
+
+  // Se cere după ce profilul firmei este salvat: lunile gratuite depind de el.
+  async function loadSubscription() {
+    const { data, error } = await supabase.rpc("my_subscription");
+    if (error) return setSubMessage("contactsFailed");
+    const loaded = data as Subscription;
+    setSubscription(loaded);
+    const paid = new URLSearchParams(window.location.search).has("subscribed");
+    setSubMessage(paid && !activePlan(loaded) ? "subscriptionPending" : "");
   }
 
   useEffect(() => {
@@ -254,7 +263,21 @@ function Aziende() {
     setRequests((r) => ({ ...r, [id]: res?.ok ? "sent" : "failed" }));
   }
 
-  async function openStripe(path: string, body: Record<string, string>) {
+  // Cu Basic: contactul intră în cele incluse luna aceasta.
+  async function openContact(id: string) {
+    setOpening(id);
+    setStatus("");
+    const { data, error } = await supabase.rpc("open_contact", { p_worker: id });
+    const { data: list } = await supabase.rpc("list_contacts");
+    if (list) setContacts(Object.fromEntries((list as Contact[]).map((c) => [c.worker_id, c])));
+    await loadSubscription();
+    // La limită, butonul se schimbă singur în plata pentru un contact.
+    if (error || data === "gone") setStatus("contactsFailed");
+    setOpening("");
+  }
+
+  async function openStripe(path: string, body: Record<string, unknown>) {
+    setStatus("");
     const res = await postAsCompany(path, body);
     if (!res) return setStatus((s) => s || "paymentFailed");
     const json = await res.json().catch(() => ({}));
@@ -313,6 +336,7 @@ function Aziende() {
             {t.accountIntro}
           </p>
         </div>
+        <LaunchOffer />
 
         <form
           onSubmit={(e) => {
@@ -357,10 +381,12 @@ function Aziende() {
       </PageShell>
     );
   }
-  const hasSubscription =
-    subStatus !== null &&
-    !["canceled", "incomplete_expired"].includes(subStatus);
-  const subscribed = subStatus === "active" || subStatus === "trialing";
+  const p = PLANS[language];
+  const plan = activePlan(subscription);
+  const hasSubscription = isOpen(subscription);
+  // Lista din afara UE vine cu orice abonament; contactele, cu Basic, se deschid unul câte unul.
+  const subscribed = plan !== null;
+  const contactsLeft = plan === "basic" ? Math.max(0, BASIC_CONTACTS - (subscription?.contacts_used ?? 0)) : 0;
 
   // „☆ Alege”: firma își păstrează oamenii care o interesează în „Personal ales”.
   async function toggleChosen(id: string) {
@@ -489,6 +515,14 @@ function Aziende() {
             >
               {contacts[w.id].phone}
             </a>
+          ) : contactsLeft > 0 ? (
+            <button
+              onClick={() => openContact(w.id)}
+              disabled={opening !== ""}
+              className="btn btn-primary w-full px-2 py-3 max-[359px]:text-xs"
+            >
+              {p.openContact(contactsLeft)}
+            </button>
           ) : (
             <button
               onClick={() => openStripe("/api/checkout", { workerId: w.id })}
@@ -524,27 +558,26 @@ function Aziende() {
       {/* Abonamentul activ: un semn mic în chenarul „Profilul firmei”. */}
       <div className={profileReady && section !== "profil" ? "hidden" : ""}>
       <CompanyProfile
-        onReady={() => setProfileReady(true)}
+        onReady={() => {
+          setProfileReady(true);
+          loadSubscription();
+        }}
         badge={
           // Abonamentul, mereu la vedere sub „Profilul firmei”: activ, neplătit sau de făcut.
           <div className="flex flex-wrap items-center gap-3">
-            {subscribed ? (
+            {plan ? (
               <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
-                ✓ {t.subscriptionActiveShort}
+                ✓ {t.subscriptionActiveShort}: {p.names[plan]}
               </span>
             ) : hasSubscription ? (
               <span className="rounded-full border border-amber-400/40 bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-200">
                 ⚠ {t.subscriptionUnpaidShort}
               </span>
-            ) : (
-              <button
-                onClick={() => openStripe("/api/checkout", { plan: "monthly" })}
-                className="btn btn-primary px-4 py-1.5 text-xs"
-              >
-                {t.subscribeFor(SUBSCRIPTION_PRICE_EUR)}
-              </button>
-            )}
-            {(subscribed || hasSubscription) && (
+            ) : null}
+            <Link href="/aziende#abonament" className="btn btn-primary px-4 py-1.5 text-xs">
+              {p.seePlans}
+            </Link>
+            {hasSubscription && (
               <button
                 onClick={() => openStripe("/api/portal", {})}
                 className="text-xs text-slate-300 underline underline-offset-2 transition hover:text-white"
@@ -569,6 +602,7 @@ function Aziende() {
                 { href: "#personal", icon: "search", label: t.findStaffSection, text: t.tileFindStaff },
                 { href: "#personal-ales", icon: "star", label: t.chosenSection, text: t.tileChosen },
                 { href: "#parteneriate", icon: "partners", label: PARTNERS[language].menu, text: PARTNERS[language].tile },
+                { href: "#abonament", icon: "key", label: p.menu, text: p.tile },
                 { href: "#datele-firmei", icon: "building", label: t.companyProfile, text: t.tileProfile },
                 { href: "#contact-firma", icon: "chat", label: t.contactSection, text: t.tileContact },
               ]}
@@ -645,7 +679,17 @@ function Aziende() {
               />
               {status && <p className="mb-4 text-rose-300">{t.messages[status]}</p>}
 
-              {showNonEu && <p className="mb-6 text-sm text-slate-300">{t.nonEuIntro}</p>}
+              {plan === "basic" && !showNonEu && (
+                <p className="mb-6 text-sm text-slate-300">{p.contactsUsed(subscription?.contacts_used ?? 0, BASIC_CONTACTS)}</p>
+              )}
+              {showNonEu && (
+                <div className="mb-6 text-sm text-slate-300">
+                  <p>{subscribed ? p.nonEuNote : t.nonEuIntro}</p>
+                  {subscription && !subscribed && (
+                    <Link href="/aziende#abonament" className="btn btn-primary mt-3 px-5 py-2.5">{p.seePlans}</Link>
+                  )}
+                </div>
+              )}
 
               {/* Lista stă într-un chenar cu derulare: se văd cam două persoane odată. */}
               <div className="worker-scroll grid gap-4 md:grid-cols-2">
@@ -704,7 +748,11 @@ function Aziende() {
           )}
 
           {section === "parteneriate" && (
-            <Partnerships post={postAsCompany} onSubscribe={() => openStripe("/api/checkout", { plan: "monthly" })} />
+            <Partnerships post={postAsCompany} />
+          )}
+
+          {section === "abonament" && (
+            <SubscriptionSection subscription={subscription} error={subMessage || status} openStripe={openStripe} />
           )}
 
           {section === "contact-firma" && (

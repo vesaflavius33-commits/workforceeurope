@@ -1,19 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useAccountInfo } from "../account";
 import { Dropdown } from "../dropdown";
 import { Field, PHONE_PATTERN, RequiredMark, TextInput } from "../field";
 import { useLanguage, useTexts } from "../i18n";
 import { PARTNERS, type PartnerTexts } from "../i18n/partners";
+import { PLANS } from "../i18n/plans";
 import { IndustryPicker } from "../industry-picker";
 import { industryName } from "../industries";
-import { SUBSCRIPTION_PRICE_EUR } from "../prices";
 import { supabase } from "../supabase";
 import { cardClass, inputClass } from "../ui";
 
-// Aceeași limită ca în supabase/parteneriate.sql, care o și aplică.
-const FREE = 3;
 const PAGE = 20;
 
 type Kind = "caut" | "ofer";
@@ -46,7 +45,8 @@ type MyAd = Omit<Ad, "opened" | "request"> & {
   requests: Received[];
 };
 type Sent = { id: string; status: Status; title: string; industry: string; city: string; kind: Kind; contact: Contact | null };
-type Overview = { verified: boolean; unlimited: boolean; published: number; opened: number; phone: string };
+// max: 3 în total fără abonament, 5 pe lună cu Basic (monthly).
+type Overview = { verified: boolean; unlimited: boolean; monthly: boolean; max: number; published: number; opened: number; phone: string };
 type ErrorKey = keyof PartnerTexts["errors"];
 
 const box = "rounded-xl border px-4 py-3 text-sm";
@@ -122,11 +122,9 @@ function ContactFields({ phone, email, p }: { phone?: string; email?: string; p:
 
 export function Partnerships({
   post,
-  onSubscribe,
 }: {
   // Trimite un pas către server, în numele firmei; null dacă sesiunea a expirat.
   post: (path: string, body: Record<string, unknown>) => Promise<Response | null>;
-  onSubscribe: () => void;
 }) {
   const t = useTexts();
   const language = useLanguage();
@@ -253,8 +251,8 @@ export function Partnerships({
     ["sent", p.tabSent, 0],
   ] as const;
   const shown = ads.filter((ad) => (!kind || ad.kind === kind) && (!industries.length || industries.includes(ad.industry)));
-  const canOpen = overview.unlimited || overview.opened < FREE;
-  const canPublish = overview.unlimited || overview.published < FREE;
+  const canOpen = overview.unlimited || overview.opened < overview.max;
+  const canPublish = overview.unlimited || overview.published < overview.max;
   const liveAds = mine.filter((ad) => !ad.removed);
   const showForm = canPublish && (adding || liveAds.length === 0);
 
@@ -264,9 +262,9 @@ export function Partnerships({
     ) : (
       <div role="status" className={`${box} border-amber-200/40 bg-amber-200/10 text-center text-amber-50`}>
         <p>{limit}</p>
-        <button type="button" onClick={onSubscribe} className="btn btn-primary mt-3 px-5 py-2.5">
-          {t.subscribeFor(SUBSCRIPTION_PRICE_EUR)}
-        </button>
+        <Link href="/aziende#abonament" className="btn btn-primary mt-3 px-5 py-2.5">
+          {PLANS[language].seePlans}
+        </Link>
       </div>
     );
 
@@ -320,7 +318,7 @@ export function Partnerships({
               }}
             />
           </div>
-          {freeNote(p.freeSeen(overview.opened, FREE), p.seenLimit(FREE), canOpen)}
+          {freeNote((overview.monthly ? p.monthSeen : p.freeSeen)(overview.opened, overview.max), (overview.monthly ? p.monthSeenLimit : p.seenLimit)(overview.max), canOpen)}
           {shown.length === 0 && <p className="text-slate-300">{p.noAds}</p>}
           <div className="grid gap-4 md:grid-cols-2">
             {shown.slice(0, visible).map((ad) => (
@@ -332,7 +330,7 @@ export function Partnerships({
                     onClick={() => rpc("partner_open", { p_ad: ad.id })}
                     className="btn btn-ghost w-full px-5 py-3"
                   >
-                    {canOpen ? p.open : p.onlySubscribers}
+                    {canOpen ? p.open : overview.monthly ? p.onlyPremium : p.onlySubscribers}
                   </button>
                 ) : (
                   <>
@@ -375,9 +373,9 @@ export function Partnerships({
 
       {tab === "mine" && (
         <div className="mt-5 grid gap-4">
-          {freeNote(p.freePublished(overview.published, FREE), p.publishedLimit(FREE), canPublish)}
-          {!overview.unlimited && canPublish && (
-            <p className="-mt-2 text-center text-xs text-slate-300">{p.removedCounts(FREE)}</p>
+          {freeNote((overview.monthly ? p.monthPublished : p.freePublished)(overview.published, overview.max), (overview.monthly ? p.monthPublishedLimit : p.publishedLimit)(overview.max), canPublish)}
+          {!overview.unlimited && !overview.monthly && canPublish && (
+            <p className="-mt-2 text-center text-xs text-slate-300">{p.removedCounts(overview.max)}</p>
           )}
           {!overview.verified && (
             <p className={`${box} border-amber-200/40 bg-amber-200/10 text-amber-50`}>{p.waiting}</p>
@@ -444,7 +442,7 @@ export function Partnerships({
                     </div>
                     {removing === ad.id ? (
                       <div className="grid gap-2 text-center text-sm">
-                        <p>{p.removeSure}{!overview.unlimited && <span className="block text-xs text-slate-300">{p.removedCounts(FREE)}</span>}</p>
+                        <p>{p.removeSure}{!overview.unlimited && <span className="block text-xs text-slate-300">{(overview.monthly ? p.removedMonth : p.removedCounts)(overview.max)}</span>}</p>
                         <div className="grid grid-cols-2 gap-2">
                           <button type="button" onClick={() => setRemoving("")} className="btn btn-ghost px-2 py-2.5 text-sm">{p.cancel}</button>
                           <button type="button" disabled={busy} onClick={() => rpc("partner_remove", { p_ad: ad.id })} className="btn btn-primary px-2 py-2.5 text-sm">{p.remove}</button>

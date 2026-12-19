@@ -1,0 +1,98 @@
+"use client";
+
+import { useLanguage, useTexts } from "../i18n";
+import type { Message } from "../i18n/ro";
+import { PLANS } from "../i18n/plans";
+import { PlanCards } from "../plans";
+import { BASIC_CONTACTS, freeUntil, PLAN_PRICES, type Plan } from "../prices";
+import { cardClass } from "../ui";
+
+// Ce întoarce my_subscription() din supabase/doua-abonamente.sql.
+export type Subscription = {
+  status: string | null;
+  plan: Plan | null;
+  trial_end: string | null;
+  cancel_at: string | null;
+  period_end: string | null;
+  contacts_used: number; // luna aceasta, cu Basic
+  offer: "ready" | "approval" | null; // cele 2 luni gratuite
+};
+
+export const isActive = (s: Subscription | null) => s?.status === "active" || s?.status === "trialing";
+// Un abonament neîncheiat (și neplătit) se rezolvă din portal, nu cu unul nou.
+export const isOpen = (s: Subscription | null) => !!s?.status && !["canceled", "incomplete_expired"].includes(s.status);
+export const activePlan = (s: Subscription | null) => (s && isActive(s) ? s.plan : null);
+
+export function SubscriptionSection({ subscription: s, error, openStripe }: {
+  subscription: Subscription | null;
+  error: Message | "";
+  openStripe: (path: string, body: Record<string, unknown>) => Promise<void>;
+}) {
+  const t = useTexts();
+  const language = useLanguage();
+  const p = PLANS[language];
+  const date = (d: string | Date) => new Date(d).toLocaleDateString(language, { day: "numeric", month: "long", year: "numeric" });
+
+  const plan = activePlan(s);
+  const open = isOpen(s);
+  const trial = s?.status === "trialing";
+  const canSwitch = s?.status === "active" && !s.cancel_at;
+  const box = "mt-5 rounded-xl border p-4 text-sm";
+
+  return (
+    <div id="abonament" className={`${cardClass} mb-6 scroll-mt-4`}>
+      <h2 className="section-title no-toggle">{p.title}</h2>
+      {error && <p role="alert" className="mt-4 text-rose-300">{t.messages[error]}</p>}
+      {!s && !error && <p role="status" className="mt-5 text-slate-300">{t.loading}</p>}
+
+      {s && open && (
+        <div className={`${box} ${plan ? "border-emerald-300/30 bg-emerald-500/10" : "border-amber-200/40 bg-amber-200/10"}`}>
+          <p className="text-base font-semibold">{plan ? `${p.current}: ${p.names[plan]}` : `⚠ ${t.subscriptionUnpaidShort}`}</p>
+          {plan === "basic" && (
+            <p className="mt-1">{p.contactsUsed(s.contacts_used, BASIC_CONTACTS)}{s.period_end && !s.cancel_at ? ` ${p.renewsOn(date(s.period_end))}` : ""}</p>
+          )}
+          {plan && s.cancel_at && <p className="mt-1">{p.endsOn(date(s.cancel_at))}</p>}
+          {plan && trial && !s.cancel_at && s.trial_end && <p className="mt-1">{p.freeUntil(date(s.trial_end), PLAN_PRICES[plan])}</p>}
+          {trial && <p className="mt-1 text-slate-300">{p.trialSwitch}</p>}
+          <button type="button" onClick={() => openStripe("/api/portal", {})} className="btn btn-ghost mt-3 px-4 py-2.5">{t.manageSubscription}</button>
+        </div>
+      )}
+
+      {s?.offer && (
+        <div className={`${box} border-emerald-300/40 bg-emerald-500/10 text-center`}>
+          <p className="text-lg font-bold text-emerald-100">{p.offerTitle}</p>
+          <p className="mx-auto mt-1 max-w-2xl text-slate-200">
+            {s.offer === "ready" ? p.offerReady(date(freeUntil()), PLAN_PRICES.premium) : p.offerWaiting}
+          </p>
+          <p className="mx-auto mt-2 max-w-2xl text-amber-100">{p.offerLost}</p>
+          {s.offer === "ready" && (
+            <button type="button" onClick={() => openStripe("/api/checkout", { plan: "premium", trial: true })} className="btn btn-primary mt-4 px-6 py-3">
+              {p.offerButton}
+            </button>
+          )}
+        </div>
+      )}
+
+      {s && (
+        <div className="mt-5">
+          <PlanCards
+            current={plan}
+            action={(wanted) =>
+              canSwitch ? (
+                <button type="button" onClick={() => openStripe("/api/portal", { plan: wanted })} className="btn btn-ghost w-full px-4 py-2.5">{p.switchTo}</button>
+              ) : open ? null : (
+                <button type="button" onClick={() => openStripe("/api/checkout", { plan: wanted })} className={`btn w-full px-4 py-2.5 ${wanted === "premium" && s.offer !== "ready" ? "btn-primary" : "btn-ghost"}`}>
+                  {p.choose}
+                </button>
+              )
+            }
+          />
+        </div>
+      )}
+      <div className="mt-4 grid gap-1 text-sm text-slate-300">
+        <p>{p.renewNote}{canSwitch ? ` ${p.switchNote}` : ""}</p>
+        <p>{p.nonEuNote}</p>
+      </div>
+    </div>
+  );
+}

@@ -1,33 +1,20 @@
-import Stripe from "stripe";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { DEFAULT_LANGUAGE, isLanguage, type Language } from "../../languages";
-import { CONTACT_PRICE_EUR, SUBSCRIPTION_PRICE_EUR } from "../../prices";
+import { CONTACT_PRICE_EUR, freeUntil, isPlan } from "../../prices";
+import { planPrices, stripe } from "../stripe-plans";
 
-// Numele produselor, așa cum apar pe pagina de plată Stripe.
-const PRODUCTS: Record<Language, { contact: string; subscription: string }> = {
-  ro: {
-    contact: "Deblocare contact muncitor",
-    subscription: "Abonament lunar Fidelis WorkForce",
-  },
-  en: {
-    contact: "Unlock worker contact",
-    subscription: "Fidelis WorkForce monthly subscription",
-  },
-  it: {
-    contact: "Sblocco contatto lavoratore",
-    subscription: "Abbonamento mensile Fidelis WorkForce",
-  },
-  de: {
-    contact: "Freischaltung eines Kontakts",
-    subscription: "Fidelis WorkForce Monatsabo",
-  },
+// Numele contactului, așa cum apare pe pagina de plată Stripe.
+const CONTACT_NAME: Record<Language, string> = {
+  ro: "Deblocare contact muncitor",
+  en: "Unlock worker contact",
+  it: "Sblocco contatto lavoratore",
+  de: "Freischaltung eines Kontakts",
 };
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
-
 export async function POST(request: Request) {
-  const { workerId, plan, accessToken, language } = await request.json();
+  const { workerId, plan, trial: wantsTrial, accessToken, language } = await request.json();
+  const trial = wantsTrial === true;
   const locale = isLanguage(language) ? language : DEFAULT_LANGUAGE;
 
   const supabase = createClient(
@@ -42,7 +29,7 @@ export async function POST(request: Request) {
 
   const origin = request.headers.get("origin") ?? "http://localhost:3000";
 
-  if (plan === "monthly") {
+  if (isPlan(plan)) {
     const admin = createClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.SUPABASE_SERVICE_ROLE_KEY!
@@ -67,26 +54,34 @@ export async function POST(request: Request) {
       );
     }
 
+    // Lunile gratuite: doar Premium, doar pentru o firmă aprobată, o singură dată.
+    if (trial) {
+      const { data: offer, error: offerError } = await admin.rpc("company_offer", { p_company: companyId });
+      if (offerError) {
+        console.error("Offer lookup error:", offerError.message);
+        return NextResponse.json({ error: "Eroare internă" }, { status: 500 });
+      }
+      if (offer !== "ready" || plan !== "premium") {
+        return NextResponse.json({ error: "Oferta nu este disponibilă" }, { status: 403 });
+      }
+    }
+
+    const prices = await planPrices();
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
       locale,
-      line_items: [
-        {
-          price_data: {
-            currency: "eur",
-            product_data: { name: PRODUCTS[locale].subscription },
-            unit_amount: SUBSCRIPTION_PRICE_EUR * 100,
-            recurring: { interval: "month" },
-          },
-          quantity: 1,
-        },
-      ],
+      line_items: [{ price: prices[plan].id, quantity: 1 }],
       ...(existing
         ? { customer: existing.stripe_customer_id }
         : { customer_email: userData.user.email }),
-      subscription_data: { metadata: { companyId } },
-      success_url: `${origin}/aziende?subscribed=1`,
-      cancel_url: `${origin}/aziende`,
+      subscription_data: {
+        metadata: { companyId },
+        ...(trial ? { trial_end: Math.floor(freeUntil().getTime() / 1000) } : {}),
+      },
+      // O pagină de plată uitată deschisă nu mai poate fi folosită după o jumătate de oră.
+      expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
+      success_url: `${origin}/aziende?subscribed=1#abonament`,
+      cancel_url: `${origin}/aziende#abonament`,
     });
     return NextResponse.json({ url: session.url });
   }
@@ -128,7 +123,7 @@ export async function POST(request: Request) {
       {
         price_data: {
           currency: "eur",
-          product_data: { name: PRODUCTS[locale].contact },
+          product_data: { name: CONTACT_NAME[locale] },
           unit_amount: CONTACT_PRICE_EUR * 100,
         },
         quantity: 1,

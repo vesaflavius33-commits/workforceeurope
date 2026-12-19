@@ -9,7 +9,7 @@ import { countryName } from "../vat";
 
 // Jurnalul: ce s-a schimbat din panou, când și la cine. Se scrie în baza de date, nu de aici.
 export type LogEntry = {
-  action: "edit" | "block" | "unblock" | "verify" | "ad_kept" | "ad_removed";
+  action: "edit" | "block" | "unblock" | "verify" | "ad_kept" | "ad_removed" | "offer_on" | "offer_off";
   kind: "company" | "worker";
   name: string;
   details: Record<string, unknown>;
@@ -23,6 +23,8 @@ const ACTIONS: Record<LogEntry["action"], string> = {
   verify: "Firmă aprobată",
   ad_kept: "Anunț raportat, păstrat",
   ad_removed: "Anunț raportat, scos",
+  offer_on: "Oferta de lansare, pornită",
+  offer_off: "Oferta de lansare, oprită",
 };
 
 export const LABELS: Record<string, string> = {
@@ -68,7 +70,7 @@ export function LogRows({ rows, names = true }: { rows: LogEntry[]; names?: bool
           <div className="flex flex-wrap justify-between gap-x-4">
             <span className="min-w-0 break-words font-semibold">
               {ACTIONS[r.action] ?? r.action}
-              {names && <span className="font-normal text-slate-200">: {r.name}</span>}
+              {names && r.name && <span className="font-normal text-slate-200">: {r.name}</span>}
             </span>
             <span className="text-xs text-slate-400">{dayTime(r.at)}</span>
           </div>

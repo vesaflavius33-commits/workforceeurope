@@ -1,5 +1,5 @@
 // Textele site-ului. Celelalte limbi trebuie să aibă exact aceleași chei.
-// În `legal`: {email}, {privacy}, {termini}, {contact} și {sub} sunt înlocuite la afișare.
+// În `legal`: {email}, {privacy}, {termini}, {contact}, {basic} și {premium} sunt înlocuite la afișare.
 export const ro = {
   language: "Limba",
   navWorker: "Cont personal",
@@ -225,7 +225,6 @@ export const ro = {
   searchTrade: "Caută după meserie (ex: zidar)",
   subscriptionActive: "Abonament activ: vezi toate contactele personalului din UE.",
   subscriptionActiveShort: "Abonament activ",
-  subscribeFor: (eur: number) => `Abonează-te · ${eur} € / lună`,
   subscriptionUnpaidShort: "Plata abonamentului nu a reușit",
   subscriptionUnpaid: "Plata abonamentului nu a reușit. Actualizează cardul.",
   manageSubscription: "Gestionează abonamentul",
@@ -397,7 +396,8 @@ export const ro = {
           text: [
             "La crearea contului, firma completează date reale: nume, Partita IVA (codul fiscal), adresa sediului, persoana de contact, telefon și domeniu. Modificările se cer prin e-mail. Pe site apare public doar numărul firmelor înregistrate; datele firmei nu se afișează.",
             "Deblocarea contactului unui candidat costă {contact} €, plată unică, prin Stripe.",
-            "Abonamentul lunar costă {sub} € pe lună și oferă acces la contactele tuturor muncitorilor disponibili din UE, cât timp este activ. Se reînnoiește automat în fiecare lună, prin Stripe, până când îl anulezi din contul tău, cu butonul „Gestionează abonamentul”. După încheierea abonamentului rămân vizibile doar contactele deblocate individual.",
+            "Abonamentele lunare sunt: Basic, {basic} € pe lună, cu 10 contacte de muncitori din UE, 5 anunțuri de parteneriat deschise și 5 publicate în fiecare lună plătită; Premium, {premium} € pe lună, cu acces la contactele tuturor muncitorilor disponibili din UE și la parteneriate fără limită lunară. Ce nu se folosește într-o lună nu se adună la luna următoare. Abonamentele se reînnoiesc automat în fiecare lună, prin Stripe, până când le anulezi din contul tău, cu butonul „Gestionează abonamentul”. După încheiere rămân vizibile contactele deblocate individual și cele deschise cu Basic.",
+            "Oferta de lansare: firmele înscrise înainte de încheierea ofertei, care nu au mai avut abonament, pot activa 2 luni Premium gratuite după ce le aprobăm. Oferta se dă o singură dată pentru fiecare firmă și cod fiscal și cere un card. După cele 2 luni, abonamentul continuă automat cu {premium} € pe lună, dacă nu este anulat înainte din cont. Putem încheia oferta pentru firmele noi oricând; lunile deja activate rămân valabile.",
             "Lista de personal extracomunitar se vede doar cu abonament activ. Contactul lor nu este inclus în abonament și nu poate fi deblocat individual. Firma ne scrie, iar prețul se stabilește separat pentru fiecare muncitor, în scris, înainte de orice plată. Se plătește în trei etape: la contract, la obținerea vizei și la angajare.",
             "Contactele pot fi folosite doar pentru oferte de muncă, nu pentru publicitate sau revânzare.",
             "Atestatele sunt încărcate de muncitori. Fidelis WorkForce nu le verifică; firma trebuie să ceară originalele înainte de angajare.",
@@ -407,7 +407,7 @@ export const ro = {
           heading: "Parteneriate între firme",
           text: [
             "Firmele cu cont pot publica anunțuri prin care caută sau oferă lucrări și servicii. Fidelis WorkForce doar face legătura: nu este parte în înțelegerile dintre firme, nu ia comision și nu garantează lucrările, plata sau seriozitatea vreunei firme.",
-            "Gratuit, fiecare firmă poate publica în total 3 anunțuri și poate deschide în total 3 anunțuri ale altor firme, o singură dată; anunțurile scoase rămân socotite. Cu abonamentul lunar activ, accesul la anunțuri și publicarea continuă peste această limită, cel mult 20 de anunțuri și 20 de cereri pe zi.",
+            "Gratuit, fiecare firmă poate publica în total 3 anunțuri și poate deschide în total 3 anunțuri ale altor firme, o singură dată; anunțurile scoase rămân socotite. Cu Basic, limita este de 5 anunțuri deschise și 5 publicate în fiecare lună plătită. Cu Premium nu există limită lunară. În toate cazurile se pot publica și trimite cel mult 20 de anunțuri și 20 de cereri pe zi.",
             "Anunțurile apar după ce verificăm firma pe baza codului fiscal. „Firmă verificată” înseamnă doar atât, nu o garanție.",
             "Nu sunt permise anunțurile prin care o firmă pune la dispoziția alteia personalul ei, datele false, publicitatea sau datele de contact scrise în anunț. Putem scoate orice anunț care încalcă aceste reguli. Datele primite de la altă firmă pot fi folosite doar pentru colaborarea respectivă.",
           ],

@@ -224,7 +224,6 @@ export const en: Texts = {
   searchTrade: "Search by trade (e.g. bricklayer)",
   subscriptionActive: "Subscription active: you can see the contacts of all EU workers.",
   subscriptionActiveShort: "Subscription active",
-  subscribeFor: (eur: number) => `Subscribe · €${eur} / month`,
   subscriptionUnpaidShort: "Subscription payment failed",
   subscriptionUnpaid: "The subscription payment failed. Update your card.",
   manageSubscription: "Manage subscription",
@@ -397,7 +396,8 @@ export const en: Texts = {
           text: [
             "When creating an account, the company enters real information: name, VAT number, registered address, contact person, phone and industry. Changes are requested by email. The site publicly shows only the number of registered companies; company details are not shown.",
             "Unlocking a candidate's contact costs €{contact}, a one-time payment through Stripe.",
-            "The monthly subscription costs €{sub} per month and gives access to the contacts of all available EU workers while it is active. It renews automatically every month, through Stripe, until you cancel it from your account using the “Manage subscription” button. After the subscription ends, only individually unlocked contacts remain visible.",
+            "The monthly subscriptions are: Basic, €{basic} per month, with 10 contacts of EU workers, 5 partnership listings opened and 5 published in each paid month; Premium, €{premium} per month, with access to the contacts of all available EU workers and to partnerships without a monthly limit. Anything unused in a month does not carry over to the next. Subscriptions renew automatically every month, through Stripe, until you cancel from your account using the “Manage subscription” button. After the end, individually unlocked contacts and those opened with Basic remain visible.",
+            "Launch offer: companies registered before the offer closes that have never had a subscription can activate 2 free months of Premium once we have approved them. The offer is given once per company and VAT number and requires a card. After the 2 months the subscription continues automatically at €{premium} per month, unless it is cancelled first from the account. We may close the offer to new companies at any time; months already activated remain valid.",
             "The list of non-EU staff is visible only with an active subscription. Their contact details are not included in the subscription and cannot be unlocked individually. The company writes to us and the price is agreed separately for each worker, in writing, before any payment. It is paid in three stages: on signing the contract, when the visa is obtained and on hiring.",
             "Contacts may be used only for job offers, not for advertising or resale.",
             "Certificates are uploaded by workers. Fidelis WorkForce does not verify them; the company must ask for the originals before hiring.",
@@ -407,7 +407,7 @@ export const en: Texts = {
           heading: "Partnerships between companies",
           text: [
             "Companies with an account can publish listings to look for or offer work and services. Fidelis WorkForce only makes the introduction: it is not a party to agreements between companies, takes no commission and does not guarantee the work, the payment or the reliability of any company.",
-            "For free, each company can publish 3 listings in total and open 3 listings of other companies in total, once only; removed listings still count. With an active monthly subscription, viewing and publishing continue beyond this limit, up to 20 listings and 20 requests per day.",
+            "For free, each company can publish 3 listings in total and open 3 listings of other companies in total, once only; removed listings still count. With Basic, the limit is 5 listings opened and 5 published in each paid month. With Premium there is no monthly limit. In all cases, up to 20 listings can be published and 20 requests sent per day.",
             "Listings appear after we verify the company by its VAT number. “Verified company” means only that; it is not a guarantee.",
             "Listings in which a company makes its staff available to another, false information, advertising and contact details written in the listing are not allowed. We may remove any listing that breaks these rules. Details received from another company may be used only for that collaboration.",
           ],

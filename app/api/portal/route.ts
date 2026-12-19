@@ -1,13 +1,13 @@
-import Stripe from "stripe";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { DEFAULT_LANGUAGE, isLanguage } from "../../languages";
-
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+import { isPlan } from "../../prices";
+import { planPrices, stripe, switchConfiguration } from "../stripe-plans";
 
 // Deschide portalul Stripe, unde firma își schimbă cardul sau anulează abonamentul.
+// Cu `plan`, deschide direct pagina pe care confirmă schimbarea abonamentului.
 export async function POST(request: Request) {
-  const { accessToken, language } = await request.json();
+  const { accessToken, language, plan } = await request.json();
 
   const admin = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -20,7 +20,7 @@ export async function POST(request: Request) {
 
   const { data: sub } = await admin
     .from("subscriptions")
-    .select("stripe_customer_id")
+    .select("stripe_customer_id, stripe_subscription_id")
     .eq("company_id", userData.user.id)
     .maybeSingle();
   if (!sub) {
@@ -28,10 +28,31 @@ export async function POST(request: Request) {
   }
 
   const origin = request.headers.get("origin") ?? "http://localhost:3000";
+  let change = {};
+  if (isPlan(plan)) {
+    const current = await stripe.subscriptions.retrieve(sub.stripe_subscription_id);
+    const prices = await planPrices();
+    const item = current.items.data[0];
+    if (current.status !== "active" || current.cancel_at || item.price.id === prices[plan].id) {
+      return NextResponse.json({ error: "Abonamentul nu se poate schimba acum." }, { status: 409 });
+    }
+    change = {
+      configuration: await switchConfiguration(prices),
+      flow_data: {
+        type: "subscription_update_confirm",
+        subscription_update_confirm: {
+          subscription: current.id,
+          items: [{ id: item.id, price: prices[plan].id, quantity: 1 }],
+        },
+        after_completion: { type: "redirect", redirect: { return_url: `${origin}/aziende#abonament` } },
+      },
+    };
+  }
   const session = await stripe.billingPortal.sessions.create({
     customer: sub.stripe_customer_id,
     locale: isLanguage(language) ? language : DEFAULT_LANGUAGE,
-    return_url: `${origin}/aziende`,
+    return_url: `${origin}/aziende#abonament`,
+    ...change,
   });
   return NextResponse.json({ url: session.url });
 }

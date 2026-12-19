@@ -60,19 +60,19 @@ export async function POST(request: Request) {
   }
   if (tooMany(user.id)) return NextResponse.json({ error: "too_many" }, { status: 429 });
 
-  const [companyRes, subRes, nonEuRes, workersRes, categoriesRes, certificatesRes] =
+  const [companyRes, planRes, nonEuRes, workersRes, categoriesRes, certificatesRes] =
     await Promise.all([
       asCompany
         .from("companies")
         .select("name, country, vat, address, postal_code, city, contact_person, phone, fields, field")
         .maybeSingle(),
-      asCompany.rpc("my_subscription_status"),
+      asCompany.rpc("my_plan"),
       asCompany.rpc("non_eu_workers"),
       asCompany.rpc("list_workers"),
       asCompany.rpc("worker_categories"),
       asCompany.rpc("worker_certificates"),
     ]);
-  if (subRes.data !== "active" && subRes.data !== "trialing") {
+  if (!planRes.data) {
     return NextResponse.json({ error: "not_subscribed" }, { status: 403 });
   }
   const nonEu = (nonEuRes.data as { worker_id: string }[] | null) ?? [];

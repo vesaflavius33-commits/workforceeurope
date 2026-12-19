@@ -7,7 +7,9 @@ import { Dropdown } from "../dropdown";
 import { capitalize, Field, PHONE_PATTERN, TextInput } from "../field";
 import { ro } from "../i18n/ro";
 import { IndustryPicker } from "../industry-picker";
+import { PLANS } from "../i18n/plans";
 import { industryName } from "../industries";
+import type { Plan } from "../prices";
 import { supabase } from "../supabase";
 import { cardClass, inputClass } from "../ui";
 import { cleanVat, COUNTRIES, countryName, validVat } from "../vat";
@@ -31,7 +33,7 @@ type Account = {
 type Company = Account & {
   name: string; country: string; vat: string; address: string; postal_code: string; city: string;
   contact_person: string; phone: string; fields: string[]; field: string;
-  verified: boolean; subscription: string | null; ads: string[];
+  verified: boolean; subscription: string | null; plan: Plan | null; trial_end: string | null; cancel_at: string | null; ads: string[];
 };
 type Worker = Account & Availability & {
   full_name: string; phone: string; city: string; birth_date: string | null; non_eu: boolean;
@@ -54,7 +56,7 @@ const TEXTS = {
 } as const;
 
 const SUBSCRIPTIONS: Record<string, string> = {
-  active: "Activ", trialing: "Perioadă de probă", past_due: "Neplătit", unpaid: "Neplătit", canceled: "Oprit",
+  active: "Activ", trialing: "În lunile gratuite", past_due: "Neplătit", unpaid: "Neplătit", canceled: "Oprit",
 };
 const isActive = (status: string | null) => status === "active" || status === "trialing";
 const FAILED = "Nu a mers. Verifică internetul și încearcă din nou.";
@@ -263,7 +265,14 @@ function Card({ kind, id, onBack, onChanged }: { kind: Kind; id: string; onBack:
     ...(company
       ? ([
           ["Domeniile", company.fields.map((f) => industryName(f, "ro")).join(", ") || company.field],
-          ["Abonament", company.subscription ? SUBSCRIPTIONS[company.subscription] ?? company.subscription : "Fără"],
+          ["Abonament", company.subscription
+            ? [
+                company.plan && PLANS.ro.names[company.plan],
+                SUBSCRIPTIONS[company.subscription] ?? company.subscription,
+                company.subscription === "trialing" && company.trial_end && `până la ${day(company.trial_end)}`,
+                company.cancel_at && `anulat, se oprește la ${day(company.cancel_at)}`,
+              ].filter(Boolean).join(", ")
+            : "Fără"],
           ["Anunțuri", company.ads.join("; ") || "Niciunul"],
         ] as [string, string][])
       : ([
@@ -333,7 +342,7 @@ function Card({ kind, id, onBack, onChanged }: { kind: Kind; id: string; onBack:
               <p className="font-semibold">Blochezi contul „{name}”?</p>
               <p className="mt-1 text-slate-200">{TEXTS[kind].block}</p>
               {company && isActive(company.subscription) && (
-                <p className="mt-2 text-amber-100">⚠ Are abonament plătit. Plata nu se oprește de aici: oprește abonamentul din Stripe.</p>
+                <p className="mt-2 text-amber-100">⚠ Are abonament. Plata nu se oprește de aici: oprește abonamentul din Stripe.</p>
               )}
               <input
                 type="text"

@@ -6,12 +6,13 @@ import { PartnerAdmin, type AdminData } from "../aziende/partner-admin";
 import { ChangePassword } from "../change-password";
 import { industryName } from "../industries";
 import { LoginForm } from "../login-form";
-import { SUBSCRIPTION_PRICE_EUR } from "../prices";
+import { PLAN_KEYS, PLAN_PRICES, type Plan } from "../prices";
 import { supabase } from "../supabase";
 import { cardClass, Icon, PageShell, type IconName } from "../ui";
 import { Log } from "./log";
 import { People, verifyCompany } from "./people";
 import { PhoneCode, Phones } from "./phone-code";
+import { Offer, type Plans } from "./offer";
 import { Requests, type RequestCounts } from "./requests";
 
 // Panoul administratorului, doar în română. Datele vin numai după parolă și codul de pe
@@ -69,6 +70,7 @@ function Panel() {
     window.location.hash === "#parola" ? "siguranta" : "acasa"
   );
   const [overview, setOverview] = useState<Overview | null>(null);
+  const [plans, setPlans] = useState<Plans | null>(null);
   const [checks, setChecks] = useState<AdminData | null>(null);
   const [requests, setRequests] = useState<RequestCounts | null>(null);
   const [openId, setOpenId] = useState<string>(); // fișa deschisă dintr-o cerere
@@ -77,13 +79,15 @@ function Panel() {
   const [failed, setFailed] = useState(false);
 
   const load = useCallback(async () => {
-    const [o, c, r] = await Promise.all([
+    const [o, c, r, p] = await Promise.all([
       supabase.rpc("admin_overview"),
       supabase.rpc("partner_admin_list"),
       supabase.rpc("admin_requests", { p_status: "new", p_offset: 0 }),
+      supabase.rpc("admin_plans"),
     ]);
-    if (!o.data || !c.data || !r.data) return setFailed(true);
+    if (!o.data || !c.data || !r.data || !p.data) return setFailed(true);
     setRequests(r.data.counts);
+    setPlans(p.data as Plans);
     setOverview(o.data as Overview);
     setChecks(c.data as AdminData);
   }, []);
@@ -126,6 +130,7 @@ function Panel() {
       : [];
   const period = days === 365 ? "într-un an" : days === 30 ? "în 30 de zile" : "în 7 zile";
   const added = overview?.added[days];
+  const income = plans ? PLAN_KEYS.reduce((sum, plan: Plan) => sum + plans[plan] * PLAN_PRICES[plan], 0) : 0;
 
   return (
     <>
@@ -177,7 +182,7 @@ function Panel() {
         </section>
       )}
 
-      {tab === "acasa" && overview && added && (
+      {tab === "acasa" && overview && added && plans && (
         <div className="mt-6 grid gap-6">
           <section className={cardClass}>
             <h2 className="section-title no-toggle">De rezolvat ({todo.reduce((sum, item) => sum + item.n, 0)})</h2>
@@ -219,7 +224,7 @@ function Panel() {
                 { label: "Muncitori", value: overview.workers.toLocaleString("ro-RO"), note: `+${added.workers} ${period}` },
                 { label: "Firme", value: overview.companies.toLocaleString("ro-RO"), note: `+${added.companies} ${period}` },
                 { label: "Abonamente active", value: overview.subscriptions.toLocaleString("ro-RO"), note: `+${added.subscriptions} ${period}` },
-                { label: "Venit lunar estimat", value: `${(overview.paying * SUBSCRIPTION_PRICE_EUR).toLocaleString("ro-RO")} €`, note: `${overview.paying} × ${SUBSCRIPTION_PRICE_EUR} €` },
+                { label: "Venit lunar estimat", value: `${income.toLocaleString("ro-RO")} €`, note: `Basic ${plans.basic} · Premium ${plans.premium}${plans.trial ? ` · în lunile gratuite ${plans.trial}` : ""}` },
               ].map((f) => (
                 <div key={f.label} className="flex min-w-0 flex-col rounded-xl border border-white/10 bg-white/5 p-4">
                   <dt className="text-sm text-slate-300">{f.label}</dt>
@@ -232,6 +237,8 @@ function Panel() {
             </dl>
             {overview.test > 0 && <p className="mt-3 text-xs text-slate-400">Conturile TEST ({overview.test}) nu sunt socotite.</p>}
           </section>
+
+          <Offer open={plans.offer} trial={plans.trial} busy={busy} onSet={(open) => run(async () => (await supabase.rpc("admin_set_offer", { p_open: open })).data)} />
 
           <div className="grid gap-6 md:grid-cols-2">
             <Bars title="Muncitori pe meserii" rows={overview.jobs} />

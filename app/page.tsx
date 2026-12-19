@@ -7,6 +7,7 @@ import { useAccountInfo } from "./account";
 import { LoginForm } from "./login-form";
 import { useTexts } from "./i18n";
 import { Offer } from "./offer";
+import { LaunchOffer } from "./plans";
 import { PageShell } from "./ui";
 
 // Cele două butoane mari: același stil, culori diferite.
@@ -26,6 +27,7 @@ export default function Home() {
   return (
     <PageShell fit>
       <section className="mx-auto mb-4 max-w-2xl text-center sm:mb-10 lg:mb-5 lg:max-w-4xl app:my-auto app:w-full">
+        {!account && <LaunchOffer short />}
         <h1 className="text-[2rem] font-bold leading-tight app:text-2xl app:leading-tight app-tiny:text-xl sm:text-5xl lg:text-[2.5rem]">
           {t.homeTitle}{" "}
           <span className="inline-block bg-gradient-to-r from-violet-400 to-sky-400 bg-clip-text text-transparent">

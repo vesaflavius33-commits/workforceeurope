@@ -9,6 +9,7 @@ import { setAdminView, useAccount, useAccountInfo, useHash, type Account } from 
 import { supabase } from "./supabase";
 import { LanguageSwitcher, useLanguage, useTexts } from "./i18n";
 import { PARTNERS } from "./i18n/partners";
+import { PLANS } from "./i18n/plans";
 
 // Literele cele mai apropiate de cele din logo. Se încarcă doar unde apare numele scris.
 const fidelisFont = Playfair_Display({ subsets: ["latin"], weight: "700", preload: false });
@@ -209,6 +210,7 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
           { href: "/aziende#personal", icon: "search", label: t.findStaffSection },
           { href: "/aziende#personal-ales", icon: "star", label: t.chosenSection },
           { href: "/aziende#parteneriate", icon: "partners", label: PARTNERS[language].menu },
+          { href: "/aziende#abonament", icon: "key", label: PLANS[language].menu },
           { href: "/aziende#datele-firmei", icon: "building", label: t.companyProfile },
           { href: "/aziende#contact-firma", icon: "chat", label: t.contactSection },
         ]

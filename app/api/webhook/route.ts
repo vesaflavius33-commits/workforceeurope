@@ -1,8 +1,10 @@
 import Stripe from "stripe";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
+import { isPlan } from "../../prices";
+import { stripe } from "../stripe-plans";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+const date = (seconds: number | null) => (seconds ? new Date(seconds * 1000).toISOString() : null);
 
 // Salvează starea actuală a abonamentului, citită din Stripe, fiindcă
 // evenimentele pot ajunge în altă ordine.
@@ -15,12 +17,23 @@ async function syncSubscription(subscriptionId: string) {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!
   );
+  const item = sub.items.data[0];
+  const plan = item?.price.metadata.plan;
   const row = {
     company_id: companyId,
     stripe_customer_id:
       typeof sub.customer === "string" ? sub.customer : sub.customer.id,
     stripe_subscription_id: sub.id,
     status: sub.status,
+    // Abonamentele făcute înainte de Basic și Premium dădeau acces la tot.
+    plan: isPlan(plan) ? plan : "premium",
+    // De la începutul lunii plătite se numără limitele lui Basic.
+    period_start: date(item?.current_period_start ?? null),
+    period_end: date(item?.current_period_end ?? null),
+    trial_end: date(sub.trial_end),
+    cancel_at: date(sub.cancel_at),
+    // Rămâne bifat și după un abonament nou: lunile gratuite se dau o singură dată.
+    ...(sub.trial_start ? { trial_used: true } : {}),
     updated_at: new Date().toISOString(),
   };
   // Un abonament vechi, încheiat, nu trebuie să îl suprascrie pe cel nou.
