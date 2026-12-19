@@ -36,7 +36,7 @@ export default function CompaniesPage() {
         </section>
 
         <section aria-labelledby="company-services-title">
-          <div className="mb-5 max-w-2xl">
+          <div className="mx-auto mb-5 max-w-2xl text-center">
             <h2 id="company-services-title" className="text-center text-2xl font-bold text-white sm:text-3xl">
               {copy.servicesTitle}
             </h2>
