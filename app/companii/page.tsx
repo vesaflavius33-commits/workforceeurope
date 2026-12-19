@@ -15,10 +15,10 @@ const h2 = "text-balance text-center text-3xl font-bold leading-tight text-white
 
 // Fiecare domeniu are culoarea și desenul lui.
 const INDUSTRIES = [
-  { key: "constructii", color: "from-orange-400 to-rose-600", glow: "bg-orange-500/30", icon: "M3 21h18M5 21V10l7-6 7 6v11M9.5 21v-6h5v6" },
-  { key: "transport", color: "from-sky-300 to-blue-600", glow: "bg-sky-500/30", icon: "M5 17H2.5V6h11v11H9M13.5 9.5h4l4 4V17h-2M15.5 17h-2M5 17.5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M15.5 17.5a2 2 0 1 0 4 0 2 2 0 1 0-4 0" },
-  { key: "productie", color: "from-lime-400 to-emerald-700", glow: "bg-emerald-500/30", icon: "M3 21V10l5.5 3.5V10l5.5 3.5V4h6v17zM7 17.5h1.5M11.5 17.5H13M16 17.5h1.5" },
-  { key: "servicii", color: "from-fuchsia-400 to-violet-600", glow: "bg-fuchsia-500/30", icon: "M6 3v6a2.5 2.5 0 0 0 5 0V3M8.5 3v18M17 21v-7M17 14c-2 0-3-2-3-5.5S15.5 3 17 3z" },
+  { key: "constructii", color: "from-orange-400 to-rose-600", glow: "text-orange-500/40", icon: "M3 21h18M5 21V10l7-6 7 6v11M9.5 21v-6h5v6" },
+  { key: "transport", color: "from-sky-300 to-blue-600", glow: "text-sky-500/40", icon: "M5 17H2.5V6h11v11H9M13.5 9.5h4l4 4V17h-2M15.5 17h-2M5 17.5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M15.5 17.5a2 2 0 1 0 4 0 2 2 0 1 0-4 0" },
+  { key: "productie", color: "from-lime-400 to-emerald-700", glow: "text-emerald-500/40", icon: "M3 21V10l5.5 3.5V10l5.5 3.5V4h6v17zM7 17.5h1.5M11.5 17.5H13M16 17.5h1.5" },
+  { key: "servicii", color: "from-fuchsia-400 to-violet-600", glow: "text-fuchsia-500/40", icon: "M6 3v6a2.5 2.5 0 0 0 5 0V3M8.5 3v18M17 21v-7M17 14c-2 0-3-2-3-5.5S15.5 3 17 3z" },
 ] as const;
 
 // Cartelele din ilustrații sunt desene: cititoarele de ecran le sar.
@@ -87,7 +87,9 @@ function Bridge() {
     <div aria-hidden className="mx-auto mt-8 flex max-w-xl items-start">
       <Firm name={copy.yourFirm} />
       <div className="relative mt-8 h-0.5 min-w-0 flex-1 bg-gradient-to-r from-[#d3bd88] via-sky-300 to-[#d3bd88] sm:mt-10">
-        <span className="bridge-light absolute -top-[3px] left-0 size-2 rounded-full bg-white shadow-[0_0_14px_4px_rgb(125_211_252/0.9)]" />
+        <span className="bridge-light absolute inset-x-0 -top-[3px]">
+          <span className="block size-2 rounded-full bg-white shadow-[0_0_14px_4px_rgb(125_211_252/0.9)]" />
+        </span>
         <span className="absolute left-1/2 top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-sky-300/60 bg-[#0b1a33] text-sky-200 shadow-[0_0_28px_rgb(56_189_248/0.45)] sm:size-14">
           <Icon name="partners" />
         </span>
@@ -108,8 +110,8 @@ export default function CompaniesPage() {
       <article className="space-y-12 pb-6 sm:space-y-16">
         {/* Cele două lumi: albastru pentru oameni, auriu pentru firme. */}
         <section className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-[#070d1c] px-5 py-9 text-center shadow-2xl shadow-black/60 sm:px-10 sm:py-12">
-          <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 size-80 rounded-full bg-sky-500/35 blur-3xl" />
-          <div aria-hidden className="pointer-events-none absolute -bottom-24 -right-24 size-80 rounded-full bg-amber-400/30 blur-3xl" />
+          <div aria-hidden className="pointer-events-none glow absolute -left-44 -top-44 size-[30rem] text-sky-500/45" />
+          <div aria-hidden className="pointer-events-none glow absolute -bottom-44 -right-44 size-[30rem] text-amber-400/40" />
           <div className="relative">
             <h1 className="text-balance text-4xl font-bold leading-[1.15] sm:text-5xl">
               <span className={`block pb-1 ${blueText}`}>{copy.titlePeople}</span>
@@ -164,7 +166,7 @@ export default function CompaniesPage() {
         </section>
 
         <section id="parteneriate" aria-labelledby="company-partners-title" className="relative scroll-mt-6 overflow-hidden rounded-[2rem] border border-[#d3bd88]/50 bg-gradient-to-br from-[#5c471c] via-[#241b0c] to-[#0d0b0a] p-6 text-center shadow-2xl shadow-black/50 sm:p-10">
-          <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-72 w-[36rem] max-w-full -translate-x-1/2 rounded-full bg-[#f6d68a]/25 blur-3xl" />
+          <div aria-hidden className="pointer-events-none glow absolute -top-56 left-1/2 h-[26rem] w-[44rem] max-w-full -translate-x-1/2 text-[#f6d68a]/30" />
           <div className="relative">
             <p className={`mx-auto flex w-fit items-center gap-2 rounded-full px-3.5 py-1 text-sm font-bold text-[#1c1508] ${gold}`}>
               <Icon name="partners" /> {copy.partnersName}
@@ -204,7 +206,7 @@ export default function CompaniesPage() {
           <div className="mt-7 grid gap-4 min-[420px]:grid-cols-2">
             {INDUSTRIES.map(({ key, color, glow, icon }) => (
               <div key={key} className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#0a1020] p-5 text-center sm:p-6">
-                <div aria-hidden className={`pointer-events-none absolute -right-10 -top-10 size-40 rounded-full blur-2xl ${glow}`} />
+                <div aria-hidden className={`pointer-events-none glow absolute -right-20 -top-20 size-60 ${glow}`} />
                 <span className={`relative mx-auto grid size-14 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-lg shadow-black/40 ${color}`}>
                   <svg aria-hidden viewBox="0 0 24 24" className="size-8" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
                     <path d={icon} />

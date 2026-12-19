@@ -452,14 +452,19 @@ export function PageShell({
   const showBack = homeLink && pathname !== accountPage;
   return (
     <main
-      className={`side-menu-space min-h-screen bg-cover bg-fixed bg-center px-4 py-8 text-white ${
+      className={`side-menu-space isolate min-h-screen px-4 py-8 text-white ${
         fit ? "app:flex app:min-h-dvh app:flex-col app:pb-3 app:[&_footer]:mt-3 app-tiny:[&_footer]:mt-1 app-tiny:[&_footer]:text-xs" : ""
       }`}
-      style={{
-        backgroundImage:
-          "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('/sfondo.webp')",
-      }}
     >
+      {/* Fundalul stă pe loc, pe stratul lui: cu „bg-fixed”, telefonul îl redesena la fiecare derulare. */}
+      <div
+        aria-hidden
+        className="fixed inset-x-0 top-0 -z-10 h-lvh bg-cover bg-center"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('/sfondo.webp')",
+        }}
+      />
       <Header />
       <div className={`mx-auto ${width} ${fit ? "app:flex app:w-full app:flex-1 app:flex-col" : ""}`}>
         {children}

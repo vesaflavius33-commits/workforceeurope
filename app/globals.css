@@ -114,7 +114,6 @@ body {
     background-color: rgb(30 41 59 / 0.88);
     border-color: rgb(255 255 255 / 0.18);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
-    backdrop-filter: blur(10px);
   }
   .btn-ghost:hover {
     background-color: rgb(51 65 85 / 0.95);
@@ -291,13 +290,19 @@ html[data-intro-lang="de"] .app-intro-message[data-language="de"] {
   }
 }
 
-/* Pagina pentru firme: lumina care trece de la o firmă la cealaltă. */
+/* O lumină difuză, în culoarea textului. Degradeu, nu „blur”: telefoanele îl desenează ușor. */
+.glow {
+  background: radial-gradient(closest-side, currentColor, transparent);
+}
+
+/* Pagina pentru firme: lumina care trece de la o firmă la cealaltă.
+   Se mută doar cu „transform”, ca telefonul să nu redeseneze pagina la fiecare cadru. */
 .bridge-light {
   animation: bridge-light 3.2s ease-in-out infinite alternate;
 }
 @keyframes bridge-light {
   to {
-    left: calc(100% - 0.5rem);
+    transform: translateX(calc(100% - 0.5rem));
   }
 }
 @media (prefers-reduced-motion: reduce) {

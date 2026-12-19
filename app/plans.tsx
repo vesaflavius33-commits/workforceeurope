@@ -26,7 +26,7 @@ export function OfferCard({ step, children }: { step: number; children?: React.R
     <section className={`rounded-3xl p-px shadow-xl shadow-black/50 ${gold}`}>
       <div className="relative overflow-hidden rounded-[calc(1.5rem-1px)] bg-[#0b1020] px-5 py-6 text-center sm:px-7">
         {/* O lumină caldă, din colțul de sus. */}
-        <div aria-hidden className="pointer-events-none absolute -top-28 left-1/2 h-56 w-[26rem] max-w-full -translate-x-1/2 rounded-full bg-[#d3bd88]/25 blur-3xl" />
+        <div aria-hidden className="pointer-events-none glow absolute -top-40 left-1/2 h-80 w-[34rem] max-w-full -translate-x-1/2 text-[#d3bd88]/30" />
         <div className="relative">
           <p className={`mx-auto w-fit rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#1c1508] ${gold}`}>{p.offerBadge}</p>
           <h3 className="mt-4 text-balance font-bold leading-none text-white">
