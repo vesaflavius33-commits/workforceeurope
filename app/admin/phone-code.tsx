@@ -8,7 +8,7 @@ import { cardClass, Icon, inputClass } from "../ui";
 // Codul de 6 cifre dintr-o aplicație de coduri (Google Authenticator și altele).
 // Fiecare telefon legat este un „factor” în Supabase; oricare dintre ele deschide panoul.
 type Phone = { id: string; name: string; since: string };
-type Setup = { id: string; qr: string; secret: string };
+type Setup = { id: string; qr: string; secret: string; uri: string };
 
 function codeMessage(error: AuthError | null) {
   if (!error) return "";
@@ -44,7 +44,9 @@ async function startSetup(): Promise<{ setup: Setup | null; error: AuthError | n
     friendlyName: `Telefon ${n}`,
     issuer: "Fidelis WorkForce",
   });
-  return { setup: data ? { id: data.id, qr: data.totp.qr_code, secret: data.totp.secret } : null, error };
+  // Desenul este foarte des: margini tăiate drept, ca să rămână clar la orice mărime.
+  const qr = data?.totp.qr_code.replace("<svg ", '<svg shape-rendering="crispEdges" viewBox="0 0 231 231" ');
+  return { setup: data && qr ? { id: data.id, qr, secret: data.totp.secret, uri: data.totp.uri } : null, error };
 }
 
 // Codul poate veni de pe oricare telefon legat: se încearcă pe rând.
@@ -97,18 +99,35 @@ function CodeForm({ ids, button, onDone }: { ids: string[]; button: string; onDo
 }
 
 function SetupSteps({ setup, button, onDone }: { setup: Setup; button: string; onDone: () => void }) {
+  const [copied, setCopied] = useState(false);
   return (
     <div className="grid gap-4 text-sm text-slate-200">
-      <p><strong>1.</strong> Instalează pe telefon o aplicație de coduri, de exemplu Google Authenticator.</p>
-      <p><strong>2.</strong> În aplicație apasă „+” și scanează desenul:</p>
+      <p><strong>1.</strong> Instalează pe telefon aplicația <strong>Google Authenticator</strong> și deschide-o.</p>
+      <p>
+        <strong>2.</strong> În aplicație apasă <strong>„+”</strong>, apoi <strong>„Scanează un cod QR”</strong>.
+        Nu merge cu camera obișnuită a telefonului.
+      </p>
       {/* eslint-disable-next-line @next/next/no-img-element -- desen primit de la Supabase, nu un fișier al site-ului */}
-      <img src={setup.qr} alt="Codul de scanat cu aplicația de pe telefon" width={200} height={200} className="mx-auto size-[12.5rem] rounded-xl bg-white p-2" />
-      <details>
-        <summary className="cursor-pointer text-center text-sky-200 underline underline-offset-2">Ești chiar pe telefonul acesta? Scrie cheia de mână</summary>
-        <p className="mt-2 select-all break-all rounded-xl bg-black/30 p-3 text-center font-mono text-base">{setup.secret}</p>
-        <p className="mt-1 text-center text-xs text-slate-400">Nu o trimite nimănui.</p>
-      </details>
-      <p><strong>3.</strong> Scrie cele 6 cifre care apar în aplicație:</p>
+      <img src={setup.qr} alt="Codul de scanat cu aplicația de pe telefon" width={231} height={231} className="mx-auto size-[231px] rounded-xl bg-white sm:size-[346px]" />
+      <div className="grid gap-2 rounded-xl border border-white/10 bg-white/5 p-3 text-center">
+        <p>Nu se scanează? În aplicație apasă „+”, apoi „Introdu o cheie de configurare”. Scrie orice nume și cheia aceasta:</p>
+        <p className="select-all break-all rounded-lg bg-black/30 p-2 font-mono text-base">{setup.secret}</p>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <button
+            type="button"
+            onClick={() => navigator.clipboard.writeText(setup.secret).then(() => setCopied(true), () => {})}
+            className="btn btn-ghost px-3 py-2 text-sm"
+          >
+            {copied ? "✓ Copiată" : "Copiază cheia"}
+          </button>
+          {/* Pe telefon deschide direct aplicația de coduri, cu totul completat. */}
+          <a href={setup.uri} className="btn btn-ghost px-3 py-2 text-sm">Deschide aplicația</a>
+        </div>
+        <p className="text-xs text-slate-400">Nu trimite nimănui cheia sau desenul.</p>
+      </div>
+      <p>
+        <strong>3.</strong> Scrie cele 6 cifre care apar în aplicație. Nu reîncărca pagina până atunci: desenul se schimbă.
+      </p>
       <CodeForm ids={[setup.id]} button={button} onDone={onDone} />
     </div>
   );
