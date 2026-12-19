@@ -601,7 +601,7 @@ function Aziende() {
                     <span className="sm:hidden">{nonEu ? t.nonEuWorkersShort : t.euWorkersShort}</span>
                     <span className="max-sm:hidden">{nonEu ? t.nonEuWorkers : t.euWorkers}</span>
                     {counts && (
-                      <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-sm font-bold tabular-nums max-[359px]:px-1.5 max-[359px]:text-xs">
+                      <span className="rounded-full bg-current/15 px-2.5 py-0.5 text-sm font-bold tabular-nums max-[359px]:px-1.5 max-[359px]:text-xs">
                         {nonEu ? counts.nonEu : counts.eu}
                       </span>
                     )}

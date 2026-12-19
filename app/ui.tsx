@@ -124,7 +124,7 @@ export function AccountWelcome({
             href={tile.href}
             className="group flex min-h-[5.5rem] items-center gap-4 rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition hover:border-sky-400/40 hover:bg-white/10"
           >
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-sky-500 text-white shadow-md shadow-violet-900/30 [&_svg]:size-6">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl silver shadow-md shadow-black/40 [&_svg]:size-6">
               <Icon name={tile.icon} />
             </span>
             <span className="min-w-0 flex-1">
@@ -319,7 +319,7 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
           {items.map((item) => {
             const [path, itemHash] = item.href.split("#");
             const active = pathname === path && (itemHash ?? "") === hash;
-            const cls = `${itemClass} ${active ? "bg-gradient-to-r from-violet-500/80 to-sky-500/80 text-white" : "text-slate-200 hover:bg-white/10"}`;
+            const cls = `${itemClass} ${active ? "silver font-semibold" : "text-slate-200 hover:bg-white/10"}`;
             const inner = (
               <>
                 <Icon name={item.icon} />

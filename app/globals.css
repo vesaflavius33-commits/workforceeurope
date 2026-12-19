@@ -68,38 +68,25 @@ body {
     cursor: not-allowed;
   }
   .btn:focus-visible {
-    outline: 2px solid #a5b4fc;
+    outline: 2px solid #f8fafc;
     outline-offset: 2px;
   }
 
-  /* Acțiunea principală: culorile siglei, de la mov la albastru. */
+  /* Argintiu cu scris închis: acțiunea principală și ce este ales (meniu, liste, iconițe). */
+  .btn-primary,
+  .silver {
+    color: #0f172a;
+    background-image: linear-gradient(170deg, #d0d6de 0%, #a7b0bc 36%, #7d8896 74%, #98a2af 100%);
+  }
   .btn-primary {
-    background-image: linear-gradient(135deg, #8b5cf6 0%, #6366f1 45%, #0ea5e9 100%);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 10px 24px -10px rgb(99 102 241 / 0.85);
+    border-color: rgb(255 255 255 / 0.3);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -1px 0 rgb(15 23 42 / 0.18),
+      0 10px 22px -12px rgb(0 0 0 / 0.9);
   }
   .btn-primary:hover {
-    filter: brightness(1.08);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 14px 30px -10px rgb(99 102 241 / 1);
-  }
-
-  /* Cine caută de lucru: mov. */
-  .btn-worker {
-    background-image: linear-gradient(135deg, #a855f7 0%, #7c3aed 50%, #6366f1 100%);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 10px 24px -10px rgb(139 92 246 / 0.85);
-  }
-  .btn-worker:hover {
-    filter: brightness(1.08);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 14px 30px -10px rgb(139 92 246 / 1);
-  }
-
-  /* Firmele: albastru-turcoaz. */
-  .btn-company {
-    background-image: linear-gradient(135deg, #0ea5e9 0%, #0891b2 50%, #0d9488 100%);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 10px 24px -10px rgb(14 165 233 / 0.85);
-  }
-  .btn-company:hover {
-    filter: brightness(1.08);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 14px 30px -10px rgb(14 165 233 / 1);
+    filter: brightness(1.06);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65), inset 0 -1px 0 rgb(15 23 42 / 0.18),
+      0 12px 26px -12px rgb(203 213 225 / 0.6);
   }
 
   /* Acțiuni secundare: sticlă mată, peste fundalul întunecat. */

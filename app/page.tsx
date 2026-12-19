@@ -41,7 +41,7 @@ export default function Home() {
             <div className="grid content-start gap-3">
               <Link
                 href={account ? "/muncitor" : "/inregistrare"}
-                className={`${heroButton} btn-worker`}
+                className={`${heroButton} btn-primary`}
               >
                 {account ? t.goToMyPage : t.findJob}
               </Link>
@@ -49,7 +49,7 @@ export default function Home() {
           )}
           {account !== "worker" && (
             <div className="grid content-start gap-3">
-              <Link href={account ? "/aziende" : "/aziende?nou"} className={`${heroButton} btn-company`}>
+              <Link href={account ? "/aziende" : "/aziende?nou"} className={`${heroButton} btn-primary`}>
                 {account ? t.findWorkers : t.registerCompany}
               </Link>
             </div>

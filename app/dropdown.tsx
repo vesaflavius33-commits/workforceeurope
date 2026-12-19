@@ -132,7 +132,7 @@ export function Dropdown({
                 onClick={() => choose(o.value)}
                 className={`w-full rounded-xl px-3 py-2 text-left transition ${
                   o.value === current
-                    ? "bg-gradient-to-r from-violet-500 to-sky-500 font-semibold text-white"
+                    ? "silver font-semibold"
                     : "text-slate-200 hover:bg-white/10 focus:bg-white/10 focus:outline-none"
                 }`}
               >

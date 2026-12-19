@@ -46,7 +46,7 @@ export default function CompaniesPage() {
             {copy.services.map((service, index) => (
               <section key={service.title} className="rounded-2xl border border-white/10 bg-slate-950/65 p-5 shadow-lg backdrop-blur">
                 <div className="mb-4 flex min-h-11 items-center gap-3">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-500/80 to-sky-500/80 text-white">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl silver">
                   <Icon name={SERVICE_ICONS[index]} />
                 </span>
                 <h3 className="text-lg font-semibold text-white">{service.title}</h3>
@@ -117,7 +117,7 @@ export default function CompaniesPage() {
               <h3 className="text-lg font-semibold text-white">{copy.individualTitle}</h3>
               <p className="mt-3 text-2xl font-bold text-violet-200">{copy.individualPrice(CONTACT_PRICE_EUR)}</p>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">{copy.individualBody}</p>
-              <Link href="/aziende?nou" className="btn btn-worker mt-5 w-full px-5 py-3">
+              <Link href="/aziende?nou" className="btn btn-primary mt-5 w-full px-5 py-3">
                 {copy.createAccount}
               </Link>
             </section>
@@ -125,7 +125,7 @@ export default function CompaniesPage() {
               <h3 className="text-lg font-semibold text-white">{copy.subscriptionTitle}</h3>
               <p className="mt-3 text-2xl font-bold text-sky-200">{copy.subscriptionPrice(SUBSCRIPTION_PRICE_EUR)}</p>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">{copy.subscriptionBody}</p>
-              <Link href="/aziende?nou" className="btn btn-company mt-5 w-full px-5 py-3">
+              <Link href="/aziende?nou" className="btn btn-primary mt-5 w-full px-5 py-3">
                 {copy.createAccount}
               </Link>
             </section>

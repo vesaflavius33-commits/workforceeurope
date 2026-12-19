@@ -32,7 +32,7 @@ export default function WorkersPage() {
             {copy.benefits.map((benefit, index) => (
               <section key={benefit.title} className="rounded-2xl border border-white/10 bg-slate-950/65 p-5 shadow-lg backdrop-blur">
                 <div className="mb-4 flex min-h-11 items-center gap-3">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-500/80 to-sky-500/80 text-white"><Icon name={BENEFIT_ICONS[index]} /></span>
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl silver"><Icon name={BENEFIT_ICONS[index]} /></span>
                   <h3 className="text-lg font-semibold text-white">{benefit.title}</h3>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">{benefit.body}</p>

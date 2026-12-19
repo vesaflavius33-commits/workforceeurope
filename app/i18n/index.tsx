@@ -126,7 +126,7 @@ export function LanguageSwitcher({ up = false }: { up?: boolean }) {
                 }}
                 className={`flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left transition ${
                   key === language
-                    ? "bg-gradient-to-r from-violet-500 to-sky-500 font-semibold text-white"
+                    ? "silver font-semibold"
                     : "text-slate-200 hover:bg-white/10"
                 }`}
               >
