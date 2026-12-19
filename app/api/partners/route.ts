@@ -11,13 +11,15 @@ import { PLAN_PRICES } from "../../prices";
 import { countryName } from "../../vat";
 import { siteEmail } from "../email";
 
-// Pașii unui parteneriat și ai unei modificări de date care trimit și un e-mail. Regulile (limite,
-// cine ce are voie) stau în baza de date (supabase/parteneriate.sql, modificari-firma.sql); aici doar chemăm funcția în numele firmei,
-// iar după ce a reușit, anunțăm cealaltă firmă sau pe noi.
+// Pașii unui parteneriat și ai unei modificări de date (firmă sau muncitor) care trimit și un e-mail.
+// Regulile (limite, cine ce are voie) stau în baza de date (supabase/parteneriate.sql,
+// modificari-firma.sql, modificari-muncitor.sql); aici doar chemăm funcția în numele contului,
+// iar după ce a reușit, anunțăm cealaltă parte sau pe noi.
 
 const ACCOUNT_URL = "https://www.fidelisworkforce.com/aziende#parteneriate";
 const PLANS_URL = "https://www.fidelisworkforce.com/aziende#abonament";
 const PROFILE_URL = "https://www.fidelisworkforce.com/aziende#datele-firmei";
+const WORKER_URL = "https://www.fidelisworkforce.com/muncitor#datele-mele";
 const ADMIN_URL = "https://www.fidelisworkforce.com/admin";
 const oneLine = (v: unknown) => String(v ?? "").replace(/[\r\n]+/g, " ").trim();
 const text = (v: unknown) => (typeof v === "string" ? v : "");
@@ -42,8 +44,11 @@ function rpcFor(action: unknown, body: Record<string, unknown>): [string, Record
       return ["partner_admin_verify", { p_company: text(body.id) }];
     case "change_request":
       return ["company_change_request", { p_data: body.data ?? null, p_language: language }];
+    case "worker_change_request":
+      return ["worker_change_request", { p_data: body.data ?? null, p_language: language }];
     case "change_answer":
-      return ["admin_change_answer", { p_id: text(body.id), p_accept: body.accept === true, p_reason: text(body.reason) }];
+    case "worker_change_answer":
+      return [action === "change_answer" ? "admin_change_answer" : "admin_worker_change_answer", { p_id: text(body.id), p_accept: body.accept === true, p_reason: text(body.reason) }];
     default:
       return null;
   }
@@ -89,6 +94,11 @@ async function notify(body: Record<string, unknown>, userId: string) {
       .eq("company_id", id)
       .single()
       .throwOnError();
+    return data;
+  };
+  const worker = async (column: "id" | "user_id", id: string) => {
+    const { data } = await server
+      .from("workers").select("user_id, full_name").eq(column, id).single().throwOnError();
     return data;
   };
   // Scriem mereu la e-mailul confirmat al contului, nu la cel scris în anunț.
@@ -144,6 +154,40 @@ async function notify(body: Record<string, unknown>, userId: string) {
 
   if (body.action === "change_request") {
     return tellUs("O firmă cere să își schimbe datele", userId, "", "Mai sus sunt datele de acum. Cele noi le vezi, le accepți sau le refuzi în Panoul admin, la Cereri.");
+  }
+
+  if (body.action === "worker_change_request") {
+    const w = await worker("user_id", userId);
+    return send(CONTACT_EMAIL, {
+      title: "Un muncitor cere să își schimbe datele",
+      sections: [{
+        title: "MUNCITORUL",
+        heading: oneLine(w.full_name) || "-",
+        rows: [
+          { label: "E-mail", value: (await emailOf(userId)) ?? "" },
+        ],
+      }],
+      button: { href: ADMIN_URL, label: "Deschide panoul" },
+      footer: "Vezi ce vrea să schimbe, accepți sau le refuzi în Panoul admin, la Cereri.",
+    });
+  }
+
+  if (body.action === "worker_change_answer") {
+    const { data: change } = await server
+      .from("worker_changes").select("worker_id, language, reason").eq("id", text(body.id)).single().throwOnError();
+    const language = isLanguage(change.language) ? change.language : DEFAULT_LANGUAGE;
+    const c = CHANGES[language];
+    const m = { ...c.mail, ...c.worker.mail };
+    const accepted = body.accept === true;
+    const w = await worker("id", change.worker_id);
+    return send(await emailOf(w.user_id), {
+      language,
+      title: accepted ? m.acceptedTitle : m.refusedTitle,
+      intro: accepted ? m.acceptedText : m.refusedText,
+      sections: [{ title: m.firm, heading: oneLine(w.full_name), rows: [{ label: c.reason, value: oneLine(change.reason) }] }],
+      button: { href: WORKER_URL, label: m.button },
+      footer: m.footer,
+    });
   }
 
   if (body.action === "change_answer") {

@@ -1,6 +1,6 @@
 import type { Language } from "../languages";
 
-// Cererea de modificare a datelor firmei, din „Profilul firmei”, și răspunsul la ea.
+// Cererea de modificare a datelor, din contul firmei sau al muncitorului, și răspunsul la ea.
 const ro = {
   note: "Datele firmei se schimbă doar la cerere, din contul tău, după ce le verificăm noi.",
   ask: "Cere o modificare",
@@ -29,6 +29,16 @@ const ro = {
     firm: "Firma",
     button: "Deschide contul",
     footer: "Primești acest e-mail pentru că firma ta are un cont pe Fidelis WorkForce.",
+  },
+  // Ce se scrie altfel pentru muncitori.
+  worker: {
+    note: "Numele, data nașterii, telefonul și orașul se schimbă doar la cerere, după ce le verificăm noi.",
+    mail: {
+      acceptedTitle: "Datele tale au fost schimbate",
+      refusedText: "Nu am putut accepta cererea ta. Datele tale au rămas neschimbate.",
+      firm: "Contul",
+      footer: "Primești acest e-mail pentru că ai un cont pe Fidelis WorkForce.",
+    },
   },
 };
 
@@ -63,6 +73,16 @@ const it: ChangeTexts = {
     button: "Apri l'account",
     footer: "Ricevi questa email perché la tua azienda ha un account su Fidelis WorkForce.",
   },
+  // Ce se scrie altfel pentru muncitori.
+  worker: {
+    note: "Nome, data di nascita, telefono e città si cambiano solo su richiesta, dopo il nostro controllo.",
+    mail: {
+      acceptedTitle: "I tuoi dati sono stati cambiati",
+      refusedText: "Non abbiamo potuto accettare la tua richiesta. I tuoi dati sono rimasti invariati.",
+      firm: "L'account",
+      footer: "Ricevi questa email perché hai un account su Fidelis WorkForce.",
+    },
+  },
 };
 
 const en: ChangeTexts = {
@@ -94,6 +114,16 @@ const en: ChangeTexts = {
     button: "Open your account",
     footer: "You receive this email because your company has an account on Fidelis WorkForce.",
   },
+  // Ce se scrie altfel pentru muncitori.
+  worker: {
+    note: "Name, date of birth, phone and city change only on request, after we check them.",
+    mail: {
+      acceptedTitle: "Your details have been changed",
+      refusedText: "We could not accept your request. Your details have not changed.",
+      firm: "Account",
+      footer: "You receive this email because you have an account on Fidelis WorkForce.",
+    },
+  },
 };
 
 const de: ChangeTexts = {
@@ -124,6 +154,16 @@ const de: ChangeTexts = {
     firm: "Firma",
     button: "Konto öffnen",
     footer: "Sie erhalten diese E-Mail, weil Ihre Firma ein Konto bei Fidelis WorkForce hat.",
+  },
+  // Ce se scrie altfel pentru muncitori.
+  worker: {
+    note: "Name, Geburtsdatum, Telefon und Stadt werden nur auf Anfrage geändert, nachdem wir sie geprüft haben.",
+    mail: {
+      acceptedTitle: "Ihre Daten wurden geändert",
+      refusedText: "Wir konnten Ihre Anfrage nicht annehmen. Ihre Daten sind unverändert.",
+      firm: "Konto",
+      footer: "Sie erhalten diese E-Mail, weil Sie ein Konto bei Fidelis WorkForce haben.",
+    },
   },
 };
 

@@ -21,7 +21,7 @@ const ACTIONS: Record<LogEntry["action"], string> = {
   block: "Blocat",
   unblock: "Deblocat",
   verify: "Firmă aprobată",
-  change_refused: "Modificare cerută de firmă, refuzată",
+  change_refused: "Cerere de modificare, refuzată",
   ad_kept: "Anunț raportat, păstrat",
   ad_removed: "Anunț raportat, scos",
   offer_on: "Oferta de lansare, pornită",

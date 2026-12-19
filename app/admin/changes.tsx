@@ -5,24 +5,25 @@ import { cardClass, inputClass } from "../ui";
 import { LABELS, shown } from "./log";
 import { ViesCheck } from "./vies-check";
 
-// Modificările cerute de firme din contul lor: ce este acum și ce vor în loc.
-// Regulile sunt în supabase/modificari-firma.sql.
-export type CompanyChange = {
-  id: string; company_id: string; name: string; email: string; at: string; country: string; vat: string;
+// Modificările cerute de firme și de muncitori din contul lor: ce este acum și ce vor în loc.
+// Regulile sunt în supabase/modificari-firma.sql și modificari-muncitor.sql.
+export type Change = {
+  id: string; company_id?: string; worker_id?: string; name: string; email: string; at: string; country?: string; vat?: string;
   changes: Record<string, unknown>; now: Record<string, unknown>;
 };
 
-export function Changes({ rows, busy, onAnswer, onOpen }: {
-  rows: CompanyChange[];
+export function Changes({ title, rows, busy, onAnswer, onOpen }: {
+  title: string;
+  rows: Change[];
   busy: boolean;
   onAnswer: (id: string, accept: boolean, reason: string) => void;
-  onOpen: (companyId: string) => void;
+  onOpen: (accountId: string) => void;
 }) {
   if (rows.length === 0) return null;
   return (
     <section className={`${cardClass} mt-6`}>
-      <h2 className="section-title no-toggle">Modificări cerute de firme ({rows.length})</h2>
-      <p className="mt-3 text-sm text-slate-300">Când accepți, datele firmei se schimbă pe loc și firma primește un e-mail.</p>
+      <h2 className="section-title no-toggle">{title} ({rows.length})</h2>
+      <p className="mt-3 text-sm text-slate-300">Când accepți, datele se schimbă pe loc. Răspunsul tău pleacă și pe e-mail.</p>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         {rows.map((r) => <ChangeCard key={r.id} change={r} busy={busy} onAnswer={onAnswer} onOpen={onOpen} />)}
       </div>
@@ -31,10 +32,10 @@ export function Changes({ rows, busy, onAnswer, onOpen }: {
 }
 
 function ChangeCard({ change: r, busy, onAnswer, onOpen }: {
-  change: CompanyChange;
+  change: Change;
   busy: boolean;
   onAnswer: (id: string, accept: boolean, reason: string) => void;
-  onOpen: (companyId: string) => void;
+  onOpen: (accountId: string) => void;
 }) {
   const [refusing, setRefusing] = useState(false);
   const [reason, setReason] = useState("");
@@ -45,7 +46,7 @@ function ChangeCard({ change: r, busy, onAnswer, onOpen }: {
         <span className="min-w-0 break-all">{r.email}</span>
         <span>{new Date(r.at).toLocaleString("ro-RO", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
       </p>
-      <button type="button" onClick={() => onOpen(r.company_id)} className="mt-1 text-sky-200 underline">Vezi fișa firmei</button>
+      <button type="button" onClick={() => onOpen((r.company_id ?? r.worker_id)!)} className="mt-1 text-sky-200 underline">{r.worker_id ? "Vezi fișa muncitorului" : "Vezi fișa firmei"}</button>
       <dl className="mt-3 grid gap-3 rounded-xl border border-white/10 bg-black/20 p-3">
         {Object.keys(LABELS)
           // „field” urmează singur primul domeniu.
@@ -60,17 +61,20 @@ function ChangeCard({ change: r, busy, onAnswer, onOpen }: {
             </div>
           ))}
       </dl>
-      {["name", "country", "vat"].some((key) => key in r.changes) && (
+      {["full_name", "birth_date"].some((key) => key in r.changes) && (
+        <p className="mt-3 text-amber-100">⚠ Se schimbă numele sau data nașterii. Asigură-te că este aceeași persoană.</p>
+      )}
+      {r.company_id && ["name", "country", "vat"].some((key) => key in r.changes) && (
         <>
           <p className="mt-3 text-amber-100">⚠ Se schimbă identitatea firmei. Verific-o înainte să accepți: aprobarea de acum rămâne valabilă.</p>
-          <ViesCheck id={r.company_id} change={r.id} name={String(r.changes.name ?? r.name)} country={r.country} vat={r.vat} auto={false} />
+          <ViesCheck id={r.company_id} change={r.id} name={String(r.changes.name ?? r.name)} country={r.country ?? ""} vat={r.vat ?? ""} auto={false} />
         </>
       )}
 
       {refusing ? (
         <div className="mt-3 rounded-xl border border-rose-300/40 bg-rose-500/10 p-3">
           <label className="grid gap-1.5">
-            Motivul (îl vede și firma; poate rămâne gol)
+            Motivul ({r.worker_id ? "îl vede și muncitorul" : "îl vede și firma"}; poate rămâne gol)
             <textarea autoFocus rows={2} maxLength={300} value={reason} onChange={(e) => setReason(e.target.value)} className={inputClass} />
           </label>
           <div className="mt-3 grid grid-cols-2 gap-2">

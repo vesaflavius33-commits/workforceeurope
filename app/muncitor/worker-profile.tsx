@@ -5,8 +5,8 @@ import { availabilityText, birthDateLimits, today, type Availability } from "../
 import { useHash, useHashTarget } from "../account";
 import { CATEGORIES } from "../categories";
 import { ChangePassword } from "../change-password";
-import { CONTACT_EMAIL } from "../contact";
-import { TextInput } from "../field";
+import { ChangeRequest, type Post } from "../change-request";
+import { capitalize, Field, PHONE_PATTERN, TextInput } from "../field";
 import { useLanguage, useTexts } from "../i18n";
 import { Dropdown } from "../dropdown";
 import { supabase } from "../supabase";
@@ -447,7 +447,6 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
                       />
                     </DetailRow>
                   </dl>
-                  <p className="mt-3 text-slate-300">{t.workerFixedNote(CONTACT_EMAIL)}</p>
                 </div>
 
                 {editing ? (
@@ -471,6 +470,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
                 )}
                 {status("details")}
               </form>
+              <PersonalChange saved={saved} preview={preview} />
               {!saved.birth_date && (
                 <AddBirthDate onSaved={(birth_date) => setSaved({ ...saved, birth_date })} />
               )}
@@ -482,6 +482,66 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
         {section === "parola" && <ChangePassword />}
       </div>
     </>
+  );
+}
+
+const PERSONAL = ["full_name", "birth_date", "phone", "city"] as const;
+
+// Numele, data nașterii, telefonul și orașul se schimbă doar cu acordul administratorului.
+function PersonalChange({ saved, preview }: { saved: MyWorker; preview: boolean }) {
+  const t = useTexts();
+  const language = useLanguage();
+  const labels = { full_name: t.fullName, birth_date: t.birthDate, phone: t.phone, city: t.city };
+  const post: Post = async (path, body) => {
+    const { data } = await supabase.auth.getSession(); // reînnoiește singură o sesiune expirată
+    return fetch(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...body, language, accessToken: data.session?.access_token }),
+    }).catch(() => null);
+  };
+  return (
+    <div className="rounded-xl border border-white/10 bg-black/20 px-4 pb-4 text-sm">
+      <ChangeRequest
+        kind="worker"
+        post={post}
+        start={{ full_name: saved.full_name, birth_date: saved.birth_date ?? "", phone: saved.phone, city: saved.city }}
+        toData={(form) => ({
+          ...form,
+          full_name: capitalize(form.full_name.trim(), "words"),
+          phone: form.phone.trim(),
+          city: capitalize(form.city.trim(), "words"),
+        })}
+        rows={(changes: { [key in (typeof PERSONAL)[number]]?: string }) =>
+          PERSONAL.filter((key) => key in changes).map((key) => [
+            labels[key],
+            key === "birth_date" ? new Date(`${changes[key]}T00:00`).toLocaleDateString(language) : changes[key]!,
+          ])
+        }
+        example={preview ? (data) =>
+          Object.fromEntries(PERSONAL.filter((key) => data[key] !== (saved[key] ?? "")).map((key) => [key, data[key]])) : undefined}
+      >
+        {(form, onChange) => (
+          <>
+            <Field label={t.fullName} required>
+              <TextInput name="full_name" caps="words" required minLength={2} maxLength={100} pattern=".*\S.*\S.*" title={t.minTwoCharacters} value={form.full_name} onValue={(full_name) => onChange({ ...form, full_name })} />
+            </Field>
+            {/* Cine nu are încă data nașterii o completează mai jos, o singură dată. */}
+            {saved.birth_date && (
+              <Field label={t.birthDate} required>
+                <input name="birth_date" type="date" required {...birthDateLimits()} title={t.birthDateHint} value={form.birth_date} onChange={(e) => onChange({ ...form, birth_date: e.target.value })} className={`${inputClass} scheme-dark`} />
+              </Field>
+            )}
+            <Field label={t.phone} required>
+              <input name="phone" type="tel" required pattern={PHONE_PATTERN} title={t.phoneHint} maxLength={40} value={form.phone} onChange={(e) => onChange({ ...form, phone: e.target.value })} className={inputClass} />
+            </Field>
+            <Field label={t.city} required>
+              <TextInput name="city" caps="words" required minLength={2} maxLength={100} pattern=".*\S.*\S.*" title={t.minTwoCharacters} value={form.city} onValue={(city) => onChange({ ...form, city })} />
+            </Field>
+          </>
+        )}
+      </ChangeRequest>
+    </div>
   );
 }
 

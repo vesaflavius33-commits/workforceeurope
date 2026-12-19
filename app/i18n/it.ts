@@ -134,8 +134,6 @@ export const it: Texts = {
   saveBirthDate: "Salva la data di nascita",
   birthDateFailed: "La data di nascita non è stata salvata. Controlla la data e riprova.",
   ageYears: (n: number) => `${n} anni`,
-  workerFixedNote: (email: string) =>
-    `I dati personali non si possono cambiare. Se vanno corretti, scrivici a ${email}.`,
   phone: "Telefono",
   city: "Città",
   citizenship: "Cittadinanza",
@@ -357,13 +355,13 @@ export const it: Texts = {
           text: [
             "Dati dei lavoratori: finché ti interessa trovare lavoro o finché non ne chiedi la cancellazione.",
             "Dati delle aziende: finché l'account è attivo o finché non ne chiedi la cancellazione.",
-            "I messaggi del modulo di contatto, le richieste di persone extracomunitarie e le richieste di modifica dei dati dell'azienda: al massimo 12 mesi o finché non ne chiedi la cancellazione.",
+            "I messaggi del modulo di contatto, le richieste di persone extracomunitarie e le richieste di modifica dei dati dell'account: al massimo 12 mesi o finché non ne chiedi la cancellazione.",
           ],
         },
         {
           heading: "I tuoi diritti",
           text: [
-            "Puoi chiedere l'accesso, la correzione o la cancellazione dei dati scrivendo all'indirizzo di contatto qui sopra. I lavoratori possono correggere i propri dati di lavoro e nascondere il profilo direttamente dal loro account; per i dati personali possono scriverci. Hai il diritto di presentare un reclamo all'autorità rumena per la protezione dei dati, ANSPDCP (dataprotection.ro).",
+            "Puoi chiedere l'accesso, la correzione o la cancellazione dei dati scrivendo all'indirizzo di contatto qui sopra. I lavoratori possono correggere i propri dati di lavoro e nascondere il profilo direttamente dal loro account; la modifica dei dati personali si chiede sempre dall'account. Hai il diritto di presentare un reclamo all'autorità rumena per la protezione dei dati, ANSPDCP (dataprotection.ro).",
           ],
         },
         {

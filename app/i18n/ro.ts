@@ -135,8 +135,6 @@ export const ro = {
   saveBirthDate: "Salvează data nașterii",
   birthDateFailed: "Data nașterii nu s-a salvat. Verifică data și încearcă din nou.",
   ageYears: (n: number) => n >= 20 ? `${n} de ani` : `${n} ani`,
-  workerFixedNote: (email: string) =>
-    `Datele personale nu se pot schimba. Dacă trebuie corectate, scrie-ne la ${email}.`,
   phone: "Telefon",
   city: "Oraș",
   citizenship: "Cetățenie",
@@ -355,13 +353,13 @@ export const ro = {
           text: [
             "Datele muncitorilor: cât timp ești interesat de un loc de muncă sau până când ceri ștergerea.",
             "Datele firmelor: cât timp contul este activ sau până când ceri ștergerea.",
-            "Mesajele din formularul de contact, cererile pentru persoane din afara UE și cererile de modificare a datelor firmei: cel mult 12 luni sau până când ceri ștergerea.",
+            "Mesajele din formularul de contact, cererile pentru persoane din afara UE și cererile de modificare a datelor din cont: cel mult 12 luni sau până când ceri ștergerea.",
           ],
         },
         {
           heading: "Drepturile tale",
           text: [
-            "Poți cere accesul, corectarea sau ștergerea datelor, scriind la adresa de contact de mai sus. Muncitorii își pot corecta datele despre muncă și își pot ascunde profilul direct din contul lor; pentru datele personale ne pot scrie. Ai dreptul să depui o plângere la ANSPDCP (dataprotection.ro).",
+            "Poți cere accesul, corectarea sau ștergerea datelor, scriind la adresa de contact de mai sus. Muncitorii își pot corecta datele despre muncă și își pot ascunde profilul direct din contul lor; modificarea datelor personale se cere tot din cont. Ai dreptul să depui o plângere la ANSPDCP (dataprotection.ro).",
           ],
         },
         {

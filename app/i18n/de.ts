@@ -134,8 +134,6 @@ export const de: Texts = {
   saveBirthDate: "Geburtsdatum speichern",
   birthDateFailed: "Das Geburtsdatum wurde nicht gespeichert. Prüfen Sie das Datum und versuchen Sie es erneut.",
   ageYears: (n: number) => `${n} Jahre`,
-  workerFixedNote: (email: string) =>
-    `Persönliche Daten können nicht geändert werden. Falls sie korrigiert werden müssen, schreiben Sie uns an ${email}.`,
   phone: "Telefon",
   city: "Stadt",
   citizenship: "Staatsangehörigkeit",
@@ -365,13 +363,13 @@ export const de: Texts = {
           text: [
             "Daten der Arbeitskräfte: solange Sie an einer Arbeitsstelle interessiert sind oder bis Sie die Löschung verlangen.",
             "Daten der Firmen: solange das Konto aktiv ist oder bis Sie die Löschung verlangen.",
-            "Nachrichten aus dem Kontaktformular, Anfragen zu Personen aus Drittstaaten und Anfragen zur Änderung der Firmendaten: höchstens 12 Monate oder bis Sie die Löschung verlangen.",
+            "Nachrichten aus dem Kontaktformular, Anfragen zu Personen aus Drittstaaten und Anfragen zur Änderung der Kontodaten: höchstens 12 Monate oder bis Sie die Löschung verlangen.",
           ],
         },
         {
           heading: "Ihre Rechte",
           text: [
-            "Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, indem Sie an die oben genannte Kontaktadresse schreiben. Arbeitskräfte können ihre beruflichen Daten direkt in ihrem Konto korrigieren und ihr Profil verbergen; wegen persönlicher Daten können sie uns schreiben. Sie haben das Recht, eine Beschwerde bei der rumänischen Datenschutzbehörde ANSPDCP (dataprotection.ro) einzureichen.",
+            "Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, indem Sie an die oben genannte Kontaktadresse schreiben. Arbeitskräfte können ihre beruflichen Daten direkt in ihrem Konto korrigieren und ihr Profil verbergen; Änderungen persönlicher Daten werden ebenfalls im Konto angefragt. Sie haben das Recht, eine Beschwerde bei der rumänischen Datenschutzbehörde ANSPDCP (dataprotection.ro) einzureichen.",
           ],
         },
         {

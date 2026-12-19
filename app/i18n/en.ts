@@ -134,8 +134,6 @@ export const en: Texts = {
   saveBirthDate: "Save date of birth",
   birthDateFailed: "The date of birth was not saved. Check the date and try again.",
   ageYears: (n: number) => `${n} years old`,
-  workerFixedNote: (email: string) =>
-    `Your personal details cannot be changed. If they need correcting, write to us at ${email}.`,
   phone: "Phone",
   city: "City",
   citizenship: "Citizenship",
@@ -355,13 +353,13 @@ export const en: Texts = {
           text: [
             "Workers' data: for as long as you are interested in a job or until you ask for deletion.",
             "Companies' data: for as long as the account is active or until you ask for deletion.",
-            "Contact form messages, requests for non-EU people and requests to change company details: for up to 12 months or until you ask for deletion.",
+            "Contact form messages, requests for non-EU people and requests to change account details: for up to 12 months or until you ask for deletion.",
           ],
         },
         {
           heading: "Your rights",
           text: [
-            "You can request access to, correction of or deletion of your data by writing to the contact address above. Workers can correct their work details and hide their profile directly from their account; for personal details they can write to us. You have the right to lodge a complaint with the Romanian data protection authority, ANSPDCP (dataprotection.ro).",
+            "You can request access to, correction of or deletion of your data by writing to the contact address above. Workers can correct their work details and hide their profile directly from their account; changes to personal details are also requested from the account. You have the right to lodge a complaint with the Romanian data protection authority, ANSPDCP (dataprotection.ro).",
           ],
         },
         {
