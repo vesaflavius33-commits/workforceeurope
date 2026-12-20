@@ -1,0 +1,351 @@
+import type { LegalTexts } from "./legal";
+
+// Traducerea în engleză a fișierului legal-ro.ts, punct cu punct.
+export const en: LegalTexts = {
+  updated: "Last updated",
+  contents: "Contents",
+  pending: "To be completed",
+  company: {
+    name: "Company name",
+    address: "Registered office",
+    register: "Trade Register no., Romania",
+    taxCode: "Company registration code",
+    phone: "Phone",
+    email: "Email",
+  },
+  privacy: {
+    title: "Privacy Policy",
+    intro:
+      "Protecting your personal data is important to us. This document explains which data we process when you use the Fidelis WorkForce platform, for what purposes, how long we keep it, who has access to it and how you can exercise your rights under Regulation EU 2016/679, referred to below as the GDPR.",
+    sections: [
+      {
+        heading: "Data controller",
+        text: [
+          "The controller of your personal data is the company that operates the platform www.fidelisworkforce.com, referred to below as the “Platform”. The identification details of the company, referred to below as the “Operator”, are shown at the beginning of this document.",
+          "For any question or request about your data, you can contact us at {email}.",
+        ],
+      },
+      {
+        heading: "The data we process",
+        text: [
+          "We process only the data needed to provide the services. It differs according to how you use the Platform.",
+          "For candidates, also called workers on the Platform:",
+          [
+            "**Identification and contact data:** full name, date of birth, phone number, email address, city;",
+            "**Data on the right to work:** citizenship, meaning whether you are a citizen of an EU or non-EU state;",
+            "**Professional data:** fields of work, trade, years of experience, availability, notice period and whether you currently have an employment contract;",
+            "**Optional documents:** the certificates and qualifications you choose to upload;",
+            "**Proof of consent:** the date and time you gave your consent.",
+          ],
+          "For companies and their representatives:",
+          [
+            "**Company data:** name, tax or VAT number, registered address, industry;",
+            "**Contact data:** contact person, phone number, email address;",
+            "**Service data:** unlocked contacts, subscription status, billing details, partnership listings and requests.",
+          ],
+          "For all users and visitors:",
+          [
+            "**Sign-in data:** the account email address and password, the latter stored only in encrypted form;",
+            "**Technical data:** IP address, browser type and sign-in logs;",
+            "**Correspondence:** name, email address and content of messages sent through the contact form, as well as requests sent from the account.",
+          ],
+          "Bank card details are entered directly into the system of the payment processor Stripe. The Operator does not see or store them.",
+          "Please do not upload identity documents, passports, criminal records or other confidential official documents to the Platform. They are not needed to use the services.",
+        ],
+      },
+      {
+        heading: "Purposes and legal bases of processing",
+        text: [
+          "Data is processed only for the purposes below and on the legal bases set out in Article 6, paragraph 1, of the GDPR:",
+          [
+            "**Creating the candidate profile and presenting it to companies** – your consent, given when registering, under point a, and providing the requested service, under point b;",
+            "**Managing company accounts, subscriptions and partnerships** – performance of the contract, under point b;",
+            "**Checking companies' VAT numbers, including in the European VIES system** – performance of the contract, under point b, and the legitimate interest in preventing false registrations, under point f;",
+            "**Invoicing and accounting** – compliance with legal obligations, under point c;",
+            "**Platform security, prevention of fraud and of automated data extraction** – the Operator's legitimate interest, under point f;",
+            "**Replying to messages and requests** – the legitimate interest in communicating with users, under point f.",
+          ],
+          "Data marked as mandatory in the forms is needed to create the account. Without it, the services cannot be provided. Uploading certificates is optional.",
+          "The Operator does not make decisions based solely on automated processing, including profiling, that produce legal effects concerning you.",
+        ],
+      },
+      {
+        heading: "Who has access to candidates' data",
+        text: [
+          "Only the total number of registered people is shown publicly. Candidate profiles cannot be viewed by visitors without an account.",
+          "Companies access the data in two stages:",
+          [
+            "**Before the contact is unlocked,** companies with an account can see the fields of work, trade, city, age, experience, availability, declared certificates and whether you are an EU or non-EU citizen. The date of birth is not shown;",
+            "**After the contact is unlocked,** through a one-time payment or an active subscription, the company can see the name, phone number and certificate files.",
+          ],
+          "Profiles of non-EU candidates are visible only to companies with an active subscription. Their name, phone number and documents are given only to companies that ask to hire them and with which the Operator has agreed a price.",
+          "Companies may use the data received exclusively for their own recruitment. Once it receives the data, each company is itself responsible for complying with data protection law.",
+        ],
+      },
+      {
+        heading: "Who has access to companies' data",
+        text: [
+          "Only the total number of registered companies is shown publicly.",
+          "In the “Partnerships” section, other companies with an account can see the industry, city, text of the listing and the label “Verified company”. The company name, contact person, phone number and email address are disclosed only after the connection has been accepted, mutually between the two companies.",
+        ],
+      },
+      {
+        heading: "Providers and data transfers",
+        text: [
+          "To run the Platform we work with providers that process data on our behalf or under their own legal obligations:",
+          [
+            "**Supabase** – data storage and authentication;",
+            "**Vercel** – hosting of the Platform;",
+            "**Stripe** – payment processing;",
+            "**Email service provider** – delivery of messages;",
+            "**Invoicing and accounting providers** – issuing and recording invoices.",
+          ],
+          "Some of these providers may also process data outside the European Economic Area, for example in the United States of America. In such cases the transfer takes place with the safeguards required by the GDPR, such as an adequacy decision of the European Commission or standard contractual clauses.",
+          "Data may be disclosed to public authorities when the law requires it. The Operator does not sell or rent personal data.",
+        ],
+      },
+      {
+        heading: "How long data is kept",
+        text: [
+          "Data is kept only for as long as needed for the purposes for which it was collected:",
+          [
+            "**Candidate accounts:** for as long as the account is active. Accounts not used for more than 24 months are deleted, after prior notice by email;",
+            "**Company accounts, partnership listings and requests:** for as long as the account exists. Withdrawn listings are kept in order to count the subscription limits;",
+            "**Contact form messages, requests for non-EU staff and requests to change data:** no more than 12 months;",
+            "**Invoices and accounting documents:** between 5 and 10 years, under Romanian tax and accounting law.",
+          ],
+          "When deletion of the account is requested, the data is deleted within 30 days, except for data we are required by law to keep.",
+        ],
+      },
+      {
+        heading: "Your rights",
+        text: [
+          "As a data subject, you have the following rights:",
+          [
+            "**Right of access** – to find out whether we process your data and to receive a copy of it;",
+            "**Right to rectification** – to ask for inaccurate data to be corrected or incomplete data to be completed;",
+            "**Right to erasure, also called the “right to be forgotten”** – to ask for your account and data to be deleted;",
+            "**Right to restriction of processing** – to ask for the use of your data to be limited, in the cases provided by law;",
+            "**Right to data portability** – to receive the data in a structured, machine-readable format;",
+            "**Right to object** – to object to processing based on legitimate interest;",
+            "**Right to withdraw consent** – at any time, without affecting the lawfulness of earlier processing.",
+          ],
+          "Candidates can update their professional data and hide their profile directly from their account. Changes to personal data and company data are also requested from the account.",
+          "To delete your account and to exercise your other rights, write to us at {email}. We reply free of charge, within 30 calendar days. To protect your data, we may ask for additional information to confirm your identity.",
+          "You have the right to lodge a complaint with the Romanian data protection authority – ANSPDCP, www.dataprotection.ro, or with the competent authority in the EU state where you live or work.",
+        ],
+      },
+      {
+        heading: "Cookies and browser storage",
+        text: [
+          "The Platform uses the browser's local storage only for necessary functions, such as keeping you signed in and remembering your chosen language. We do not use advertising cookies.",
+          "When you make a payment you are redirected to the Stripe page, which may use its own cookies under its own privacy policy.",
+        ],
+      },
+      {
+        heading: "Data security",
+        text: [
+          "We apply technical and organisational measures to protect data, such as an encrypted connection, access restricted according to account type and storage of documents in a private space.",
+          "We recommend that you use a unique password and do not share it with anyone. If you suspect that someone else has accessed your account, tell us immediately at {email}.",
+        ],
+      },
+      {
+        heading: "Changes to this policy",
+        text: [
+          "We may update this policy when the services or the law change. The version in force is published on this page, together with the date of the last update.",
+          "This policy is supplemented by the {termini}.",
+        ],
+      },
+    ],
+  },
+  termini: {
+    title: "Terms and Conditions",
+    intro:
+      "This document sets out the rules for using the Fidelis WorkForce platform, as well as the rights and obligations of candidates, companies and the company that operates the platform. Please read it carefully before creating an account or making a payment.",
+    sections: [
+      {
+        heading: "General information and acceptance of the terms",
+        text: [
+          "The platform www.fidelisworkforce.com is operated by the company whose identification details are shown at the beginning of this document.",
+          "Creating an account or using the Platform means accepting these Terms and Conditions. If you do not agree with them, please do not use the Platform.",
+        ],
+      },
+      {
+        heading: "Definitions",
+        text: [
+          "In this document, the terms below have the following meaning:",
+          [
+            "**Platform** – the website www.fidelisworkforce.com and the services offered through it;",
+            "**Operator** – the company that operates the Platform;",
+            "**Candidate** – the individual, also called a “worker” on the Platform, who creates a profile in order to find a job;",
+            "**Company** – the legal entity or professional that creates an account in order to find staff or business partners;",
+            "**User** – any candidate, company or visitor of the Platform;",
+            "**Unlocking a contact** – obtaining access to a candidate's name, phone number and certificate files.",
+          ],
+        ],
+      },
+      {
+        heading: "Nature of the services",
+        text: [
+          "Fidelis WorkForce is an online portal for presentation, professional networking and advertising, through which candidates and companies can find and contact each other.",
+          "The Operator is not the candidates' employer and does not act as a placement agency, temporary work agency or intermediary within the meaning of Romanian Law no. 156/2000 or the labour law of the European Union member states.",
+          "The Operator:",
+          [
+            "does not take part in negotiations between candidates and companies;",
+            "does not draw up or sign employment contracts;",
+            "does not guarantee that a job or staff will be found;",
+            "does not charge candidates any fee or commission.",
+          ],
+          "For staff from outside the European Union, the special rules in section 7 also apply.",
+        ],
+      },
+      {
+        heading: "Candidate accounts",
+        text: [
+          "Creating an account and publishing a profile are free of charge. The minimum age for registration is 16.",
+          "The candidate undertakes to:",
+          [
+            "provide real, accurate and up-to-date information about identity, experience, qualifications, availability, citizenship and right to work;",
+            "upload only certificates and qualifications that belong to them;",
+            "update their profile when their situation changes.",
+          ],
+          "Uploading identity documents, passports, criminal records or other confidential official documents is forbidden.",
+          "The candidate can hide their profile at any time, directly from the account, and can ask for the account to be deleted at {email}.",
+        ],
+      },
+      {
+        heading: "Company accounts",
+        text: [
+          "When creating an account, the company provides real data: name, tax or VAT number, registered address, contact person, phone number and industry. The person creating the account declares that they are entitled to represent the company.",
+          "Changes to company data are requested from the account and take effect once the Operator has accepted them.",
+          "The company undertakes to:",
+          [
+            "use candidates' data exclusively for its own recruitment;",
+            "not resell, distribute or pass on this data to others;",
+            "not use the data for advertising or unsolicited messages;",
+            "comply with labour law and data protection law.",
+          ],
+          "Certificates are uploaded by candidates and are not verified by the Operator. The company is responsible for requesting and checking the original documents before hiring.",
+        ],
+      },
+      {
+        heading: "Prices, subscriptions and invoicing",
+        text: [
+          "Companies can choose one of the following options:",
+          [
+            "**Single unlock – €{contact}, one-time payment:** access to the contact of one EU candidate;",
+            "**Basic subscription – €{basic} per month:** 10 contacts of EU candidates, opening 5 partnership listings and publishing 5 listings of your own in each paid month;",
+            "**Premium subscription – €{premium} per month:** access to the contacts of all available EU candidates and partnerships without a monthly limit.",
+          ],
+          "Both subscriptions allow the list of non-EU staff to be viewed, under the conditions in section 7. Limits not used in one month do not carry over to the next.",
+          "Prices are in euros and do not include VAT, which applies according to the law. For companies in other EU member states with a VAT number valid in the VIES system, the reverse charge mechanism applies: the invoice is issued without VAT and the customer declares the tax in its own state.",
+          "Payments are processed through Stripe. The Operator has no access to card details.",
+          "The launch offer consists of 2 free months of the Premium subscription, under the following conditions:",
+          [
+            "the company registered before the offer closed, has never had a subscription and has been approved by the Operator;",
+            "the offer is granted once per company and VAT number and requires a bank card;",
+            "after the 2 months, the subscription continues automatically at €{premium} per month, unless it is cancelled first;",
+            "the Operator may close the offer to new companies at any time, and months already activated remain valid.",
+          ],
+        ],
+      },
+      {
+        heading: "Staff from outside the European Union",
+        text: [
+          "The list of non-EU staff is visible only to companies with an active subscription. The contacts of these candidates are not included in the subscription and cannot be unlocked individually.",
+          "An interested company sends a request through the Platform. The price is agreed separately for each person, in writing, before any payment.",
+          "The price is paid exclusively by the company, in three stages:",
+          [
+            "when the contract is concluded;",
+            "when the visa is obtained;",
+            "on hiring.",
+          ],
+        ],
+      },
+      {
+        heading: "Renewal, cancellation and refunds",
+        text: [
+          "Subscriptions renew automatically every month until cancelled.",
+          "The company can cancel the subscription at any time, from the account, using the “Manage subscription” button. To avoid a new payment, cancellation must take place before the next renewal date.",
+          "After the subscription ends, individually unlocked contacts and those opened with the Basic subscription remain visible.",
+          "Because access to the data is granted immediately, amounts paid for an unlocked contact or for a subscription period that has already started are not refunded, except in the cases provided by law.",
+          "As an exception, if the data of an unlocked contact is clearly false, the company can ask for a refund to be considered at {email}.",
+        ],
+      },
+      {
+        heading: "Partnership listings between companies",
+        text: [
+          "Companies with an active subscription or in the free Premium period can publish and open listings for work, subcontracting and services.",
+          "Listings appear after the company has been verified by its VAT number. The label “Verified company” confirms only this check and is not a guarantee of the company's reliability or solvency.",
+          "The following are not allowed:",
+          [
+            "listings in which a company makes its own staff available to another;",
+            "false or misleading information;",
+            "advertising unrelated to a collaboration;",
+            "contact details written in the text of the listing.",
+          ],
+          "With the Basic subscription, withdrawn listings still count towards the monthly limit. Regardless of the subscription, no more than 20 listings can be published and no more than 20 requests sent per day.",
+          "Data received from another company may be used only for that collaboration.",
+          "The Operator only facilitates the connection between companies, is not a party to their contracts and takes no commission. Responsibility for the legality, truthfulness and performance of the contracts lies exclusively with the companies involved.",
+        ],
+      },
+      {
+        heading: "Rules of use and suspension of accounts",
+        text: [
+          "Each user keeps their password safe and is responsible for the activity carried out through their account.",
+          "Users are forbidden to:",
+          [
+            "provide false data or pose as another person or company;",
+            "extract data from the Platform automatically, using software or other technical means;",
+            "attempt unauthorised access to accounts or to the Platform's systems;",
+            "use the Platform for illegal or discriminatory purposes.",
+          ],
+          "The Operator may remove content that breaks these terms and may suspend or close the account concerned. The user can contest the measure at {email}.",
+        ],
+      },
+      {
+        heading: "Limitation of liability",
+        text: [
+          "The information in profiles and listings is provided by users. The Operator does not guarantee its accuracy, the conduct of candidates or the solvency of companies.",
+          "To the extent permitted by law, the Operator is not liable for direct or indirect damage resulting from employment or commercial relationships established between users.",
+          "The Operator makes reasonable efforts to keep the Platform working, but does not guarantee that it will be available without interruption.",
+          "Nothing in this document excludes liability which by law cannot be excluded or limited, including liability for intent or gross negligence.",
+        ],
+      },
+      {
+        heading: "Intellectual property",
+        text: [
+          "The content, design, the name “Fidelis WorkForce” and the Platform's database are protected by applicable law. Copying, distributing or reusing them without the Operator's written consent is forbidden.",
+          "Users keep their rights in the content they upload and allow the Operator to display it on the Platform, to the extent needed to provide the services.",
+        ],
+      },
+      {
+        heading: "Protection of personal data",
+        text: [
+          "Personal data is processed in accordance with Regulation EU 2016/679, known as the GDPR. Full information can be found in the {privacy}.",
+        ],
+      },
+      {
+        heading: "Changes to the terms",
+        text: [
+          "The Operator may update these terms when the services or the law change. The version in force is published on this page, together with the date of the last update.",
+          "Price changes do not apply to periods already paid for.",
+        ],
+      },
+      {
+        heading: "Governing law and dispute resolution",
+        text: [
+          "This document is governed by Romanian law.",
+          "The parties will first try to settle any disagreement amicably. If no agreement is reached, the dispute will be decided by the competent courts at the Operator's registered office in Romania.",
+          "Individuals continue to benefit from the rights and courts guaranteed by the mandatory rules of the state where they live.",
+        ],
+      },
+      {
+        heading: "Contact",
+        text: [
+          "For questions, reports or requests about these terms, you can write to us at {email} or contact us at the phone number shown at the beginning of the document.",
+        ],
+      },
+    ],
+  },
+};

@@ -1,20 +1,36 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { COMPANY, LEGAL_UPDATED } from "./company";
 import { CONTACT_EMAIL } from "./contact";
-import { useTexts } from "./i18n";
+import { useLanguage, useTexts } from "./i18n";
 import { CONTACT_PRICE_EUR, PLAN_PRICES } from "./prices";
 import { Header } from "./ui";
 
 const linkClass = "text-violet-300 underline";
+const COMPANY_KEYS = ["name", "address", "register", "taxCode", "phone", "email"] as const;
 
 export function LegalPage({ page }: { page: "privacy" | "termini" }) {
   const t = useTexts();
-  const { title, sections } = t.legal[page];
+  const language = useLanguage();
+  const { title, intro, sections } = t.legal[page];
+  const updated = new Intl.DateTimeFormat(language, { dateStyle: "long", timeZone: "UTC" }).format(new Date(LEGAL_UPDATED));
+
+  function companyValue(key: (typeof COMPANY_KEYS)[number]) {
+    const value = COMPANY[key];
+    if (!value) return <span className="italic text-slate-400">{t.legal.pending}</span>;
+    if (key === "phone") return <a href={`tel:${value.replace(/^00/, "+")}`} className={linkClass}>{value}</a>;
+    if (key === "email") return <a href={`mailto:${value}`} className={linkClass}>{value}</a>;
+    return value;
+  }
 
   // Înlocuiește {email}, {privacy} etc. din texte.
-  function fill(text: string) {
-    return text.split(/(\{\w+\})/).map((part, i) => {
+  function fill(text: string): ReactNode {
+    return text.split(/(\{\w+\}|\*\*.+?\*\*)/).map((part, i): ReactNode => {
+      if (part.startsWith("**")) {
+        return <strong key={i} className="font-semibold text-white">{fill(part.slice(2, -2))}</strong>;
+      }
       switch (part) {
         case "{email}":
           return <a key={i} href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>{CONTACT_EMAIL}</a>;
@@ -45,15 +61,45 @@ export function LegalPage({ page }: { page: "privacy" | "termini" }) {
       <div className="mx-auto max-w-2xl space-y-4">
         <Link href="/" className={linkClass}>← {t.back}</Link>
         <h1 className="text-3xl font-bold text-white">{title}</h1>
+        <p className="text-sm text-slate-400">{t.legal.updated}: {updated}</p>
         {t.legalNotice && <p className="text-sm text-slate-400">{t.legalNotice}</p>}
-        {sections.map((section, i) => (
-          <section key={i} className="space-y-4">
-            {section.heading && (
-              <h2 className="text-xl font-semibold text-white">{section.heading}</h2>
-            )}
-            {section.text.map((text, j) => (
-              <p key={j}>{fill(text)}</p>
+        <dl className="grid gap-x-6 gap-y-3 rounded-2xl border border-white/10 bg-white/5 p-5 sm:grid-cols-2">
+          {COMPANY_KEYS.map((key) => (
+            <div key={key} className="min-w-0">
+              <dt className="text-sm text-slate-400">{t.legal.company[key]}</dt>
+              <dd className="break-words text-white">{companyValue(key)}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="leading-relaxed">{intro}</p>
+        <nav aria-label={t.legal.contents} className="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <h2 className="font-semibold text-white">{t.legal.contents}</h2>
+          <ol className="mt-3 grid list-inside list-decimal gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
+            {sections.map((section, i) => (
+              <li key={i}>
+                <a href={`#s${i + 1}`} className="hover:text-white hover:underline">{section.heading}</a>
+              </li>
             ))}
+          </ol>
+        </nav>
+        {sections.map((section, i) => (
+          <section key={i} id={`s${i + 1}`} className="scroll-mt-6 space-y-3 border-t border-white/10 pt-6 leading-relaxed">
+            <h2 className="text-xl font-semibold text-white">{i + 1}. {section.heading}</h2>
+            {section.text.map((text, j) =>
+              Array.isArray(text) ? (
+                <ul key={j} className="list-disc space-y-1.5 pl-9 marker:text-slate-500">
+                  {text.map((item, k) => <li key={k}>{fill(item)}</li>)}
+                </ul>
+              ) : (
+                <p key={j}>
+                  {/* Listele nu au număr, deci nu se socotesc. */}
+                  <span className="text-slate-400">
+                    {i + 1}.{section.text.slice(0, j + 1).filter((x) => !Array.isArray(x)).length}.
+                  </span>{" "}
+                  {fill(text)}
+                </p>
+              ),
+            )}
           </section>
         ))}
       </div>

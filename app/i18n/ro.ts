@@ -1,5 +1,6 @@
 // Textele site-ului. Celelalte limbi trebuie să aibă exact aceleași chei.
-// În `legal`: {email}, {privacy}, {termini}, {contact}, {basic} și {premium} sunt înlocuite la afișare.
+import { LEGAL } from "./legal";
+
 export const ro = {
   language: "Limba",
   navWorker: "Cont personal",
@@ -318,110 +319,7 @@ export const ro = {
   },
 
   legalNotice: "",
-  legal: {
-    privacy: {
-      title: "Politica de confidențialitate",
-      sections: [
-        {
-          heading: "",
-          text: ["Operator de date: Fidelis WorkForce, contact: {email}."],
-        },
-        {
-          heading: "Ce date colectăm",
-          text: [
-            "De la muncitori: nume, data nașterii, telefon, oraș, cetățenie (din UE sau din afara UE), categorie, meserie și ani de experiență, introduse de tine în formular, adresa de e-mail și parola contului, disponibilitatea pe care o alegi (când poți începe, preavizul și dacă ai acum un contract de muncă), plus data și ora la care ți-ai dat consimțământul. Opțional, atestatele și certificatele pe care le încarci.",
-            "De la firme: adresa de e-mail și parola contului, plus lista contactelor deblocate și starea abonamentului. La crearea contului cerem și profilul firmei: nume, Partita IVA (codul fiscal), adresa sediului, persoana de contact, telefon și domeniu. Datele cardului sunt introduse direct la Stripe; noi nu le vedem și nu le stocăm.",
-            "Din formularul de contact: numele, adresa de e-mail și mesajul tău. Când o firmă cere o persoană din afara UE, păstrăm cererea.",
-            "Limba aleasă se păstrează doar în browserul tău.",
-          ],
-        },
-        {
-          heading: "De ce le folosim",
-          text: [
-            "Datele muncitorilor: pentru a te pune în legătură cu firme care caută angajați. Pe pagina principală apare public doar numărul total al persoanelor înregistrate. Firmele cu cont văd doar categoria, meseria, orașul, vârsta (nu și data nașterii), experiența și disponibilitatea ta. Văd și ce atestate declari și dacă ești cetățean din UE sau din afara UE. Numele, telefonul și fișierele atestatelor devin vizibile doar firmelor care plătesc pentru deblocarea contactului tău sau care au un abonament activ. Dacă ești cetățean din afara UE, profilul tău îl văd doar firmele cu abonament activ, iar numele, telefonul și fișierele le dăm doar firmelor care cer să te angajeze și cu care stabilim un preț.",
-            "Datele firmelor: pentru autentificare, plată și acces la contactele deblocate. Pe site apare public doar numărul firmelor înregistrate; datele firmei nu se afișează.",
-            "La „Parteneriate”, celelalte firme cu cont văd domeniul, orașul și textul anunțului tău și dacă firma este verificată. Numele firmei, persoana de contact, telefonul și e-mailul le vede doar firma cu care ai acceptat legătura, iar tu le vezi pe ale ei. Anunțurile și cererile se păstrează cât timp există contul, și după ce un anunț este scos, pentru a ține socoteala celor gratuite.",
-          ],
-        },
-        {
-          heading: "Temei legal",
-          text: [
-            "Pentru muncitori: consimțământul tău, dat prin bifarea căsuței din formular. Îl poți retrage oricând.",
-            "Pentru firme: executarea contractului, adică furnizarea serviciului cerut.",
-          ],
-        },
-        {
-          heading: "Cât păstrăm datele",
-          text: [
-            "Datele muncitorilor: cât timp ești interesat de un loc de muncă sau până când ceri ștergerea.",
-            "Datele firmelor: cât timp contul este activ sau până când ceri ștergerea.",
-            "Mesajele din formularul de contact, cererile pentru persoane din afara UE și cererile de modificare a datelor din cont: cel mult 12 luni sau până când ceri ștergerea.",
-          ],
-        },
-        {
-          heading: "Drepturile tale",
-          text: [
-            "Poți cere accesul, corectarea sau ștergerea datelor, scriind la adresa de contact de mai sus. Muncitorii își pot corecta datele despre muncă și își pot ascunde profilul direct din contul lor; modificarea datelor personale se cere tot din cont. Ai dreptul să depui o plângere la ANSPDCP (dataprotection.ro).",
-          ],
-        },
-        {
-          heading: "Cine ne ajută",
-          text: [
-            "Folosim Supabase pentru stocarea datelor, Vercel pentru găzduire și Stripe pentru plățile firmelor.",
-            "Vezi și {termini}.",
-          ],
-        },
-      ],
-    },
-    termini: {
-      title: "Termeni și condiții",
-      sections: [
-        {
-          heading: "",
-          text: [
-            "Fidelis WorkForce pune în legătură muncitori și firme. Nu suntem angajator și nu garantăm angajarea.",
-          ],
-        },
-        {
-          heading: "Pentru muncitori",
-          text: [
-            "Înregistrarea este gratuită. Te angajezi să introduci date reale și actuale și să încarci doar atestate care îți aparțin.",
-          ],
-        },
-        {
-          heading: "Pentru firme",
-          text: [
-            "La crearea contului, firma completează date reale: nume, Partita IVA (codul fiscal), adresa sediului, persoana de contact, telefon și domeniu. Modificările se cer din cont și se aplică după ce le acceptăm. Pe site apare public doar numărul firmelor înregistrate; datele firmei nu se afișează.",
-            "Deblocarea contactului unui candidat costă {contact} €, plată unică, prin Stripe.",
-            "Abonamentele lunare sunt: Basic, {basic} € pe lună, cu 10 contacte de muncitori din UE, 5 anunțuri de parteneriat deschise și 5 publicate în fiecare lună plătită; Premium, {premium} € pe lună, cu acces la contactele tuturor muncitorilor disponibili din UE și la parteneriate fără limită lunară. Ce nu se folosește într-o lună nu se adună la luna următoare. Abonamentele se reînnoiesc automat în fiecare lună, prin Stripe, până când le anulezi din contul tău, cu butonul „Gestionează abonamentul”. După încheiere rămân vizibile contactele deblocate individual și cele deschise cu Basic.",
-            "Oferta de lansare: firmele înscrise înainte de încheierea ofertei, care nu au mai avut abonament, pot activa 2 luni Premium gratuite după ce le aprobăm. Oferta se dă o singură dată pentru fiecare firmă și cod fiscal și cere un card. După cele 2 luni, abonamentul continuă automat cu {premium} € pe lună, dacă nu este anulat înainte din cont. Putem încheia oferta pentru firmele noi oricând; lunile deja activate rămân valabile.",
-            "Lista de personal extracomunitar se vede doar cu abonament activ. Contactul lor nu este inclus în abonament și nu poate fi deblocat individual. Firma ne scrie, iar prețul se stabilește separat pentru fiecare muncitor, în scris, înainte de orice plată. Se plătește în trei etape: la contract, la obținerea vizei și la angajare.",
-            "Contactele pot fi folosite doar pentru oferte de muncă, nu pentru publicitate sau revânzare.",
-            "Atestatele sunt încărcate de muncitori. Fidelis WorkForce nu le verifică; firma trebuie să ceară originalele înainte de angajare.",
-          ],
-        },
-        {
-          heading: "Parteneriate între firme",
-          text: [
-            "Firmele cu cont pot publica anunțuri prin care caută sau oferă lucrări și servicii. Fidelis WorkForce doar face legătura: nu este parte în înțelegerile dintre firme, nu ia comision și nu garantează lucrările, plata sau seriozitatea vreunei firme.",
-            "Pentru a deschide și a publica anunțuri este nevoie de un abonament activ sau de perioada gratuită Premium. Cu Basic, limita este de 5 anunțuri deschise și 5 publicate în fiecare lună plătită; anunțurile scoase rămân socotite. Cu Premium nu există limită lunară. În toate cazurile se pot publica și trimite cel mult 20 de anunțuri și 20 de cereri pe zi.",
-            "Anunțurile apar după ce verificăm firma pe baza codului fiscal. „Firmă verificată” înseamnă doar atât, nu o garanție.",
-            "Nu sunt permise anunțurile prin care o firmă pune la dispoziția alteia personalul ei, datele false, publicitatea sau datele de contact scrise în anunț. Putem scoate orice anunț care încalcă aceste reguli. Datele primite de la altă firmă pot fi folosite doar pentru colaborarea respectivă.",
-          ],
-        },
-        {
-          heading: "Rambursări",
-          text: [
-            "Plata pentru un contact deblocat nu se rambursează, cu excepția cazului în care datele sunt evident false. Scrie-ne la {email}.",
-          ],
-        },
-        {
-          heading: "Datele personale",
-          text: ["Modul în care folosim datele este descris în {privacy}."],
-        },
-      ],
-    },
-  },
+  legal: LEGAL.ro,
 };
 
 export type Texts = typeof ro;
