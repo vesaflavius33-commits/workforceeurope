@@ -231,12 +231,17 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
 
   return (
     <>
-      <h1 className="text-3xl font-bold">{t.hello(saved.full_name)}</h1>
-      <p className={`mb-6 mt-2 font-semibold ${statusColor}`}>
-        {saved.available
-          ? availabilityText(t, language, saved) ?? t.chooseAvailability
-          : t.profileHidden}
-      </p>
+      {/* La „Mesaje”, locul este al discuției, ca să încapă pe ecran. */}
+      {section !== "mesaje" && (
+        <>
+          <h1 className="text-3xl font-bold">{t.hello(saved.full_name)}</h1>
+          <p className={`mb-6 mt-2 font-semibold ${statusColor}`}>
+            {saved.available
+              ? availabilityText(t, language, saved) ?? t.chooseAvailability
+              : t.profileHidden}
+          </p>
+        </>
+      )}
 
       <div className="grid gap-6">
         {section === "acasa" && (

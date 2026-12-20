@@ -69,7 +69,14 @@ export function Messages({ post, role, start = null, onLeave, preview = false }:
   const id = target?.id ?? existing?.id;
 
   return (
-    <section id="mesaje" className={`${cardClass} mb-6 scroll-mt-4`}>
+    <section
+      id="mesaje"
+      className={`${cardClass} mb-6 scroll-mt-4 ${
+        target && chats
+          ? "chat-screen flex flex-col lg:h-[calc(100dvh-17rem)] lg:min-h-80 max-lg:fixed max-lg:inset-x-0 max-lg:top-[var(--chat-top,0px)] max-lg:z-[45] max-lg:mb-0 max-lg:h-[var(--chat-height,100dvh)] max-lg:rounded-none max-lg:border-0 max-lg:bg-[#060b18] max-lg:p-3 max-lg:backdrop-blur-none"
+          : "max-lg:p-4"
+      }`}
+    >
       {target && chats ? (
         <Conversation
           key={id ?? "new"}
@@ -94,13 +101,13 @@ export function Messages({ post, role, start = null, onLeave, preview = false }:
             </div>
           )}
           {chats?.length === 0 && <p className="mt-4 text-slate-300">{role === "worker" ? m.emptyWorker : m.emptyCompany}</p>}
-          <ul className="mt-4 grid gap-2">
+          <ul className="mt-4 grid max-h-[calc(100dvh-24rem)] min-h-48 content-start gap-2 overflow-y-auto overscroll-contain [scrollbar-color:#64748b_transparent] [scrollbar-width:thin]">
             {chats?.map((c) => (
               <li key={c.id}>
                 <button
                   type="button"
                   onClick={() => setTarget({ id: c.id, name: c.name, about: c.about })}
-                  className={`w-full rounded-xl border px-4 py-3 text-left transition hover:bg-white/10 ${c.unread ? "border-sky-300/50 bg-sky-400/10" : "border-white/10 bg-white/5"}`}
+                  className={`w-full rounded-xl border px-3.5 py-2 text-left transition hover:bg-white/10 ${c.unread ? "border-sky-300/50 bg-sky-400/10" : "border-white/10 bg-white/5"}`}
                 >
                   <span className="flex items-baseline justify-between gap-3">
                     <span className="min-w-0 truncate font-semibold">{c.name}</span>
@@ -138,10 +145,11 @@ function Conversation({ id, target, post, role, onCreated, onBack }: {
   const [more, setMore] = useState<boolean | null>(null); // mai sunt mesaje mai vechi
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
-  const [asking, setAsking] = useState<"block" | "report" | null>(null);
+  const [asking, setAsking] = useState<"menu" | "block" | "report" | null>(null);
   const [reason, setReason] = useState("");
   const [error, setError] = useState<keyof typeof m.errors | "">("");
   const box = useRef<HTMLDivElement>(null);
+  const field = useRef<HTMLTextAreaElement>(null);
 
   const load = useCallback(async (before: number | null = null) => {
     if (!id) return;
@@ -179,6 +187,36 @@ function Conversation({ id, target, post, role, onCreated, onBack }: {
     void refreshUnread();
   }, [newest]);
 
+  // Pe telefon, tastatura acoperă pagina fără să o micșoreze: discuția ia doar partea rămasă la vedere.
+  useEffect(() => {
+    const view = window.visualViewport;
+    if (!view) return;
+    const root = document.documentElement.style;
+    const fit = () => {
+      if (view.scale > 1.01) return; // omul a mărit pagina cu degetele
+      root.setProperty("--chat-height", `${view.height}px`);
+      root.setProperty("--chat-top", `${view.offsetTop}px`);
+      if (document.activeElement === field.current) box.current?.scrollTo({ top: box.current.scrollHeight });
+    };
+    fit();
+    view.addEventListener("resize", fit);
+    view.addEventListener("scroll", fit);
+    return () => {
+      view.removeEventListener("resize", fit);
+      view.removeEventListener("scroll", fit);
+      root.removeProperty("--chat-height");
+      root.removeProperty("--chat-top");
+    };
+  }, []);
+
+  // Căsuța are un rând și crește cu textul, până la limita din stilul ei.
+  useEffect(() => {
+    const el = field.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight + 2}px`;
+  }, [text]);
+
   async function send(e: React.FormEvent) {
     e.preventDefault();
     if (!text.trim() || busy) return;
@@ -212,7 +250,7 @@ function Conversation({ id, target, post, role, onCreated, onBack }: {
     const data = await res?.json().catch(() => null);
     if (data?.result === "ok" || data?.result === "already") {
       await load();
-      setAsking(null);
+      setAsking("menu"); // acolo scrie că a raportat
     } else setError("failed");
     setBusy(false);
   }
@@ -221,56 +259,30 @@ function Conversation({ id, target, post, role, onCreated, onBack }: {
   const quiet = "text-slate-300 underline underline-offset-2 hover:text-white";
   return (
     <>
-      <button type="button" onClick={onBack} className="btn btn-ghost px-4 py-2 text-sm"><span aria-hidden>←</span> {m.back}</button>
-      <h2 className="mt-4 break-words text-xl font-bold">{chat?.name ?? target.name}</h2>
-      {(chat?.about ?? target.about) && <p className="break-words text-sm text-violet-200">{chat?.about ?? target.about}</p>}
-
-      <div ref={box} className="mt-4 flex max-h-[55dvh] min-h-40 flex-col gap-3 overflow-y-auto overscroll-contain rounded-xl border border-white/10 bg-black/30 p-3" role="log" aria-label={m.menu} tabIndex={0}>
-        {id && !chat && !error && <p role="status" className="text-sm text-slate-300">{t.loading}</p>}
-        {!id && <p className="text-sm text-slate-300">{m.newChat}</p>}
-        {more && chat && (
-          <button type="button" onClick={() => load(chat.messages[0].id)} className={`self-center text-sm ${quiet}`}>{m.older}</button>
+      <div className="flex shrink-0 items-center gap-2">
+        <button type="button" onClick={onBack} aria-label={m.back} title={m.back} className="btn btn-ghost grid size-10 shrink-0 place-items-center p-0"><span aria-hidden>←</span></button>
+        <div className="min-w-0 flex-1 leading-tight">
+          <h2 className="truncate text-base font-bold">{chat?.name ?? target.name}</h2>
+          {(chat?.about ?? target.about) && <p className="truncate text-xs text-violet-200">{chat?.about ?? target.about}</p>}
+        </div>
+        {chat && (
+          <button
+            type="button"
+            onClick={() => setAsking(asking ? null : "menu")}
+            aria-label={m.options}
+            aria-expanded={!!asking}
+            title={m.options}
+            className="grid size-10 shrink-0 place-items-center rounded-full text-xl leading-none text-slate-200 transition hover:bg-white/10"
+          >
+            <span aria-hidden>⋮</span>
+          </button>
         )}
-        {chat?.messages.map((x) => (
-          <div key={x.id} className={`max-w-[85%] rounded-2xl px-4 py-2.5 ${x.mine ? "self-end bg-[#2b4c7e]" : "self-start bg-white/10"}`}>
-            {/* Mai mulți colegi pot scrie pentru aceeași firmă, deci numele este mereu la vedere. */}
-            <p className="break-words text-xs font-semibold text-sky-200">{x.name}</p>
-            <p className="whitespace-pre-wrap text-[0.95rem] [overflow-wrap:anywhere]">{x.text}</p>
-            <p className="mt-1 text-right text-[0.7rem] text-slate-300">{time(x.at)}</p>
-          </div>
-        ))}
       </div>
 
-      {error && <p role="alert" className="mt-3 text-sm text-rose-300">{m.errors[error]}</p>}
-      {state !== "ok" ? (
-        <div className="mt-4 rounded-xl border border-amber-200/40 bg-amber-200/10 px-4 py-3 text-sm text-amber-50">
-          <p>{m.state[state]}</p>
-          {state === "blocked" && (
-            <button type="button" disabled={busy} onClick={() => block(false)} className="btn btn-ghost mt-3 px-4 py-2">{m.unblock}</button>
-          )}
-        </div>
-      ) : (
-        <form onSubmit={send} className="mt-4 grid gap-3">
-          <textarea
-            name="text"
-            aria-label={m.placeholder}
-            placeholder={m.placeholder}
-            rows={3}
-            maxLength={2000}
-            required
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            className={inputClass}
-          />
-          <button type="submit" disabled={busy || !text.trim()} className="btn btn-primary w-full px-5 py-3">{busy ? m.sending : m.send}</button>
-          {role === "worker" && <p className="text-center text-xs text-slate-300">{m.safety}</p>}
-        </form>
-      )}
-
-      {chat && (
-        <div className="mt-5 border-t border-white/10 pt-4 text-sm">
+      {chat && asking && (
+        <div className="mt-2 shrink-0 rounded-xl border border-white/10 bg-white/5 p-2.5 text-sm">
           {asking === "block" ? (
-            <div className="rounded-xl border border-rose-300/40 bg-rose-500/10 p-3">
+            <div>
               <p>{m.blockAsk}</p>
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <button type="button" onClick={() => setAsking(null)} className="btn btn-primary px-2 py-2.5">{m.cancel}</button>
@@ -278,7 +290,7 @@ function Conversation({ id, target, post, role, onCreated, onBack }: {
               </div>
             </div>
           ) : asking === "report" ? (
-            <form onSubmit={report} className="rounded-xl border border-rose-300/40 bg-rose-500/10 p-3">
+            <form onSubmit={report}>
               <label className="grid gap-2">
                 {m.reportAsk}
                 <textarea name="reason" rows={2} maxLength={500} required value={reason} onChange={(e) => setReason(e.target.value)} className={inputClass} />
@@ -299,6 +311,55 @@ function Conversation({ id, target, post, role, onCreated, onBack }: {
             </div>
           )}
         </div>
+      )}
+
+      <div ref={box} className="mt-2.5 flex flex-col gap-1.5 overflow-y-auto overscroll-contain [scrollbar-color:#64748b_transparent] [scrollbar-width:thin] rounded-xl border border-white/10 bg-black/30 p-2.5 min-h-0 flex-1" role="log" aria-label={m.menu} tabIndex={0}>
+        {id && !chat && !error && <p role="status" className="text-sm text-slate-300">{t.loading}</p>}
+        {!id && <p className="text-sm text-slate-300">{m.newChat}</p>}
+        {more && chat && (
+          <button type="button" onClick={() => load(chat.messages[0].id)} className={`self-center text-sm ${quiet}`}>{m.older}</button>
+        )}
+        {chat?.messages.map((x, i, all) => (
+          <div key={x.id} className={`max-w-[82%] shrink-0 rounded-2xl px-3 py-1.5 ${x.mine ? "self-end bg-[#2b4c7e]" : "self-start bg-white/10"}`}>
+            {/* Mai mulți colegi pot scrie pentru aceeași firmă: numele apare de câte ori se schimbă cine scrie. */}
+            {(all[i - 1]?.name !== x.name || all[i - 1].mine !== x.mine) && (
+              <p className="break-words text-[0.7rem] font-semibold leading-4 text-sky-200">{x.name}</p>
+            )}
+            <p className="flow-root whitespace-pre-wrap text-[0.85rem] leading-[1.15rem] [overflow-wrap:anywhere]">
+              {x.text}
+              <span className="float-right ml-2.5 mt-0.5 whitespace-nowrap text-[0.65rem] text-slate-300">{time(x.at)}</span>
+            </p>
+          </div>
+        ))}
+      </div>
+
+      {error && <p role="alert" className="mt-2 shrink-0 text-sm text-rose-300">{m.errors[error]}</p>}
+      {state !== "ok" ? (
+        <div className="mt-2.5 shrink-0 rounded-xl border border-amber-200/40 bg-amber-200/10 px-4 py-3 text-sm text-amber-50">
+          <p>{m.state[state]}</p>
+          {state === "blocked" && (
+            <button type="button" disabled={busy} onClick={() => block(false)} className="btn btn-ghost mt-3 px-4 py-2">{m.unblock}</button>
+          )}
+        </div>
+      ) : (
+        <form onSubmit={send} className="mt-2.5 shrink-0">
+          <div className="flex items-end gap-2">
+            <textarea
+              ref={field}
+              name="text"
+              aria-label={m.placeholder}
+              placeholder={m.placeholder}
+              rows={1}
+              maxLength={2000}
+              required
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              className="max-h-28 min-w-0 flex-1 resize-none rounded-2xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-base leading-5 text-white placeholder-slate-400 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-500/40"
+            />
+            <button type="submit" disabled={busy || !text.trim()} aria-busy={busy} className="btn btn-primary shrink-0 px-4 py-2.5 text-sm">{m.send}</button>
+          </div>
+          {role === "worker" && <p className="mt-1.5 text-center text-[0.7rem] leading-4 text-slate-300">{m.safety}</p>}
+        </form>
       )}
     </>
   );

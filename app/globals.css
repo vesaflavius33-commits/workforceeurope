@@ -172,6 +172,13 @@ details[open] > .section-title::after {
   }
 }
 
+/* Pe telefon, discuția deschisă ocupă tot ecranul; pagina de sub ea stă pe loc. */
+@media (max-width: 1023.98px) {
+  html:has(.chat-screen) {
+    overflow: hidden;
+  }
+}
+
 /* Titlu de secțiune care nu se strânge (secțiunea aleasă din meniul din stânga). */
 .section-title.no-toggle {
   cursor: default;
