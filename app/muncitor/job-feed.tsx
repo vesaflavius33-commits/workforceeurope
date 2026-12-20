@@ -26,7 +26,7 @@ export function JobFeed({ post, onWrite, preview = false }: {
   const j = JOBS[language];
   const [feed, setFeed] = useState<Feed | null>(null);
   const [failed, setFailed] = useState(false);
-  const [tab, setTab] = useState<Tab | null>(null); // fără alegere: „Pentru tine”, dacă are ce arăta
+  const [tab, setTab] = useState<Tab>("all");
   const [shown, setShown] = useState(PAGE);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState<{ id: string; key: keyof typeof j.errors } | null>(null);
@@ -53,8 +53,7 @@ export function JobFeed({ post, onWrite, preview = false }: {
     (await (await post("/api/jobs", { action, id }))?.json())?.result as string | undefined;
 
   const jobs = feed?.jobs ?? [];
-  const current = tab ?? (jobs.some((x) => x.fits) ? "fits" : "all");
-  const list = jobs.filter((x) => (current === "fits" ? x.fits : current === "picked" ? x.interested : true));
+  const list = jobs.filter((x) => (tab === "fits" ? x.fits : tab === "picked" ? x.interested : true));
 
   return (
     <section id="noutati" className={`${cardClass} scroll-mt-4 max-sm:p-4`}>
@@ -68,12 +67,12 @@ export function JobFeed({ post, onWrite, preview = false }: {
         </div>
       )}
       <PostTabs
-        value={current}
+        value={tab}
         onChange={(next) => {
           setTab(next);
           setShown(PAGE);
         }}
-        tabs={[["fits", j.forYou], ["all", j.all], ["picked", j.picked]]}
+        tabs={[["all", j.all], ["fits", j.forYou], ["picked", j.picked]]}
       />
       {!feed && !failed && <p role="status" className="mt-4 text-slate-300">{t.loading}</p>}
       {failed && (
@@ -83,7 +82,7 @@ export function JobFeed({ post, onWrite, preview = false }: {
         </div>
       )}
       {feed && list.length === 0 && (
-        <p className="mt-4 text-slate-300">{!jobs.length ? j.emptyJobs : current === "picked" ? j.emptyPicked : j.emptyFits}</p>
+        <p className="mt-4 text-slate-300">{!jobs.length ? j.emptyJobs : tab === "picked" ? j.emptyPicked : j.emptyFits}</p>
       )}
       <div className="mt-3 grid grid-cols-1 gap-3">
         {list.slice(0, shown).map((x) => (

@@ -50,7 +50,7 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
   const j = JOBS[language];
   const ago = useAgo();
   const [view, setView] = useState<"feed" | "mine">("feed");
-  const [tab, setTab] = useState<Tab | null>(null);
+  const [tab, setTab] = useState<Tab>("all");
   const [shown, setShown] = useState(PAGE);
   const [feed, setFeed] = useState<(Work | NewPerson)[] | null>(null);
   const [mine, setMine] = useState<MyJobs | null>(null);
@@ -100,8 +100,7 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
     <Link href="/aziende#abonament" className="btn btn-primary mt-3 px-5 py-2.5">{PLANS[language].seePlans}</Link>
   );
   const posts = feed ?? [];
-  const current = tab ?? (posts.some((x) => x.fits) ? "fits" : "all");
-  const list = posts.filter((x) => (current === "fits" ? x.fits : current === "all" || x.type === current));
+  const list = posts.filter((x) => (tab === "fits" ? x.fits : tab === "all" || x.type === tab));
   const full = !!mine && mine.active >= mine.max;
 
   return (
@@ -141,12 +140,12 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
       {view === "feed" && feed && (
         <>
           <PostTabs
-            value={current}
+            value={tab}
             onChange={(next) => {
               setTab(next);
               setShown(PAGE);
             }}
-            tabs={[["fits", j.forYou], ["all", j.all], ...(partners ? ([["work", j.works]] as const) : []), ["person", j.people]]}
+            tabs={[["all", j.all], ["fits", j.forYou], ...(partners ? ([["work", j.works]] as const) : []), ["person", j.people]]}
           />
           {list.length === 0 && <p className="mt-4 text-slate-300">{j.emptyFeed}</p>}
           <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
