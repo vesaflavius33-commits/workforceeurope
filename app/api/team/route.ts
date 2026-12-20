@@ -116,7 +116,7 @@ export async function POST(request: Request) {
   const saved = await saveRequest({
     kind: "contact", who: "firma", name: oneLine(company.name), email: user.email ?? "",
     phone: oneLine(company.phone), language, message, company_id: user.id,
-  });
+  }, "O firmă cere mai multe conturi pentru colegi");
   const sent = await sendMail(CONTACT_EMAIL, {
     title: "O firmă cere mai multe conturi pentru colegi",
     intro: message,

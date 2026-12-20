@@ -37,6 +37,8 @@ import { PARTNERS } from "../i18n/partners";
 import { PLANS } from "../i18n/plans";
 import { TEAM } from "../i18n/team";
 import { MESSAGES } from "../i18n/messages";
+import { PUSH } from "../i18n/push";
+import { Notifications } from "../notifications";
 import { Messages, type ChatStart } from "../messages";
 import { Activity } from "./activity";
 import { TeamSection, type MyTeam } from "./team";
@@ -105,7 +107,7 @@ function Aziende() {
   // Fără alegere se vede pagina de bun venit; din linkurile de categorii, direct personalul.
   const section = ["datele-firmei", "parola"].includes(hash)
     ? "profil"
-    : ["personal", "personal-ales", "mesaje", "parteneriate", "contact-firma", ...(member ? [] : ["abonament", "echipa"])].includes(hash)
+    : ["personal", "personal-ales", "mesaje", "parteneriate", "notificari", "contact-firma", ...(member ? [] : ["abonament", "echipa"])].includes(hash)
       ? hash
       : searchParams.has("categorie")
         ? "personal"
@@ -712,6 +714,7 @@ function Aziende() {
                       { href: "#abonament", icon: "key", label: p.menu, text: p.tile },
                       { href: "#datele-firmei", icon: "building", label: t.companyProfile, text: t.tileProfile },
                     ] as const)),
+                { href: "#notificari", icon: "bell", label: PUSH[language].menu, text: PUSH[language].tile },
                 { href: "#contact-firma", icon: "mail", label: t.contactSection, text: t.tileContact },
               ]}
             />
@@ -875,6 +878,8 @@ function Aziende() {
           {section === "abonament" && (
             <SubscriptionSection subscription={subscription} error={subMessage || status} openStripe={openStripe} />
           )}
+
+          {section === "notificari" && <Notifications role="company" />}
 
           {section === "contact-firma" && (
           <div id="contact-firma" className={`${cardClass} mb-6 scroll-mt-4`}>

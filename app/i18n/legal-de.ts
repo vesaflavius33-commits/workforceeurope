@@ -61,6 +61,7 @@ export const de: LegalTexts = {
           [
             "**Erstellung des Kandidatenprofils und dessen Vorstellung bei Firmen** – Ihre Einwilligung bei der Registrierung nach lit. a und die Erbringung der angeforderten Leistung nach lit. b;",
             "**Verwaltung der Firmenkonten, Abos und Partnerschaften** – die Vertragserfüllung nach lit. b;",
+            "**Versand von Benachrichtigungen auf Handy oder Computer** – Ihre Einwilligung durch das Einschalten nach lit. a. Sie können sie jederzeit im Konto unter „Benachrichtigungen“ widerrufen;",
             "**Übermittlung von Nachrichten zwischen Nutzern** – die Erbringung des angeforderten Dienstes nach lit. b und, zur Prüfung gemeldeter Gespräche, das berechtigte Interesse an der Verhinderung von Missbrauch nach lit. f;",
             "**Prüfung der USt-IdNr. der Firmen, auch im europäischen System VIES** – die Vertragserfüllung nach lit. b und das berechtigte Interesse, falsche Registrierungen zu verhindern, nach lit. f;",
             "**Rechnungsstellung und Buchhaltung** – die Erfüllung gesetzlicher Pflichten nach lit. c;",
@@ -103,6 +104,7 @@ export const de: LegalTexts = {
             "**Vercel** – Hosting der Plattform;",
             "**Stripe** – Zahlungsabwicklung;",
             "**E-Mail-Dienstleister** – Versand der Nachrichten;",
+            "**Benachrichtigungsdienste des Browsers oder Handys, etwa von Google, Apple, Mozilla und Microsoft** – Zustellung der Benachrichtigungen, nur wenn Sie diese eingeschaltet haben. Der Inhalt ist verschlüsselt;",
             "**Dienstleister für Rechnungsstellung und Buchhaltung** – Ausstellung und Erfassung der Rechnungen.",
           ],
           "Einige dieser Dienstleister können Daten auch außerhalb des Europäischen Wirtschaftsraums verarbeiten, zum Beispiel in den Vereinigten Staaten von Amerika. In diesen Fällen erfolgt die Übermittlung mit den von der DSGVO vorgesehenen Garantien, etwa einem Angemessenheitsbeschluss der Europäischen Kommission oder Standardvertragsklauseln.",
@@ -118,6 +120,7 @@ export const de: LegalTexts = {
             "**Konten der Firmen, Partnerschaftsanzeigen und Anfragen:** solange das Konto besteht. Zurückgezogene Anzeigen werden gespeichert, um die Grenzen des Abos zu zählen;",
             "**Konten der Kollegen:** bis die Firma sie entfernt oder das Firmenkonto gelöscht wird. Einladungen laufen nach 7 Tagen ab und können von der Firma im Konto zurückgezogen werden. Der Verlauf der im Namen der Firma ausgeführten Aktionen wird mit dem Namen der Person höchstens 12 Monate gespeichert;",
             "**Nachrichten zwischen Nutzern:** höchstens 12 Monate nach dem Versand oder bis zur Löschung des Kontos eines Beteiligten;",
+            "**Daten der Geräte mit aktiven Benachrichtigungen:** die technische Adresse und die Schlüssel zur Verschlüsselung, bis zum Ausschalten der Benachrichtigungen, zur Abmeldung oder zur Löschung des Kontos;",
             "**Nachrichten aus dem Kontaktformular, Anfragen zu Personal aus Drittstaaten und Änderungsanfragen:** höchstens 12 Monate;",
             "**Rechnungen und Buchhaltungsunterlagen:** zwischen 5 und 10 Jahren nach rumänischem Steuer- und Buchhaltungsrecht.",
           ],

@@ -10,6 +10,8 @@ import { categoryLabel, useLanguage, useTexts } from "../i18n";
 import { MAX_WORKER_INDUSTRIES, splitIndustries } from "../industries";
 import { IndustryPicker } from "../industry-picker";
 import { MESSAGES } from "../i18n/messages";
+import { PUSH } from "../i18n/push";
+import { Notifications } from "../notifications";
 import { Messages } from "../messages";
 import { supabase } from "../supabase";
 import { AccountWelcome, cardClass, inputClass, primaryButton } from "../ui";
@@ -137,7 +139,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
   const [editingAvailability, setEditingAvailability] = useState(false);
   // Din meniul din stânga se alege ce parte a contului se vede; fără alegere, „Disponibilitate”.
   const hash = useHash();
-  const section = ["mesaje", "disponibilitate", "datele-mele", "parola"].includes(hash) ? hash : "acasa";
+  const section = ["mesaje", "notificari", "disponibilitate", "datele-mele", "parola"].includes(hash) ? hash : "acasa";
   useHashTarget(true);
   const post = useAccountPost();
 
@@ -243,6 +245,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
             intro={t.workerWelcomeIntro}
             tiles={[
               { href: "#mesaje", icon: "chat", label: MESSAGES[language].menu, text: MESSAGES[language].tileWorker },
+              { href: "#notificari", icon: "bell", label: PUSH[language].menu, text: PUSH[language].tile },
               { href: "#disponibilitate", icon: "calendar", label: t.availability, text: t.tileAvailability },
               { href: "#datele-mele", icon: "user", label: t.myDetails, text: t.tileDetails },
               { href: "#parola", icon: "key", label: t.changePassword, text: t.tilePassword },
@@ -251,6 +254,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
           />
         )}
         {section === "mesaje" && <Messages post={post} role="worker" preview={preview} />}
+        {section === "notificari" && <Notifications role="worker" />}
         {section === "disponibilitate" && (
         <section id="disponibilitate" className={`${cardClass} scroll-mt-4`}>
           <h2 className="section-title no-toggle">{t.availability}</h2>

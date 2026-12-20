@@ -11,6 +11,8 @@ import { PARTNERS } from "./i18n/partners";
 import { PLANS } from "./i18n/plans";
 import { TEAM } from "./i18n/team";
 import { MESSAGES } from "./i18n/messages";
+import { PUSH } from "./i18n/push";
+import { disablePush, syncPush } from "./push-client";
 import { useUnread, useUnreadCheck } from "./unread";
 
 export const inputClass =
@@ -79,6 +81,7 @@ const ICONS = {
   panel: "M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z",
   partners: "M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5",
   chat: "M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.076-4.076a1.526 1.526 0 0 1 1.037-.443 48.282 48.282 0 0 0 5.68-.494c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z",
+  bell: "M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0",
   install: "M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3",
   logout: "M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75",
 } as const;
@@ -172,6 +175,9 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
       if (data.session && data.session.user.user_metadata.language !== language) void supabase.auth.updateUser({ data: { language } });
     });
   }, [account, admin, language]);
+  useEffect(() => {
+    if (account || admin) void syncPush(language);
+  }, [account, admin, language]);
   const [open, setOpen] = useState(false);
   // Pe calculator meniul stă strâns la iconițe și se deschide singur cât ții mouse-ul pe el.
   const [wide, setWide] = useState(false);
@@ -236,12 +242,14 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
                 { href: "/aziende#abonament", icon: "key", label: PLANS[language].menu },
                 { href: "/aziende#datele-firmei", icon: "building", label: t.companyProfile },
               ] as const)),
+          { href: "/aziende#notificari", icon: "bell", label: PUSH[language].menu },
           { href: "/aziende#contact-firma", icon: "mail", label: t.contactSection },
         ]
       : account === "worker"
         ? [
             { href: "/muncitor", icon: "home", label: t.accountHome },
             { href: "/muncitor#mesaje", icon: "chat", label: MESSAGES[language].menu },
+            { href: "/muncitor#notificari", icon: "bell", label: PUSH[language].menu },
             { href: "/muncitor#disponibilitate", icon: "calendar", label: t.availability },
             { href: "/muncitor#datele-mele", icon: "user", label: t.myDetails },
             { href: "/muncitor#parola", icon: "key", label: t.changePassword },
@@ -257,6 +265,8 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
   if (admin) items.unshift({ href: "/admin", icon: "panel", label: "Panou admin" });
 
   async function signOut() {
+    // Notificările contului nu mai vin pe acest dispozitiv; fără internet, ieșirea nu așteaptă după ele.
+    await Promise.race([disablePush(), new Promise((done) => setTimeout(done, 3_000))]);
     // Doar pe acest dispozitiv; altfel s-ar închide contul și pe telefon, și pe calculator.
     await supabase.auth.signOut({ scope: "local" });
     // Pagina se reîncarcă, ca să nu rămână date din cont pe ecran.

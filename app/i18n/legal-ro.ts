@@ -63,6 +63,7 @@ export const ro: LegalTexts = {
           [
             "**Crearea profilului de candidat și prezentarea lui către firme** – consimțământul dumneavoastră, exprimat la înscriere, potrivit lit. a, și furnizarea serviciului solicitat, potrivit lit. b;",
             "**Administrarea conturilor de firmă, a abonamentelor și a parteneriatelor** – executarea contractului, potrivit lit. b;",
+            "**Trimiterea notificărilor pe telefon sau calculator** – consimțământul dumneavoastră, exprimat prin activarea lor, potrivit lit. a. Îl puteți retrage oricând din cont, la secțiunea „Notificări”;",
             "**Transmiterea mesajelor între utilizatori** – furnizarea serviciului solicitat, potrivit lit. b, și, pentru verificarea discuțiilor raportate, interesul legitim de a preveni abuzurile, potrivit lit. f;",
             "**Verificarea codului fiscal al firmelor, inclusiv în sistemul european VIES** – executarea contractului, potrivit lit. b, și interesul legitim de a preveni înscrierile false, potrivit lit. f;",
             "**Facturarea și evidența contabilă** – îndeplinirea obligațiilor legale, potrivit lit. c;",
@@ -105,6 +106,7 @@ export const ro: LegalTexts = {
             "**Vercel** – găzduirea Platformei;",
             "**Stripe** – procesarea plăților;",
             "**Furnizorul de servicii de e-mail** – transmiterea mesajelor;",
+            "**Serviciile de notificări ale browserului sau telefonului, precum cele oferite de Google, Apple, Mozilla și Microsoft** – livrarea notificărilor, doar dacă le-ați activat. Conținutul este criptat;",
             "**Furnizorii de facturare și contabilitate** – emiterea și evidența facturilor.",
           ],
           "Unii dintre acești furnizori pot prelucra date și în afara Spațiului Economic European, de exemplu în Statele Unite ale Americii. În aceste cazuri, transferul se realizează cu garanțiile prevăzute de GDPR, precum o decizie de adecvare a Comisiei Europene sau clauzele contractuale standard.",
@@ -120,6 +122,7 @@ export const ro: LegalTexts = {
             "**Conturile firmelor, anunțurile și cererile de parteneriat:** pe durata existenței contului. Anunțurile retrase se păstrează pentru evidența limitelor din abonament;",
             "**Conturile colegilor:** până când firma le elimină sau până la ștergerea contului firmei. Invitațiile expiră după 7 zile, iar firma le poate retrage din cont. Istoricul acțiunilor făcute în numele firmei, împreună cu numele persoanei, se păstrează cel mult 12 luni;",
             "**Mesajele dintre utilizatori:** cel mult 12 luni de la trimitere sau până la ștergerea contului uneia dintre părți;",
+            "**Datele dispozitivelor cu notificări active:** adresa tehnică și cheile de criptare, până la oprirea notificărilor, ieșirea din cont sau ștergerea contului;",
             "**Mesajele din formularul de contact, cererile privind personalul din afara UE și cererile de modificare a datelor:** cel mult 12 luni;",
             "**Facturile și documentele contabile:** între 5 și 10 ani, potrivit legislației fiscale și contabile din România.",
           ],

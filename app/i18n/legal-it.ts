@@ -61,6 +61,7 @@ export const it: LegalTexts = {
           [
             "**Creazione del profilo del candidato e sua presentazione alle aziende** – il Suo consenso, espresso al momento dell'iscrizione, ai sensi della lett. a, e la fornitura del servizio richiesto, ai sensi della lett. b;",
             "**Gestione degli account aziendali, degli abbonamenti e delle partnership** – l'esecuzione del contratto, ai sensi della lett. b;",
+            "**Invio delle notifiche sul telefono o sul computer** – il Suo consenso, espresso attivandole, ai sensi della lett. a. Può revocarlo in qualsiasi momento dall'account, nella sezione «Notifiche»;",
             "**Trasmissione dei messaggi tra utenti** – la fornitura del servizio richiesto, ai sensi della lett. b, e, per la verifica delle conversazioni segnalate, il legittimo interesse a prevenire gli abusi, ai sensi della lett. f;",
             "**Verifica della Partita IVA delle aziende, anche nel sistema europeo VIES** – l'esecuzione del contratto, ai sensi della lett. b, e il legittimo interesse a prevenire le iscrizioni false, ai sensi della lett. f;",
             "**Fatturazione e contabilità** – l'adempimento degli obblighi di legge, ai sensi della lett. c;",
@@ -103,6 +104,7 @@ export const it: LegalTexts = {
             "**Vercel** – hosting della Piattaforma;",
             "**Stripe** – gestione dei pagamenti;",
             "**Fornitore del servizio email** – invio dei messaggi;",
+            "**Servizi di notifica del browser o del telefono, come quelli offerti da Google, Apple, Mozilla e Microsoft** – consegna delle notifiche, solo se le ha attivate. Il contenuto è crittografato;",
             "**Fornitori di fatturazione e contabilità** – emissione e registrazione delle fatture.",
           ],
           "Alcuni di questi fornitori possono trattare dati anche fuori dallo Spazio economico europeo, per esempio negli Stati Uniti d'America. In questi casi il trasferimento avviene con le garanzie previste dal GDPR, come una decisione di adeguatezza della Commissione europea o le clausole contrattuali standard.",
@@ -118,6 +120,7 @@ export const it: LegalTexts = {
             "**Account delle aziende, annunci e richieste di partnership:** per tutta la durata dell'account. Gli annunci ritirati si conservano per il conteggio dei limiti dell'abbonamento;",
             "**Account dei colleghi:** fino alla loro rimozione da parte dell'azienda o alla cancellazione dell'account aziendale. Gli inviti scadono dopo 7 giorni e l'azienda può ritirarli dall'account. Lo storico delle azioni svolte a nome dell'azienda, con il nome della persona, si conserva per un massimo di 12 mesi;",
             "**Messaggi tra utenti:** al massimo 12 mesi dall'invio o fino alla cancellazione dell'account di una delle parti;",
+            "**Dati dei dispositivi con notifiche attive:** l'indirizzo tecnico e le chiavi di crittografia, fino alla disattivazione delle notifiche, all'uscita dall'account o alla sua cancellazione;",
             "**Messaggi del modulo di contatto, richieste di personale extracomunitario e richieste di modifica dei dati:** al massimo 12 mesi;",
             "**Fatture e documenti contabili:** da 5 a 10 anni, secondo la normativa fiscale e contabile rumena.",
           ],

@@ -5,6 +5,8 @@ import { CONTACT_EMAIL } from "../../contact";
 import { MESSAGES } from "../../i18n/messages";
 import { DEFAULT_LANGUAGE, isLanguage } from "../../languages";
 import { siteEmail } from "../email";
+import { PUSH } from "../../i18n/push";
+import { notifyAdmin, notifyPhones } from "../push";
 
 // „Mesaje”: trimiterea și raportarea trec pe aici pentru că pleacă și un e-mail.
 // Cine cui poate scrie hotărăște baza de date (supabase/mesaje.sql), chemată în numele contului.
@@ -14,7 +16,7 @@ const oneLine = (v: unknown) => String(v ?? "").replace(/[\r\n]+/g, " ").trim();
 const id = (v: unknown) => (typeof v === "string" && /^[0-9a-f-]{36}$/i.test(v) ? v : null);
 const text = (v: unknown) => (typeof v === "string" ? v : "");
 
-type Notice = { to: { email: string; language: string | null }[]; worker: boolean; from: string | null };
+type Notice = { to: { email: string; language: string | null }[]; push?: string[]; chat?: string; worker: boolean; from: string | null };
 
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
@@ -42,6 +44,7 @@ export async function POST(request: Request) {
   // Mesajul este deja salvat: dacă e-mailul nu pleacă, rămâne anunțat în cont.
   try {
     if (body.action === "report") {
+      if (data === "ok") await notifyAdmin("Discuție raportată");
       if (data === "ok") await mail(CONTACT_EMAIL, {
         title: "Discuție raportată",
         intro: "Cineva a raportat o discuție din secțiunea Mesaje. O citești în Panoul admin, la Verificări.",
@@ -54,6 +57,15 @@ export async function POST(request: Request) {
     if (data?.result === "ok") {
       const server = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY!);
       const notice = (await server.rpc("chat_notify", { p_message: data.message }).throwOnError()).data as Notice | null;
+      // Pe ecranul blocat se vede doar de la cine este, nu și textul.
+      if (notice?.push?.length) {
+        await notifyPhones(
+          { users: notice.push },
+          (language) => ({ title: MESSAGES[language].mail.title(oneLine(notice.from)), body: PUSH[language].read }),
+          `${notice.worker ? "/muncitor" : "/aziende"}#mesaje`,
+          `mesaj-${notice.chat}`
+        );
+      }
       await Promise.all((notice?.to ?? []).map((person) => {
         const language = isLanguage(person.language) ? person.language : DEFAULT_LANGUAGE;
         const m = MESSAGES[language].mail;

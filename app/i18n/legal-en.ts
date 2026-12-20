@@ -61,6 +61,7 @@ export const en: LegalTexts = {
           [
             "**Creating the candidate profile and presenting it to companies** – your consent, given when registering, under point a, and providing the requested service, under point b;",
             "**Managing company accounts, subscriptions and partnerships** – performance of the contract, under point b;",
+            "**Sending notifications to your phone or computer** – your consent, given by turning them on, under point a. You can withdraw it at any time from your account, in the “Notifications” section;",
             "**Delivering messages between users** – provision of the service requested, under point b, and, for checking reported conversations, the legitimate interest in preventing abuse, under point f;",
             "**Checking companies' VAT numbers, including in the European VIES system** – performance of the contract, under point b, and the legitimate interest in preventing false registrations, under point f;",
             "**Invoicing and accounting** – compliance with legal obligations, under point c;",
@@ -103,6 +104,7 @@ export const en: LegalTexts = {
             "**Vercel** – hosting of the Platform;",
             "**Stripe** – payment processing;",
             "**Email service provider** – delivery of messages;",
+            "**Browser or phone notification services, such as those offered by Google, Apple, Mozilla and Microsoft** – delivery of notifications, only if you have turned them on. The content is encrypted;",
             "**Invoicing and accounting providers** – issuing and recording invoices.",
           ],
           "Some of these providers may also process data outside the European Economic Area, for example in the United States of America. In such cases the transfer takes place with the safeguards required by the GDPR, such as an adequacy decision of the European Commission or standard contractual clauses.",
@@ -118,6 +120,7 @@ export const en: LegalTexts = {
             "**Company accounts, partnership listings and requests:** for as long as the account exists. Withdrawn listings are kept in order to count the subscription limits;",
             "**Colleague accounts:** until the company removes them or the company account is deleted. Invitations expire after 7 days and the company can withdraw them from its account. The history of actions taken on behalf of the company, with the person's name, is kept for a maximum of 12 months;",
             "**Messages between users:** no more than 12 months after they are sent, or until the account of one of the parties is deleted;",
+            "**Data of devices with notifications turned on:** the technical address and encryption keys, until notifications are turned off, you sign out or the account is deleted;",
             "**Contact form messages, requests for non-EU staff and requests to change data:** no more than 12 months;",
             "**Invoices and accounting documents:** between 5 and 10 years, under Romanian tax and accounting law.",
           ],

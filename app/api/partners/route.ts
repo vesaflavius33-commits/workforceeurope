@@ -10,6 +10,8 @@ import { DEFAULT_LANGUAGE, isLanguage } from "../../languages";
 import { PLAN_PRICES } from "../../prices";
 import { countryName } from "../../vat";
 import { siteEmail } from "../email";
+import { PUSH } from "../../i18n/push";
+import { notifyAdmin, notifyPhones } from "../push";
 
 // Pașii unui parteneriat și ai unei modificări de date (firmă sau muncitor) care trimit și un e-mail.
 // Regulile (limite, cine ce are voie) stau în baza de date (supabase/parteneriate.sql,
@@ -132,6 +134,7 @@ async function notify(body: Record<string, unknown>, userId: string) {
 
   // Pentru noi: datele firmei, ca să o putem căuta după codul fiscal.
   async function tellUs(title: string, companyId: string, ad?: string, footer = "Verifică firma după codul fiscal, apoi aprob-o în Panoul admin, la Verificări.") {
+    await notifyAdmin(title);
     const c = await company(companyId);
     await send(CONTACT_EMAIL, {
       title,
@@ -165,6 +168,7 @@ async function notify(body: Record<string, unknown>, userId: string) {
   }
 
   if (body.action === "worker_change_request") {
+    await notifyAdmin("Un muncitor cere să își schimbe datele");
     const w = await worker("user_id", userId);
     return send(CONTACT_EMAIL, {
       title: "Un muncitor cere să își schimbe datele",
@@ -188,6 +192,10 @@ async function notify(body: Record<string, unknown>, userId: string) {
     const m = { ...c.mail, ...c.worker.mail };
     const accepted = body.accept === true;
     const w = await worker("id", change.worker_id);
+    await notifyPhones({ users: [w.user_id] }, (l) => {
+      const texts = { ...CHANGES[l].mail, ...CHANGES[l].worker.mail };
+      return { title: accepted ? texts.acceptedTitle : texts.refusedTitle, body: PUSH[l].open };
+    }, "/muncitor#datele-mele", "modificare");
     return send(await emailOf(w.user_id), {
       language,
       title: accepted ? m.acceptedTitle : m.refusedTitle,
@@ -204,6 +212,9 @@ async function notify(body: Record<string, unknown>, userId: string) {
     const language = isLanguage(change.language) ? change.language : DEFAULT_LANGUAGE;
     const c = CHANGES[language];
     const accepted = body.accept === true;
+    await notifyPhones({ users: [change.company_id] }, (l) => ({
+      title: accepted ? CHANGES[l].mail.acceptedTitle : CHANGES[l].mail.refusedTitle, body: PUSH[l].open,
+    }), "/aziende#datele-firmei", "modificare");
     await send(await emailOf(change.company_id), {
       language,
       title: accepted ? c.mail.acceptedTitle : c.mail.refusedTitle,
@@ -221,6 +232,7 @@ async function notify(body: Record<string, unknown>, userId: string) {
 
   if (body.action === "verify") {
     const id = text(body.id);
+    await notifyPhones({ users: [id] }, (l) => ({ title: PARTNERS[l].mail.verifiedTitle, body: PUSH[l].open }), "/aziende", "verificare");
     const { data: ads } = await server
       .from("partner_ads").select("language").eq("company_id", id).is("removed_at", null)
       .order("created_at", { ascending: false }).limit(1);
@@ -268,6 +280,9 @@ async function notify(body: Record<string, unknown>, userId: string) {
 
   if (body.action === "answer") {
     const accepted = body.accept === true;
+    await notifyPhones({ partners: requester }, (l) => ({
+      title: accepted ? PARTNERS[l].mail.acceptedTitle : PARTNERS[l].mail.refusedTitle, body: oneLine(ad.title).slice(0, 120),
+    }), "/aziende#parteneriate", `cerere-${text(body.id)}`);
     await send(await partnerEmails(requester), {
       language,
       title: accepted ? m.acceptedTitle : m.refusedTitle,
@@ -287,6 +302,9 @@ async function notify(body: Record<string, unknown>, userId: string) {
   }
 
   // Cerere nouă: fără numele sau telefonul firmei care cere, până la acceptare.
+  await notifyPhones({ partners: ad.company_id }, (l) => ({
+    title: PARTNERS[l].mail.requestTitle, body: oneLine(ad.title).slice(0, 120),
+  }), "/aziende#parteneriate", `anunt-${adId}`);
   const c = await company(requester);
   await send(await partnerEmails(ad.company_id), {
     language,

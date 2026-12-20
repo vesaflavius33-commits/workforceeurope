@@ -12,6 +12,7 @@ import { cardClass, Icon, PageShell, type IconName } from "../ui";
 import { Changes, type Change } from "./changes";
 import { Log } from "./log";
 import { People, postAsAdmin, verifyCompany } from "./people";
+import { Notifications } from "../notifications";
 import { PhoneCode, Phones } from "./phone-code";
 import { Offer, type Plans } from "./offer";
 import { ReportedChats, type ReportedChat } from "./reported-chats";
@@ -177,6 +178,7 @@ function Panel() {
       {tab === "siguranta" && (
         <div className="mt-6 grid gap-2">
           <Phones />
+          <div className="mt-6"><Notifications role="admin" /></div>
           <ChangePassword />
           <Log />
         </div>
