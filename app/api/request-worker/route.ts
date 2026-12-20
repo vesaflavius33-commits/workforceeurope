@@ -96,6 +96,12 @@ export async function POST(request: Request) {
     );
   const company = companyRes.data;
 
+  // Cine a cerut, pentru noi și pentru „Activitate” din contul firmei.
+  const { data: team } = await asCompany.rpc("my_team");
+  const colleague = team?.role === "member" ? oneLine(team.name) : "";
+  const { error: logError } = await server.rpc("team_log_request", { p_user: user.id, p_company: companyId, p_worker: worker.id });
+  if (logError) console.error("request-worker: log", logError.code);
+
   const saved = await saveRequest({
     kind: "non_eu",
     name: oneLine(company?.name),
@@ -104,6 +110,7 @@ export async function POST(request: Request) {
     language: oneLine(language).slice(0, 5),
     company_id: company ? companyId : undefined,
     worker_id: worker.id,
+    message: colleague ? `Cerere trimisă de ${colleague}, coleg în firmă.` : undefined,
   });
 
   const password = process.env.SMTP_PASSWORD;
@@ -153,6 +160,7 @@ export async function POST(request: Request) {
         title: "FIRMA CARE CERE",
         heading: oneLine(company?.name) || user.email || "-",
         rows: [
+          { label: "Cerere trimisă de", value: colleague },
           { label: "Persoană de contact", value: oneLine(company?.contact_person) },
           { label: "Telefon", value: phone, href: `tel:${phone.replace(/[^\d+]/g, "")}` },
           { label: "E-mail", value: user.email ?? "", href: `mailto:${user.email}` },

@@ -88,7 +88,7 @@ export const it: LegalTexts = {
         text: [
           "Pubblicamente è visibile soltanto il numero totale delle aziende iscritte.",
           "Nella sezione «Partnership», le altre aziende con un account possono vedere il settore, la città, il testo dell'annuncio e la dicitura «Azienda verificata». La denominazione dell'azienda, la persona di contatto, il telefono e l'indirizzo email vengono comunicati soltanto dopo l'accettazione del contatto, reciprocamente tra le due aziende.",
-          "L'azienda con abbonamento attivo può creare account per i propri colleghi. Questi vedono i contatti sbloccati dall'azienda e, se l'azienda lo permette, gli annunci e le richieste di partnership. Il titolare dell'account principale vede nome, indirizzo email e stato degli account dei colleghi.",
+          "L'azienda con abbonamento attivo può creare account per i propri colleghi. Questi vedono i contatti sbloccati dall'azienda e, se l'azienda lo permette, gli annunci e le richieste di partnership. Il titolare dell'account principale vede nome, indirizzo email e stato degli account dei colleghi, oltre alle azioni da loro svolte a nome dell'azienda. Nelle partnership, dopo l'accettazione del contatto, l'altra azienda vede il nome e l'indirizzo email del collega che segue la collaborazione.",
         ],
       },
       {
@@ -113,7 +113,7 @@ export const it: LegalTexts = {
           [
             "**Account dei candidati:** finché l'account è attivo. Gli account non utilizzati da più di 24 mesi vengono cancellati, previo avviso via email;",
             "**Account delle aziende, annunci e richieste di partnership:** per tutta la durata dell'account. Gli annunci ritirati si conservano per il conteggio dei limiti dell'abbonamento;",
-            "**Account dei colleghi:** fino alla loro rimozione da parte dell'azienda o alla cancellazione dell'account aziendale. Gli inviti scadono dopo 7 giorni e l'azienda può ritirarli dall'account;",
+            "**Account dei colleghi:** fino alla loro rimozione da parte dell'azienda o alla cancellazione dell'account aziendale. Gli inviti scadono dopo 7 giorni e l'azienda può ritirarli dall'account. Lo storico delle azioni svolte a nome dell'azienda, con il nome della persona, si conserva per un massimo di 12 mesi;",
             "**Messaggi del modulo di contatto, richieste di personale extracomunitario e richieste di modifica dei dati:** al massimo 12 mesi;",
             "**Fatture e documenti contabili:** da 5 a 10 anni, secondo la normativa fiscale e contabile rumena.",
           ],
@@ -221,7 +221,7 @@ export const it: LegalTexts = {
         text: [
           "Alla creazione dell'account l'azienda fornisce dati reali: denominazione, codice fiscale o Partita IVA, indirizzo della sede, persona di contatto, telefono e settore di attività. Chi crea l'account dichiara di avere il diritto di rappresentare l'azienda.",
           "La modifica dei dati dell'azienda si richiede dall'account e ha effetto dopo l'accettazione da parte del Gestore.",
-          "L'azienda con abbonamento attivo può creare, dall'account principale, account aggiuntivi per i propri colleghi. Questi sono personali, sono riservati a chi lavora per l'azienda e usano lo stesso abbonamento e gli stessi limiti mensili. L'azienda risponde dell'attività dei colleghi e rimuove gli account di chi non lavora più per lei.",
+          "L'azienda con abbonamento attivo può creare, dall'account principale, account aggiuntivi per i propri colleghi. Questi sono personali, sono riservati a chi lavora per l'azienda e usano lo stesso abbonamento e gli stessi limiti mensili. I colleghi agiscono con il proprio nome, a nome dell'azienda, e non possono modificare l'abbonamento, i pagamenti, i dati dell'azienda o il team. L'azienda risponde dell'attività dei colleghi e rimuove gli account di chi non lavora più per lei.",
           "L'azienda si impegna a:",
           [
             "utilizzare i dati dei candidati esclusivamente per la propria selezione del personale;",

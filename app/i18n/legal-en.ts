@@ -88,7 +88,7 @@ export const en: LegalTexts = {
         text: [
           "Only the total number of registered companies is shown publicly.",
           "In the “Partnerships” section, other companies with an account can see the industry, city, text of the listing and the label “Verified company”. The company name, contact person, phone number and email address are disclosed only after the connection has been accepted, mutually between the two companies.",
-          "A company with an active subscription can create accounts for its colleagues. They see the contacts unlocked by the company and, if the company allows it, partnership listings and requests. The holder of the main account sees the name, email address and status of the colleagues' accounts.",
+          "A company with an active subscription can create accounts for its colleagues. They see the contacts unlocked by the company and, if the company allows it, partnership listings and requests. The holder of the main account sees the name, email address and status of the colleagues' accounts, as well as the actions they take on behalf of the company. In partnerships, once the connection has been accepted, the other company sees the name and email address of the colleague handling the collaboration.",
         ],
       },
       {
@@ -113,7 +113,7 @@ export const en: LegalTexts = {
           [
             "**Candidate accounts:** for as long as the account is active. Accounts not used for more than 24 months are deleted, after prior notice by email;",
             "**Company accounts, partnership listings and requests:** for as long as the account exists. Withdrawn listings are kept in order to count the subscription limits;",
-            "**Colleague accounts:** until the company removes them or the company account is deleted. Invitations expire after 7 days and the company can withdraw them from its account;",
+            "**Colleague accounts:** until the company removes them or the company account is deleted. Invitations expire after 7 days and the company can withdraw them from its account. The history of actions taken on behalf of the company, with the person's name, is kept for a maximum of 12 months;",
             "**Contact form messages, requests for non-EU staff and requests to change data:** no more than 12 months;",
             "**Invoices and accounting documents:** between 5 and 10 years, under Romanian tax and accounting law.",
           ],
@@ -221,7 +221,7 @@ export const en: LegalTexts = {
         text: [
           "When creating an account, the company provides real data: name, tax or VAT number, registered address, contact person, phone number and industry. The person creating the account declares that they are entitled to represent the company.",
           "Changes to company data are requested from the account and take effect once the Operator has accepted them.",
-          "A company with an active subscription can create additional accounts for its colleagues from the main account. These are personal, are reserved for people who work for the company and use the same subscription and the same monthly limits. The company is responsible for its colleagues' activity and removes the accounts of people who no longer work for it.",
+          "A company with an active subscription can create additional accounts for its colleagues from the main account. These are personal, are reserved for people who work for the company and use the same subscription and the same monthly limits. Colleagues act under their own name, on behalf of the company, and cannot change the subscription, payments, company data or team. The company is responsible for its colleagues' activity and removes the accounts of people who no longer work for it.",
           "The company undertakes to:",
           [
             "use candidates' data exclusively for its own recruitment;",

@@ -88,7 +88,7 @@ export const de: LegalTexts = {
         text: [
           "Öffentlich wird nur die Gesamtzahl der registrierten Firmen angezeigt.",
           "Im Bereich „Partnerschaften“ sehen andere Firmen mit Konto die Branche, die Stadt, den Text der Anzeige und den Hinweis „Geprüfte Firma“. Firmenname, Ansprechperson, Telefonnummer und E-Mail-Adresse werden erst nach Annahme des Kontakts gegenseitig zwischen den beiden Firmen offengelegt.",
-          "Eine Firma mit aktivem Abo kann Konten für ihre Kollegen anlegen. Diese sehen die von der Firma freigeschalteten Kontakte und, wenn die Firma es erlaubt, die Partnerschaftsanzeigen und Anfragen. Der Inhaber des Hauptkontos sieht Name, E-Mail-Adresse und Status der Konten der Kollegen.",
+          "Eine Firma mit aktivem Abo kann Konten für ihre Kollegen anlegen. Diese sehen die von der Firma freigeschalteten Kontakte und, wenn die Firma es erlaubt, die Partnerschaftsanzeigen und Anfragen. Der Inhaber des Hauptkontos sieht Name, E-Mail-Adresse und Status der Konten der Kollegen sowie die Aktionen, die sie im Namen der Firma ausführen. Bei Partnerschaften sieht die andere Firma nach Annahme des Kontakts den Namen und die E-Mail-Adresse des Kollegen, der die Zusammenarbeit betreut.",
         ],
       },
       {
@@ -113,7 +113,7 @@ export const de: LegalTexts = {
           [
             "**Konten der Kandidaten:** solange das Konto aktiv ist. Konten, die länger als 24 Monate nicht genutzt wurden, werden nach vorheriger Benachrichtigung per E-Mail gelöscht;",
             "**Konten der Firmen, Partnerschaftsanzeigen und Anfragen:** solange das Konto besteht. Zurückgezogene Anzeigen werden gespeichert, um die Grenzen des Abos zu zählen;",
-            "**Konten der Kollegen:** bis die Firma sie entfernt oder das Firmenkonto gelöscht wird. Einladungen laufen nach 7 Tagen ab und können von der Firma im Konto zurückgezogen werden;",
+            "**Konten der Kollegen:** bis die Firma sie entfernt oder das Firmenkonto gelöscht wird. Einladungen laufen nach 7 Tagen ab und können von der Firma im Konto zurückgezogen werden. Der Verlauf der im Namen der Firma ausgeführten Aktionen wird mit dem Namen der Person höchstens 12 Monate gespeichert;",
             "**Nachrichten aus dem Kontaktformular, Anfragen zu Personal aus Drittstaaten und Änderungsanfragen:** höchstens 12 Monate;",
             "**Rechnungen und Buchhaltungsunterlagen:** zwischen 5 und 10 Jahren nach rumänischem Steuer- und Buchhaltungsrecht.",
           ],
@@ -221,7 +221,7 @@ export const de: LegalTexts = {
         text: [
           "Bei der Kontoerstellung gibt die Firma echte Daten an: Name, Steuernummer oder USt-IdNr., Firmenadresse, Ansprechperson, Telefonnummer und Branche. Wer das Konto erstellt, erklärt, zur Vertretung der Firma berechtigt zu sein.",
           "Änderungen der Firmendaten werden im Konto angefragt und gelten nach der Annahme durch den Betreiber.",
-          "Eine Firma mit aktivem Abo kann im Hauptkonto zusätzliche Konten für ihre Kollegen anlegen. Diese sind persönlich, nur für Personen bestimmt, die für die Firma arbeiten, und nutzen dasselbe Abo und dieselben monatlichen Grenzen. Die Firma haftet für die Tätigkeit ihrer Kollegen und entfernt die Konten von Personen, die nicht mehr für sie arbeiten.",
+          "Eine Firma mit aktivem Abo kann im Hauptkonto zusätzliche Konten für ihre Kollegen anlegen. Diese sind persönlich, nur für Personen bestimmt, die für die Firma arbeiten, und nutzen dasselbe Abo und dieselben monatlichen Grenzen. Kollegen handeln unter ihrem eigenen Namen im Namen der Firma und können Abo, Zahlungen, Firmendaten oder Team nicht ändern. Die Firma haftet für die Tätigkeit ihrer Kollegen und entfernt die Konten von Personen, die nicht mehr für sie arbeiten.",
           "Die Firma verpflichtet sich:",
           [
             "die Daten der Kandidaten ausschließlich für die eigene Personalsuche zu verwenden;",

@@ -42,10 +42,11 @@ type Received = {
 type MyAd = Omit<Ad, "opened" | "request"> & {
   phone: string;
   email: string;
+  by: string | null; // colegul care l-a publicat; null = contul principal
   removed: boolean;
   requests: Received[];
 };
-type Sent = { id: string; status: Status; title: string; industry: string; city: string; kind: Kind; contact: Contact | null };
+type Sent = { id: string; status: Status; title: string; industry: string; city: string; kind: Kind; by: string | null; contact: Contact | null };
 // max: 5 pe lună cu Basic (monthly); fără abonament, niciunul.
 type Overview = { verified: boolean; unlimited: boolean; monthly: boolean; max: number; published: number; opened: number; phone: string };
 type ErrorKey = keyof PartnerTexts["errors"];
@@ -72,8 +73,10 @@ function ContactBox({ contact, p }: { contact: Contact; p: PartnerTexts }) {
 function AdCard({
   ad,
   verified,
+  by,
   children,
 }: {
+  by?: string | null;
   ad: Pick<Ad, "kind" | "industry" | "city" | "title" | "period" | "details">;
   verified?: boolean;
   children?: React.ReactNode;
@@ -101,6 +104,7 @@ function AdCard({
         {[ad.city, ad.period].filter(Boolean).join(" · ")}
       </p>
       {ad.details && <p className="mt-1.5 whitespace-pre-line break-words text-sm text-slate-300">{ad.details}</p>}
+      {by && <p className="mt-1.5 break-words text-sm text-slate-300">{TEAM[language].by(by)}</p>}
       {verified && <p className="mt-1.5 text-sm text-emerald-200">✓ {p.verified}</p>}
       {children && <div className="mt-auto grid gap-3 pt-4">{children}</div>}
     </article>
@@ -426,7 +430,7 @@ export function Partnerships({
           {mine.length > 0 && <h3 className="font-semibold">{p.yourAds}</h3>}
           {mine.map((ad) => (
             <div key={ad.id} className="grid items-start gap-3 md:grid-cols-2">
-              <AdCard ad={ad}>
+              <AdCard ad={ad} by={ad.by}>
                 {ad.removed ? (
                   <p className="text-sm text-slate-300">{p.removed}</p>
                 ) : editing === ad.id ? (
@@ -500,7 +504,7 @@ export function Partnerships({
         <div className="mt-5 grid gap-4 md:grid-cols-2">
           {sent.length === 0 && <p className="text-slate-300">{p.noSent}</p>}
           {sent.map((r) => (
-            <AdCard key={r.id} ad={r}>
+            <AdCard key={r.id} ad={r} by={r.by}>
               {r.contact ? (
                 <ContactBox contact={r.contact} p={p} />
               ) : (

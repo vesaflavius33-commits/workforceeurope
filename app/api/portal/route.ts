@@ -17,6 +17,10 @@ export async function POST(request: Request) {
   if (error || !userData.user) {
     return NextResponse.json({ error: "Neautentificat" }, { status: 401 });
   }
+  // Un coleg nu schimbă abonamentul firmei.
+  if (userData.user.app_metadata.company_member === true) {
+    return NextResponse.json({ error: "Doar contul principal al firmei poate schimba abonamentul." }, { status: 403 });
+  }
 
   const { data: sub } = await admin
     .from("subscriptions")

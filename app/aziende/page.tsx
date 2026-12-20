@@ -36,6 +36,7 @@ import { activePlan, isOpen, SubscriptionSection, type Subscription } from "./su
 import { PARTNERS } from "../i18n/partners";
 import { PLANS } from "../i18n/plans";
 import { TEAM } from "../i18n/team";
+import { Activity } from "./activity";
 import { TeamSection, type MyTeam } from "./team";
 import { ContactForm } from "../contact/contact-content";
 import { Field, RequiredMark } from "../field";
@@ -628,6 +629,7 @@ function Aziende() {
           <h2 className="section-title no-toggle">{teamTexts.account}</h2>
           <p className="mt-4 break-words text-lg font-semibold">{team.name}</p>
           <p className="mt-1 break-words text-slate-300">{teamTexts.member(team.company)}</p>
+          <p className="mt-2 text-sm text-slate-300">{teamTexts.named}</p>
           <div className="mt-6 border-t border-white/10 pt-4"><ChangePassword nested /></div>
         </div>
       )}
@@ -836,7 +838,10 @@ function Aziende() {
 
           {section === "echipa" && (
             team?.role === "owner" ? (
-              <TeamSection team={team} reload={async () => void (await loadTeam())} post={postAsCompany} />
+              <>
+                <TeamSection team={team} reload={async () => void (await loadTeam())} post={postAsCompany} />
+                <Activity />
+              </>
             ) : (
               <div id="echipa" className={`${cardClass} mb-6 scroll-mt-4`}>
                 <h2 className="section-title no-toggle">{teamTexts.menu}</h2>
