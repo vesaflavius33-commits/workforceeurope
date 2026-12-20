@@ -25,6 +25,10 @@ export async function POST(request: Request) {
   if (error || !userData.user) {
     return NextResponse.json({ error: "Neautentificat" }, { status: 401 });
   }
+  // Un coleg folosește abonamentul firmei; plătește doar contul principal.
+  if (userData.user.app_metadata.company_member === true) {
+    return NextResponse.json({ error: "Doar contul principal al firmei poate plăti." }, { status: 403 });
+  }
   const companyId = userData.user.id;
 
   const origin = request.headers.get("origin") ?? "http://localhost:3000";

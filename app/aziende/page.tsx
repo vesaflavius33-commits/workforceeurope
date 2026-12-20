@@ -35,6 +35,8 @@ import { Partnerships } from "./partnerships";
 import { activePlan, isOpen, SubscriptionSection, type Subscription } from "./subscription";
 import { PARTNERS } from "../i18n/partners";
 import { PLANS } from "../i18n/plans";
+import { TEAM } from "../i18n/team";
+import { TeamSection, type MyTeam } from "./team";
 import { ContactForm } from "../contact/contact-content";
 import { Field, RequiredMark } from "../field";
 
@@ -93,10 +95,14 @@ function Aziende() {
   // „Caută personal” stă închis; se deschide singur doar când vii dintr-o categorie de pe prima pagină.
   // Din meniul din stânga se alege ce parte a contului se vede; fără alegere, „Caută personal”.
   const hash = useHash();
+  // Un coleg invitat de o firmă: folosește contul ei, fără plată, echipă și datele firmei.
+  const [member, setMember] = useState(false);
+  const [team, setTeam] = useState<MyTeam | null>(null);
+  const [teamFailed, setTeamFailed] = useState(false);
   // Fără alegere se vede pagina de bun venit; din linkurile de categorii, direct personalul.
   const section = ["datele-firmei", "parola"].includes(hash)
     ? "profil"
-    : ["personal", "personal-ales", "parteneriate", "abonament", "contact-firma"].includes(hash)
+    : ["personal", "personal-ales", "parteneriate", "contact-firma", ...(member ? [] : ["abonament", "echipa"])].includes(hash)
       ? hash
       : searchParams.has("categorie")
         ? "personal"
@@ -220,16 +226,36 @@ function Aziende() {
     setSubMessage(paid && !activePlan(loaded) ? "subscriptionPending" : "");
   }
 
+  async function loadTeam() {
+    const { data, error } = await supabase.rpc("my_team");
+    setTeamFailed(!!error);
+    if (!error) setTeam(data as MyTeam);
+    return error ? null : (data as MyTeam);
+  }
+
+  async function openAsMember() {
+    setMember(true);
+    setLoggedIn(true);
+    const mine = await loadTeam();
+    if (mine?.role !== "member" || !mine.active) return;
+    setProfileReady(true);
+    loadSubscription();
+    loadWorkers();
+  }
+
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
       // Aici ajung și muncitorii, din linkul de confirmare primit pe e-mail.
       if (data.session?.user.user_metadata.worker) {
         router.replace("/muncitor");
+      } else if (data.session?.user.app_metadata.company_member === true) {
+        openAsMember();
       } else if (data.session) {
         setLoggedIn(true);
         loadWorkers();
       }
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- o singură dată, la deschiderea paginii
   }, [router]);
 
   // Trimite o cerere către server în numele firmei. Dacă sesiunea nu mai este valabilă,
@@ -384,6 +410,7 @@ function Aziende() {
     );
   }
   const p = PLANS[language];
+  const teamTexts = TEAM[language];
   const plan = activePlan(subscription);
   const hasSubscription = isOpen(subscription);
   // Lista din afara UE vine cu orice abonament; contactele, cu Basic, se deschid unul câte unul.
@@ -529,6 +556,8 @@ function Aziende() {
             >
               {p.openContact(contactsLeft)}
             </button>
+          ) : member ? (
+            <p className="rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-center text-sm text-slate-300">{teamTexts.ownerUnlocks}</p>
           ) : (
             <button
               onClick={() => openStripe("/api/checkout", { workerId: w.id })}
@@ -582,13 +611,36 @@ function Aziende() {
       homeLink
       width="max-w-4xl"
     >
+      {member && !profileReady && (
+        <div className={`${cardClass} mb-6`}>
+          {team ? (
+            <>
+              <h1 className="text-xl font-bold">{teamTexts.noAccessTitle}</h1>
+              <p className="mt-3 text-slate-300">{teamTexts.noAccess}</p>
+            </>
+          ) : (
+            <p role="status" className="text-slate-300">{teamFailed ? teamTexts.errors.failed : t.loading}</p>
+          )}
+        </div>
+      )}
+      {member && team?.role === "member" && (section === "profil" || !profileReady) && (
+        <div id="datele-firmei" className={`${cardClass} mb-6 scroll-mt-4`}>
+          <h2 className="section-title no-toggle">{teamTexts.account}</h2>
+          <p className="mt-4 break-words text-lg font-semibold">{team.name}</p>
+          <p className="mt-1 break-words text-slate-300">{teamTexts.member(team.company)}</p>
+          <div className="mt-6 border-t border-white/10 pt-4"><ChangePassword nested /></div>
+        </div>
+      )}
+
       {/* Abonamentul activ: un semn mic în chenarul „Profilul firmei”. */}
+      {!member && (
       <div className={profileReady && section !== "profil" ? "hidden" : ""}>
       <CompanyProfile
         post={postAsCompany}
         onReady={() => {
           setProfileReady(true);
           loadSubscription();
+          loadTeam();
         }}
         badge={
           // Abonamentul, mereu la vedere sub „Profilul firmei”: activ, neplătit sau de făcut.
@@ -619,19 +671,27 @@ function Aziende() {
         <ChangePassword nested />
       </CompanyProfile>
       </div>
+      )}
 
       {profileReady && (
         <>
           {section === "acasa" && (
             <AccountWelcome
               title={t.companyWelcomeTitle}
-              intro={t.companyWelcomeIntro}
+              intro={member && team?.role === "member" ? teamTexts.member(team.company) : t.companyWelcomeIntro}
               tiles={[
                 { href: "#personal", icon: "search", label: t.findStaffSection, text: t.tileFindStaff },
                 { href: "#personal-ales", icon: "star", label: t.chosenSection, text: t.tileChosen },
-                { href: "#parteneriate", icon: "partners", label: PARTNERS[language].menu, text: PARTNERS[language].tile },
-                { href: "#abonament", icon: "key", label: p.menu, text: p.tile },
-                { href: "#datele-firmei", icon: "building", label: t.companyProfile, text: t.tileProfile },
+                ...(member && team?.role === "member" && !team.partners
+                  ? []
+                  : [{ href: "#parteneriate", icon: "partners", label: PARTNERS[language].menu, text: PARTNERS[language].tile } as const]),
+                ...(member
+                  ? [{ href: "#datele-firmei", icon: "user", label: teamTexts.account, text: teamTexts.accountTile } as const]
+                  : ([
+                      { href: "#echipa", icon: "team", label: teamTexts.menu, text: teamTexts.tile },
+                      { href: "#abonament", icon: "key", label: p.menu, text: p.tile },
+                      { href: "#datele-firmei", icon: "building", label: t.companyProfile, text: t.tileProfile },
+                    ] as const)),
                 { href: "#contact-firma", icon: "chat", label: t.contactSection, text: t.tileContact },
               ]}
             />
@@ -701,7 +761,7 @@ function Aziende() {
               {showNonEu && (
                 <div className="mb-6 text-sm text-slate-300">
                   <p>{subscribed ? p.nonEuNote : t.nonEuIntro}</p>
-                  {subscription && !subscribed && (
+                  {subscription && !subscribed && !member && (
                     <Link href="/aziende#abonament" className="btn btn-primary mt-3 px-5 py-2.5">{p.seePlans}</Link>
                   )}
                 </div>
@@ -764,7 +824,25 @@ function Aziende() {
           )}
 
           {section === "parteneriate" && (
-            <Partnerships post={postAsCompany} />
+            team?.role === "member" && !team.partners ? (
+              <div id="parteneriate" className={`${cardClass} mb-6 scroll-mt-4`}>
+                <h2 className="section-title no-toggle">{PARTNERS[language].menu}</h2>
+                <p className="mt-4 text-slate-300">{teamTexts.noPartners}</p>
+              </div>
+            ) : (
+              <Partnerships post={postAsCompany} member={member} />
+            )
+          )}
+
+          {section === "echipa" && (
+            team?.role === "owner" ? (
+              <TeamSection team={team} reload={async () => void (await loadTeam())} post={postAsCompany} />
+            ) : (
+              <div id="echipa" className={`${cardClass} mb-6 scroll-mt-4`}>
+                <h2 className="section-title no-toggle">{teamTexts.menu}</h2>
+                <p role="status" className="mt-4 text-slate-300">{teamFailed || team ? teamTexts.errors.failed : t.loading}</p>
+              </div>
+            )
           )}
 
           {section === "abonament" && (

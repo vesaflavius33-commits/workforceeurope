@@ -9,6 +9,7 @@ import { supabase } from "./supabase";
 import { LanguageSwitcher, useLanguage, useTexts } from "./i18n";
 import { PARTNERS } from "./i18n/partners";
 import { PLANS } from "./i18n/plans";
+import { TEAM } from "./i18n/team";
 
 export const inputClass =
   "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-slate-400 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-500/40";
@@ -70,6 +71,7 @@ const ICONS = {
   mail: "M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75",
   search: "m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z",
   star: "M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z",
+  team: "M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z",
   key: "M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z",
   calendar: "M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5",
   panel: "M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z",
@@ -138,11 +140,11 @@ export function AccountWelcome({
 // Meniul lateral: pe telefon se deschide cu ☰ din stânga, pe calculator stă mereu
 // în stânga și se poate strânge doar la iconițe. Fiecare cont vede doar ce îl privește.
 export function Header() {
-  const { account, admin } = useAccountInfo();
-  return <SideMenu account={account} admin={admin} />;
+  const { account, admin, member } = useAccountInfo();
+  return <SideMenu account={account} admin={admin} member={member} />;
 }
 
-export function SideMenu({ account, admin = false }: { account: Account; admin?: boolean }) {
+export function SideMenu({ account, admin = false, member = false }: { account: Account; admin?: boolean; member?: boolean }) {
   const t = useTexts();
   const language = useLanguage();
   const pathname = usePathname();
@@ -202,8 +204,14 @@ export function SideMenu({ account, admin = false }: { account: Account; admin?:
           { href: "/aziende#personal", icon: "search", label: t.findStaffSection },
           { href: "/aziende#personal-ales", icon: "star", label: t.chosenSection },
           { href: "/aziende#parteneriate", icon: "partners", label: PARTNERS[language].menu },
-          { href: "/aziende#abonament", icon: "key", label: PLANS[language].menu },
-          { href: "/aziende#datele-firmei", icon: "building", label: t.companyProfile },
+          // Plata, echipa și datele firmei sunt doar ale contului principal.
+          ...(member
+            ? [{ href: "/aziende#datele-firmei", icon: "user", label: TEAM[language].account } as const]
+            : ([
+                { href: "/aziende#echipa", icon: "team", label: TEAM[language].menu },
+                { href: "/aziende#abonament", icon: "key", label: PLANS[language].menu },
+                { href: "/aziende#datele-firmei", icon: "building", label: t.companyProfile },
+              ] as const)),
           { href: "/aziende#contact-firma", icon: "chat", label: t.contactSection },
         ]
       : account === "worker"

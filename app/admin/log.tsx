@@ -45,6 +45,7 @@ export const LABELS: Record<string, string> = {
   field: "Meseria",
   experience_years: "Ani de experiență",
   certificates: "Atestatele",
+  seats: "Conturi pentru colegi",
 };
 
 export const day = (iso: string) =>
@@ -55,6 +56,7 @@ const dayTime = (iso: string) =>
 // O valoare din baza de date, scrisă pe înțeles.
 export function shown(key: string, value: unknown) {
   if (Array.isArray(value)) return value.map((id) => industryName(String(id), "ro")).join(", ") || "gol";
+  if (key === "seats" && value === null) return "cât include abonamentul";
   if (key === "non_eu") return value ? "În afara UE" : "UE";
   if (value === null || value === undefined || value === "") return "gol";
   if (key === "country") return countryName(String(value), "ro");

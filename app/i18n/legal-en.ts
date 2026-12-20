@@ -41,7 +41,8 @@ export const en: LegalTexts = {
           [
             "**Company data:** name, tax or VAT number, registered address, industry;",
             "**Contact data:** contact person, phone number, email address;",
-            "**Service data:** unlocked contacts, subscription status, billing details, partnership listings and requests.",
+            "**Service data:** unlocked contacts, subscription status, billing details, partnership listings and requests;",
+            "**Colleague data:** the name, email address and access rights of the people for whom the company creates additional accounts.",
           ],
           "For all users and visitors:",
           [
@@ -87,6 +88,7 @@ export const en: LegalTexts = {
         text: [
           "Only the total number of registered companies is shown publicly.",
           "In the “Partnerships” section, other companies with an account can see the industry, city, text of the listing and the label “Verified company”. The company name, contact person, phone number and email address are disclosed only after the connection has been accepted, mutually between the two companies.",
+          "A company with an active subscription can create accounts for its colleagues. They see the contacts unlocked by the company and, if the company allows it, partnership listings and requests. The holder of the main account sees the name, email address and status of the colleagues' accounts.",
         ],
       },
       {
@@ -111,6 +113,7 @@ export const en: LegalTexts = {
           [
             "**Candidate accounts:** for as long as the account is active. Accounts not used for more than 24 months are deleted, after prior notice by email;",
             "**Company accounts, partnership listings and requests:** for as long as the account exists. Withdrawn listings are kept in order to count the subscription limits;",
+            "**Colleague accounts:** until the company removes them or the company account is deleted. Invitations expire after 7 days and the company can withdraw them from its account;",
             "**Contact form messages, requests for non-EU staff and requests to change data:** no more than 12 months;",
             "**Invoices and accounting documents:** between 5 and 10 years, under Romanian tax and accounting law.",
           ],
@@ -218,6 +221,7 @@ export const en: LegalTexts = {
         text: [
           "When creating an account, the company provides real data: name, tax or VAT number, registered address, contact person, phone number and industry. The person creating the account declares that they are entitled to represent the company.",
           "Changes to company data are requested from the account and take effect once the Operator has accepted them.",
+          "A company with an active subscription can create additional accounts for its colleagues from the main account. These are personal, are reserved for people who work for the company and use the same subscription and the same monthly limits. The company is responsible for its colleagues' activity and removes the accounts of people who no longer work for it.",
           "The company undertakes to:",
           [
             "use candidates' data exclusively for its own recruitment;",
@@ -234,10 +238,11 @@ export const en: LegalTexts = {
           "Companies can choose one of the following options:",
           [
             "**Single unlock – €{contact}, one-time payment:** access to the contact of one EU candidate;",
-            "**Basic subscription – €{basic} per month:** 10 contacts of EU candidates, opening 5 partnership listings and publishing 5 listings of your own in each paid month;",
-            "**Premium subscription – €{premium} per month:** access to the contacts of all available EU candidates and partnerships without a monthly limit.",
+            "**Basic subscription – €{basic} per month:** 10 contacts of EU candidates, opening 5 partnership listings and publishing 5 listings of your own in each paid month, plus one additional account for a colleague;",
+            "**Premium subscription – €{premium} per month:** access to the contacts of all available EU candidates, partnerships without a monthly limit and 5 additional accounts for colleagues.",
           ],
           "Both subscriptions allow the list of non-EU staff to be viewed, under the conditions in section 7. Limits not used in one month do not carry over to the next.",
+          "If more accounts are needed than the subscription includes, the number and price are agreed in writing with the Operator. If the subscription ends or the number of included accounts decreases, access is suspended for colleagues above the limit.",
           "Prices are in euros and do not include VAT, which applies according to the law. For companies in other EU member states with a VAT number valid in the VIES system, the reverse charge mechanism applies: the invoice is issued without VAT and the customer declares the tax in its own state.",
           "Payments are processed through Stripe. The Operator has no access to card details.",
           "The launch offer consists of 2 free months of the Premium subscription, under the following conditions:",

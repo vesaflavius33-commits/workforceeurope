@@ -8,8 +8,8 @@ const ro = {
   title: "Abonamente",
   names: { basic: "Basic", premium: "Premium" } as Record<Plan, string>,
   features: {
-    basic: ["10 contacte de personal din UE pe lună", "5 anunțuri de parteneriat deschise și 5 publicate pe lună", "Lista personalului din afara UE"],
-    premium: ["Contacte nelimitate ale personalului din UE", "Parteneriate nelimitate", "Lista personalului din afara UE"],
+    basic: ["10 contacte de personal din UE pe lună", "5 anunțuri de parteneriat deschise și 5 publicate pe lună", "Lista personalului din afara UE", "1 cont pentru un coleg, pe lângă al tău"],
+    premium: ["Contacte nelimitate ale personalului din UE", "Parteneriate nelimitate", "Lista personalului din afara UE", "5 conturi pentru colegi, pe lângă al tău"],
   } as Record<Plan, string[]>,
   openContact: (left: number) => `Deschide contactul (mai ai ${left})`,
   contactsUsed: (n: number, max: number) => `Luna aceasta ai folosit ${n} din ${max} contacte.`,
@@ -51,8 +51,8 @@ const it: PlanTexts = {
   title: "Abbonamenti",
   names: { basic: "Basic", premium: "Premium" },
   features: {
-    basic: ["10 contatti di personale UE al mese", "5 annunci di partnership aperti e 5 pubblicati al mese", "Elenco del personale extracomunitario"],
-    premium: ["Contatti illimitati del personale UE", "Partnership illimitate", "Elenco del personale extracomunitario"],
+    basic: ["10 contatti di personale UE al mese", "5 annunci di partnership aperti e 5 pubblicati al mese", "Elenco del personale extracomunitario", "1 account per un collega, oltre al tuo"],
+    premium: ["Contatti illimitati del personale UE", "Partnership illimitate", "Elenco del personale extracomunitario", "5 account per i colleghi, oltre al tuo"],
   },
   openContact: (left) => `Apri il contatto (ne restano ${left})`,
   contactsUsed: (n, max) => `Questo mese hai usato ${n} contatti su ${max}.`,
@@ -93,8 +93,8 @@ const en: PlanTexts = {
   title: "Subscriptions",
   names: { basic: "Basic", premium: "Premium" },
   features: {
-    basic: ["10 contacts of EU staff a month", "5 partnership listings opened and 5 published a month", "List of non-EU staff"],
-    premium: ["Unlimited contacts of EU staff", "Unlimited partnerships", "List of non-EU staff"],
+    basic: ["10 contacts of EU staff a month", "5 partnership listings opened and 5 published a month", "List of non-EU staff", "1 account for a colleague, besides yours"],
+    premium: ["Unlimited contacts of EU staff", "Unlimited partnerships", "List of non-EU staff", "5 accounts for colleagues, besides yours"],
   },
   openContact: (left) => `Open contact (${left} left)`,
   contactsUsed: (n, max) => `You have used ${n} of ${max} contacts this month.`,
@@ -135,8 +135,8 @@ const de: PlanTexts = {
   title: "Abos",
   names: { basic: "Basic", premium: "Premium" },
   features: {
-    basic: ["10 Kontakte von Personal aus der EU pro Monat", "5 Partnerschaftsanzeigen öffnen und 5 veröffentlichen pro Monat", "Liste des Personals aus Drittstaaten"],
-    premium: ["Unbegrenzte Kontakte von Personal aus der EU", "Unbegrenzte Partnerschaften", "Liste des Personals aus Drittstaaten"],
+    basic: ["10 Kontakte von Personal aus der EU pro Monat", "5 Partnerschaftsanzeigen öffnen und 5 veröffentlichen pro Monat", "Liste des Personals aus Drittstaaten", "1 Konto für einen Kollegen, zusätzlich zu Ihrem"],
+    premium: ["Unbegrenzte Kontakte von Personal aus der EU", "Unbegrenzte Partnerschaften", "Liste des Personals aus Drittstaaten", "5 Konten für Kollegen, zusätzlich zu Ihrem"],
   },
   openContact: (left) => `Kontakt öffnen (noch ${left})`,
   contactsUsed: (n, max) => `Diesen Monat haben Sie ${n} von ${max} Kontakten genutzt.`,

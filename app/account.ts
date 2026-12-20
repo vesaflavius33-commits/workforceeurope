@@ -21,7 +21,7 @@ export function useAccount() {
 }
 
 export function useAccountInfo() {
-  const [info, setInfo] = useState<{ account: Account; admin: boolean }>({ account: null, admin: false });
+  const [info, setInfo] = useState<{ account: Account; admin: boolean; member: boolean }>({ account: null, admin: false, member: false });
 
   useEffect(() => {
     // Se apelează și la pornire, cu sesiunea păstrată în browser.
@@ -29,6 +29,7 @@ export function useAccountInfo() {
       const admin = session?.user.app_metadata?.admin === true;
       setInfo({
         admin,
+        member: session?.user.app_metadata?.company_member === true, // coleg invitat de o firmă
         account: !session
           ? null
           : admin

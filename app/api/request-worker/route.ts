@@ -60,11 +60,17 @@ export async function POST(request: Request) {
   }
   if (tooMany(user.id)) return NextResponse.json({ error: "too_many" }, { status: 429 });
 
+  // Un coleg cere în numele firmei lui; datele ei le citește serverul.
+  const { data: companyId } = await asCompany.rpc("my_company");
+  if (!companyId) return NextResponse.json({ error: "not_company" }, { status: 403 });
+  const server = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
+
   const [companyRes, planRes, nonEuRes, workersRes, categoriesRes, certificatesRes] =
     await Promise.all([
-      asCompany
+      server
         .from("companies")
         .select("name, country, vat, address, postal_code, city, contact_person, phone, fields, field")
+        .eq("company_id", companyId)
         .maybeSingle(),
       asCompany.rpc("my_plan"),
       asCompany.rpc("non_eu_workers"),
@@ -96,7 +102,7 @@ export async function POST(request: Request) {
     email: user.email ?? "",
     phone: oneLine(company?.phone),
     language: oneLine(language).slice(0, 5),
-    company_id: company ? user.id : undefined,
+    company_id: company ? companyId : undefined,
     worker_id: worker.id,
   });
 

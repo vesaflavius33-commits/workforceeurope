@@ -41,7 +41,8 @@ export const it: LegalTexts = {
           [
             "**Dati dell'azienda:** denominazione, codice fiscale o Partita IVA, indirizzo della sede, settore di attività;",
             "**Dati di contatto:** persona di contatto, numero di telefono, indirizzo email;",
-            "**Dati relativi ai servizi:** contatti sbloccati, stato dell'abbonamento, dati di fatturazione, annunci e richieste di partnership.",
+            "**Dati relativi ai servizi:** contatti sbloccati, stato dell'abbonamento, dati di fatturazione, annunci e richieste di partnership;",
+            "**Dati dei colleghi:** nome, indirizzo email e diritti di accesso delle persone per cui l'azienda crea account aggiuntivi.",
           ],
           "Per tutti gli utenti e i visitatori:",
           [
@@ -87,6 +88,7 @@ export const it: LegalTexts = {
         text: [
           "Pubblicamente è visibile soltanto il numero totale delle aziende iscritte.",
           "Nella sezione «Partnership», le altre aziende con un account possono vedere il settore, la città, il testo dell'annuncio e la dicitura «Azienda verificata». La denominazione dell'azienda, la persona di contatto, il telefono e l'indirizzo email vengono comunicati soltanto dopo l'accettazione del contatto, reciprocamente tra le due aziende.",
+          "L'azienda con abbonamento attivo può creare account per i propri colleghi. Questi vedono i contatti sbloccati dall'azienda e, se l'azienda lo permette, gli annunci e le richieste di partnership. Il titolare dell'account principale vede nome, indirizzo email e stato degli account dei colleghi.",
         ],
       },
       {
@@ -111,6 +113,7 @@ export const it: LegalTexts = {
           [
             "**Account dei candidati:** finché l'account è attivo. Gli account non utilizzati da più di 24 mesi vengono cancellati, previo avviso via email;",
             "**Account delle aziende, annunci e richieste di partnership:** per tutta la durata dell'account. Gli annunci ritirati si conservano per il conteggio dei limiti dell'abbonamento;",
+            "**Account dei colleghi:** fino alla loro rimozione da parte dell'azienda o alla cancellazione dell'account aziendale. Gli inviti scadono dopo 7 giorni e l'azienda può ritirarli dall'account;",
             "**Messaggi del modulo di contatto, richieste di personale extracomunitario e richieste di modifica dei dati:** al massimo 12 mesi;",
             "**Fatture e documenti contabili:** da 5 a 10 anni, secondo la normativa fiscale e contabile rumena.",
           ],
@@ -218,6 +221,7 @@ export const it: LegalTexts = {
         text: [
           "Alla creazione dell'account l'azienda fornisce dati reali: denominazione, codice fiscale o Partita IVA, indirizzo della sede, persona di contatto, telefono e settore di attività. Chi crea l'account dichiara di avere il diritto di rappresentare l'azienda.",
           "La modifica dei dati dell'azienda si richiede dall'account e ha effetto dopo l'accettazione da parte del Gestore.",
+          "L'azienda con abbonamento attivo può creare, dall'account principale, account aggiuntivi per i propri colleghi. Questi sono personali, sono riservati a chi lavora per l'azienda e usano lo stesso abbonamento e gli stessi limiti mensili. L'azienda risponde dell'attività dei colleghi e rimuove gli account di chi non lavora più per lei.",
           "L'azienda si impegna a:",
           [
             "utilizzare i dati dei candidati esclusivamente per la propria selezione del personale;",
@@ -234,10 +238,11 @@ export const it: LegalTexts = {
           "Le aziende possono scegliere una delle seguenti opzioni:",
           [
             "**Sblocco singolo – {contact} €, pagamento unico:** accesso al contatto di un candidato UE;",
-            "**Abbonamento Basic – {basic} € al mese:** 10 contatti di candidati UE, apertura di 5 annunci di partnership e pubblicazione di 5 annunci propri per ogni mese pagato;",
-            "**Abbonamento Premium – {premium} € al mese:** accesso ai contatti di tutti i candidati UE disponibili e partnership senza limite mensile.",
+            "**Abbonamento Basic – {basic} € al mese:** 10 contatti di candidati UE, apertura di 5 annunci di partnership e pubblicazione di 5 annunci propri per ogni mese pagato, oltre a un account aggiuntivo per un collega;",
+            "**Abbonamento Premium – {premium} € al mese:** accesso ai contatti di tutti i candidati UE disponibili, partnership senza limite mensile e 5 account aggiuntivi per i colleghi.",
           ],
           "Entrambi gli abbonamenti permettono di consultare l'elenco del personale extracomunitario, alle condizioni della sezione 7. I limiti non utilizzati in un mese non si riportano al mese successivo.",
+          "Per un numero di account superiore a quello incluso nell'abbonamento, quantità e prezzo si concordano per iscritto con il Gestore. Se l'abbonamento cessa o il numero di account inclusi diminuisce, l'accesso dei colleghi oltre il limite viene sospeso.",
           "I prezzi sono espressi in euro e non includono l'IVA, che si applica secondo la legge. Per le aziende di altri Stati membri dell'UE, con una Partita IVA valida nel sistema VIES, si applica il meccanismo dell'inversione contabile: la fattura è emessa senza IVA e l'imposta è dichiarata dal cliente nel proprio Stato.",
           "I pagamenti sono gestiti tramite Stripe. Il Gestore non ha accesso ai dati della carta.",
           "L'offerta di lancio consiste in 2 mesi gratuiti di abbonamento Premium, alle seguenti condizioni:",

@@ -77,7 +77,10 @@ export async function POST(request: Request) {
 
   // Pasul este deja salvat: dacă e-mailul nu pleacă, firma nu trebuie să o ia de la capăt.
   try {
-    await notify(body, user.id);
+    // La parteneriate un coleg lucrează în numele firmei lui.
+    const forCompany = body.action === "publish" || body.action === "request";
+    const companyId = forCompany ? (await asCompany.rpc("my_partner_company").throwOnError()).data : user.id;
+    await notify(body, companyId);
   } catch (e) {
     const { code, responseCode } = e as { code?: string; responseCode?: number };
     console.error("partners: mail failed", body.action, [code, responseCode].filter(Boolean).join(" ") || "unknown");
@@ -103,6 +106,11 @@ async function notify(body: Record<string, unknown>, userId: string) {
   };
   // Scriem mereu la e-mailul confirmat al contului, nu la cel scris în anunț.
   const emailOf = async (id: string) => (await server.auth.admin.getUserById(id)).data.user?.email;
+  // Parteneriatele ajung și la colegii care au voie să se ocupe de ele.
+  const partnerEmails = async (id: string) => {
+    const { data } = await server.rpc("team_partner_emails", { p_company: id });
+    return [await emailOf(id), ...((data as string[] | null) ?? [])].filter((e): e is string => !!e);
+  };
   const fieldsOf = (c: Awaited<ReturnType<typeof company>>, language: Parameters<typeof industryName>[1]) =>
     ((c.fields as string[] | null) ?? []).map((id) => industryName(id, language)).join(", ") || oneLine(c.field);
 
@@ -112,8 +120,8 @@ async function notify(body: Record<string, unknown>, userId: string) {
     secure: true,
     auth: { user: CONTACT_EMAIL, pass: process.env.SMTP_PASSWORD },
   });
-  const send = (to: string | undefined, mail: Parameters<typeof siteEmail>[0]) =>
-    to
+  const send = (to: string | string[] | undefined, mail: Parameters<typeof siteEmail>[0]) =>
+    to?.length
       ? transport.sendMail({
           from: { name: "Fidelis WorkForce", address: CONTACT_EMAIL },
           to,
@@ -260,7 +268,7 @@ async function notify(body: Record<string, unknown>, userId: string) {
 
   if (body.action === "answer") {
     const accepted = body.accept === true;
-    await send(await emailOf(requester), {
+    await send(await partnerEmails(requester), {
       language,
       title: accepted ? m.acceptedTitle : m.refusedTitle,
       intro: accepted ? m.acceptedText : m.refusedText,
@@ -280,7 +288,7 @@ async function notify(body: Record<string, unknown>, userId: string) {
 
   // Cerere nouă: fără numele sau telefonul firmei care cere, până la acceptare.
   const c = await company(requester);
-  await send(await emailOf(ad.company_id), {
+  await send(await partnerEmails(ad.company_id), {
     language,
     title: m.requestTitle,
     intro: m.requestText,

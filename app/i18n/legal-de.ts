@@ -41,7 +41,8 @@ export const de: LegalTexts = {
           [
             "**Firmendaten:** Name, Steuernummer oder USt-IdNr., Firmenadresse, Branche;",
             "**Kontaktdaten:** Ansprechperson, Telefonnummer, E-Mail-Adresse;",
-            "**Daten zu den Leistungen:** freigeschaltete Kontakte, Status des Abos, Rechnungsdaten, Partnerschaftsanzeigen und Anfragen.",
+            "**Daten zu den Leistungen:** freigeschaltete Kontakte, Status des Abos, Rechnungsdaten, Partnerschaftsanzeigen und Anfragen;",
+            "**Daten von Kollegen:** Name, E-Mail-Adresse und Zugriffsrechte der Personen, für die die Firma zusätzliche Konten anlegt.",
           ],
           "Bei allen Nutzern und Besuchern:",
           [
@@ -87,6 +88,7 @@ export const de: LegalTexts = {
         text: [
           "Öffentlich wird nur die Gesamtzahl der registrierten Firmen angezeigt.",
           "Im Bereich „Partnerschaften“ sehen andere Firmen mit Konto die Branche, die Stadt, den Text der Anzeige und den Hinweis „Geprüfte Firma“. Firmenname, Ansprechperson, Telefonnummer und E-Mail-Adresse werden erst nach Annahme des Kontakts gegenseitig zwischen den beiden Firmen offengelegt.",
+          "Eine Firma mit aktivem Abo kann Konten für ihre Kollegen anlegen. Diese sehen die von der Firma freigeschalteten Kontakte und, wenn die Firma es erlaubt, die Partnerschaftsanzeigen und Anfragen. Der Inhaber des Hauptkontos sieht Name, E-Mail-Adresse und Status der Konten der Kollegen.",
         ],
       },
       {
@@ -111,6 +113,7 @@ export const de: LegalTexts = {
           [
             "**Konten der Kandidaten:** solange das Konto aktiv ist. Konten, die länger als 24 Monate nicht genutzt wurden, werden nach vorheriger Benachrichtigung per E-Mail gelöscht;",
             "**Konten der Firmen, Partnerschaftsanzeigen und Anfragen:** solange das Konto besteht. Zurückgezogene Anzeigen werden gespeichert, um die Grenzen des Abos zu zählen;",
+            "**Konten der Kollegen:** bis die Firma sie entfernt oder das Firmenkonto gelöscht wird. Einladungen laufen nach 7 Tagen ab und können von der Firma im Konto zurückgezogen werden;",
             "**Nachrichten aus dem Kontaktformular, Anfragen zu Personal aus Drittstaaten und Änderungsanfragen:** höchstens 12 Monate;",
             "**Rechnungen und Buchhaltungsunterlagen:** zwischen 5 und 10 Jahren nach rumänischem Steuer- und Buchhaltungsrecht.",
           ],
@@ -218,6 +221,7 @@ export const de: LegalTexts = {
         text: [
           "Bei der Kontoerstellung gibt die Firma echte Daten an: Name, Steuernummer oder USt-IdNr., Firmenadresse, Ansprechperson, Telefonnummer und Branche. Wer das Konto erstellt, erklärt, zur Vertretung der Firma berechtigt zu sein.",
           "Änderungen der Firmendaten werden im Konto angefragt und gelten nach der Annahme durch den Betreiber.",
+          "Eine Firma mit aktivem Abo kann im Hauptkonto zusätzliche Konten für ihre Kollegen anlegen. Diese sind persönlich, nur für Personen bestimmt, die für die Firma arbeiten, und nutzen dasselbe Abo und dieselben monatlichen Grenzen. Die Firma haftet für die Tätigkeit ihrer Kollegen und entfernt die Konten von Personen, die nicht mehr für sie arbeiten.",
           "Die Firma verpflichtet sich:",
           [
             "die Daten der Kandidaten ausschließlich für die eigene Personalsuche zu verwenden;",
@@ -234,10 +238,11 @@ export const de: LegalTexts = {
           "Firmen können eine der folgenden Möglichkeiten wählen:",
           [
             "**Einzelne Freischaltung – {contact} €, einmalige Zahlung:** Zugang zum Kontakt eines Kandidaten aus der EU;",
-            "**Abo Basic – {basic} € pro Monat:** 10 Kontakte von Kandidaten aus der EU, Öffnen von 5 Partnerschaftsanzeigen und Veröffentlichung von 5 eigenen Anzeigen in jedem bezahlten Monat;",
-            "**Abo Premium – {premium} € pro Monat:** Zugang zu den Kontakten aller verfügbaren Kandidaten aus der EU und Partnerschaften ohne monatliche Grenze.",
+            "**Abo Basic – {basic} € pro Monat:** 10 Kontakte von Kandidaten aus der EU, Öffnen von 5 Partnerschaftsanzeigen und Veröffentlichung von 5 eigenen Anzeigen in jedem bezahlten Monat sowie ein zusätzliches Konto für einen Kollegen;",
+            "**Abo Premium – {premium} € pro Monat:** Zugang zu den Kontakten aller verfügbaren Kandidaten aus der EU, Partnerschaften ohne monatliche Grenze und 5 zusätzliche Konten für Kollegen.",
           ],
           "Beide Abos erlauben die Einsicht in die Liste des Personals aus Drittstaaten unter den Bedingungen in Abschnitt 7. In einem Monat nicht genutzte Kontingente werden nicht in den nächsten Monat übertragen.",
+          "Werden mehr Konten benötigt, als das Abo enthält, werden Anzahl und Preis schriftlich mit dem Betreiber vereinbart. Endet das Abo oder sinkt die Zahl der enthaltenen Konten, wird der Zugang der Kollegen oberhalb der Grenze ausgesetzt.",
           "Die Preise sind in Euro angegeben und enthalten keine Mehrwertsteuer; diese richtet sich nach dem Gesetz. Für Firmen aus anderen EU-Mitgliedstaaten mit einer im System VIES gültigen USt-IdNr. gilt die Umkehrung der Steuerschuldnerschaft: Die Rechnung wird ohne Mehrwertsteuer ausgestellt, und der Kunde meldet die Steuer in seinem Staat an.",
           "Die Zahlungen werden über Stripe abgewickelt. Der Betreiber hat keinen Zugang zu den Kartendaten.",
           "Das Startangebot umfasst 2 kostenlose Monate des Abos Premium unter folgenden Bedingungen:",

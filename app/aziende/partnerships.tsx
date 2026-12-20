@@ -8,6 +8,7 @@ import { Field, PHONE_PATTERN, RequiredMark, TextInput } from "../field";
 import { useLanguage, useTexts } from "../i18n";
 import { PARTNERS, type PartnerTexts } from "../i18n/partners";
 import { PLANS } from "../i18n/plans";
+import { TEAM } from "../i18n/team";
 import { IndustryPicker } from "../industry-picker";
 import { industryName } from "../industries";
 import { supabase } from "../supabase";
@@ -122,7 +123,9 @@ function ContactFields({ phone, email, p }: { phone?: string; email?: string; p:
 
 export function Partnerships({
   post,
+  member = false,
 }: {
+  member?: boolean; // un coleg: abonamentul îl alege doar contul principal
   // Trimite un pas către server, în numele firmei; null dacă sesiunea a expirat.
   post: (path: string, body: Record<string, unknown>) => Promise<Response | null>;
 }) {
@@ -263,10 +266,12 @@ export function Partnerships({
       <p role="status" className={`${box} border-white/15 bg-white/5 text-center text-slate-200`}>{text}</p>
     ) : (
       <div role="status" className={`${box} border-amber-200/40 bg-amber-200/10 text-center text-amber-50`}>
-        <p>{hasPlan ? limit : p.needPlan}</p>
-        <Link href="/aziende#abonament" className="btn btn-primary mt-3 px-5 py-2.5">
-          {PLANS[language].seePlans}
-        </Link>
+        <p>{member ? TEAM[language].limitReached : hasPlan ? limit : p.needPlan}</p>
+        {!member && (
+          <Link href="/aziende#abonament" className="btn btn-primary mt-3 px-5 py-2.5">
+            {PLANS[language].seePlans}
+          </Link>
+        )}
       </div>
     );
 

@@ -44,7 +44,7 @@ const TEXTS = {
     title: "Firme",
     search: "Nume, oraș, telefon, e-mail sau cod fiscal",
     filters: [["", "Toate firmele"], ["unverified", "Neaprobate"], ["verified", "Aprobate"], ["subscribed", "Cu abonament activ"], ["blocked", "Blocate"]],
-    block: "Firma nu se mai poate conecta, anunțurile ei dispar, iar cererile ei fără răspuns se închid. Datele nu se șterg.",
+    block: "Firma nu se mai poate conecta, colegii ei nu mai au acces, anunțurile ei dispar, iar cererile ei fără răspuns se închid. Datele nu se șterg.",
   },
   worker: {
     title: "Muncitori",
@@ -325,6 +325,13 @@ function Card({ kind, id, onBack, onChanged }: { kind: Kind; id: string; onBack:
               </div>
             ))}
           </dl>
+          {company && (
+            <CompanyTeam
+              id={id}
+              busy={busy}
+              onSave={(p_seats) => run(async () => (await supabase.rpc("admin_set_seats", { p_company: id, p_seats })).data, "Numărul de conturi este salvat.")}
+            />
+          )}
           {company && <ViesCheck key={`${company.country}${company.vat}`} id={id} name={company.name} country={company.country} vat={company.vat} auto={false} />}
           {worker && worker.files > 0 && (
             files ? (
@@ -379,6 +386,79 @@ function Card({ kind, id, onBack, onChanged }: { kind: Kind; id: string; onBack:
         </>
       )}
     </section>
+  );
+}
+
+type Team = { seats: number; included: number; custom: number | null; members: { name: string; email: string; joined: string | null }[] };
+
+// Colegii firmei și câte conturi are voie. Numărul se schimbă după ce prețul e stabilit cu firma.
+function CompanyTeam({ id, busy, onSave }: { id: string; busy: boolean; onSave: (seats: number | null) => Promise<void> }) {
+  const [team, setTeam] = useState<Team | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [editing, setEditing] = useState(false);
+
+  const load = useCallback(async () => {
+    const { data } = await supabase.rpc("admin_team", { p_company: id });
+    setTeam(data);
+    setFailed(!data);
+  }, [id]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- echipa se cere la deschidere
+    load();
+  }, [load]);
+
+  async function save(seats: number | null) {
+    await onSave(seats);
+    setEditing(false);
+    await load();
+  }
+
+  return (
+    <div className="mt-3 rounded-xl border border-white/10 bg-black/20 p-4 text-sm">
+      <h3 className="font-semibold">Echipa</h3>
+      {!team && <p className="mt-2 text-slate-300">{failed ? FAILED : "Se încarcă…"}</p>}
+      {team && (
+        <>
+          <p className="mt-1 text-slate-300">
+            Conturi pentru colegi: {team.members.length} din {team.seats}
+            {team.custom !== null ? ` (stabilit de tine: ${team.custom}, abonamentul include ${team.included})` : " (cât include abonamentul)"}
+          </p>
+          <ul className="mt-2 grid gap-1">
+            {team.members.map((m) => (
+              <li key={m.email} className="break-words">
+                {m.name} · <span className="break-all text-slate-300">{m.email}</span>
+                <span className="text-slate-400"> · {m.joined ? `din ${day(m.joined)}` : "invitat"}</span>
+              </li>
+            ))}
+          </ul>
+          {editing ? (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                save(Number(new FormData(e.currentTarget).get("seats")));
+              }}
+              className="mt-3 grid gap-3"
+            >
+              <Field label="Câți colegi are voie firma, în total" required>
+                <input name="seats" type="number" inputMode="numeric" required min={0} max={500} step={1} defaultValue={team.custom ?? team.seats} className={inputClass} />
+              </Field>
+              <p className="text-slate-300">Prețul pentru conturile în plus nu se încasează de aici. Stabilește-l cu firma.</p>
+              <div className="grid grid-cols-2 gap-2">
+                <button type="submit" disabled={busy} className="btn btn-primary px-3 py-2.5">Salvează</button>
+                <button type="button" onClick={() => setEditing(false)} className="btn btn-ghost px-3 py-2.5">Renunță</button>
+              </div>
+            </form>
+          ) : (
+            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <button type="button" disabled={busy} onClick={() => setEditing(true)} className="btn btn-ghost px-4 py-2">Schimbă numărul</button>
+              {team.custom !== null && (
+                <button type="button" disabled={busy} onClick={() => save(null)} className="text-slate-300 underline">Înapoi la cât include abonamentul</button>
+              )}
+            </div>
+          )}
+        </>
+      )}
+    </div>
   );
 }
 

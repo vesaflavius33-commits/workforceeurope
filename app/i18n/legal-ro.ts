@@ -43,7 +43,8 @@ export const ro: LegalTexts = {
           [
             "**Date despre firmă:** denumire, cod fiscal sau cod de TVA, adresa sediului, domeniu de activitate;",
             "**Date de contact:** persoana de contact, număr de telefon, adresă de e-mail;",
-            "**Date privind serviciile:** contactele deblocate, starea abonamentului, datele de facturare, anunțurile și cererile de parteneriat.",
+            "**Date privind serviciile:** contactele deblocate, starea abonamentului, datele de facturare, anunțurile și cererile de parteneriat;",
+            "**Date despre colegi:** numele, adresa de e-mail și drepturile de acces ale persoanelor pentru care firma creează conturi suplimentare.",
           ],
           "Pentru toți utilizatorii și vizitatorii:",
           [
@@ -89,6 +90,7 @@ export const ro: LegalTexts = {
         text: [
           "Public este afișat numai numărul total al firmelor înscrise.",
           "În secțiunea „Parteneriate”, celelalte firme cu cont pot vedea domeniul, orașul, textul anunțului și mențiunea „Firmă verificată”. Denumirea firmei, persoana de contact, telefonul și adresa de e-mail sunt dezvăluite numai după ce legătura a fost acceptată, reciproc între cele două firme.",
+          "Firma cu abonament activ poate crea conturi pentru colegii săi. Aceștia văd contactele deblocate de firmă și, dacă firma le permite, anunțurile și cererile de parteneriat. Titularul contului principal vede numele, adresa de e-mail și starea conturilor colegilor.",
         ],
       },
       {
@@ -113,6 +115,7 @@ export const ro: LegalTexts = {
           [
             "**Conturile candidaților:** cât timp contul este activ. Conturile nefolosite mai mult de 24 de luni se șterg, după o notificare prealabilă prin e-mail;",
             "**Conturile firmelor, anunțurile și cererile de parteneriat:** pe durata existenței contului. Anunțurile retrase se păstrează pentru evidența limitelor din abonament;",
+            "**Conturile colegilor:** până când firma le elimină sau până la ștergerea contului firmei. Invitațiile expiră după 7 zile, iar firma le poate retrage din cont;",
             "**Mesajele din formularul de contact, cererile privind personalul din afara UE și cererile de modificare a datelor:** cel mult 12 luni;",
             "**Facturile și documentele contabile:** între 5 și 10 ani, potrivit legislației fiscale și contabile din România.",
           ],
@@ -220,6 +223,7 @@ export const ro: LegalTexts = {
         text: [
           "La crearea contului, firma furnizează date reale: denumire, cod fiscal sau cod de TVA, adresa sediului, persoana de contact, telefon și domeniu de activitate. Persoana care creează contul declară că are dreptul să reprezinte firma.",
           "Modificarea datelor firmei se solicită din cont și produce efecte după acceptarea ei de către Operator.",
+          "Firma cu abonament activ poate crea, din contul principal, conturi suplimentare pentru colegii săi. Acestea sunt personale, se acordă numai persoanelor care lucrează pentru firmă și folosesc același abonament și aceleași limite lunare. Firma răspunde pentru activitatea colegilor și elimină conturile persoanelor care nu mai lucrează pentru ea.",
           "Firma se obligă:",
           [
             "să folosească datele candidaților exclusiv pentru recrutarea proprie;",
@@ -236,10 +240,11 @@ export const ro: LegalTexts = {
           "Firmele pot alege una dintre următoarele variante:",
           [
             "**Deblocare individuală – {contact} €, plată unică:** acces la contactul unui candidat din UE;",
-            "**Abonament Basic – {basic} € pe lună:** 10 contacte de candidați din UE, deschiderea a 5 anunțuri de parteneriat și publicarea a 5 anunțuri proprii în fiecare lună plătită;",
-            "**Abonament Premium – {premium} € pe lună:** acces la contactele tuturor candidaților disponibili din UE și parteneriate fără limită lunară.",
+            "**Abonament Basic – {basic} € pe lună:** 10 contacte de candidați din UE, deschiderea a 5 anunțuri de parteneriat și publicarea a 5 anunțuri proprii în fiecare lună plătită, precum și un cont suplimentar pentru un coleg;",
+            "**Abonament Premium – {premium} € pe lună:** acces la contactele tuturor candidaților disponibili din UE, parteneriate fără limită lunară și 5 conturi suplimentare pentru colegi.",
           ],
           "Ambele abonamente permit consultarea listei personalului din afara UE, în condițiile din secțiunea 7. Limitele nefolosite într-o lună nu se reportează în luna următoare.",
+          "Pentru mai multe conturi decât cele incluse în abonament, numărul și prețul se stabilesc în scris cu Operatorul. Dacă abonamentul încetează sau numărul de conturi incluse scade, accesul colegilor care depășesc limita se suspendă.",
           "Prețurile sunt exprimate în euro și nu includ TVA, care se aplică potrivit legii. Pentru firmele din alte state membre ale UE, cu un cod de TVA valid în sistemul VIES, se aplică mecanismul taxării inverse: factura se emite fără TVA, iar taxa este declarată de beneficiar în statul său.",
           "Plățile sunt procesate prin Stripe. Operatorul nu are acces la datele cardului.",
           "Oferta de lansare constă în 2 luni gratuite de abonament Premium, în următoarele condiții:",
