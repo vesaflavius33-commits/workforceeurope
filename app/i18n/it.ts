@@ -62,7 +62,7 @@ export const it: Texts = {
   backHome: "Torna alla pagina principale",
   backToAccount: "Torna al mio conto",
 
-  homeTitle: "Persone che lavorano sodo e aziende serie,",
+  homeTitle: "Persone affidabili e aziende serie,",
   homeTitleAccent: "faccia a faccia",
   homeIntro:
     "Cerchi lavoro? Ti registri gratis.\nCerchi persone? Trovi personale per categoria.",
