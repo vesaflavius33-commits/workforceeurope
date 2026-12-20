@@ -99,8 +99,7 @@ function Aziende() {
   // De pe prima pagină, „Personal pentru firma ta” vine cu ?nou și deschide direct înregistrarea.
   const searchParams = useSearchParams();
   const wantsNew = searchParams.has("nou");
-  // „Caută personal” stă închis; se deschide singur doar când vii dintr-o categorie de pe prima pagină.
-  // Din meniul din stânga se alege ce parte a contului se vede; fără alegere, „Caută personal”.
+  // Din meniul din stânga se alege ce parte a contului se vede.
   const hash = useHash();
   // Un coleg invitat de o firmă: folosește contul ei, fără plată, echipă și datele firmei.
   const [member, setMember] = useState(false);
@@ -109,9 +108,9 @@ function Aziende() {
   // Fără alegere se vede pagina de bun venit; din linkurile de categorii, direct personalul.
   const section = ["datele-firmei", "parola"].includes(hash)
     ? "profil"
-    : ["personal", "personal-ales", "mesaje", "parteneriate", "notificari", "contact-firma", ...(member ? [] : ["abonament", "echipa"])].includes(hash)
+    : ["personal", "mesaje", "parteneriate", "notificari", "contact-firma", ...(member ? [] : ["abonament", "echipa"])].includes(hash)
       ? hash
-      : searchParams.has("categorie")
+      : hash === "personal-ales" || searchParams.has("categorie") // „Personal ales” a fost secțiune separată
         ? "personal"
         : "acasa";
   const [creating, setCreating] = useState(wantsNew);
@@ -137,7 +136,9 @@ function Aziende() {
   const [picked, setPicked] = useState<string[]>([]); // categoriile alese la filtru
   const [categories, setCategories] = useState<Record<string, string>>({});
   const [nonEuIds, setNonEuIds] = useState<Set<string>>(new Set());
-  const [showNonEu, setShowNonEu] = useState(false);
+  // Ce se vede în „Forță de muncă”: lista din UE, cea din afara UE sau oamenii aleși de firmă.
+  const [view, setView] = useState<"eu" | "nonEu" | "chosen">("eu");
+  const showNonEu = view === "nonEu";
   const [certificates, setCertificates] = useState<Record<string, Certificates>>({});
   const [certificateUrls, setCertificateUrls] = useState<Record<string, string[]>>({});
   const [listReady, setListReady] = useState(false);
@@ -146,6 +147,7 @@ function Aziende() {
   const [subMessage, setSubMessage] = useState<Message | "">("");
   // Personalul ales de firmă; null cât nu e încărcat (sau dacă tabelul lipsește).
   const [chosen, setChosen] = useState<Set<string> | null>(null);
+  const onlyChosen = view === "chosen" && !!chosen;
   const [removing, setRemoving] = useState(""); // omul pentru care se cere confirmarea scoaterii
   // Câți sunt în total, scris pe butoanele UE / extracomunitari.
   const [counts, setCounts] = useState<{ eu: number; nonEu: number } | null>(null);
@@ -186,7 +188,7 @@ function Aziende() {
     const wanted = new URLSearchParams(window.location.search).get("categorie");
     // Pagina rămâne în memorie: fără resetare, filtrul de la vizita trecută ascunde muncitori.
     setPicked([]);
-    setShowNonEu(wanted === NON_EU);
+    setView(wanted === NON_EU ? "nonEu" : "eu");
     setFilter("");
     supabase
       .from("saved_workers")
@@ -472,7 +474,7 @@ function Aziende() {
             )}
             <p className="mt-0.5 break-words text-xs text-slate-300">{categoryLabel(t, language, categories[w.id] ?? "alt")}</p>
           </div>
-          {chosen && section !== "personal-ales" && (chosen.has(w.id) ? (
+          {chosen && !onlyChosen && (chosen.has(w.id) ? (
             <span className="shrink-0 whitespace-nowrap rounded-full border border-emerald-300/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-200">
               {t.chosenWorker}
             </span>
@@ -485,7 +487,7 @@ function Aziende() {
               {t.chooseWorker}
             </button>
           ))}
-          {section === "personal-ales" && (
+          {onlyChosen && (
             <button
               type="button"
               onClick={() => setRemoving(removing === w.id ? "" : w.id)}
@@ -500,7 +502,7 @@ function Aziende() {
             </button>
           )}
         </div>
-        {section === "personal-ales" && removing === w.id && (
+        {onlyChosen && removing === w.id && (
           <div role="group" aria-label={t.removeChosen} className="mt-3 rounded-xl border border-rose-300/40 bg-rose-500/10 p-3">
             <p className="text-sm text-rose-50">{t.removeChosenAsk}</p>
             <div className="mt-3 grid grid-cols-2 gap-2">
@@ -621,6 +623,11 @@ function Aziende() {
   }
 
   const chosenWorkers = chosen ? workers.filter((w) => chosen.has(w.id)) : [];
+  const views = [
+    { key: "eu", short: t.euWorkersShort, label: t.euWorkers, count: counts?.eu },
+    { key: "nonEu", short: t.nonEuWorkersShort, label: t.nonEuWorkers, count: counts?.nonEu },
+    ...(chosen ? [{ key: "chosen", short: t.chosenShort, label: t.chosenSection, count: chosenWorkers.length } as const] : []),
+  ] as const;
   // Câte persoane are fiecare categorie în lista aleasă (UE sau extracomunitari).
   const inList = workers.filter((w) => nonEuIds.has(w.id) === showNonEu && (subscribed || !showNonEu));
   const industriesOf = (w: Worker) => splitIndustries(categories[w.id] ?? "alt");
@@ -710,7 +717,6 @@ function Aziende() {
               intro={member && team?.role === "member" ? teamTexts.member(team.company) : t.companyWelcomeIntro}
               tiles={[
                 { href: "#personal", icon: "search", label: t.findStaffSection, text: t.tileFindStaff },
-                { href: "#personal-ales", icon: "star", label: t.chosenSection, text: t.tileChosen },
                 { href: "#mesaje", icon: "chat", label: MESSAGES[language].menu, text: MESSAGES[language].tileCompany },
                 ...(member && team?.role === "member" && !team.partners
                   ? []
@@ -741,25 +747,22 @@ function Aziende() {
                 )}
               </h2>
               <div className="mt-5">
-              <div className="mb-5 grid grid-cols-2 gap-2">
-                {[false, true].map((nonEu) => (
+              {/* Aceeași secțiune: toți oamenii, pe cele două liste, și cei aleși de firmă. */}
+              <div className={`mb-3 grid gap-2 sm:mb-5 ${chosen ? "grid-cols-3" : "grid-cols-2"}`}>
+                {views.map((v) => (
                   <button
-                    key={String(nonEu)}
-                    aria-pressed={showNonEu === nonEu}
-                    onClick={() => setShowNonEu(nonEu)}
-                    aria-label={nonEu ? t.nonEuWorkers : t.euWorkers}
-                    className={`btn whitespace-nowrap px-2 py-3 max-[359px]:gap-1 max-[359px]:text-sm sm:px-4 ${
-                      showNonEu === nonEu
-                        ? "btn-primary"
-                        : "btn-ghost"
+                    key={v.key}
+                    aria-pressed={view === v.key}
+                    onClick={() => setView(v.key)}
+                    aria-label={v.label}
+                    className={`btn whitespace-nowrap px-1.5 py-2 text-sm max-sm:flex-col max-sm:gap-0.5 max-sm:rounded-2xl sm:px-4 sm:py-3 sm:text-base ${
+                      view === v.key ? "btn-primary" : "btn-ghost"
                     }`}
                   >
-                    <span className="sm:hidden">{nonEu ? t.nonEuWorkersShort : t.euWorkersShort}</span>
-                    <span className="max-sm:hidden">{nonEu ? t.nonEuWorkers : t.euWorkers}</span>
-                    {counts && (
-                      <span className="rounded-full bg-current/15 px-2.5 py-0.5 text-sm font-bold tabular-nums max-[359px]:px-1.5 max-[359px]:text-xs">
-                        {nonEu ? counts.nonEu : counts.eu}
-                      </span>
+                    <span className="xl:hidden">{v.short}</span>
+                    <span className="max-xl:hidden">{v.label}</span>
+                    {v.count != null && (
+                      <span className="rounded-full bg-current/15 px-2 py-0.5 text-xs font-bold tabular-nums sm:px-2.5 sm:text-sm">{v.count}</span>
                     )}
                   </button>
                 ))}
@@ -768,7 +771,9 @@ function Aziende() {
               {/* Nu se vede pe ecran; îl aud cei care folosesc un cititor de ecran. */}
               <h1 className="sr-only">{t.availableWorkers}</h1>
 
-              <div className="mb-4 sm:mb-3">
+              {!onlyChosen && (
+              <>
+              <div className="mb-2.5 sm:mb-3">
                 <IndustryPicker
                   label={t.category}
                   placeholder={`${t.allCategories} (${inList.length})`}
@@ -782,11 +787,13 @@ function Aziende() {
                 placeholder={t.searchTrade}
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
-                className={inputClass + " mb-6 sm:mb-3"}
+                className={inputClass + " mb-3"}
               />
+              </>
+              )}
               {status && <p className="mb-4 text-rose-300">{t.messages[status]}</p>}
 
-              {plan === "basic" && !showNonEu && (
+              {plan === "basic" && !showNonEu && !onlyChosen && (
                 <p className="mb-6 text-sm text-slate-300">{p.contactsUsed(subscription?.contacts_used ?? 0, BASIC_CONTACTS)}</p>
               )}
               {showNonEu && (
@@ -799,8 +806,9 @@ function Aziende() {
               )}
 
               {/* Lista stă într-un chenar cu derulare: se văd cam două persoane odată. */}
-              <div className="worker-scroll grid gap-4 md:grid-cols-2">
-                {listReady && shown.length === 0 && (subscribed || !showNonEu) && (
+              <div className={`worker-scroll grid gap-4 md:grid-cols-2 ${onlyChosen ? "worker-scroll-tall" : ""}`}>
+                {onlyChosen && chosenWorkers.length === 0 && <p className="text-slate-300">{t.chosenEmpty}</p>}
+                {!onlyChosen && listReady && shown.length === 0 && (subscribed || !showNonEu) && (
                   <div>
                     <p className="text-slate-300">{t.noWorkers}</p>
                     {(picked.length > 0 || filter) && (
@@ -816,7 +824,7 @@ function Aziende() {
                     )}
                   </div>
                 )}
-                {shown.map(renderWorker)}
+                {(onlyChosen ? chosenWorkers : shown).map(renderWorker)}
               </div>
 
               {/* Ce înseamnă bulinele de pe cartele. */}
@@ -835,23 +843,6 @@ function Aziende() {
               </div>
             </div>
           </div>
-          )}
-
-          {chosen && section === "personal-ales" && (
-            <div id="personal-ales" className={`${cardClass} mb-6 scroll-mt-4`}>
-              <div>
-                <h2 className="section-title no-toggle">
-                  {t.chosenSection} ({chosenWorkers.length})
-                </h2>
-                <div className="worker-scroll mt-5 grid gap-4 md:grid-cols-2">
-                  {chosenWorkers.length === 0 ? (
-                    <p className="text-slate-300">{t.chosenEmpty}</p>
-                  ) : (
-                    chosenWorkers.map(renderWorker)
-                  )}
-                </div>
-              </div>
-            </div>
           )}
 
           {section === "mesaje" && (

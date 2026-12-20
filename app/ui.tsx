@@ -235,7 +235,6 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
       ? [
           { href: "/aziende", icon: "home", label: t.accountHome },
           { href: "/aziende#personal", icon: "search", label: t.findStaffSection },
-          { href: "/aziende#personal-ales", icon: "star", label: t.chosenSection },
           { href: "/aziende#mesaje", icon: "chat", label: MESSAGES[language].menu },
           { href: "/aziende#parteneriate", icon: "partners", label: PARTNERS[language].menu },
           // Plata, echipa și datele firmei sunt doar ale contului principal.

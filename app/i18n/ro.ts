@@ -32,8 +32,7 @@ export const ro = {
   companyWelcomeIntro: "Acesta este contul tău. De aici găsești personalul potrivit, păstrezi oamenii aleși și îți gestionezi firma și abonamentul.",
   workerWelcomeTitle: "CONTUL TĂU",
   workerWelcomeIntro: "Acesta este contul tău. De aici spui firmelor când poți începe, îți ții datele la zi și îți schimbi parola.",
-  tileFindStaff: "Vezi personalul pe categorii și deblochează contacte",
-  tileChosen: "Oamenii pe care i-ai ales, într-un singur loc",
+  tileFindStaff: "Cauți oameni, deblochezi contacte și îi păstrezi pe cei aleși",
   tileProfile: "Datele firmei și abonamentul",
   tilePassword: "Alege o parolă nouă",
   tileContact: "Scrie-ne pentru orice întrebare",
@@ -210,7 +209,7 @@ export const ro = {
   saveProfile: "Salvează profilul",
 
   availableWorkers: "Personal disponibil",
-  findStaffSection: "Caută personal",
+  findStaffSection: "Forță de muncă",
   staffTotal: (n: number) => `${n} înscriși`,
   contactSection: "Contactează-ne",
   chooseWorker: "+ Alege",
@@ -219,6 +218,7 @@ export const ro = {
   removeChosenAsk: "Sigur vrei să scoți această persoană din „Personal ales”?",
   removeChosenYes: "Da, scoate",
   chosenSection: "Personal ales",
+  chosenShort: "Aleși", // pe telefon
   chosenEmpty: "Apasă „+ Alege” la oamenii din listă care te interesează și îi găsești aici.",
   searchTrade: "Caută după meserie (ex: zidar)",
   subscriptionActive: "Abonament activ: vezi toate contactele personalului din UE.",

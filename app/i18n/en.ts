@@ -32,8 +32,7 @@ export const en: Texts = {
   companyWelcomeIntro: "This is your account. From here you find the right staff, keep the people you've chosen and manage your company and subscription.",
   workerWelcomeTitle: "YOUR ACCOUNT",
   workerWelcomeIntro: "This is your account. From here you tell companies when you can start, keep your details up to date and change your password.",
-  tileFindStaff: "See staff by category and unlock contacts",
-  tileChosen: "The people you've chosen, in one place",
+  tileFindStaff: "Find people, unlock contacts and keep the ones you save",
   tileProfile: "Company details and subscription",
   tilePassword: "Choose a new password",
   tileContact: "Write to us with any question",
@@ -209,7 +208,7 @@ export const en: Texts = {
   saveProfile: "Save profile",
 
   availableWorkers: "Available workers",
-  findStaffSection: "Find staff",
+  findStaffSection: "Workforce",
   staffTotal: (n: number) => `${n} registered`,
   contactSection: "Contact us",
   chooseWorker: "+ Save",
@@ -218,6 +217,7 @@ export const en: Texts = {
   removeChosenAsk: "Do you really want to remove this person from “Saved staff”?",
   removeChosenYes: "Yes, remove",
   chosenSection: "Saved staff",
+  chosenShort: "Saved", // pe telefon
   chosenEmpty: "Tap “+ Save” on the people you like in the list and you'll find them here.",
   searchTrade: "Search by trade (e.g. bricklayer)",
   subscriptionActive: "Subscription active: you can see the contacts of all EU workers.",

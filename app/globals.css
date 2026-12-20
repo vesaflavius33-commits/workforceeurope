@@ -121,7 +121,7 @@ body {
   }
 }
 
-/* Titlurile chenarelor care se deschid (Profilul firmei, Caută personal...):
+/* Titlurile chenarelor care se deschid (Profilul firmei, Forță de muncă...):
    o bară colorată în stânga, textul mai mare și o săgeată rotundă în dreapta. */
 .section-title {
   display: flex;
@@ -190,7 +190,7 @@ details[open] > .section-title::after {
 /* Listele de personal: chenar cu derulare, cam două persoane la vedere. */
 .worker-scroll {
   /* Încape în ecran împreună cu titlul și filtrele, ca pagina să nu se mai miște. */
-  max-height: max(13.25rem, calc(100dvh - 37.25rem));
+  max-height: max(13.25rem, calc(100dvh - 38.75rem));
   min-height: 13.25rem;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -201,6 +201,11 @@ details[open] > .section-title::after {
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
   scrollbar-width: thin;
   scrollbar-color: rgb(148 163 184 / 0.5) transparent;
+}
+
+/* La „Aleși” nu sunt filtre deasupra, deci lista poate fi mai înaltă. */
+.worker-scroll-tall {
+  max-height: max(13.25rem, calc(100dvh - 31.25rem));
 }
 
 /* Ecranul de deschidere al aplicației de pe telefon (vezi app/app-intro.tsx). */

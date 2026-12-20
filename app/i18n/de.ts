@@ -32,8 +32,7 @@ export const de: Texts = {
   companyWelcomeIntro: "Das ist Ihr Konto. Hier finden Sie passendes Personal, behalten die ausgewählten Personen und verwalten Firma und Abo.",
   workerWelcomeTitle: "IHR KONTO",
   workerWelcomeIntro: "Das ist Ihr Konto. Hier sagen Sie Firmen, wann Sie anfangen können, halten Ihre Daten aktuell und ändern Ihr Passwort.",
-  tileFindStaff: "Personal nach Kategorie ansehen und Kontakte freischalten",
-  tileChosen: "Ihre ausgewählten Personen an einem Ort",
+  tileFindStaff: "Personal suchen, Kontakte freischalten und merken",
   tileProfile: "Firmendaten und Abo",
   tilePassword: "Neues Passwort wählen",
   tileContact: "Schreiben Sie uns bei Fragen",
@@ -211,7 +210,7 @@ export const de: Texts = {
   saveProfile: "Profil speichern",
 
   availableWorkers: "Verfügbare Arbeitskräfte",
-  findStaffSection: "Personal suchen",
+  findStaffSection: "Arbeitskräfte",
   staffTotal: (n: number) => `${n} registriert`,
   contactSection: "Kontaktieren Sie uns",
   chooseWorker: "+ Merken",
@@ -220,6 +219,7 @@ export const de: Texts = {
   removeChosenAsk: "Möchten Sie diese Person wirklich aus „Gemerktes Personal“ entfernen?",
   removeChosenYes: "Ja, entfernen",
   chosenSection: "Gemerktes Personal",
+  chosenShort: "Gemerkt", // pe telefon
   chosenEmpty: "Tippen Sie bei interessanten Personen auf „+ Merken“, dann finden Sie sie hier.",
   searchTrade: "Nach Beruf suchen (z. B. Maurer)",
   subscriptionActive: "Abo aktiv: Sie sehen alle Kontakte von Arbeitskräften aus der EU.",

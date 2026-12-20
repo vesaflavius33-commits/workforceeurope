@@ -32,8 +32,7 @@ export const it: Texts = {
   companyWelcomeIntro: "Questo è il tuo account. Da qui trovi il personale giusto, tieni le persone scelte e gestisci la tua azienda e l'abbonamento.",
   workerWelcomeTitle: "IL TUO ACCOUNT",
   workerWelcomeIntro: "Questo è il tuo account. Da qui dici alle aziende quando puoi iniziare, tieni aggiornati i tuoi dati e cambi la password.",
-  tileFindStaff: "Vedi il personale per categoria e sblocca i contatti",
-  tileChosen: "Le persone che hai scelto, in un unico posto",
+  tileFindStaff: "Cerchi persone, sblocchi i contatti e conservi quelle scelte",
   tileProfile: "Dati dell'azienda e abbonamento",
   tilePassword: "Scegli una nuova password",
   tileContact: "Scrivici per qualsiasi domanda",
@@ -209,7 +208,7 @@ export const it: Texts = {
   saveProfile: "Salva il profilo",
 
   availableWorkers: "Lavoratori disponibili",
-  findStaffSection: "Cerca personale",
+  findStaffSection: "Forza lavoro",
   staffTotal: (n: number) => `${n} iscritti`,
   contactSection: "Contattaci",
   chooseWorker: "+ Scegli",
@@ -218,6 +217,7 @@ export const it: Texts = {
   removeChosenAsk: "Vuoi davvero togliere questa persona da «Personale scelto»?",
   removeChosenYes: "Sì, togli",
   chosenSection: "Personale scelto",
+  chosenShort: "Scelti", // pe telefon
   chosenEmpty: "Premi «+ Scegli» sulle persone che ti interessano e le trovi qui.",
   searchTrade: "Cerca per mestiere (es. muratore)",
   subscriptionActive: "Abbonamento attivo: vedi tutti i contatti dei lavoratori UE.",
