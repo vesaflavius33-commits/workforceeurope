@@ -152,6 +152,7 @@ export const it: LegalTexts = {
         heading: "Cookie e memorizzazione nel browser",
         text: [
           "La Piattaforma utilizza la memoria locale del browser soltanto per funzioni necessarie, come il mantenimento della sessione di accesso e della lingua scelta. Non utilizziamo cookie pubblicitari.",
+          "All'apertura del sito, il Paese approssimativo, dedotto dall'indirizzo IP, viene usato solo per scegliere la lingua della pagina. La lingua risultante viene conservata in un cookie necessario, che si cancella alla chiusura del browser. Può scegliere in qualsiasi momento un'altra lingua.",
           "Quando effettua un pagamento viene reindirizzato alla pagina di Stripe, che può utilizzare cookie propri secondo la propria informativa sulla privacy.",
         ],
       },

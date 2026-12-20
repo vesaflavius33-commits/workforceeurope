@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { DEFAULT_LANGUAGE, isLanguage, LANGUAGES, type Language } from "../languages";
+import { COUNTRY_LANGUAGE_COOKIE, DEFAULT_LANGUAGE, isLanguage, LANGUAGES, type Language } from "../languages";
 import { de } from "./de";
 import { en } from "./en";
 import { Flag } from "./flag";
@@ -24,13 +24,16 @@ function subscribe(listener: () => void) {
   };
 }
 
-// Limba aleasă, altfel prima limbă a browserului pe care o avem, altfel româna.
+// Limba aleasă de om, altfel a țării în care se află, altfel prima limbă a browserului pe care o avem.
+// Aceeași ordine este și în app-intro.tsx.
 function currentLanguage(): Language {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (isLanguage(saved)) return saved;
   } catch {}
   if (chosen) return chosen;
+  const country = document.cookie.split("; ").find((c) => c.startsWith(`${COUNTRY_LANGUAGE_COOKIE}=`))?.split("=")[1];
+  if (isLanguage(country)) return country;
   return (
     navigator.languages.map((l) => l.slice(0, 2).toLowerCase()).find(isLanguage) ??
     DEFAULT_LANGUAGE

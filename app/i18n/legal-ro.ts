@@ -154,6 +154,7 @@ export const ro: LegalTexts = {
         heading: "Cookie-uri și stocarea în browser",
         text: [
           "Platforma folosește stocarea locală a browserului numai pentru funcții necesare, precum păstrarea sesiunii de conectare și a limbii alese. Nu folosim cookie-uri de publicitate.",
+          "La deschiderea site-ului, țara aproximativă, dedusă din adresa IP, este folosită numai pentru a alege limba paginii. Limba rezultată se păstrează într-un cookie necesar, care se șterge la închiderea browserului. Puteți alege oricând altă limbă.",
           "La efectuarea unei plăți sunteți redirecționat către pagina Stripe, care poate folosi propriile cookie-uri, potrivit politicii sale de confidențialitate.",
         ],
       },

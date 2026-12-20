@@ -1,5 +1,5 @@
 import { Cinzel } from "next/font/google";
-import { DEFAULT_LANGUAGE, LANGUAGES, type Language } from "./languages";
+import { COUNTRY_LANGUAGE_COOKIE, DEFAULT_LANGUAGE, LANGUAGES, type Language } from "./languages";
 
 const titleFont = Cinzel({ subsets: ["latin", "latin-ext"], weight: "700" });
 
@@ -33,6 +33,7 @@ var d=document.documentElement,langs=${JSON.stringify(Object.keys(LANGUAGES))},l
 if(!matchMedia("(display-mode: standalone)").matches&&!navigator.standalone)return;
 try{if(sessionStorage.getItem("intro")){d.dataset.intro="vazut";return}sessionStorage.setItem("intro","1")}catch(e){}
 try{l=localStorage.getItem("language")}catch(e){}
+if(langs.indexOf(l)<0)l=(document.cookie.match(/(?:^|; )${COUNTRY_LANGUAGE_COOKIE}=([a-z]+)/)||[])[1];
 if(langs.indexOf(l)<0)l=(navigator.languages||[]).map(function(x){return x.slice(0,2).toLowerCase()}).find(function(x){return langs.indexOf(x)>=0})||"${DEFAULT_LANGUAGE}";
 d.dataset.introLang=l;
 addEventListener("pointerdown",function(){d.dataset.intro="vazut"},{once:true});

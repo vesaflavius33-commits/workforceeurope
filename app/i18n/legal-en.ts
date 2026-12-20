@@ -152,6 +152,7 @@ export const en: LegalTexts = {
         heading: "Cookies and browser storage",
         text: [
           "The Platform uses the browser's local storage only for necessary functions, such as keeping you signed in and remembering your chosen language. We do not use advertising cookies.",
+          "When the site is opened, the approximate country, derived from the IP address, is used only to choose the page language. The resulting language is kept in a necessary cookie, which is deleted when the browser is closed. You can choose another language at any time.",
           "When you make a payment you are redirected to the Stripe page, which may use its own cookies under its own privacy policy.",
         ],
       },

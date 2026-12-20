@@ -152,6 +152,7 @@ export const de: LegalTexts = {
         heading: "Cookies und Speicherung im Browser",
         text: [
           "Die Plattform verwendet den lokalen Speicher des Browsers nur für notwendige Funktionen, etwa um die Anmeldesitzung und die gewählte Sprache zu behalten. Wir verwenden keine Werbe-Cookies.",
+          "Beim Öffnen der Website wird das ungefähre Land, abgeleitet aus der IP-Adresse, nur zur Auswahl der Seitensprache verwendet. Die ermittelte Sprache wird in einem notwendigen Cookie gespeichert, das beim Schließen des Browsers gelöscht wird. Sie können jederzeit eine andere Sprache wählen.",
           "Bei einer Zahlung werden Sie auf die Seite von Stripe weitergeleitet, die nach ihrer eigenen Datenschutzerklärung eigene Cookies verwenden kann.",
         ],
       },
