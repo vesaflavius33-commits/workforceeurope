@@ -89,12 +89,12 @@ export function LaunchOffer({ short = false }: { short?: boolean }) {
   );
 }
 
-// Cele două abonamente, unul lângă altul; butonul îl dă pagina care le arată.
-export function PlanCards({ current, action }: { current?: Plan | null; action: (plan: Plan) => React.ReactNode }) {
+// Abonamentele, unul lângă altul; butonul îl dă pagina care le arată.
+export function PlanCards({ plans = PLAN_KEYS, action }: { plans?: readonly Plan[]; action: (plan: Plan) => React.ReactNode }) {
   const p = PLANS[useLanguage()];
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      {PLAN_KEYS.map((plan) => (
+    <div className={`grid gap-4 ${plans.length > 1 ? "sm:grid-cols-2" : ""}`}>
+      {plans.map((plan) => (
         <section
           key={plan}
           className={`flex min-w-0 flex-col rounded-2xl border p-5 ${
@@ -108,13 +108,7 @@ export function PlanCards({ current, action }: { current?: Plan | null; action: 
               <li key={feature} className="flex gap-2"><span aria-hidden className="text-emerald-300">✓</span>{feature}</li>
             ))}
           </ul>
-          <div className="mt-auto">
-            {current === plan ? (
-              <p className="rounded-full border border-emerald-300/40 bg-emerald-500/15 px-4 py-2.5 text-center text-sm font-semibold text-emerald-100">✓ {p.current}</p>
-            ) : (
-              action(plan)
-            )}
-          </div>
+          <div className="mt-auto">{action(plan)}</div>
         </section>
       ))}
     </div>

@@ -4,7 +4,7 @@ import { useLanguage, useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
 import { PLANS } from "../i18n/plans";
 import { OfferCard, PlanCards } from "../plans";
-import { BASIC_CONTACTS, freeUntil, PLAN_PRICES, type Plan } from "../prices";
+import { BASIC_CONTACTS, freeUntil, PLAN_KEYS, PLAN_PRICES, type Plan } from "../prices";
 import { cardClass } from "../ui";
 
 // Ce întoarce my_subscription() din supabase/doua-abonamente.sql.
@@ -36,7 +36,8 @@ export function SubscriptionSection({ subscription: s, error, openStripe }: {
   const plan = activePlan(s);
   const open = isOpen(s);
   const trial = s?.status === "trialing";
-  const canSwitch = s?.status === "active" && !s.cancel_at;
+  // Se trece doar de la Basic la Premium, nu și înapoi.
+  const canSwitch = plan === "basic" && s?.status === "active" && !s.cancel_at;
   const box = "mt-5 rounded-xl border p-4 text-sm";
 
   return (
@@ -48,12 +49,12 @@ export function SubscriptionSection({ subscription: s, error, openStripe }: {
       {s && open && (
         <div className={`${box} ${plan ? "border-emerald-300/30 bg-emerald-500/10" : "border-amber-200/40 bg-amber-200/10"}`}>
           <p className="text-base font-semibold">{plan ? `${p.current}: ${p.names[plan]}` : `⚠ ${t.subscriptionUnpaidShort}`}</p>
+          {plan && !trial && !s.cancel_at && <p className="mt-1">{p.perMonth(PLAN_PRICES[plan])}</p>}
           {plan === "basic" && (
             <p className="mt-1">{p.contactsUsed(s.contacts_used, BASIC_CONTACTS)}{s.period_end && !s.cancel_at ? ` ${p.renewsOn(date(s.period_end))}` : ""}</p>
           )}
           {plan && s.cancel_at && <p className="mt-1">{p.endsOn(date(s.cancel_at))}</p>}
           {plan && trial && !s.cancel_at && s.trial_end && <p className="mt-1">{p.freeUntil(date(s.trial_end), PLAN_PRICES[plan])}</p>}
-          {trial && <p className="mt-1 text-slate-300">{p.trialSwitch}</p>}
           <button type="button" onClick={() => openStripe("/api/portal", {})} className="btn btn-ghost mt-3 px-4 py-2.5">{t.manageSubscription}</button>
         </div>
       )}
@@ -72,14 +73,19 @@ export function SubscriptionSection({ subscription: s, error, openStripe }: {
         </div>
       )}
 
-      {s && (
+      {/* Cine are Basic vede doar Premium; un abonament neplătit se rezolvă întâi din portal. */}
+      {s && (plan === "basic" || !open) && (
         <div className="mt-5">
           <PlanCards
-            current={plan}
+            plans={PLAN_KEYS.filter((key) => key !== plan)}
             action={(wanted) =>
               canSwitch ? (
-                <button type="button" onClick={() => openStripe("/api/portal", { plan: wanted })} className="btn btn-ghost w-full px-4 py-2.5">{p.switchTo}</button>
-              ) : open ? null : (
+                <button type="button" onClick={() => openStripe("/api/portal", { plan: wanted })} className="btn btn-primary w-full px-4 py-2.5">
+                  {p.switchTo(p.names[wanted])}
+                </button>
+              ) : open ? (
+                <p className="text-sm text-slate-300">{trial ? p.trialSwitch : p.cancelSwitch}</p>
+              ) : (
                 <button type="button" onClick={() => openStripe("/api/checkout", { plan: wanted })} className={`btn w-full px-4 py-2.5 ${wanted === "premium" && s.offer !== "ready" ? "btn-primary" : "btn-ghost"}`}>
                   {p.choose}
                 </button>

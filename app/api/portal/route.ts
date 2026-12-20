@@ -5,7 +5,7 @@ import { isPlan } from "../../prices";
 import { planPrices, stripe, switchConfiguration } from "../stripe-plans";
 
 // Deschide portalul Stripe, unde firma își schimbă cardul sau anulează abonamentul.
-// Cu `plan`, deschide direct pagina pe care confirmă schimbarea abonamentului.
+// Cu `plan`, deschide direct pagina pe care confirmă trecerea la Premium; înapoi la Basic nu se trece.
 export async function POST(request: Request) {
   const { accessToken, language, plan } = await request.json();
 
@@ -34,6 +34,9 @@ export async function POST(request: Request) {
   const origin = request.headers.get("origin") ?? "http://localhost:3000";
   let change = {};
   if (isPlan(plan)) {
+    if (plan !== "premium") {
+      return NextResponse.json({ error: "Se poate trece doar la Premium." }, { status: 409 });
+    }
     const current = await stripe.subscriptions.retrieve(sub.stripe_subscription_id);
     const prices = await planPrices();
     const item = current.items.data[0];
