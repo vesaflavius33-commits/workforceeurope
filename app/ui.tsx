@@ -12,6 +12,7 @@ import { PLANS } from "./i18n/plans";
 import { TEAM } from "./i18n/team";
 import { MESSAGES } from "./i18n/messages";
 import { PUSH } from "./i18n/push";
+import { useBackToAccount } from "./back";
 import { disablePush, syncPush } from "./push-client";
 import { PushPrompt } from "./push-prompt";
 import { useUnread, useUnreadCheck } from "./unread";
@@ -176,6 +177,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
       if (data.session && data.session.user.user_metadata.language !== language) void supabase.auth.updateUser({ data: { language } });
     });
   }, [account, admin, language]);
+  useBackToAccount(!!account || admin);
   useEffect(() => {
     if (account || admin) void syncPush(language);
   }, [account, admin, language]);
@@ -349,7 +351,10 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
                   type="button"
                   onClick={() => {
                     setAdminView(view);
-                    window.location.href = view === "worker" ? "/muncitor" : "/aziende";
+                    const page = view === "worker" ? "/muncitor" : "/aziende";
+                    // Dintr-o secțiune, „înapoi” nu se mai întoarce la ea.
+                    if (hash) window.location.replace(page);
+                    else window.location.assign(page);
                   }}
                   className={`rounded-lg px-2 py-1.5 text-sm font-semibold transition ${account === view && pathname !== "/admin" ? "bg-amber-400 text-slate-950" : "text-amber-100 hover:bg-white/10"}`}
                 >
@@ -363,7 +368,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
         <nav className="flex flex-col gap-1">
           {items.map((item) => {
             const [path, itemHash] = item.href.split("#");
-            const active = pathname === path && (itemHash ?? "") === hash;
+            const active = pathname === path && (path === "/admin" || (itemHash ?? "") === hash);
             const cls = `${itemClass} ${active ? "silver font-semibold" : "text-slate-200 hover:bg-white/10"}`;
             const inner = (
               <>

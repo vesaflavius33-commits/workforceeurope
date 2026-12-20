@@ -37,6 +37,7 @@ import { PARTNERS } from "../i18n/partners";
 import { PLANS } from "../i18n/plans";
 import { TEAM } from "../i18n/team";
 import { MESSAGES } from "../i18n/messages";
+import { openSection } from "../back";
 import { PUSH } from "../i18n/push";
 import { Notifications } from "../notifications";
 import { Messages, type ChatStart } from "../messages";
@@ -312,7 +313,7 @@ function Aziende() {
 
   function openChat(start: ChatStart) {
     setChatStart(start);
-    window.location.hash = "mesaje";
+    openSection("mesaje");
   }
 
   async function openStripe(path: string, body: Record<string, unknown>) {

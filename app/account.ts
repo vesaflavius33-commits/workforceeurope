@@ -48,7 +48,12 @@ export function useAccountInfo() {
 // Partea de după # din adresă (ex. „personal”), actualizată când alegi din meniu.
 function onHashChange(callback: () => void) {
   window.addEventListener("hashchange", callback);
-  return () => window.removeEventListener("hashchange", callback);
+  // „Înapoi” către o adresă cu alt „?” nu dă hashchange.
+  window.addEventListener("popstate", callback);
+  return () => {
+    window.removeEventListener("hashchange", callback);
+    window.removeEventListener("popstate", callback);
+  };
 }
 export function useHash() {
   return useSyncExternalStore(

@@ -12,6 +12,8 @@ import { cardClass, Icon, PageShell, type IconName } from "../ui";
 import { Changes, type Change } from "./changes";
 import { Log } from "./log";
 import { People, postAsAdmin, verifyCompany } from "./people";
+import { useHash } from "../account";
+import { openSection } from "../back";
 import { Notifications } from "../notifications";
 import { PhoneCode, Phones } from "./phone-code";
 import { Offer, type Plans } from "./offer";
@@ -67,11 +69,14 @@ function Bars({ title, rows }: { title: string; rows: [string, number][] }) {
   );
 }
 
+const TABS = ["acasa", "verificari", "cereri", "firme", "muncitori", "siguranta"] as const;
+
 function Panel() {
-  const [tab, setTab] = useState<"acasa" | "verificari" | "cereri" | "firme" | "muncitori" | "siguranta">(() =>
-    // Din e-mailul „Am uitat parola”.
-    window.location.hash === "#parola" ? "siguranta" : "acasa"
-  );
+  // Fila stă în adresă, ca butonul „înapoi” al telefonului să ducă la „Acasă”.
+  const hash = useHash();
+  // „#parola” vine din e-mailul „Am uitat parola”.
+  const tab = hash === "parola" ? "siguranta" : (TABS.find((value) => value === hash) ?? "acasa");
+  const setTab = (value: (typeof TABS)[number]) => openSection(value === "acasa" ? "" : value);
   const [overview, setOverview] = useState<Overview | null>(null);
   const [plans, setPlans] = useState<Plans | null>(null);
   const [checks, setChecks] = useState<AdminData | null>(null);
