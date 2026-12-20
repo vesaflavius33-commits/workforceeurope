@@ -82,6 +82,7 @@ export const en: LegalTexts = {
             "**After the contact is unlocked,** through a one-time payment or an active subscription, the company can see the name, phone number and certificate files.",
           ],
           "A company that can see your contact can write to you in the “Messages” section. You see the company name and the name of the person who wrote to you. You can reply for free, and you can block or report the conversation.",
+          "When you press “I'm interested” on a job or write to the company, it learns your trade, city and experience. It sees your name, phone number and message only if it has access to your contact through a subscription or an unlock. You can withdraw your interest at any time in the “News” section.",
           "Profiles of non-EU candidates are visible only to companies with an active subscription. Their name, phone number and documents are given only to companies that ask to hire them and with which the Operator has agreed a price.",
           "Companies may use the data received exclusively for their own recruitment. Once it receives the data, each company is itself responsible for complying with data protection law.",
         ],
@@ -89,6 +90,7 @@ export const en: LegalTexts = {
       {
         heading: "Who has access to companies' data",
         text: [
+          "Jobs posted by a company are visible to candidates with an account, together with the company name.",
           "Only the total number of registered companies is shown publicly.",
           "In the “Partnerships” section, other companies with an account can see the industry, city and the label “Verified company”. Companies with a subscription can also see the text of the listing and the company name, if that company has an active subscription too. The contact person, phone number and email address, and in all other cases the name as well, are disclosed only after the connection has been accepted, mutually between the two companies.",
           "A company with an active subscription can create accounts for its colleagues. They see the contacts unlocked by the company and, if the company allows it, partnership listings and requests. The holder of the main account sees the name, email address and status of the colleagues' accounts, as well as the actions they take on behalf of the company. In partnerships, once the connection has been accepted, the other company sees the name and email address of the colleague handling the collaboration.",
@@ -118,6 +120,7 @@ export const en: LegalTexts = {
           [
             "**Candidate accounts:** for as long as the account is active. Accounts not used for more than 24 months are deleted, after prior notice by email;",
             "**Company accounts, partnership listings and requests:** for as long as the account exists. Withdrawn listings are kept in order to count the subscription limits;",
+            "**Jobs and candidates' interest in them:** at most 12 months after the job is closed, but no longer than the life of the account;",
             "**Colleague accounts:** until the company removes them or the company account is deleted. Invitations expire after 7 days and the company can withdraw them from its account. The history of actions taken on behalf of the company, with the person's name, is kept for a maximum of 12 months;",
             "**Messages between users:** no more than 12 months after they are sent, or until the account of one of the parties is deleted;",
             "**Data of devices with notifications turned on:** the technical address and encryption keys, until notifications are turned off, you sign out or the account is deleted;",
@@ -245,8 +248,8 @@ export const en: LegalTexts = {
           "Companies can choose one of the following options:",
           [
             "**Single unlock – €{contact}, one-time payment:** access to the contact of one EU candidate;",
-            "**Basic subscription – €{basic} per month:** 10 contacts of EU candidates, opening 5 partnership listings and publishing 5 listings of your own in each paid month, plus one additional account for a colleague;",
-            "**Premium subscription – €{premium} per month:** access to the contacts of all available EU candidates, partnerships without a monthly limit and 5 additional accounts for colleagues.",
+            "**Basic subscription – €{basic} per month:** 10 contacts of EU candidates, opening 5 partnership listings and publishing 5 listings of your own in each paid month, 5 jobs active at the same time, plus one additional account for a colleague;",
+            "**Premium subscription – €{premium} per month:** access to the contacts of all available EU candidates, partnerships and jobs without a monthly limit and 5 additional accounts for colleagues.",
           ],
           "Both subscriptions allow the list of non-EU staff to be viewed, under the conditions in section 7. Limits not used in one month do not carry over to the next.",
           "If more accounts are needed than the subscription includes, the number and price are agreed in writing with the Operator. If the subscription ends or the number of included accounts decreases, access is suspended for colleagues above the limit.",
@@ -303,6 +306,21 @@ export const en: LegalTexts = {
         ],
       },
       {
+        heading: "Jobs posted by companies",
+        text: [
+          "Companies with an active subscription or in the free Premium period can post jobs: no more than 5 active at the same time with Basic and without limit with Premium, but no more than 20 per day. Jobs appear after the company has been verified and are hidden when the subscription ends.",
+          "The company confirms that the job exists and that the information about the work, pay, housing and transport is true and complete. The following are not allowed:",
+          [
+            "asking candidates for money, in any form;",
+            "discriminatory conditions prohibited by law;",
+            "work without a contract or under conditions contrary to the law of the state where the work is done;",
+            "posts unrelated to a job.",
+          ],
+          "Candidates see the company name, can show that they are interested and can write to the company for free. The company sees the candidate's name, phone number and message under the terms of its subscription; with Basic, opening a contact counts towards the 10 included per month. For candidates from outside the European Union, the rules in section 7 apply.",
+          "The Operator is not the employer, is not a party to the employment contract and does not guarantee employment. Jobs that are reported or breach these terms can be removed.",
+        ],
+      },
+      {
         heading: "Rules of use and suspension of accounts",
         text: [
           "Each user keeps their password safe and is responsible for the activity carried out through their account.",
@@ -314,7 +332,7 @@ export const en: LegalTexts = {
             "use messages for advertising, threats, scams, or to request money, bank details or identity documents;",
             "use the Platform for illegal or discriminatory purposes.",
           ],
-          "In the “Messages” section, a conversation with a candidate can be started only by a company that can see their contact, and a conversation between two companies only after the collaboration request has been accepted. A company can start no more than 30 new conversations with candidates per day. Either party can block or report the conversation, and the Operator can close it if it breaches these terms.",
+          "In the “Messages” section, a conversation with a candidate can be started only by a company that can see their contact or by the candidate, from a posted job, and a conversation between two companies only after the collaboration request has been accepted. A company can start no more than 30 new conversations with candidates per day. Either party can block or report the conversation, and the Operator can close it if it breaches these terms.",
           "The Operator may remove content that breaks these terms and may suspend or close the account concerned. The user can contest the measure at {email}.",
         ],
       },

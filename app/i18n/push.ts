@@ -5,7 +5,7 @@ const ro = {
   menu: "Notificări",
   tile: "Află pe telefon când ai ceva nou",
   intro: {
-    company: "Primești pe telefon mesajele noi, cererile de colaborare și răspunsurile noastre, chiar dacă site-ul este închis.",
+    company: "Primești pe telefon mesajele noi, cererile de colaborare, cine este interesat de locurile tale de muncă și răspunsurile noastre, chiar dacă site-ul este închis.",
     worker: "Afli imediat când o firmă îți scrie, chiar dacă site-ul este închis.",
     admin: "Afli imediat când apare o cerere, o firmă de verificat sau o raportare.",
   },
@@ -42,7 +42,7 @@ const it: PushTexts = {
   menu: "Notifiche",
   tile: "Scopri sul telefono quando c'è una novità",
   intro: {
-    company: "Ricevi sul telefono i nuovi messaggi, le richieste di collaborazione e le nostre risposte, anche a sito chiuso.",
+    company: "Ricevi sul telefono i nuovi messaggi, le richieste di collaborazione, chi è interessato ai tuoi posti di lavoro e le nostre risposte, anche a sito chiuso.",
     worker: "Sai subito quando un'azienda ti scrive, anche a sito chiuso.",
     admin: "Sai subito quando arriva una richiesta, un'azienda da verificare o una segnalazione.",
   },
@@ -77,7 +77,7 @@ const en: PushTexts = {
   menu: "Notifications",
   tile: "Know on your phone when something is new",
   intro: {
-    company: "Get new messages, collaboration requests and our replies on your phone, even when the site is closed.",
+    company: "Get new messages, collaboration requests, interest in your jobs and our replies on your phone, even when the site is closed.",
     worker: "Know right away when a company writes to you, even when the site is closed.",
     admin: "Know right away about a new request, a company to verify or a report.",
   },
@@ -112,7 +112,7 @@ const de: PushTexts = {
   menu: "Benachrichtigungen",
   tile: "Auf dem Handy erfahren, wenn es Neues gibt",
   intro: {
-    company: "Sie erhalten neue Nachrichten, Anfragen zur Zusammenarbeit und unsere Antworten auf dem Handy, auch wenn die Seite geschlossen ist.",
+    company: "Sie erhalten neue Nachrichten, Anfragen zur Zusammenarbeit, Interesse an Ihren Stellen und unsere Antworten auf dem Handy, auch wenn die Seite geschlossen ist.",
     worker: "Sie erfahren sofort, wenn eine Firma Ihnen schreibt, auch wenn die Seite geschlossen ist.",
     admin: "Sie erfahren sofort von neuen Anfragen, zu prüfenden Firmen und Meldungen.",
   },

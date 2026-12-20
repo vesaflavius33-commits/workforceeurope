@@ -9,12 +9,15 @@ import { capitalize, Field, PHONE_PATTERN, TextInput } from "../field";
 import { categoryLabel, useLanguage, useTexts } from "../i18n";
 import { MAX_WORKER_INDUSTRIES, splitIndustries } from "../industries";
 import { IndustryPicker } from "../industry-picker";
+import { openSection } from "../back";
+import { JOBS } from "../i18n/jobs";
 import { MESSAGES } from "../i18n/messages";
 import { PUSH } from "../i18n/push";
 import { Notifications } from "../notifications";
-import { Messages } from "../messages";
+import { Messages, type ChatStart } from "../messages";
 import { supabase } from "../supabase";
 import { AccountWelcome, cardClass, inputClass, primaryButton } from "../ui";
+import { JobFeed } from "./job-feed";
 
 export type MyWorker = Availability & {
   full_name: string;
@@ -139,9 +142,10 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
   const [editingAvailability, setEditingAvailability] = useState(false);
   // Din meniul din stânga se alege ce parte a contului se vede; fără alegere, „Disponibilitate”.
   const hash = useHash();
-  const section = ["mesaje", "notificari", "disponibilitate", "datele-mele", "parola"].includes(hash) ? hash : "acasa";
+  const section = ["noutati", "mesaje", "notificari", "disponibilitate", "datele-mele", "parola"].includes(hash) ? hash : "acasa";
   useHashTarget(true);
   const post = useAccountPost();
+  const [chatStart, setChatStart] = useState<ChatStart | null>(null); // firma căreia îi scrie dintr-un anunț
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setEmail(data.session?.user.email ?? ""));
@@ -232,7 +236,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
   return (
     <>
       {/* La „Mesaje”, locul este al discuției, ca să încapă pe ecran. */}
-      {section !== "mesaje" && (
+      {section !== "mesaje" && section !== "noutati" && (
         <>
           <h1 className="text-3xl font-bold">{t.hello(saved.full_name)}</h1>
           <p className={`mb-6 mt-2 font-semibold ${statusColor}`}>
@@ -250,6 +254,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
             title={t.workerWelcomeTitle}
             intro={t.workerWelcomeIntro}
             tiles={[
+              { href: "#noutati", icon: "news", label: JOBS[language].menu, text: JOBS[language].tileWorker },
               { href: "#mesaje", icon: "chat", label: MESSAGES[language].menu, text: MESSAGES[language].tileWorker },
               { href: "#notificari", icon: "bell", label: PUSH[language].menu, text: PUSH[language].tile },
               { href: "#disponibilitate", icon: "calendar", label: t.availability, text: t.tileAvailability },
@@ -259,7 +264,19 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
             ]}
           />
         )}
-        {section === "mesaje" && <Messages post={post} role="worker" preview={preview} />}
+        {section === "noutati" && (
+          <JobFeed
+            post={post}
+            preview={preview}
+            onWrite={(start) => {
+              setChatStart(start);
+              openSection("mesaje");
+            }}
+          />
+        )}
+        {section === "mesaje" && (
+          <Messages post={post} role="worker" preview={preview} start={chatStart} onLeave={() => setChatStart(null)} />
+        )}
         {section === "notificari" && <Notifications role="worker" />}
         {section === "disponibilitate" && (
         <section id="disponibilitate" className={`${cardClass} scroll-mt-4`}>

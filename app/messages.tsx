@@ -12,14 +12,16 @@ import { refreshUnread } from "./unread";
 type Chat = {
   id: string; worker: string | null; request: string | null; name: string; about: string;
   text: string; mine: boolean; by: string; at: string; unread: number;
+  locked?: boolean; // un muncitor a scris primul, iar firma încă nu îi vede contactul
 };
 type ChatMessage = { id: number; mine: boolean; name: string; text: string; at: string };
 type Opened = {
   name: string; about: string; messages: ChatMessage[]; more: boolean;
-  state: "ok" | "blocked" | "closed" | "plan"; reported: boolean;
+  state: "ok" | "blocked" | "closed" | "plan" | "contact"; reported: boolean;
 };
-// Cu cine începe firma o discuție: un muncitor sau o cerere de colaborare acceptată.
-export type ChatStart = { worker?: string; request?: string; name: string; about: string };
+// Cu cine începe o discuție: firma, cu un muncitor sau pe o cerere acceptată; muncitorul, dintr-un anunț
+// (chat: discuția pe care o are deja cu acea firmă).
+export type ChatStart = { worker?: string; request?: string; job?: string; chat?: string; name: string; about: string };
 type Target = ChatStart & { id?: string };
 
 function useTime() {
@@ -33,12 +35,13 @@ function useTime() {
   };
 }
 
-export function Messages({ post, role, start = null, onLeave, preview = false }: {
+export function Messages({ post, role, start = null, onLeave, preview = false, contactAction }: {
   post: Post;
   role: "company" | "worker";
   start?: ChatStart | null;
   onLeave?: () => void;
   preview?: boolean; // omul de exemplu al adminului: fără discuții
+  contactAction?: (id: string, field: string) => React.ReactNode; // cum deschide firma contactul cuiva
 }) {
   const t = useTexts();
   const m = MESSAGES[useLanguage()];
@@ -63,9 +66,9 @@ export function Messages({ post, role, start = null, onLeave, preview = false }:
   // La plecare se uită cu cine voia să înceapă: din meniu se deschide lista.
   useEffect(() => () => onLeave?.(), []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Dacă firma a mai scris acelui om, se continuă discuția veche.
+  // Dacă au mai vorbit, se continuă discuția veche.
   const existing = target && chats?.find((c) =>
-    target.id ? c.id === target.id : (target.worker && c.worker === target.worker) || (target.request && c.request === target.request));
+    target.id ? c.id === target.id : c.id === target.chat || (target.worker && c.worker === target.worker) || (target.request && c.request === target.request));
   const id = target?.id ?? existing?.id;
 
   return (
@@ -84,6 +87,7 @@ export function Messages({ post, role, start = null, onLeave, preview = false }:
           target={target}
           post={post}
           role={role}
+          contactAction={contactAction}
           onCreated={(created) => setTarget({ ...target, id: created })}
           onBack={() => {
             setTarget(null);
@@ -106,7 +110,7 @@ export function Messages({ post, role, start = null, onLeave, preview = false }:
               <li key={c.id}>
                 <button
                   type="button"
-                  onClick={() => setTarget({ id: c.id, name: c.name, about: c.about })}
+                  onClick={() => setTarget({ id: c.id, worker: c.worker ?? undefined, name: c.name, about: c.about })}
                   className={`w-full rounded-xl border px-3.5 py-2 text-left transition hover:bg-white/10 ${c.unread ? "border-sky-300/50 bg-sky-400/10" : "border-white/10 bg-white/5"}`}
                 >
                   <span className="flex items-baseline justify-between gap-3">
@@ -115,7 +119,7 @@ export function Messages({ post, role, start = null, onLeave, preview = false }:
                   </span>
                   {c.about && <span className="block truncate text-xs text-violet-200">{c.about}</span>}
                   <span className="mt-1 flex items-center justify-between gap-3">
-                    <span className={`min-w-0 truncate text-sm ${c.unread ? "text-white" : "text-slate-300"}`}>{c.mine ? c.by : ""}{c.mine && ": "}{c.text}</span>
+                    <span className={`min-w-0 truncate text-sm ${c.unread ? "text-white" : "text-slate-300"}`}>{c.mine ? c.by : ""}{c.mine && ": "}{c.locked ? `🔒 ${m.lockedText}` : c.text}</span>
                     {c.unread > 0 && (
                       <span aria-label={m.unread(c.unread)} className="shrink-0 rounded-full bg-rose-600 px-2 py-0.5 text-xs font-bold text-white">{c.unread}</span>
                     )}
@@ -130,11 +134,12 @@ export function Messages({ post, role, start = null, onLeave, preview = false }:
   );
 }
 
-function Conversation({ id, target, post, role, onCreated, onBack }: {
+function Conversation({ id, target, post, role, contactAction, onCreated, onBack }: {
   id?: string; // lipsește până la primul mesaj
   target: Target;
   post: Post;
   role: "company" | "worker";
+  contactAction?: (id: string, field: string) => React.ReactNode;
   onCreated: (id: string) => void;
   onBack: () => void;
 }) {
@@ -200,7 +205,7 @@ function Conversation({ id, target, post, role, onCreated, onBack }: {
     if (!text.trim() || busy) return;
     setBusy(true);
     setError("");
-    const res = await post("/api/messages", { action: "send", chat: id, worker: target.worker, request: target.request, text });
+    const res = await post("/api/messages", { action: "send", chat: id, worker: target.worker, request: target.request, job: target.job, text });
     const data = await res?.json().catch(() => null);
     if (data?.result === "ok") {
       setText("");
@@ -315,6 +320,7 @@ function Conversation({ id, target, post, role, onCreated, onBack }: {
       {state !== "ok" ? (
         <div className="mt-2.5 shrink-0 rounded-xl border border-amber-200/40 bg-amber-200/10 px-4 py-3 text-sm text-amber-50">
           <p>{m.state[state]}</p>
+          {state === "contact" && target.worker && contactAction && <div className="mt-3">{contactAction(target.worker, chat?.name ?? target.name)}</div>}
           {state === "blocked" && (
             <button type="button" disabled={busy} onClick={() => block(false)} className="btn btn-ghost mt-3 px-4 py-2">{m.unblock}</button>
           )}

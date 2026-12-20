@@ -82,6 +82,7 @@ export const it: LegalTexts = {
             "**Dopo lo sblocco del contatto,** tramite pagamento singolo o abbonamento attivo, l'azienda può vedere il nome, il numero di telefono e i file degli attestati.",
           ],
           "L'azienda che può vedere il Suo contatto può scriverLe nella sezione «Messaggi». Lei vede la denominazione dell'azienda e il nome della persona che Le ha scritto. Può rispondere gratuitamente e può bloccare o segnalare la conversazione.",
+          "Quando preme «Mi interessa» su un posto di lavoro o scrive all'azienda, questa viene a sapere il Suo mestiere, la città e l'esperienza. Il nome, il telefono e il messaggio li vede solo se ha accesso al Suo contatto tramite abbonamento o sblocco. Può ritirare in qualsiasi momento l'interesse mostrato, dalla sezione «Novità».",
           "I profili dei candidati extracomunitari sono visibili soltanto alle aziende con abbonamento attivo. Il loro nome, il telefono e i documenti vengono comunicati soltanto alle aziende che chiedono di assumerli e con cui il Gestore ha concordato un prezzo.",
           "Le aziende possono utilizzare i dati ricevuti esclusivamente per la propria selezione del personale. Dal momento in cui riceve i dati, ogni azienda risponde in proprio del rispetto della normativa sulla protezione dei dati.",
         ],
@@ -89,6 +90,7 @@ export const it: LegalTexts = {
       {
         heading: "Chi ha accesso ai dati delle aziende",
         text: [
+          "I posti di lavoro pubblicati dall'azienda sono visibili ai candidati con un account, insieme alla denominazione dell'azienda.",
           "Pubblicamente è visibile soltanto il numero totale delle aziende iscritte.",
           "Nella sezione «Partnership», le altre aziende con un account possono vedere il settore, la città e la dicitura «Azienda verificata». Le aziende abbonate possono vedere anche il testo dell'annuncio e la denominazione dell'azienda, se anche questa ha un abbonamento attivo. La persona di contatto, il telefono e l'indirizzo email, e negli altri casi anche la denominazione, vengono comunicati soltanto dopo l'accettazione del contatto, reciprocamente tra le due aziende.",
           "L'azienda con abbonamento attivo può creare account per i propri colleghi. Questi vedono i contatti sbloccati dall'azienda e, se l'azienda lo permette, gli annunci e le richieste di partnership. Il titolare dell'account principale vede nome, indirizzo email e stato degli account dei colleghi, oltre alle azioni da loro svolte a nome dell'azienda. Nelle partnership, dopo l'accettazione del contatto, l'altra azienda vede il nome e l'indirizzo email del collega che segue la collaborazione.",
@@ -118,6 +120,7 @@ export const it: LegalTexts = {
           [
             "**Account dei candidati:** finché l'account è attivo. Gli account non utilizzati da più di 24 mesi vengono cancellati, previo avviso via email;",
             "**Account delle aziende, annunci e richieste di partnership:** per tutta la durata dell'account. Gli annunci ritirati si conservano per il conteggio dei limiti dell'abbonamento;",
+            "**Posti di lavoro e interesse dei candidati:** al massimo 12 mesi dopo la chiusura dell'annuncio, ma non oltre la durata dell'account;",
             "**Account dei colleghi:** fino alla loro rimozione da parte dell'azienda o alla cancellazione dell'account aziendale. Gli inviti scadono dopo 7 giorni e l'azienda può ritirarli dall'account. Lo storico delle azioni svolte a nome dell'azienda, con il nome della persona, si conserva per un massimo di 12 mesi;",
             "**Messaggi tra utenti:** al massimo 12 mesi dall'invio o fino alla cancellazione dell'account di una delle parti;",
             "**Dati dei dispositivi con notifiche attive:** l'indirizzo tecnico e le chiavi di crittografia, fino alla disattivazione delle notifiche, all'uscita dall'account o alla sua cancellazione;",
@@ -245,8 +248,8 @@ export const it: LegalTexts = {
           "Le aziende possono scegliere una delle seguenti opzioni:",
           [
             "**Sblocco singolo – {contact} €, pagamento unico:** accesso al contatto di un candidato UE;",
-            "**Abbonamento Basic – {basic} € al mese:** 10 contatti di candidati UE, apertura di 5 annunci di partnership e pubblicazione di 5 annunci propri per ogni mese pagato, oltre a un account aggiuntivo per un collega;",
-            "**Abbonamento Premium – {premium} € al mese:** accesso ai contatti di tutti i candidati UE disponibili, partnership senza limite mensile e 5 account aggiuntivi per i colleghi.",
+            "**Abbonamento Basic – {basic} € al mese:** 10 contatti di candidati UE, apertura di 5 annunci di partnership e pubblicazione di 5 annunci propri per ogni mese pagato, 5 posti di lavoro attivi contemporaneamente, oltre a un account aggiuntivo per un collega;",
+            "**Abbonamento Premium – {premium} € al mese:** accesso ai contatti di tutti i candidati UE disponibili, partnership e posti di lavoro senza limite mensile e 5 account aggiuntivi per i colleghi.",
           ],
           "Entrambi gli abbonamenti permettono di consultare l'elenco del personale extracomunitario, alle condizioni della sezione 7. I limiti non utilizzati in un mese non si riportano al mese successivo.",
           "Per un numero di account superiore a quello incluso nell'abbonamento, quantità e prezzo si concordano per iscritto con il Gestore. Se l'abbonamento cessa o il numero di account inclusi diminuisce, l'accesso dei colleghi oltre il limite viene sospeso.",
@@ -303,6 +306,21 @@ export const it: LegalTexts = {
         ],
       },
       {
+        heading: "Posti di lavoro pubblicati dalle aziende",
+        text: [
+          "Le aziende con abbonamento attivo o nel periodo gratuito Premium possono pubblicare posti di lavoro: al massimo 5 attivi contemporaneamente con Basic e senza limite con Premium, ma non più di 20 al giorno. Gli annunci compaiono dopo la verifica dell'azienda e vengono nascosti quando l'abbonamento cessa.",
+          "L'azienda conferma che il posto di lavoro esiste e che le informazioni su attività, stipendio, alloggio e trasporto sono reali e complete. Non sono consentiti:",
+          [
+            "la richiesta di denaro ai candidati, in qualsiasi forma;",
+            "le condizioni discriminatorie vietate dalla legge;",
+            "il lavoro senza contratto o in condizioni contrarie alla legge dello Stato in cui si lavora;",
+            "gli annunci non legati a un posto di lavoro.",
+          ],
+          "I candidati vedono la denominazione dell'azienda, possono mostrare interesse e scriverle gratuitamente. L'azienda vede il nome, il telefono e il messaggio del candidato alle condizioni del proprio abbonamento; con Basic, l'apertura di un contatto rientra nei 10 inclusi al mese. Per i candidati extracomunitari si applicano le regole della sezione 7.",
+          "Il Gestore non è il datore di lavoro, non è parte del contratto di lavoro e non garantisce l'assunzione. Gli annunci segnalati o contrari a questi termini possono essere ritirati.",
+        ],
+      },
+      {
         heading: "Regole di utilizzo e sospensione degli account",
         text: [
           "Ogni utente custodisce la propria password e risponde dell'attività svolta tramite il proprio account.",
@@ -314,7 +332,7 @@ export const it: LegalTexts = {
             "usare i messaggi per pubblicità, minacce, truffe o per chiedere denaro, dati bancari o documenti d'identità;",
             "utilizzare la Piattaforma per scopi illegali o discriminatori.",
           ],
-          "Nella sezione «Messaggi», la conversazione con un candidato può essere iniziata solo da un'azienda che ne vede il contatto, e quella tra due aziende solo dopo l'accettazione della richiesta di collaborazione. Un'azienda può iniziare al massimo 30 nuove conversazioni con candidati al giorno. Ciascuna parte può bloccare o segnalare la conversazione, e il Gestore può chiuderla se viola questi termini.",
+          "Nella sezione «Messaggi», la conversazione con un candidato può essere iniziata solo da un'azienda che ne vede il contatto o dal candidato, a partire da un posto di lavoro pubblicato, e quella tra due aziende solo dopo l'accettazione della richiesta di collaborazione. Un'azienda può iniziare al massimo 30 nuove conversazioni con candidati al giorno. Ciascuna parte può bloccare o segnalare la conversazione, e il Gestore può chiuderla se viola questi termini.",
           "Il Gestore può rimuovere i contenuti che violano questi termini e può sospendere o chiudere l'account interessato. L'utente può contestare la misura scrivendo a {email}.",
         ],
       },

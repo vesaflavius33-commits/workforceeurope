@@ -31,7 +31,9 @@ export async function POST(request: Request) {
   if (userError || !user.user) return NextResponse.json({ result: "failed" }, { status: 401 });
 
   const { data, error } =
-    body.action === "send"
+    body.action === "send" && id(body.job) && !id(body.chat)
+      ? await asUser.rpc("job_write", { p_job: id(body.job), p_body: text(body.text) }) // muncitorul, dintr-un anunț
+      : body.action === "send"
       ? await asUser.rpc("chat_send", {
           p_chat: id(body.chat), p_worker: id(body.worker), p_request: id(body.request), p_body: text(body.text),
         })

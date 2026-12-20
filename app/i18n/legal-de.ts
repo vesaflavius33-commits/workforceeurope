@@ -82,6 +82,7 @@ export const de: LegalTexts = {
             "**Nach der Freischaltung des Kontakts** durch Einzelzahlung oder mit einem aktiven Abo sieht die Firma den Namen, die Telefonnummer und die Dateien der Nachweise.",
           ],
           "Eine Firma, die Ihren Kontakt sehen kann, kann Ihnen im Bereich „Nachrichten“ schreiben. Sie sehen den Firmennamen und den Namen der Person, die Ihnen geschrieben hat. Sie können kostenlos antworten und das Gespräch blockieren oder melden.",
+          "Wenn Sie bei einer Stelle „Interessiert mich“ drücken oder der Firma schreiben, erfährt diese Ihren Beruf, Ihre Stadt und Ihre Erfahrung. Name, Telefonnummer und Nachricht sieht sie nur, wenn sie über ein Abo oder eine Freischaltung Zugang zu Ihrem Kontakt hat. Sie können Ihr Interesse jederzeit im Bereich „Neuigkeiten“ zurücknehmen.",
           "Die Profile von Kandidaten aus Drittstaaten sind nur für Firmen mit aktivem Abo sichtbar. Name, Telefonnummer und Dokumente werden nur Firmen mitgeteilt, die diese Personen einstellen möchten und mit denen der Betreiber einen Preis vereinbart hat.",
           "Die Firmen dürfen die erhaltenen Daten ausschließlich für die eigene Personalsuche verwenden. Ab dem Erhalt der Daten ist jede Firma selbst für die Einhaltung des Datenschutzrechts verantwortlich.",
         ],
@@ -89,6 +90,7 @@ export const de: LegalTexts = {
       {
         heading: "Wer Zugang zu den Daten der Firmen hat",
         text: [
+          "Von der Firma veröffentlichte Stellen sind für Bewerber mit Konto zusammen mit dem Firmennamen sichtbar.",
           "Öffentlich wird nur die Gesamtzahl der registrierten Firmen angezeigt.",
           "Im Bereich „Partnerschaften“ sehen andere Firmen mit Konto die Branche, die Stadt und den Hinweis „Geprüfte Firma“. Firmen mit Abo sehen außerdem den Text der Anzeige und den Firmennamen, wenn auch diese Firma ein aktives Abo hat. Ansprechperson, Telefonnummer und E-Mail-Adresse, in allen anderen Fällen auch der Firmenname, werden erst nach Annahme des Kontakts gegenseitig zwischen den beiden Firmen offengelegt.",
           "Eine Firma mit aktivem Abo kann Konten für ihre Kollegen anlegen. Diese sehen die von der Firma freigeschalteten Kontakte und, wenn die Firma es erlaubt, die Partnerschaftsanzeigen und Anfragen. Der Inhaber des Hauptkontos sieht Name, E-Mail-Adresse und Status der Konten der Kollegen sowie die Aktionen, die sie im Namen der Firma ausführen. Bei Partnerschaften sieht die andere Firma nach Annahme des Kontakts den Namen und die E-Mail-Adresse des Kollegen, der die Zusammenarbeit betreut.",
@@ -118,6 +120,7 @@ export const de: LegalTexts = {
           [
             "**Konten der Kandidaten:** solange das Konto aktiv ist. Konten, die länger als 24 Monate nicht genutzt wurden, werden nach vorheriger Benachrichtigung per E-Mail gelöscht;",
             "**Konten der Firmen, Partnerschaftsanzeigen und Anfragen:** solange das Konto besteht. Zurückgezogene Anzeigen werden gespeichert, um die Grenzen des Abos zu zählen;",
+            "**Stellen und das Interesse der Bewerber daran:** höchstens 12 Monate nach Schließung der Anzeige, jedoch nicht länger als die Dauer des Kontos;",
             "**Konten der Kollegen:** bis die Firma sie entfernt oder das Firmenkonto gelöscht wird. Einladungen laufen nach 7 Tagen ab und können von der Firma im Konto zurückgezogen werden. Der Verlauf der im Namen der Firma ausgeführten Aktionen wird mit dem Namen der Person höchstens 12 Monate gespeichert;",
             "**Nachrichten zwischen Nutzern:** höchstens 12 Monate nach dem Versand oder bis zur Löschung des Kontos eines Beteiligten;",
             "**Daten der Geräte mit aktiven Benachrichtigungen:** die technische Adresse und die Schlüssel zur Verschlüsselung, bis zum Ausschalten der Benachrichtigungen, zur Abmeldung oder zur Löschung des Kontos;",
@@ -245,8 +248,8 @@ export const de: LegalTexts = {
           "Firmen können eine der folgenden Möglichkeiten wählen:",
           [
             "**Einzelne Freischaltung – {contact} €, einmalige Zahlung:** Zugang zum Kontakt eines Kandidaten aus der EU;",
-            "**Abo Basic – {basic} € pro Monat:** 10 Kontakte von Kandidaten aus der EU, Öffnen von 5 Partnerschaftsanzeigen und Veröffentlichung von 5 eigenen Anzeigen in jedem bezahlten Monat sowie ein zusätzliches Konto für einen Kollegen;",
-            "**Abo Premium – {premium} € pro Monat:** Zugang zu den Kontakten aller verfügbaren Kandidaten aus der EU, Partnerschaften ohne monatliche Grenze und 5 zusätzliche Konten für Kollegen.",
+            "**Abo Basic – {basic} € pro Monat:** 10 Kontakte von Kandidaten aus der EU, Öffnen von 5 Partnerschaftsanzeigen und Veröffentlichung von 5 eigenen Anzeigen in jedem bezahlten Monat, 5 gleichzeitig aktive Stellen sowie ein zusätzliches Konto für einen Kollegen;",
+            "**Abo Premium – {premium} € pro Monat:** Zugang zu den Kontakten aller verfügbaren Kandidaten aus der EU, Partnerschaften und Stellen ohne monatliche Grenze und 5 zusätzliche Konten für Kollegen.",
           ],
           "Beide Abos erlauben die Einsicht in die Liste des Personals aus Drittstaaten unter den Bedingungen in Abschnitt 7. In einem Monat nicht genutzte Kontingente werden nicht in den nächsten Monat übertragen.",
           "Werden mehr Konten benötigt, als das Abo enthält, werden Anzahl und Preis schriftlich mit dem Betreiber vereinbart. Endet das Abo oder sinkt die Zahl der enthaltenen Konten, wird der Zugang der Kollegen oberhalb der Grenze ausgesetzt.",
@@ -303,6 +306,21 @@ export const de: LegalTexts = {
         ],
       },
       {
+        heading: "Von Firmen veröffentlichte Stellen",
+        text: [
+          "Firmen mit aktivem Abo oder im kostenlosen Premium-Zeitraum können Stellen veröffentlichen: höchstens 5 gleichzeitig aktive mit Basic und ohne Grenze mit Premium, jedoch höchstens 20 pro Tag. Die Anzeigen erscheinen nach der Prüfung der Firma und werden ausgeblendet, wenn das Abo endet.",
+          "Die Firma bestätigt, dass die Stelle existiert und dass die Angaben zu Tätigkeit, Lohn, Unterkunft und Transport wahr und vollständig sind. Nicht erlaubt sind:",
+          [
+            "Geldforderungen an Bewerber in jeder Form;",
+            "gesetzlich verbotene diskriminierende Bedingungen;",
+            "Arbeit ohne Vertrag oder unter Bedingungen, die dem Recht des Arbeitsortes widersprechen;",
+            "Anzeigen ohne Bezug zu einer Stelle.",
+          ],
+          "Bewerber sehen den Firmennamen, können Interesse zeigen und der Firma kostenlos schreiben. Die Firma sieht Name, Telefonnummer und Nachricht des Bewerbers nach den Bedingungen ihres Abos; mit Basic zählt das Öffnen eines Kontakts zu den 10 pro Monat enthaltenen. Für Bewerber aus Drittstaaten gelten die Regeln in Abschnitt 7.",
+          "Der Betreiber ist nicht Arbeitgeber, ist nicht Partei des Arbeitsvertrags und garantiert keine Einstellung. Gemeldete oder gegen diese Bedingungen verstoßende Anzeigen können entfernt werden.",
+        ],
+      },
+      {
         heading: "Nutzungsregeln und Sperrung von Konten",
         text: [
           "Jeder Nutzer bewahrt sein Passwort sicher auf und ist für die Aktivitäten über sein Konto verantwortlich.",
@@ -314,7 +332,7 @@ export const de: LegalTexts = {
             "Nachrichten für Werbung, Drohungen oder Betrug zu verwenden oder darin Geld, Bankdaten oder Ausweisdokumente zu verlangen;",
             "die Plattform für rechtswidrige oder diskriminierende Zwecke zu nutzen.",
           ],
-          "Im Bereich „Nachrichten“ kann ein Gespräch mit einem Bewerber nur von einer Firma begonnen werden, die dessen Kontakt sieht, ein Gespräch zwischen zwei Firmen nur nach Annahme der Anfrage zur Zusammenarbeit. Eine Firma kann höchstens 30 neue Gespräche mit Bewerbern pro Tag beginnen. Jede Seite kann das Gespräch blockieren oder melden, und der Betreiber kann es schließen, wenn es gegen diese Bedingungen verstößt.",
+          "Im Bereich „Nachrichten“ kann ein Gespräch mit einem Bewerber nur von einer Firma begonnen werden, die dessen Kontakt sieht, oder vom Bewerber, ausgehend von einer veröffentlichten Stelle, ein Gespräch zwischen zwei Firmen nur nach Annahme der Anfrage zur Zusammenarbeit. Eine Firma kann höchstens 30 neue Gespräche mit Bewerbern pro Tag beginnen. Jede Seite kann das Gespräch blockieren oder melden, und der Betreiber kann es schließen, wenn es gegen diese Bedingungen verstößt.",
           "Der Betreiber kann Inhalte entfernen, die gegen diese Bedingungen verstoßen, und das betreffende Konto sperren oder schließen. Der Nutzer kann die Maßnahme unter {email} anfechten.",
         ],
       },

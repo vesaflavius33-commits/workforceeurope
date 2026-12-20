@@ -10,6 +10,7 @@ import { LanguageSwitcher, useLanguage, useTexts } from "./i18n";
 import { PARTNERS } from "./i18n/partners";
 import { PLANS } from "./i18n/plans";
 import { TEAM } from "./i18n/team";
+import { JOBS } from "./i18n/jobs";
 import { MESSAGES } from "./i18n/messages";
 import { PUSH } from "./i18n/push";
 import { useBackToAccount } from "./back";
@@ -83,6 +84,7 @@ const ICONS = {
   panel: "M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z",
   partners: "M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5",
   chat: "M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.076-4.076a1.526 1.526 0 0 1 1.037-.443 48.282 48.282 0 0 0 5.68-.494c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z",
+  news: "M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25M16.5 7.5V18a2.25 2.25 0 0 0 2.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 0 0 2.25 2.25h13.5M6 7.5h3v3H6v-3Z",
   bell: "M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0",
   trash: "m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0",
   install: "M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3",
@@ -234,6 +236,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
     account === "company"
       ? [
           { href: "/aziende", icon: "home", label: t.accountHome },
+          { href: "/aziende#noutati", icon: "news", label: JOBS[language].menu },
           { href: "/aziende#personal", icon: "search", label: t.findStaffSection },
           { href: "/aziende#mesaje", icon: "chat", label: MESSAGES[language].menu },
           { href: "/aziende#parteneriate", icon: "partners", label: PARTNERS[language].menu },
@@ -251,6 +254,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
       : account === "worker"
         ? [
             { href: "/muncitor", icon: "home", label: t.accountHome },
+            { href: "/muncitor#noutati", icon: "news", label: JOBS[language].menu },
             { href: "/muncitor#mesaje", icon: "chat", label: MESSAGES[language].menu },
             { href: "/muncitor#notificari", icon: "bell", label: PUSH[language].menu },
             { href: "/muncitor#disponibilitate", icon: "calendar", label: t.availability },

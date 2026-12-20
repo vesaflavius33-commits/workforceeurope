@@ -34,6 +34,7 @@ import {
 import { CompanyFields, CompanyProfile, emptyProfile } from "./company-profile";
 import { Partnerships } from "./partnerships";
 import { activePlan, isOpen, SubscriptionSection, type Subscription } from "./subscription";
+import { JOBS } from "../i18n/jobs";
 import { PARTNERS } from "../i18n/partners";
 import { PLANS } from "../i18n/plans";
 import { TEAM } from "../i18n/team";
@@ -43,6 +44,7 @@ import { PUSH } from "../i18n/push";
 import { Notifications } from "../notifications";
 import { Messages, type ChatStart } from "../messages";
 import { Activity } from "./activity";
+import { News, type NewPerson } from "./news";
 import { TeamSection, type MyTeam } from "./team";
 import { ContactForm } from "../contact/contact-content";
 import { Field, RequiredMark } from "../field";
@@ -108,7 +110,7 @@ function Aziende() {
   // Fără alegere se vede pagina de bun venit; din linkurile de categorii, direct personalul.
   const section = ["datele-firmei", "parola"].includes(hash)
     ? "profil"
-    : ["personal", "mesaje", "parteneriate", "notificari", "contact-firma", ...(member ? [] : ["abonament", "echipa"])].includes(hash)
+    : ["noutati", "personal", "mesaje", "parteneriate", "notificari", "contact-firma", ...(member ? [] : ["abonament", "echipa"])].includes(hash)
       ? hash
       : hash === "personal-ales" || searchParams.has("categorie") // „Personal ales” a fost secțiune separată
         ? "personal"
@@ -448,6 +450,52 @@ function Aziende() {
     if (error) setChosen(before);
   }
 
+  // Telefonul și „Scrie un mesaj” sau, cât contactul nu se vede, cum îl poate deschide firma.
+  function contactAction(id: string, field: string) {
+    return contacts[id] ? (
+      <div className="grid gap-2">
+        <a
+          href={`tel:${contacts[id].phone.replace(/[^\d+]/g, "")}`}
+          className="block rounded-xl border border-emerald-300/30 bg-emerald-500/10 px-4 py-2.5 text-center text-base font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
+        >
+          {contacts[id].phone}
+        </a>
+        <button
+          type="button"
+          onClick={() => openChat({ worker: id, name: contacts[id].full_name, about: field })}
+          className="btn btn-primary w-full px-4 py-2.5"
+        >
+          {MESSAGES[language].write}
+        </button>
+      </div>
+    ) : contactsLeft > 0 ? (
+      <button
+        onClick={() => openContact(id)}
+        disabled={opening !== ""}
+        className="btn btn-primary w-full px-2 py-3 max-[359px]:text-xs"
+      >
+        {p.openContact(contactsLeft)}
+      </button>
+    ) : member ? (
+      <p className="rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-center text-sm text-slate-300">{teamTexts.ownerUnlocks}</p>
+    ) : (
+      <button
+        onClick={() => openStripe("/api/checkout", { workerId: id })}
+        className="btn btn-primary w-full px-2 py-3 max-[359px]:text-xs"
+      >
+        {t.unlockContact(CONTACT_PRICE_EUR)}
+      </button>
+    );
+  }
+
+  // Din „Noutăți”: lista de oameni, filtrată după meseria celui ales.
+  function showPerson(person: NewPerson) {
+    setPicked([]);
+    setFilter(person.field);
+    setView(person.non_eu ? "nonEu" : "eu");
+    openSection("personal");
+  }
+
   function renderWorker(w: Worker) {
     const color = availabilityColor(w);
     const when = availabilityText(t, language, w);
@@ -583,39 +631,8 @@ function Aziende() {
                 )}
               </>
             )
-          ) : contacts[w.id] ? (
-            <div className="grid gap-2">
-              <a
-                href={`tel:${contacts[w.id].phone.replace(/[^\d+]/g, "")}`}
-                className="block rounded-xl border border-emerald-300/30 bg-emerald-500/10 px-4 py-2.5 text-center text-base font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
-              >
-                {contacts[w.id].phone}
-              </a>
-              <button
-                type="button"
-                onClick={() => openChat({ worker: w.id, name: contacts[w.id].full_name, about: w.field })}
-                className="btn btn-primary w-full px-4 py-2.5"
-              >
-                {MESSAGES[language].write}
-              </button>
-            </div>
-          ) : contactsLeft > 0 ? (
-            <button
-              onClick={() => openContact(w.id)}
-              disabled={opening !== ""}
-              className="btn btn-primary w-full px-2 py-3 max-[359px]:text-xs"
-            >
-              {p.openContact(contactsLeft)}
-            </button>
-          ) : member ? (
-            <p className="rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-center text-sm text-slate-300">{teamTexts.ownerUnlocks}</p>
           ) : (
-            <button
-              onClick={() => openStripe("/api/checkout", { workerId: w.id })}
-              className="btn btn-primary w-full px-2 py-3 max-[359px]:text-xs"
-            >
-              {t.unlockContact(CONTACT_PRICE_EUR)}
-            </button>
+            contactAction(w.id, w.field)
           )}
         </div>
       </div>
@@ -716,6 +733,7 @@ function Aziende() {
               title={t.companyWelcomeTitle}
               intro={member && team?.role === "member" ? teamTexts.member(team.company) : t.companyWelcomeIntro}
               tiles={[
+                { href: "#noutati", icon: "news", label: JOBS[language].menu, text: JOBS[language].tileCompany },
                 { href: "#personal", icon: "search", label: t.findStaffSection, text: t.tileFindStaff },
                 { href: "#mesaje", icon: "chat", label: MESSAGES[language].menu, text: MESSAGES[language].tileCompany },
                 ...(member && team?.role === "member" && !team.partners
@@ -845,8 +863,19 @@ function Aziende() {
           </div>
           )}
 
+          {section === "noutati" && (
+            <News
+              post={postAsCompany}
+              member={member}
+              partners={team?.role !== "member" || team.partners}
+              opened={Object.keys(contacts).length}
+              contactAction={contactAction}
+              onPerson={showPerson}
+            />
+          )}
+
           {section === "mesaje" && (
-            <Messages post={postAsCompany} role="company" start={chatStart} onLeave={() => setChatStart(null)} />
+            <Messages post={postAsCompany} role="company" start={chatStart} onLeave={() => setChatStart(null)} contactAction={contactAction} />
           )}
 
           {section === "parteneriate" && (

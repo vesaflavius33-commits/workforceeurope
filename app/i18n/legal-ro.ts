@@ -84,6 +84,7 @@ export const ro: LegalTexts = {
             "**După deblocarea contactului,** prin plată individuală sau printr-un abonament activ, firma poate vedea numele, numărul de telefon și fișierele atestatelor.",
           ],
           "Firma care vă poate vedea contactul vă poate scrie în secțiunea „Mesaje”. Vedeți denumirea firmei și numele persoanei care v-a scris. Puteți răspunde gratuit și puteți bloca sau raporta discuția.",
+          "Când apăsați „Mă interesează” la un loc de muncă sau îi scrieți firmei, aceasta află meseria, orașul și experiența dumneavoastră. Numele, telefonul și mesajul le vede numai dacă are acces la contactul dumneavoastră prin abonament sau deblocare. Puteți renunța oricând la interesul arătat, din secțiunea „Noutăți”.",
           "Profilurile candidaților din afara UE sunt vizibile numai firmelor cu abonament activ. Numele, telefonul și documentele acestora sunt comunicate numai firmelor care solicită angajarea lor și cu care Operatorul a convenit un preț.",
           "Firmele pot folosi datele primite exclusiv în scopul recrutării proprii. Din momentul primirii datelor, fiecare firmă răspunde în nume propriu pentru respectarea legislației privind protecția datelor.",
         ],
@@ -91,6 +92,7 @@ export const ro: LegalTexts = {
       {
         heading: "Cine are acces la datele firmelor",
         text: [
+          "Locurile de muncă publicate de firmă sunt vizibile candidaților cu cont, împreună cu denumirea firmei.",
           "Public este afișat numai numărul total al firmelor înscrise.",
           "În secțiunea „Parteneriate”, celelalte firme cu cont pot vedea domeniul, orașul și mențiunea „Firmă verificată”. Firmele cu abonament pot vedea și textul anunțului, precum și denumirea firmei, dacă și aceasta are abonament activ. Persoana de contact, telefonul și adresa de e-mail, iar în celelalte cazuri și denumirea, sunt dezvăluite numai după ce legătura a fost acceptată, reciproc între cele două firme.",
           "Firma cu abonament activ poate crea conturi pentru colegii săi. Aceștia văd contactele deblocate de firmă și, dacă firma le permite, anunțurile și cererile de parteneriat. Titularul contului principal vede numele, adresa de e-mail și starea conturilor colegilor, precum și acțiunile făcute de aceștia în numele firmei. La parteneriate, după acceptarea legăturii, cealaltă firmă vede numele și adresa de e-mail ale colegului care se ocupă de colaborare.",
@@ -120,6 +122,7 @@ export const ro: LegalTexts = {
           [
             "**Conturile candidaților:** cât timp contul este activ. Conturile nefolosite mai mult de 24 de luni se șterg, după o notificare prealabilă prin e-mail;",
             "**Conturile firmelor, anunțurile și cererile de parteneriat:** pe durata existenței contului. Anunțurile retrase se păstrează pentru evidența limitelor din abonament;",
+            "**Locurile de muncă și interesul candidaților pentru ele:** cel mult 12 luni după închiderea anunțului, dar nu mai mult decât durata contului;",
             "**Conturile colegilor:** până când firma le elimină sau până la ștergerea contului firmei. Invitațiile expiră după 7 zile, iar firma le poate retrage din cont. Istoricul acțiunilor făcute în numele firmei, împreună cu numele persoanei, se păstrează cel mult 12 luni;",
             "**Mesajele dintre utilizatori:** cel mult 12 luni de la trimitere sau până la ștergerea contului uneia dintre părți;",
             "**Datele dispozitivelor cu notificări active:** adresa tehnică și cheile de criptare, până la oprirea notificărilor, ieșirea din cont sau ștergerea contului;",
@@ -247,8 +250,8 @@ export const ro: LegalTexts = {
           "Firmele pot alege una dintre următoarele variante:",
           [
             "**Deblocare individuală – {contact} €, plată unică:** acces la contactul unui candidat din UE;",
-            "**Abonament Basic – {basic} € pe lună:** 10 contacte de candidați din UE, deschiderea a 5 anunțuri de parteneriat și publicarea a 5 anunțuri proprii în fiecare lună plătită, precum și un cont suplimentar pentru un coleg;",
-            "**Abonament Premium – {premium} € pe lună:** acces la contactele tuturor candidaților disponibili din UE, parteneriate fără limită lunară și 5 conturi suplimentare pentru colegi.",
+            "**Abonament Basic – {basic} € pe lună:** 10 contacte de candidați din UE, deschiderea a 5 anunțuri de parteneriat și publicarea a 5 anunțuri proprii în fiecare lună plătită, 5 locuri de muncă active în același timp, precum și un cont suplimentar pentru un coleg;",
+            "**Abonament Premium – {premium} € pe lună:** acces la contactele tuturor candidaților disponibili din UE, parteneriate și locuri de muncă fără limită lunară și 5 conturi suplimentare pentru colegi.",
           ],
           "Ambele abonamente permit consultarea listei personalului din afara UE, în condițiile din secțiunea 7. Limitele nefolosite într-o lună nu se reportează în luna următoare.",
           "Pentru mai multe conturi decât cele incluse în abonament, numărul și prețul se stabilesc în scris cu Operatorul. Dacă abonamentul încetează sau numărul de conturi incluse scade, accesul colegilor care depășesc limita se suspendă.",
@@ -305,6 +308,21 @@ export const ro: LegalTexts = {
         ],
       },
       {
+        heading: "Locuri de muncă publicate de firme",
+        text: [
+          "Firmele cu abonament activ sau aflate în perioada gratuită Premium pot publica locuri de muncă: cel mult 5 active în același timp cu Basic și fără limită cu Premium, dar cel mult 20 pe zi. Anunțurile apar după verificarea firmei și se ascund când abonamentul încetează.",
+          "Firma confirmă că locul de muncă există și că informațiile despre activitate, salariu, cazare și transport sunt reale și complete. Nu sunt permise:",
+          [
+            "solicitarea de bani de la candidați, sub orice formă;",
+            "condițiile discriminatorii, interzise de lege;",
+            "munca fără contract sau în condiții contrare legii din statul în care se lucrează;",
+            "anunțurile fără legătură cu un loc de muncă.",
+          ],
+          "Candidații văd denumirea firmei, pot arăta că sunt interesați și îi pot scrie gratuit. Firma vede numele, telefonul și mesajul candidatului în condițiile abonamentului său; cu Basic, deschiderea unui contact se socotește în cele 10 incluse pe lună. Pentru candidații din afara Uniunii Europene se aplică regulile din secțiunea 7.",
+          "Operatorul nu este angajator, nu este parte în contractul de muncă și nu garantează angajarea. Anunțurile raportate sau contrare acestor termeni pot fi retrase.",
+        ],
+      },
+      {
         heading: "Reguli de folosire și suspendarea conturilor",
         text: [
           "Fiecare utilizator își păstrează parola în siguranță și răspunde pentru activitatea desfășurată prin contul său.",
@@ -316,7 +334,7 @@ export const ro: LegalTexts = {
             "să folosească mesajele pentru publicitate, amenințări, înșelătorii sau pentru a cere bani, date bancare ori acte de identitate;",
             "să folosească Platforma în scopuri ilegale sau discriminatorii.",
           ],
-          "În secțiunea „Mesaje”, discuția cu un candidat poate fi începută numai de o firmă care îi vede contactul, iar discuția dintre două firme, numai după acceptarea cererii de colaborare. O firmă poate începe cel mult 30 de discuții noi cu candidați pe zi. Oricare parte poate bloca sau raporta discuția, iar Operatorul o poate închide dacă încalcă acești termeni.",
+          "În secțiunea „Mesaje”, discuția cu un candidat poate fi începută numai de o firmă care îi vede contactul sau de candidat, pornind de la un loc de muncă publicat, iar discuția dintre două firme, numai după acceptarea cererii de colaborare. O firmă poate începe cel mult 30 de discuții noi cu candidați pe zi. Oricare parte poate bloca sau raporta discuția, iar Operatorul o poate închide dacă încalcă acești termeni.",
           "Operatorul poate elimina conținutul care încalcă acești termeni și poate suspenda sau închide contul în cauză. Utilizatorul poate contesta măsura la {email}.",
         ],
       },
