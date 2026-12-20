@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "./i18n";
 import { CHANGES } from "./i18n/changes";
 import { supabase } from "./supabase";
@@ -9,7 +9,7 @@ import { secondaryButton } from "./ui";
 // Datele blocate din cont: firma sau muncitorul cere de aici o modificare, iar administratorul o
 // acceptă din panou (supabase/modificari-firma.sql și modificari-muncitor.sql).
 type Data = Record<string, unknown>;
-type Change = { status: "pending" | "accepted" | "refused"; changes: Data; reason: string };
+type Change = { id?: string; status: "pending" | "accepted" | "refused"; changes: Data; reason: string };
 export type Post = (path: string, body: Data) => Promise<Response | null>;
 
 // Trimite către server în numele contului conectat.
@@ -23,6 +23,40 @@ export function useAccountPost(): Post {
       body: JSON.stringify({ ...body, language, accessToken: data.session?.access_token }),
     }).catch(() => null);
   };
+}
+
+// „Cererea a fost acceptată” se arată o singură dată: după ce a fost văzut, dispare și nu mai revine.
+const SEEN_KEY = "fidelis-change-seen";
+function wasSeen(id?: string) {
+  try {
+    return !!id && localStorage.getItem(SEEN_KEY) === id;
+  } catch {
+    return false;
+  }
+}
+
+function Accepted({ id, text, onSeen }: { id?: string; text: string; onSeen: () => void }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const done = useRef(onSeen);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    // Profilul se încarcă și cât este ascuns, deci contează abia când mesajul ajunge pe ecran.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || timer) return;
+      try {
+        if (id) localStorage.setItem(SEEN_KEY, id);
+      } catch {}
+      timer = setTimeout(() => done.current(), 8_000);
+    });
+    observer.observe(ref.current!);
+    return () => {
+      observer.disconnect();
+      clearTimeout(timer);
+    };
+  }, [id]);
+  return (
+    <p ref={ref} role="status" className="mt-4 rounded-xl border border-emerald-300/30 bg-emerald-500/10 p-3 text-emerald-100">✓ {text}</p>
+  );
 }
 
 export function ChangeRequest<F>({ kind, post, start, toData, rows, example, children }: {
@@ -43,7 +77,8 @@ export function ChangeRequest<F>({ kind, post, start, toData, rows, example, chi
 
   async function load() {
     const { data } = await supabase.rpc(`${kind}_change_mine`);
-    setChange((data as Change | null) ?? null);
+    const next = data as Change | null;
+    setChange(next?.status === "accepted" && wasSeen(next.id) ? null : next);
   }
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- cererea se citește la deschidere
@@ -121,9 +156,7 @@ export function ChangeRequest<F>({ kind, post, start, toData, rows, example, chi
   }
   return (
     <>
-      {change?.status === "accepted" && (
-        <p role="status" className="mt-4 rounded-xl border border-emerald-300/30 bg-emerald-500/10 p-3 text-emerald-100">✓ {c.accepted}</p>
-      )}
+      {change?.status === "accepted" && <Accepted id={change.id} text={c.accepted} onSeen={() => setChange(null)} />}
       {change?.status === "refused" && (
         <p role="status" className="mt-4 break-words rounded-xl border border-rose-300/40 bg-rose-500/10 p-3 text-rose-50">
           {c.refused}{change.reason && ` ${c.reason}: ${change.reason}`}
