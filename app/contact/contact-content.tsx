@@ -15,10 +15,7 @@ export function ContactContent() {
   return (
     <PageShell width="max-w-2xl" homeLink>
       <div className="mb-8 text-center">
-        <span className="rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1 text-sm text-violet-200">
-          {t.contactBadge}
-        </span>
-        <h1 className="mt-5 text-4xl font-bold leading-tight">{t.contactTitle}</h1>
+        <h1 className="text-4xl font-bold leading-tight">{t.contactTitle}</h1>
         <p className="mt-3 text-slate-300">{t.contactIntro}</p>
       </div>
 

@@ -38,7 +38,6 @@ export const ro = {
   tileContact: "Scrie-ne pentru orice întrebare",
   tileAvailability: "Spune firmelor când poți începe",
   tileDetails: "Meseria, experiența, atestatele",
-  contactBadge: "Suntem aici pentru tine",
   contactTitle: "Contactează-ne",
   contactIntro: "Ai o întrebare despre site, contul tău sau angajare? Scrie-ne aici și îți răspundem cât de repede putem.",
   contactReply: "De obicei răspundem în 1–2 zile lucrătoare.",

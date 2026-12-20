@@ -38,7 +38,6 @@ export const it: Texts = {
   tileContact: "Scrivici per qualsiasi domanda",
   tileAvailability: "Di' alle aziende quando puoi iniziare",
   tileDetails: "Mestiere, esperienza, attestati",
-  contactBadge: "Siamo qui per te",
   contactTitle: "Contattaci",
   contactIntro: "Hai una domanda sul sito, sul tuo account o sulle assunzioni? Scrivici qui e ti risponderemo il prima possibile.",
   contactReply: "Di solito rispondiamo entro 1–2 giorni lavorativi.",

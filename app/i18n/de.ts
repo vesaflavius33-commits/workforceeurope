@@ -38,7 +38,6 @@ export const de: Texts = {
   tileContact: "Schreiben Sie uns bei Fragen",
   tileAvailability: "Sagen Sie Firmen, wann Sie anfangen können",
   tileDetails: "Beruf, Erfahrung, Nachweise",
-  contactBadge: "Wir sind für Sie da",
   contactTitle: "Kontaktieren Sie uns",
   contactIntro: "Haben Sie eine Frage zur Website, zu Ihrem Konto oder zur Einstellung? Schreiben Sie uns hier, wir antworten so schnell wie möglich.",
   contactReply: "Wir antworten in der Regel innerhalb von 1–2 Werktagen.",

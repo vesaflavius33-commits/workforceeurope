@@ -38,7 +38,6 @@ export const en: Texts = {
   tileContact: "Write to us with any question",
   tileAvailability: "Tell companies when you can start",
   tileDetails: "Trade, experience, certificates",
-  contactBadge: "We are here for you",
   contactTitle: "Contact us",
   contactIntro: "Do you have a question about the site, your account or hiring? Write to us here and we will reply as soon as we can.",
   contactReply: "We usually reply within 1–2 working days.",
