@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { authMessage } from "../auth-message";
 import { birthDateLimits } from "../availability";
+import { MAX_WORKER_INDUSTRIES } from "../industries";
 import { IndustryPicker } from "../industry-picker";
 import {
   CERTIFICATES_BUCKET,
@@ -201,11 +202,10 @@ export default function Inregistrare() {
         </Field>
         <Field label={t.category} required group>
           <IndustryPicker
-            single
+            max={MAX_WORKER_INDUSTRIES}
             name="category"
             required
             label={t.category}
-            placeholder={t.chooseCategory}
             value={category}
             onChange={setCategory}
           />

@@ -18,6 +18,7 @@ import { ChangePassword } from "../change-password";
 import { ConfirmationCard } from "../confirmation-card";
 import { categoryLabel, useLanguage, useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
+import { splitIndustries } from "../industries";
 import { IndustryPicker } from "../industry-picker";
 import { supabase } from "../supabase";
 import { LoginForm } from "../login-form";
@@ -429,7 +430,7 @@ function Aziende() {
             {contacts[w.id] && (
               <p className="mt-0.5 break-words text-sm font-medium text-violet-200">{w.field}</p>
             )}
-            <p className="mt-0.5 text-xs text-slate-300">{categoryLabel(t, language, categories[w.id] ?? "alt")}</p>
+            <p className="mt-0.5 break-words text-xs text-slate-300">{categoryLabel(t, language, categories[w.id] ?? "alt")}</p>
           </div>
           {chosen && section !== "personal-ales" && (chosen.has(w.id) ? (
             <span className="shrink-0 whitespace-nowrap rounded-full border border-emerald-300/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-200">
@@ -565,15 +566,15 @@ function Aziende() {
   const chosenWorkers = chosen ? workers.filter((w) => chosen.has(w.id)) : [];
   // Câte persoane are fiecare categorie în lista aleasă (UE sau extracomunitari).
   const inList = workers.filter((w) => nonEuIds.has(w.id) === showNonEu && (subscribed || !showNonEu));
-  const perCategory = (key: string) =>
-    inList.filter((w) => (categories[w.id] ?? "alt") === key).length;
+  const industriesOf = (w: Worker) => splitIndustries(categories[w.id] ?? "alt");
+  const perCategory = (key: string) => inList.filter((w) => industriesOf(w).includes(key)).length;
 
   const shown = workers.filter(
     (w) =>
       nonEuIds.has(w.id) === showNonEu &&
       (subscribed || !showNonEu) &&
       w.field.toLowerCase().includes(filter.toLowerCase()) &&
-      (picked.length === 0 || picked.includes(categories[w.id] ?? "alt"))
+      (picked.length === 0 || industriesOf(w).some((id) => picked.includes(id)))
   );
 
   return (

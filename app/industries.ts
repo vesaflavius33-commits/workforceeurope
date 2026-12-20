@@ -166,7 +166,9 @@ for (const line of TABLE.trim().split("\n")) {
 
 const byId = new Map(INDUSTRIES.flatMap((g) => g.items).map((i) => [i.id, i.names]));
 
-export const isIndustry = (id: string) => byId.has(id);
+// Domeniile unui muncitor stau într-un singur text, despărțite prin virgulă (supabase/categorii-mai-multe.sql).
+export const MAX_WORKER_INDUSTRIES = 10;
+export const splitIndustries = (category: string) => category.split(",").filter((id) => byId.has(id));
 
 export function industryName(id: string, language: Language) {
   return byId.get(id)?.[language] ?? id;

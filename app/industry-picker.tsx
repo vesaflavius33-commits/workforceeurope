@@ -16,6 +16,7 @@ export function IndustryPicker({
   placeholder,
   name = "fields",
   count,
+  max = Infinity,
   single = false,
   required = false,
 }: {
@@ -25,6 +26,7 @@ export function IndustryPicker({
   placeholder?: string;
   name?: string;
   count?: (id: string) => number; // câte rezultate are fiecare domeniu, la filtre
+  max?: number; // câte se pot alege cel mult
   single?: boolean; // o singură alegere: lista se închide singură
   required?: boolean;
 }) {
@@ -75,6 +77,7 @@ export function IndustryPicker({
     };
   }, [open]);
 
+  const full = !single && value.length >= max;
   const chosen = single && value[0] ? industryName(value[0], language) : t.industriesChosen(value.length);
 
   return (
@@ -137,8 +140,9 @@ export function IndustryPicker({
                       type="button"
                       role="option"
                       aria-selected={value.includes(id)}
+                      disabled={full && !value.includes(id)}
                       onClick={() => toggle(id)}
-                      className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-slate-200 transition hover:bg-white/10 focus:bg-white/10 focus:outline-none"
+                      className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-slate-200 transition hover:bg-white/10 focus:bg-white/10 focus:outline-none disabled:opacity-40"
                     >
                       <span
                         aria-hidden
@@ -165,6 +169,7 @@ export function IndustryPicker({
               )}
             </div>
             <div className={`border-t border-white/10 p-1.5 ${single ? "hidden" : ""}`}>
+              {full && <p role="status" className="px-2 pb-2 pt-1 text-center text-sm text-amber-100">{t.industriesMax(max)}</p>}
               <button
                 type="button"
                 onClick={() => {

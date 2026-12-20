@@ -7,7 +7,7 @@ import { ChangePassword } from "../change-password";
 import { ChangeRequest, type Post } from "../change-request";
 import { capitalize, Field, PHONE_PATTERN, TextInput } from "../field";
 import { categoryLabel, useLanguage, useTexts } from "../i18n";
-import { isIndustry } from "../industries";
+import { MAX_WORKER_INDUSTRIES, splitIndustries } from "../industries";
 import { IndustryPicker } from "../industry-picker";
 import { supabase } from "../supabase";
 import { AccountWelcome, cardClass, inputClass, primaryButton } from "../ui";
@@ -419,12 +419,11 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
                       editing={editing}
                     >
                       <IndustryPicker
-                        single
+                        max={MAX_WORKER_INDUSTRIES}
                         required
                         label={t.category}
-                        placeholder={t.chooseCategory}
-                        value={isIndustry(form.category) ? [form.category] : []}
-                        onChange={([category]) => change({ category })}
+                        value={splitIndustries(form.category)}
+                        onChange={(ids) => change({ category: ids.join(",") })}
                       />
                     </DetailRow>
                     <DetailRow label={t.experienceYears} value={String(saved.experience_years)} editing={editing}>

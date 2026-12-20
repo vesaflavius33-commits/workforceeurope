@@ -7,7 +7,7 @@ import { capitalize, Field, PHONE_PATTERN, TextInput } from "../field";
 import { ro } from "../i18n/ro";
 import { IndustryPicker } from "../industry-picker";
 import { PLANS } from "../i18n/plans";
-import { industryName, isIndustry } from "../industries";
+import { industryName, MAX_WORKER_INDUSTRIES, splitIndustries } from "../industries";
 import type { Plan } from "../prices";
 import { supabase } from "../supabase";
 import { cardClass, inputClass } from "../ui";
@@ -473,7 +473,7 @@ function EditForm({ company, worker, busy, onCancel, onSave }: {
             <Dropdown label={LABELS.non_eu} value={form.non_eu} onChange={set("non_eu")} options={[{ value: "false", label: "UE" }, { value: "true", label: "În afara UE" }]} />
           </Field>
           <Field label={LABELS.category} group>
-            <IndustryPicker single required label={LABELS.category} placeholder={ro.chooseCategory} value={isIndustry(form.category) ? [form.category] : []} onChange={([id]) => set("category")(id)} />
+            <IndustryPicker max={MAX_WORKER_INDUSTRIES} required label={LABELS.category} value={splitIndustries(form.category)} onChange={(ids) => set("category")(ids.join(","))} />
           </Field>
           {text("field", "first", 100, true)}
           <Field label={LABELS.experience_years} required>

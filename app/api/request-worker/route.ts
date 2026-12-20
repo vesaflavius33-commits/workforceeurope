@@ -37,7 +37,7 @@ function tooMany(key: string) {
 // „1 an”, „5 ani”, „34 de ani”.
 const years = (n: number) => (n === 1 ? "1 an" : n % 100 >= 1 && n % 100 < 20 || n === 0 ? `${n} ani` : `${n} de ani`);
 
-const categoryName = (key: string) => ro.categories[key as keyof typeof ro.categories]?.label ?? industryName(key, "ro");
+const categoryName = (key: string) => ro.categories[key as keyof typeof ro.categories]?.label ?? key.split(",").map((id) => industryName(id, "ro")).join(", ");
 
 const oneLine = (v: unknown) => String(v ?? "").replace(/[\r\n]+/g, " ").trim();
 

@@ -53,9 +53,9 @@ export function useTexts() {
   return TEXTS[useLanguage()];
 }
 
-// Categoria unui muncitor: un domeniu din listă sau, la înscrierile vechi, una din categoriile mari.
+// Domeniile unui muncitor sau, la înscrierile vechi, una din categoriile mari.
 export function categoryLabel(t: Texts, language: Language, key: string) {
-  return t.categories[key as CategoryKey]?.label ?? industryName(key, language);
+  return t.categories[key as CategoryKey]?.label ?? key.split(",").map((id) => industryName(id, language)).join(", ");
 }
 
 // `up`: lista se deschide în sus (în josul meniului lateral).
