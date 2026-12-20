@@ -29,6 +29,7 @@ import {
   PageShell,
   primaryButton,
   secondaryButton,
+  Icon,
 } from "../ui";
 import { CompanyFields, CompanyProfile, emptyProfile } from "./company-profile";
 import { Partnerships } from "./partnerships";
@@ -484,7 +485,34 @@ function Aziende() {
               {t.chooseWorker}
             </button>
           ))}
+          {section === "personal-ales" && (
+            <button
+              type="button"
+              onClick={() => setRemoving(removing === w.id ? "" : w.id)}
+              aria-label={t.removeChosen}
+              aria-expanded={removing === w.id}
+              title={t.removeChosen}
+              className="group -mr-2 -mt-2 grid size-11 shrink-0 place-items-center"
+            >
+              <span className="grid size-8 place-items-center rounded-full bg-rose-600 text-white shadow-md shadow-black/40 transition group-hover:bg-rose-500 [&_svg]:size-4">
+                <Icon name="trash" />
+              </span>
+            </button>
+          )}
         </div>
+        {section === "personal-ales" && removing === w.id && (
+          <div role="group" aria-label={t.removeChosen} className="mt-3 rounded-xl border border-rose-300/40 bg-rose-500/10 p-3">
+            <p className="text-sm text-rose-50">{t.removeChosenAsk}</p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <button type="button" autoFocus onClick={() => setRemoving("")} className="btn btn-primary px-2 py-2.5 text-sm">
+                {t.cancel}
+              </button>
+              <button type="button" onClick={() => setChosenWorker(w.id, false)} className="btn btn-ghost px-2 py-2.5 text-sm">
+                {t.removeChosenYes}
+              </button>
+            </div>
+          </div>
+        )}
         <p className="mt-3 border-t border-white/10 pt-3 text-sm text-slate-100">
           {[w.city, w.age != null && t.ageYears(w.age)].filter(Boolean).join(" · ")}
           {/* Pe telefon experiența are rândul ei, ca să nu se rupă la mijloc. */}
@@ -587,27 +615,6 @@ function Aziende() {
               {t.unlockContact(CONTACT_PRICE_EUR)}
             </button>
           )}
-          {section === "personal-ales" && (removing === w.id ? (
-            <div role="group" aria-label={t.removeChosen} className="mt-3 rounded-xl border border-rose-300/40 bg-rose-500/10 p-3">
-              <p className="text-sm text-rose-50">{t.removeChosenAsk}</p>
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                <button type="button" autoFocus onClick={() => setRemoving("")} className="btn btn-primary px-2 py-2.5 text-sm">
-                  {t.cancel}
-                </button>
-                <button type="button" onClick={() => setChosenWorker(w.id, false)} className="btn btn-ghost px-2 py-2.5 text-sm">
-                  {t.removeChosenYes}
-                </button>
-              </div>
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setRemoving(w.id)}
-              className="mx-auto mt-3 block px-3 py-1.5 text-sm text-slate-300 underline underline-offset-2 transition hover:text-white"
-            >
-              {t.removeChosen}
-            </button>
-          ))}
         </div>
       </div>
     );
