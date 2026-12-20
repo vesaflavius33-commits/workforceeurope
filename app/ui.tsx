@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { setAdminView, useAccount, useAccountInfo, useHash, type Account } from "./account";
 import { supabase } from "./supabase";
-import { LanguageSwitcher, useLanguage, useTexts } from "./i18n";
+import { LanguageSwitcher, useLanguage, usePublicLink, useTexts } from "./i18n";
 import { PARTNERS } from "./i18n/partners";
 import { PLANS } from "./i18n/plans";
 import { TEAM } from "./i18n/team";
@@ -31,10 +31,11 @@ export const cardClass =
   "rounded-2xl border border-white/10 bg-slate-950/70 p-5 shadow-xl backdrop-blur";
 
 export function Logo() {
+  const link = usePublicLink();
   return (
     // Bannerul firmei: globul cu numele pe el. Marginile imaginii sunt transparente și se
     // pierd în fundalul paginii, de aceea imaginea iese puțin din locul ei.
-    <Link href="/" className="relative isolate block size-[9.25rem] lg:size-[7.75rem]" aria-label="Fidelis WorkForce">
+    <Link href={link("/")} className="relative isolate block size-[9.25rem] lg:size-[7.75rem]" aria-label="Fidelis WorkForce">
       <Image
         src="/banner-fidelis-workforce.webp"
         alt=""
@@ -50,8 +51,9 @@ export function Logo() {
 
 // Numele fără glob, pe un singur rând: chiar literele din banner, decupate din imagine.
 function Wordmark() {
+  const link = usePublicLink();
   return (
-    <Link href="/" aria-label="Fidelis WorkForce" className="block max-w-64">
+    <Link href={link("/")} aria-label="Fidelis WorkForce" className="block max-w-64">
       <Image src="/nume-fidelis-workforce.webp" alt="" width={960} height={108} sizes="256px" loading="eager" className="h-auto w-full" />
     </Link>
   );
@@ -59,12 +61,13 @@ function Wordmark() {
 
 export function Footer() {
   const t = useTexts();
+  const link = usePublicLink();
   return (
     <footer className="mt-10 text-center text-sm text-slate-400">
       © Fidelis WorkForce ·{" "}
-      <Link href="/privacy" className="underline">{t.privacyShort}</Link> ·{" "}
-      <Link href="/termini" className="underline">{t.termsShort}</Link> ·{" "}
-      <Link href="/contact" className="underline">{t.contactShort}</Link>
+      <Link href={link("/privacy")} className="underline">{t.privacyShort}</Link> ·{" "}
+      <Link href={link("/termini")} className="underline">{t.termsShort}</Link> ·{" "}
+      <Link href={link("/contact")} className="underline">{t.contactShort}</Link>
     </footer>
   );
 }
@@ -169,6 +172,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
   const t = useTexts();
   const language = useLanguage();
   const pathname = usePathname();
+  const link = usePublicLink();
   const hash = useHash();
   const unread = useUnread();
   // Adminul care se uită la contul de muncitor vede un om de exemplu, fără mesaje.
@@ -260,13 +264,13 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
             { href: "/muncitor#disponibilitate", icon: "calendar", label: t.availability },
             { href: "/muncitor#datele-mele", icon: "user", label: t.myDetails },
             { href: "/muncitor#parola", icon: "key", label: t.changePassword },
-            { href: "/contact", icon: "mail", label: t.contactShort },
+            { href: link("/contact"), icon: "mail", label: t.contactShort },
           ]
         : [
-            { href: "/", icon: "home", label: t.homeShort },
-            { href: "/pentru-muncitori", icon: "user", label: t.workersInfo },
-            { href: "/companii", icon: "building", label: t.companiesInfo },
-            { href: "/contact", icon: "mail", label: t.contactShort },
+            { href: link("/"), icon: "home", label: t.homeShort },
+            { href: link("/pentru-muncitori"), icon: "user", label: t.workersInfo },
+            { href: link("/companii"), icon: "building", label: t.companiesInfo },
+            { href: link("/contact"), icon: "mail", label: t.contactShort },
           ];
 
   if (admin) items.unshift({ href: "/admin", icon: "panel", label: "Panou admin" });
@@ -496,10 +500,11 @@ export function PageShell({
 }) {
   const t = useTexts();
   const account = useAccount();
+  const link = usePublicLink();
   const pathname = usePathname();
   // Cine e conectat se întoarce în contul lui, nu pe pagina principală.
   const accountPage = account === "worker" ? "/muncitor" : account === "company" ? "/aziende" : null;
-  const backHref = accountPage ?? "/";
+  const backHref = accountPage ?? link("/");
   const showBack = homeLink && pathname !== accountPage;
   return (
     <main

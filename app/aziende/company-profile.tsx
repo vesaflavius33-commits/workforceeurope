@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ChangeRequest, type Post } from "../change-request";
 import { Dropdown } from "../dropdown";
@@ -330,7 +331,7 @@ export function CompanyProfile({
           <h2 className="section-title no-toggle">Cont de administrator</h2>
           <p className="mt-2 text-sm text-slate-300">
             Contul nu are o firmă. Verificările, telefoanele legate și parola sunt în{" "}
-            <a href="/admin" className="text-sky-200 underline">Panoul admin</a>.
+            <Link href="/admin" className="text-sky-200 underline">Panoul admin</Link>.
           </p>
         </>
       )}

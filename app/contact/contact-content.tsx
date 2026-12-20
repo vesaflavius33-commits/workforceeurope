@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useAccount } from "../account";
 import { CONTACT_EMAIL } from "../contact";
 import { Dropdown } from "../dropdown";
-import { useLanguage, useTexts } from "../i18n";
+import { useLanguage, usePublicLink, useTexts } from "../i18n";
 import { cardClass, inputClass, PageShell, primaryButton, secondaryButton } from "../ui";
 
 type State = "idle" | "sending" | "sent" | "invalid" | "too_many" | "error";
@@ -32,6 +32,7 @@ export function ContactContent() {
 // Formularul de contact; îl folosește și pagina firmei (cu „Firmă” deja aleasă).
 export function ContactForm({ defaultWho = "" }: { defaultWho?: "" | "firma" | "personal" }) {
   const t = useTexts();
+  const link = usePublicLink();
   const language = useLanguage();
   const [state, setState] = useState<State>("idle");
   const [who, setWho] = useState<string>(defaultWho);
@@ -116,7 +117,7 @@ export function ContactForm({ defaultWho = "" }: { defaultWho?: "" | "firma" | "
           )}
           <p className="text-center text-xs text-slate-400">
             {t.formPrivacy}{" "}
-            <Link href="/privacy" className="underline">{t.privacyShort}</Link>
+            <Link href={link("/privacy")} className="underline">{t.privacyShort}</Link>
           </p>
         </form>
       )}

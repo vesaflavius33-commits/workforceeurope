@@ -249,7 +249,7 @@ export function Partnerships({
         {heading}
         <p className="mt-5 text-slate-300">
           Contul de administrator nu are o firmă. Verificările sunt în{" "}
-          <a href="/admin" className="text-sky-200 underline">Panoul admin</a>.
+          <Link href="/admin" className="text-sky-200 underline">Panoul admin</Link>.
         </p>
       </div>
     );

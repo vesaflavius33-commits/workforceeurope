@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useHash } from "./account";
-import { useLanguage, useTexts } from "./i18n";
+import { useLanguage, usePublicLink, useTexts } from "./i18n";
 import { PUSH } from "./i18n/push";
 import { askPush, enablePush, pushState } from "./push-client";
 
@@ -33,6 +33,7 @@ export function PushPrompt({ admin }: { admin: boolean }) {
   const language = useLanguage();
   const p = PUSH[language];
   const pathname = usePathname();
+  const link = usePublicLink();
   const hash = useHash();
   const [view, setView] = useState<"hidden" | "ask" | "ios" | "done">("hidden");
   const [busy, setBusy] = useState(false);
@@ -58,7 +59,7 @@ export function PushPrompt({ admin }: { admin: boolean }) {
   }, [view]);
 
   // La „Notificări” se activează din pagină, iar la „Mesaje” ar sta peste locul unde se scrie.
-  const here = ["/", "/aziende", "/muncitor", "/admin"].includes(pathname) && hash !== "notificari" && hash !== "mesaje";
+  const here = [link("/"), "/aziende", "/muncitor", "/admin"].includes(pathname) && hash !== "notificari" && hash !== "mesaje";
   if (view === "hidden" || !here) return null;
 
   async function enable() {

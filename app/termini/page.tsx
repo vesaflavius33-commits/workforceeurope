@@ -1,10 +1,8 @@
-import type { Metadata } from "next";
 import { LegalPage } from "../legal-page";
+import { publicMetadata } from "../seo";
 
-export const metadata: Metadata = {
-  title: "Termeni și condiții | Fidelis WorkForce",
-};
+export const metadata = publicMetadata("/termini");
 
-export default function Termini() {
+export default function Page() {
   return <LegalPage page="termini" />;
 }

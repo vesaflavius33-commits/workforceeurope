@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { COUNTRY_LANGUAGE_COOKIE, DEFAULT_LANGUAGE, isLanguage, LANGUAGES, type Language } from "../languages";
 import { de } from "./de";
 import { en } from "./en";
@@ -24,12 +25,14 @@ function subscribe(listener: () => void) {
   };
 }
 
-// Limba aleasă de om, altfel a țării în care se află, altfel prima limbă a browserului pe care o avem.
-// Aceeași ordine este și în app-intro.tsx.
+// Limba aleasă de om, altfel a paginii pe care a intrat (/it), altfel a țării în care se află, altfel prima limbă a browserului pe care o avem.
+// Aceeași ordine este și în app-intro.tsx, fără pagina pe care a intrat: aplicația pornește de la „/”.
 function currentLanguage(): Language {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (isLanguage(saved)) return saved;
+    const visited = sessionStorage.getItem(STORAGE_KEY);
+    if (isLanguage(visited)) return visited;
   } catch {}
   if (chosen) return chosen;
   const country = document.cookie.split("; ").find((c) => c.startsWith(`${COUNTRY_LANGUAGE_COOKIE}=`))?.split("=")[1];
@@ -48,8 +51,29 @@ function setLanguage(language: Language) {
   listeners.forEach((listener) => listener());
 }
 
+// Limba din adresă (/it/companii); lipsește pe paginile fără limbă și în conturi.
+const RouteLanguageContext = createContext<Language | null>(null);
+
+export function RouteLanguage({ language, children }: { language: Language; children: React.ReactNode }) {
+  // Cine intră din Google pe /it rămâne în italiană și la conectare, dacă nu și-a ales altă limbă.
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, language);
+    } catch {}
+  }, [language]);
+  return <RouteLanguageContext value={language}>{children}</RouteLanguageContext>;
+}
+
 export function useLanguage() {
-  return useSyncExternalStore(subscribe, currentLanguage, () => DEFAULT_LANGUAGE);
+  const route = useContext(RouteLanguageContext);
+  const own = useSyncExternalStore(subscribe, currentLanguage, () => DEFAULT_LANGUAGE);
+  return route ?? own;
+}
+
+// Legăturile dintre paginile publice păstrează limba din adresă.
+export function usePublicLink() {
+  const route = useContext(RouteLanguageContext);
+  return (page: string) => (route ? `/${route}${page === "/" ? "" : page}` : page);
 }
 
 export function useTexts() {
@@ -64,6 +88,9 @@ export function categoryLabel(t: Texts, language: Language, key: string) {
 // `up`: lista se deschide în sus (în josul meniului lateral).
 export function LanguageSwitcher({ up = false }: { up?: boolean }) {
   const language = useLanguage();
+  const route = useContext(RouteLanguageContext);
+  const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -126,6 +153,7 @@ export function LanguageSwitcher({ up = false }: { up?: boolean }) {
                 aria-current={key === language}
                 onClick={() => {
                   setLanguage(key);
+                  if (route) router.replace(`/${key}${pathname.slice(route.length + 1)}`, { scroll: false });
                   setOpen(false);
                   button.current?.focus();
                 }}

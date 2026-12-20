@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import { AppIntro } from "./app-intro";
 import "./globals.css";
+import { SITE } from "./seo";
 import { startupImages } from "./startup-images";
 
 // latin-ext conține literele românești (ă, ș, ț).
@@ -10,6 +11,7 @@ const font = Outfit({ subsets: ["latin", "latin-ext"], variable: "--font-site" }
 export const metadata: Metadata = {
   title: "Fidelis WorkForce",
   description: "Găsește personal și locuri de muncă în toată Europa.",
+  metadataBase: new URL(SITE),
   applicationName: "Fidelis WorkForce",
   appleWebApp: {
     capable: true,

@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { COMPANY, LEGAL_UPDATED } from "./company";
 import { CONTACT_EMAIL } from "./contact";
-import { useLanguage, useTexts } from "./i18n";
+import { useLanguage, usePublicLink, useTexts } from "./i18n";
 import { CONTACT_PRICE_EUR, PLAN_PRICES } from "./prices";
 import { Header } from "./ui";
 
@@ -13,6 +13,7 @@ const COMPANY_KEYS = ["name", "address", "register", "taxCode", "phone", "email"
 
 export function LegalPage({ page }: { page: "privacy" | "termini" }) {
   const t = useTexts();
+  const link = usePublicLink();
   const language = useLanguage();
   const { title, intro, sections } = t.legal[page];
   const updated = new Intl.DateTimeFormat(language, { dateStyle: "long", timeZone: "UTC" }).format(new Date(LEGAL_UPDATED));
@@ -38,7 +39,7 @@ export function LegalPage({ page }: { page: "privacy" | "termini" }) {
         case "{termini}": {
           const target = part === "{privacy}" ? "privacy" : "termini";
           return (
-            <Link key={i} href={`/${target}`} className={linkClass}>
+            <Link key={i} href={link(`/${target}`)} className={linkClass}>
               {t.legal[target].title}
             </Link>
           );
@@ -59,7 +60,7 @@ export function LegalPage({ page }: { page: "privacy" | "termini" }) {
     <main className="side-menu-space min-h-screen bg-slate-950 px-4 py-8 text-slate-200">
       <Header />
       <div className="mx-auto max-w-2xl space-y-4">
-        <Link href="/" className={linkClass}>← {t.back}</Link>
+        <Link href={link("/")} className={linkClass}>← {t.back}</Link>
         <h1 className="text-3xl font-bold text-white">{title}</h1>
         <p className="text-sm text-slate-400">{t.legal.updated}: {updated}</p>
         {t.legalNotice && <p className="text-sm text-slate-400">{t.legalNotice}</p>}

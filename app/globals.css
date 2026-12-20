@@ -239,7 +239,6 @@ details[open] > .section-title::after {
   }
 }
 .app-intro-message {
-  display: none;
   position: absolute;
   inset-inline: 0;
   /* Chiar sub glob. În imagine globul stă puțin peste mijloc, ca să fie centrat împreună cu mesajul. */
@@ -250,12 +249,6 @@ details[open] > .section-title::after {
   text-shadow: 0 0 4px #020617, 0 2px 12px #020617;
   opacity: 0;
   animation: app-intro-in 0.8s ease 0.4s forwards;
-}
-html[data-intro-lang="ro"] .app-intro-message[data-language="ro"],
-html[data-intro-lang="en"] .app-intro-message[data-language="en"],
-html[data-intro-lang="it"] .app-intro-message[data-language="it"],
-html[data-intro-lang="de"] .app-intro-message[data-language="de"] {
-  display: block;
 }
 .app-intro-title {
   font-size: clamp(1.25rem, 5.9vw, 2.6rem);

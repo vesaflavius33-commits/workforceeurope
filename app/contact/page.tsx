@@ -1,10 +1,8 @@
-import type { Metadata } from "next";
 import { ContactContent } from "./contact-content";
+import { publicMetadata } from "../seo";
 
-export const metadata: Metadata = {
-  title: "Contact | Fidelis WorkForce",
-};
+export const metadata = publicMetadata("/contact");
 
-export default function Contact() {
+export default function Page() {
   return <ContactContent />;
 }
