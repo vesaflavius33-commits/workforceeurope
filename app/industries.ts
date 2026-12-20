@@ -1,6 +1,6 @@
 import type { Language } from "./languages";
 
-// Domeniile firmelor. Codul din stânga se salvează în baza de date și nu se schimbă niciodată;
+// Domeniile firmelor, ale anunțurilor și ale muncitorilor. Codul din stânga se salvează în baza de date și nu se schimbă niciodată;
 // numele se pot corecta. Ordinea: cod | română | italiană | engleză | germană. „#” = grupă.
 const TABLE = `
 #|Construcții|Edilizia|Construction|Bau
@@ -165,6 +165,8 @@ for (const line of TABLE.trim().split("\n")) {
 }
 
 const byId = new Map(INDUSTRIES.flatMap((g) => g.items).map((i) => [i.id, i.names]));
+
+export const isIndustry = (id: string) => byId.has(id);
 
 export function industryName(id: string, language: Language) {
   return byId.get(id)?.[language] ?? id;

@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import { availabilityText, birthDateLimits, today, type Availability } from "../availability";
 import { useHash, useHashTarget } from "../account";
-import { CATEGORIES } from "../categories";
 import { ChangePassword } from "../change-password";
 import { ChangeRequest, type Post } from "../change-request";
 import { capitalize, Field, PHONE_PATTERN, TextInput } from "../field";
-import { useLanguage, useTexts } from "../i18n";
-import { Dropdown } from "../dropdown";
+import { categoryLabel, useLanguage, useTexts } from "../i18n";
+import { isIndustry } from "../industries";
+import { IndustryPicker } from "../industry-picker";
 import { supabase } from "../supabase";
 import { AccountWelcome, cardClass, inputClass, primaryButton } from "../ui";
 
@@ -415,14 +415,16 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
                     </DetailRow>
                     <DetailRow
                       label={t.category}
-                      value={t.categories[saved.category as keyof typeof t.categories]?.label ?? saved.category}
+                      value={categoryLabel(t, language, saved.category)}
                       editing={editing}
                     >
-                      <Dropdown
+                      <IndustryPicker
+                        single
+                        required
                         label={t.category}
-                        value={form.category}
-                        onChange={(category) => change({ category })}
-                        options={CATEGORIES.map((key) => ({ value: key, label: t.categories[key].label }))}
+                        placeholder={t.chooseCategory}
+                        value={isIndustry(form.category) ? [form.category] : []}
+                        onChange={([category]) => change({ category })}
                       />
                     </DetailRow>
                     <DetailRow label={t.experienceYears} value={String(saved.experience_years)} editing={editing}>

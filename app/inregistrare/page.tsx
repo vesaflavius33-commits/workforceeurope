@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { authMessage } from "../auth-message";
 import { birthDateLimits } from "../availability";
-import { CATEGORIES } from "../categories";
+import { IndustryPicker } from "../industry-picker";
 import {
   CERTIFICATES_BUCKET,
   FILE_EXTENSIONS,
@@ -49,6 +49,7 @@ export default function Inregistrare() {
   const [status, setStatus] = useState<Message | "">("");
   const [created, setCreated] = useState<"" | "ready" | "confirm">("");
   const [loading, setLoading] = useState(false);
+  const [category, setCategory] = useState<string[]>([]);
   // Pagina rămâne în memorie după ce pleci: la întoarcere arată din nou formularul.
   useEffect(() => () => setCreated(""), []);
 
@@ -199,12 +200,14 @@ export default function Inregistrare() {
           />
         </Field>
         <Field label={t.category} required group>
-          <Dropdown
+          <IndustryPicker
+            single
             name="category"
             required
             label={t.category}
             placeholder={t.chooseCategory}
-            options={CATEGORIES.map((key) => ({ value: key, label: t.categories[key].label }))}
+            value={category}
+            onChange={setCategory}
           />
         </Field>
         <Field label={t.trade} required>

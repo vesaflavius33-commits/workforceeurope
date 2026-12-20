@@ -18,7 +18,7 @@ const SAMPLE_WORKER: MyWorker = {
   full_name: "Ion Popescu",
   phone: "+40 700 000 000",
   city: "București",
-  category: "constructii",
+  category: "zidarie",
   field: "Zidar",
   experience_years: 5,
   certificates: "",

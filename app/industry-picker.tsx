@@ -14,6 +14,8 @@ export function IndustryPicker({
   onChange,
   label,
   placeholder,
+  name = "fields",
+  count,
   single = false,
   required = false,
 }: {
@@ -21,6 +23,8 @@ export function IndustryPicker({
   onChange: (value: string[]) => void;
   label: string;
   placeholder?: string;
+  name?: string;
+  count?: (id: string) => number; // câte rezultate are fiecare domeniu, la filtre
   single?: boolean; // o singură alegere: lista se închide singură
   required?: boolean;
 }) {
@@ -80,7 +84,7 @@ export function IndustryPicker({
         <input
           tabIndex={-1}
           aria-hidden
-          name="fields"
+          name={name}
           required={required}
           value={value.join(",")}
           onChange={() => {}}
@@ -123,7 +127,7 @@ export function IndustryPicker({
                 className={inputClass}
               />
             </div>
-            <div role="listbox" aria-multiselectable={!single} aria-label={label} className="max-h-64 overflow-y-auto p-1.5">
+            <div role="listbox" aria-multiselectable={!single} aria-label={label} className="scheme-dark max-h-64 overflow-y-auto p-1.5">
               {groups.map(({ group, items }) => (
                 <div key={group || "alt"} role="group" aria-label={group || undefined} className="mb-1">
                   {group && <p aria-hidden className="px-3 pb-1 pt-2 text-xs font-semibold text-slate-400">{group}</p>}
@@ -144,7 +148,14 @@ export function IndustryPicker({
                       >
                         {value.includes(id) && "✓"}
                       </span>
-                      {names[language]}
+                      {count ? (
+                        <>
+                          <span className={`min-w-0 flex-1 ${count(id) ? "" : "text-slate-400"}`}>{names[language]}</span>
+                          <span className={`tabular-nums ${count(id) ? "font-bold" : "text-slate-400"}`}>{count(id)}</span>
+                        </>
+                      ) : (
+                        names[language]
+                      )}
                     </button>
                   ))}
                 </div>

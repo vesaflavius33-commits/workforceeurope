@@ -6,6 +6,7 @@ import { de } from "./de";
 import { en } from "./en";
 import { Flag } from "./flag";
 import { it } from "./it";
+import { industryName } from "../industries";
 import { ro, type CategoryKey, type Texts } from "./ro";
 
 const TEXTS: Record<Language, Texts> = { ro, en, it, de };
@@ -52,8 +53,9 @@ export function useTexts() {
   return TEXTS[useLanguage()];
 }
 
-export function categoryLabel(t: Texts, key: string) {
-  return (t.categories[key as CategoryKey] ?? t.categories.altele).label;
+// Categoria unui muncitor: un domeniu din listă sau, la înscrierile vechi, una din categoriile mari.
+export function categoryLabel(t: Texts, language: Language, key: string) {
+  return t.categories[key as CategoryKey]?.label ?? industryName(key, language);
 }
 
 // `up`: lista se deschide în sus (în josul meniului lateral).

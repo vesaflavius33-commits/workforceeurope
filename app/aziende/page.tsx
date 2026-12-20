@@ -13,12 +13,12 @@ import {
 import { BASIC_CONTACTS, CONTACT_PRICE_EUR } from "../prices";
 import { LaunchOffer } from "../plans";
 import { useHash, useHashTarget } from "../account";
-import { CATEGORIES, NON_EU } from "../categories";
+import { NON_EU } from "../categories";
 import { ChangePassword } from "../change-password";
 import { ConfirmationCard } from "../confirmation-card";
 import { categoryLabel, useLanguage, useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
-import { Dropdown } from "../dropdown";
+import { IndustryPicker } from "../industry-picker";
 import { supabase } from "../supabase";
 import { LoginForm } from "../login-form";
 import {
@@ -119,7 +119,7 @@ function Aziende() {
   const [requestCode, setRequestCode] = useState("");
   const [requests, setRequests] = useState<Record<string, "sending" | "sent" | "failed">>({});
   const [filter, setFilter] = useState("");
-  const [category, setCategory] = useState("");
+  const [picked, setPicked] = useState<string[]>([]); // categoriile alese la filtru
   const [categories, setCategories] = useState<Record<string, string>>({});
   const [nonEuIds, setNonEuIds] = useState<Set<string>>(new Set());
   const [showNonEu, setShowNonEu] = useState(false);
@@ -170,7 +170,7 @@ function Aziende() {
     const list = (data as Worker[]) ?? [];
     const wanted = new URLSearchParams(window.location.search).get("categorie");
     // Pagina rămâne în memorie: fără resetare, filtrul de la vizita trecută ascunde muncitori.
-    setCategory(CATEGORIES.find((key) => key === wanted) ?? "");
+    setPicked([]);
     setShowNonEu(wanted === NON_EU);
     setFilter("");
     supabase
@@ -429,7 +429,7 @@ function Aziende() {
             {contacts[w.id] && (
               <p className="mt-0.5 break-words text-sm font-medium text-violet-200">{w.field}</p>
             )}
-            <p className="mt-0.5 text-xs text-slate-300">{categoryLabel(t, categories[w.id] ?? "altele")}</p>
+            <p className="mt-0.5 text-xs text-slate-300">{categoryLabel(t, language, categories[w.id] ?? "alt")}</p>
           </div>
           {chosen && section !== "personal-ales" && (chosen.has(w.id) ? (
             <span className="shrink-0 whitespace-nowrap rounded-full border border-emerald-300/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-200">
@@ -566,14 +566,14 @@ function Aziende() {
   // Câte persoane are fiecare categorie în lista aleasă (UE sau extracomunitari).
   const inList = workers.filter((w) => nonEuIds.has(w.id) === showNonEu && (subscribed || !showNonEu));
   const perCategory = (key: string) =>
-    inList.filter((w) => (categories[w.id] ?? "altele") === key).length;
+    inList.filter((w) => (categories[w.id] ?? "alt") === key).length;
 
   const shown = workers.filter(
     (w) =>
       nonEuIds.has(w.id) === showNonEu &&
       (subscribed || !showNonEu) &&
       w.field.toLowerCase().includes(filter.toLowerCase()) &&
-      (!category || (categories[w.id] ?? "altele") === category)
+      (picked.length === 0 || picked.includes(categories[w.id] ?? "alt"))
   );
 
   return (
@@ -673,28 +673,16 @@ function Aziende() {
                 ))}
               </div>
 
-              {category ? (
-                // Într-o categorie, titlul este chiar numele ei, ca firma să știe unde se află.
-                <h1 className="mb-4 text-xl font-bold sm:mb-2 max-[359px]:text-lg sm:text-2xl">
-                  {categoryLabel(t, category)}
-                </h1>
-              ) : (
-                // Nu se vede pe ecran; îl aud cei care folosesc un cititor de ecran.
-                <h1 className="sr-only">{t.availableWorkers}</h1>
-              )}
+              {/* Nu se vede pe ecran; îl aud cei care folosesc un cititor de ecran. */}
+              <h1 className="sr-only">{t.availableWorkers}</h1>
 
               <div className="mb-4 sm:mb-3">
-                <Dropdown
+                <IndustryPicker
                   label={t.category}
-                  value={category}
-                  onChange={setCategory}
-                  options={[
-                    { value: "", label: `${t.allCategories} (${inList.length})` },
-                    ...CATEGORIES.map((key) => ({
-                      value: key,
-                      label: `${t.categories[key].label} (${perCategory(key)})`,
-                    })),
-                  ]}
+                  placeholder={`${t.allCategories} (${inList.length})`}
+                  value={picked}
+                  onChange={setPicked}
+                  count={perCategory}
                 />
               </div>
 
@@ -723,10 +711,10 @@ function Aziende() {
                 {listReady && shown.length === 0 && (subscribed || !showNonEu) && (
                   <div>
                     <p className="text-slate-300">{t.noWorkers}</p>
-                    {(category || filter) && (
+                    {(picked.length > 0 || filter) && (
                       <button
                         onClick={() => {
-                          setCategory("");
+                          setPicked([]);
                           setFilter("");
                         }}
                         className="btn btn-ghost mt-3 px-4 py-2"

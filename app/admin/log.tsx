@@ -58,7 +58,7 @@ export function shown(key: string, value: unknown) {
   if (key === "non_eu") return value ? "În afara UE" : "UE";
   if (value === null || value === undefined || value === "") return "gol";
   if (key === "country") return countryName(String(value), "ro");
-  if (key === "category") return ro.categories[value as CategoryKey]?.label ?? String(value);
+  if (key === "category") return ro.categories[value as CategoryKey]?.label ?? industryName(String(value), "ro");
   if (key === "birth_date") return day(String(value));
   return String(value);
 }
