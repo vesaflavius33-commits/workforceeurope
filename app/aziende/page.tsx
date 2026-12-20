@@ -36,6 +36,8 @@ import { activePlan, isOpen, SubscriptionSection, type Subscription } from "./su
 import { PARTNERS } from "../i18n/partners";
 import { PLANS } from "../i18n/plans";
 import { TEAM } from "../i18n/team";
+import { MESSAGES } from "../i18n/messages";
+import { Messages, type ChatStart } from "../messages";
 import { Activity } from "./activity";
 import { TeamSection, type MyTeam } from "./team";
 import { ContactForm } from "../contact/contact-content";
@@ -103,7 +105,7 @@ function Aziende() {
   // Fără alegere se vede pagina de bun venit; din linkurile de categorii, direct personalul.
   const section = ["datele-firmei", "parola"].includes(hash)
     ? "profil"
-    : ["personal", "personal-ales", "parteneriate", "contact-firma", ...(member ? [] : ["abonament", "echipa"])].includes(hash)
+    : ["personal", "personal-ales", "mesaje", "parteneriate", "contact-firma", ...(member ? [] : ["abonament", "echipa"])].includes(hash)
       ? hash
       : searchParams.has("categorie")
         ? "personal"
@@ -114,6 +116,7 @@ function Aziende() {
     setCameWithNew(wantsNew);
     setCreating(wantsNew);
   }
+  const [chatStart, setChatStart] = useState<ChatStart | null>(null);
   const [created, setCreated] = useState(false);
   // Pagina rămâne în memorie după ce pleci: la întoarcere arată din nou formularul.
   useEffect(() => () => setCreated(false), []);
@@ -303,6 +306,11 @@ function Aziende() {
     // La limită, butonul se schimbă singur în plata pentru un contact.
     if (error || data === "gone") setStatus("contactsFailed");
     setOpening("");
+  }
+
+  function openChat(start: ChatStart) {
+    setChatStart(start);
+    window.location.hash = "mesaje";
   }
 
   async function openStripe(path: string, body: Record<string, unknown>) {
@@ -543,12 +551,21 @@ function Aziende() {
               </>
             )
           ) : contacts[w.id] ? (
-            <a
-              href={`tel:${contacts[w.id].phone.replace(/[^\d+]/g, "")}`}
-              className="block rounded-xl border border-emerald-300/30 bg-emerald-500/10 px-4 py-2.5 text-center text-base font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
-            >
-              {contacts[w.id].phone}
-            </a>
+            <div className="grid gap-2">
+              <a
+                href={`tel:${contacts[w.id].phone.replace(/[^\d+]/g, "")}`}
+                className="block rounded-xl border border-emerald-300/30 bg-emerald-500/10 px-4 py-2.5 text-center text-base font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
+              >
+                {contacts[w.id].phone}
+              </a>
+              <button
+                type="button"
+                onClick={() => openChat({ worker: w.id, name: contacts[w.id].full_name, about: w.field })}
+                className="btn btn-primary w-full px-4 py-2.5"
+              >
+                {MESSAGES[language].write}
+              </button>
+            </div>
           ) : contactsLeft > 0 ? (
             <button
               onClick={() => openContact(w.id)}
@@ -684,6 +701,7 @@ function Aziende() {
               tiles={[
                 { href: "#personal", icon: "search", label: t.findStaffSection, text: t.tileFindStaff },
                 { href: "#personal-ales", icon: "star", label: t.chosenSection, text: t.tileChosen },
+                { href: "#mesaje", icon: "chat", label: MESSAGES[language].menu, text: MESSAGES[language].tileCompany },
                 ...(member && team?.role === "member" && !team.partners
                   ? []
                   : [{ href: "#parteneriate", icon: "partners", label: PARTNERS[language].menu, text: PARTNERS[language].tile } as const]),
@@ -694,7 +712,7 @@ function Aziende() {
                       { href: "#abonament", icon: "key", label: p.menu, text: p.tile },
                       { href: "#datele-firmei", icon: "building", label: t.companyProfile, text: t.tileProfile },
                     ] as const)),
-                { href: "#contact-firma", icon: "chat", label: t.contactSection, text: t.tileContact },
+                { href: "#contact-firma", icon: "mail", label: t.contactSection, text: t.tileContact },
               ]}
             />
           )}
@@ -825,6 +843,10 @@ function Aziende() {
             </div>
           )}
 
+          {section === "mesaje" && (
+            <Messages post={postAsCompany} role="company" start={chatStart} onLeave={() => setChatStart(null)} />
+          )}
+
           {section === "parteneriate" && (
             team?.role === "member" && !team.partners ? (
               <div id="parteneriate" className={`${cardClass} mb-6 scroll-mt-4`}>
@@ -832,7 +854,7 @@ function Aziende() {
                 <p className="mt-4 text-slate-300">{teamTexts.noPartners}</p>
               </div>
             ) : (
-              <Partnerships post={postAsCompany} member={member} />
+              <Partnerships post={postAsCompany} member={member} onWrite={openChat} />
             )
           )}
 

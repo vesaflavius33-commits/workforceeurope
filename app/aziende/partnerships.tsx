@@ -8,7 +8,9 @@ import { Field, PHONE_PATTERN, RequiredMark, TextInput } from "../field";
 import { useLanguage, useTexts } from "../i18n";
 import { PARTNERS, type PartnerTexts } from "../i18n/partners";
 import { PLANS } from "../i18n/plans";
+import { MESSAGES } from "../i18n/messages";
 import { TEAM } from "../i18n/team";
+import type { ChatStart } from "../messages";
 import { IndustryPicker } from "../industry-picker";
 import { industryName } from "../industries";
 import { supabase } from "../supabase";
@@ -53,7 +55,8 @@ type ErrorKey = keyof PartnerTexts["errors"];
 
 const box = "rounded-xl border px-4 py-3 text-sm";
 
-function ContactBox({ contact, p }: { contact: Contact; p: PartnerTexts }) {
+function ContactBox({ contact, p, onWrite }: { contact: Contact; p: PartnerTexts; onWrite: () => void }) {
+  const language = useLanguage();
   return (
     <div className={`${box} border-emerald-300/30 bg-emerald-500/10`}>
       <p className="font-semibold text-emerald-200">{p.connected}</p>
@@ -66,6 +69,7 @@ function ContactBox({ contact, p }: { contact: Contact; p: PartnerTexts }) {
         <a href={`mailto:${contact.email}`} className="break-all font-semibold underline">{contact.email}</a>
       </p>
       <p className="mt-2 text-slate-300">{p.connectedNote}</p>
+      <button type="button" onClick={onWrite} className="btn btn-primary mt-3 w-full px-4 py-2.5">{MESSAGES[language].write}</button>
     </div>
   );
 }
@@ -128,7 +132,9 @@ function ContactFields({ phone, email, p }: { phone?: string; email?: string; p:
 export function Partnerships({
   post,
   member = false,
+  onWrite,
 }: {
+  onWrite: (start: ChatStart) => void;
   member?: boolean; // un coleg: abonamentul îl alege doar contul principal
   // Trimite un pas către server, în numele firmei; null dacă sesiunea a expirat.
   post: (path: string, body: Record<string, unknown>) => Promise<Response | null>;
@@ -484,7 +490,7 @@ export function Partnerships({
                           <button type="button" disabled={busy} onClick={() => server({ action: "answer", id: r.id, accept: true })} className="btn btn-primary px-3 py-2.5">{p.accept}</button>
                         </div>
                       ) : r.contact ? (
-                        <ContactBox contact={r.contact} p={p} />
+                        <ContactBox contact={r.contact} p={p} onWrite={() => onWrite({ request: r.id, name: r.contact!.name, about: ad.title ?? "" })} />
                       ) : (
                         <p role="status" className="text-sm text-slate-300">{p.youRefused}</p>
                       )}
@@ -506,7 +512,7 @@ export function Partnerships({
           {sent.map((r) => (
             <AdCard key={r.id} ad={r} by={r.by}>
               {r.contact ? (
-                <ContactBox contact={r.contact} p={p} />
+                <ContactBox contact={r.contact} p={p} onWrite={() => onWrite({ request: r.id, name: r.contact!.name, about: r.title })} />
               ) : (
                 <p className={`${box} border-white/15 bg-black/20 text-center text-slate-200`}>
                   {r.status === "pending" ? p.pending : p.refused}

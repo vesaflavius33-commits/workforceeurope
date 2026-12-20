@@ -33,9 +33,10 @@ export function LoginForm() {
       setBusy(false);
       return;
     }
-    window.location.replace(
-      data.user.app_metadata.admin === true ? "/admin" : data.user.user_metadata.worker ? "/muncitor" : "/aziende"
-    );
+    const page = data.user.app_metadata.admin === true ? "/admin" : data.user.user_metadata.worker ? "/muncitor" : "/aziende";
+    // Din e-mailul despre un mesaj nou se ajunge direct la „Mesaje”.
+    if (window.location.hash === "#mesaje" && window.location.pathname === page) window.location.reload();
+    else window.location.replace(page);
   }
 
   async function resetPassword(e: React.FormEvent<HTMLFormElement>) {

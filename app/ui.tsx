@@ -10,6 +10,8 @@ import { LanguageSwitcher, useLanguage, useTexts } from "./i18n";
 import { PARTNERS } from "./i18n/partners";
 import { PLANS } from "./i18n/plans";
 import { TEAM } from "./i18n/team";
+import { MESSAGES } from "./i18n/messages";
+import { useUnread, useUnreadCheck } from "./unread";
 
 export const inputClass =
   "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-slate-400 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-500/40";
@@ -98,6 +100,16 @@ export function Icon({ name }: { name: IconName }) {
 
 type MenuItem = { href: string; icon: IconName; label: string };
 
+// Câte discuții au mesaje necitite, lângă „Mesaje”.
+function UnreadBadge() {
+  const m = MESSAGES[useLanguage()];
+  const unread = useUnread();
+  if (!unread) return null;
+  return (
+    <span aria-label={m.unread(unread)} className="shrink-0 rounded-full bg-rose-600 px-2 py-0.5 text-xs font-bold leading-none text-white">{unread}</span>
+  );
+}
+
 // Prima pagină a contului: îi spune omului că e contul lui și ce poate face de aici.
 export function AccountWelcome({
   title,
@@ -129,6 +141,7 @@ export function AccountWelcome({
               <span className="block font-semibold leading-snug text-white">{tile.label}</span>
               <span className="mt-0.5 block text-sm leading-snug text-slate-300">{tile.text}</span>
             </span>
+            {tile.href === "#mesaje" && <UnreadBadge />}
             <span aria-hidden className="text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-sky-300">›</span>
           </a>
         ))}
@@ -149,6 +162,16 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
   const language = useLanguage();
   const pathname = usePathname();
   const hash = useHash();
+  const unread = useUnread();
+  // Adminul care se uită la contul de muncitor vede un om de exemplu, fără mesaje.
+  useUnreadCheck(account === "company" || (account === "worker" && !admin));
+  // E-mailurile pleacă în limba folosită pe site.
+  useEffect(() => {
+    if (!account || admin) return;
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session && data.session.user.user_metadata.language !== language) void supabase.auth.updateUser({ data: { language } });
+    });
+  }, [account, admin, language]);
   const [open, setOpen] = useState(false);
   // Pe calculator meniul stă strâns la iconițe și se deschide singur cât ții mouse-ul pe el.
   const [wide, setWide] = useState(false);
@@ -203,6 +226,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
           { href: "/aziende", icon: "home", label: t.accountHome },
           { href: "/aziende#personal", icon: "search", label: t.findStaffSection },
           { href: "/aziende#personal-ales", icon: "star", label: t.chosenSection },
+          { href: "/aziende#mesaje", icon: "chat", label: MESSAGES[language].menu },
           { href: "/aziende#parteneriate", icon: "partners", label: PARTNERS[language].menu },
           // Plata, echipa și datele firmei sunt doar ale contului principal.
           ...(member
@@ -212,11 +236,12 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
                 { href: "/aziende#abonament", icon: "key", label: PLANS[language].menu },
                 { href: "/aziende#datele-firmei", icon: "building", label: t.companyProfile },
               ] as const)),
-          { href: "/aziende#contact-firma", icon: "chat", label: t.contactSection },
+          { href: "/aziende#contact-firma", icon: "mail", label: t.contactSection },
         ]
       : account === "worker"
         ? [
             { href: "/muncitor", icon: "home", label: t.accountHome },
+            { href: "/muncitor#mesaje", icon: "chat", label: MESSAGES[language].menu },
             { href: "/muncitor#disponibilitate", icon: "calendar", label: t.availability },
             { href: "/muncitor#datele-mele", icon: "user", label: t.myDetails },
             { href: "/muncitor#parola", icon: "key", label: t.changePassword },
@@ -331,8 +356,12 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
             const cls = `${itemClass} ${active ? "silver font-semibold" : "text-slate-200 hover:bg-white/10"}`;
             const inner = (
               <>
-                <Icon name={item.icon} />
-                {!compact && <span>{item.label}</span>}
+                <span className="relative">
+                  <Icon name={item.icon} />
+                  {compact && unread > 0 && itemHash === "mesaje" && <span className="absolute -right-1 -top-1 size-2.5 rounded-full bg-rose-500" />}
+                </span>
+                {!compact && <span className="min-w-0 flex-1">{item.label}</span>}
+                {!compact && itemHash === "mesaje" && <UnreadBadge />}
               </>
             );
             // Legăturile cu # schimbă doar secțiunea pe aceeași pagină.
@@ -384,8 +413,9 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
           onClick={() => setOpen(true)}
           aria-label={t.menuOpen}
           aria-expanded={open}
-          className="rounded-xl border border-white/15 bg-slate-900/80 p-2.5 text-white transition hover:bg-slate-800 lg:invisible"
+          className="relative rounded-xl border border-white/15 bg-slate-900/80 p-2.5 text-white transition hover:bg-slate-800 lg:invisible"
         >
+          {unread > 0 && <span className="absolute -right-1 -top-1 size-3 rounded-full bg-rose-500"><span className="sr-only">{MESSAGES[language].unread(unread)}</span></span>}
           <svg aria-hidden viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>

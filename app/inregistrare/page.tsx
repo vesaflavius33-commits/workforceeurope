@@ -12,7 +12,7 @@ import {
   MAX_FILE_MB,
   MAX_FILES,
 } from "../certificates";
-import { useTexts } from "../i18n";
+import { useLanguage, useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
 import { Dropdown } from "../dropdown";
 import { capitalize, Field, PHONE_PATTERN, RequiredMark, TextInput } from "../field";
@@ -47,6 +47,7 @@ async function uploadCertificates(files: File[]): Promise<string[] | null> {
 
 export default function Inregistrare() {
   const t = useTexts();
+  const language = useLanguage();
   const [status, setStatus] = useState<Message | "">("");
   const [created, setCreated] = useState<"" | "ready" | "confirm">("");
   const [loading, setLoading] = useState(false);
@@ -101,7 +102,7 @@ export default function Inregistrare() {
       email: String(form.get("email")),
       password: String(form.get("password")),
       options: {
-        data: { worker },
+        data: { worker, language },
         emailRedirectTo: `${window.location.origin}/muncitor`,
       },
     });

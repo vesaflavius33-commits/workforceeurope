@@ -4,11 +4,13 @@ import { useEffect, useState } from "react";
 import { availabilityText, birthDateLimits, today, type Availability } from "../availability";
 import { useHash, useHashTarget } from "../account";
 import { ChangePassword } from "../change-password";
-import { ChangeRequest, type Post } from "../change-request";
+import { ChangeRequest, useAccountPost } from "../change-request";
 import { capitalize, Field, PHONE_PATTERN, TextInput } from "../field";
 import { categoryLabel, useLanguage, useTexts } from "../i18n";
 import { MAX_WORKER_INDUSTRIES, splitIndustries } from "../industries";
 import { IndustryPicker } from "../industry-picker";
+import { MESSAGES } from "../i18n/messages";
+import { Messages } from "../messages";
 import { supabase } from "../supabase";
 import { AccountWelcome, cardClass, inputClass, primaryButton } from "../ui";
 
@@ -135,8 +137,9 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
   const [editingAvailability, setEditingAvailability] = useState(false);
   // Din meniul din stânga se alege ce parte a contului se vede; fără alegere, „Disponibilitate”.
   const hash = useHash();
-  const section = ["disponibilitate", "datele-mele", "parola"].includes(hash) ? hash : "acasa";
+  const section = ["mesaje", "disponibilitate", "datele-mele", "parola"].includes(hash) ? hash : "acasa";
   useHashTarget(true);
+  const post = useAccountPost();
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setEmail(data.session?.user.email ?? ""));
@@ -239,6 +242,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
             title={t.workerWelcomeTitle}
             intro={t.workerWelcomeIntro}
             tiles={[
+              { href: "#mesaje", icon: "chat", label: MESSAGES[language].menu, text: MESSAGES[language].tileWorker },
               { href: "#disponibilitate", icon: "calendar", label: t.availability, text: t.tileAvailability },
               { href: "#datele-mele", icon: "user", label: t.myDetails, text: t.tileDetails },
               { href: "#parola", icon: "key", label: t.changePassword, text: t.tilePassword },
@@ -246,6 +250,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
             ]}
           />
         )}
+        {section === "mesaje" && <Messages post={post} role="worker" preview={preview} />}
         {section === "disponibilitate" && (
         <section id="disponibilitate" className={`${cardClass} scroll-mt-4`}>
           <h2 className="section-title no-toggle">{t.availability}</h2>
@@ -493,14 +498,7 @@ function PersonalChange({ saved, preview }: { saved: MyWorker; preview: boolean 
   const t = useTexts();
   const language = useLanguage();
   const labels = { full_name: t.fullName, birth_date: t.birthDate, phone: t.phone, city: t.city };
-  const post: Post = async (path, body) => {
-    const { data } = await supabase.auth.getSession(); // reînnoiește singură o sesiune expirată
-    return fetch(path, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...body, language, accessToken: data.session?.access_token }),
-    }).catch(() => null);
-  };
+  const post = useAccountPost();
   return (
     <div className="rounded-xl border border-white/10 bg-black/20 px-4 pb-4 text-sm">
       <ChangeRequest

@@ -12,6 +12,19 @@ type Data = Record<string, unknown>;
 type Change = { status: "pending" | "accepted" | "refused"; changes: Data; reason: string };
 export type Post = (path: string, body: Data) => Promise<Response | null>;
 
+// Trimite către server în numele contului conectat.
+export function useAccountPost(): Post {
+  const language = useLanguage();
+  return async (path, body) => {
+    const { data } = await supabase.auth.getSession(); // reînnoiește singură o sesiune expirată
+    return fetch(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...body, language, accessToken: data.session?.access_token }),
+    }).catch(() => null);
+  };
+}
+
 export function ChangeRequest<F>({ kind, post, start, toData, rows, example, children }: {
   kind: "company" | "worker";
   post: Post;

@@ -14,6 +14,7 @@ import { Log } from "./log";
 import { People, postAsAdmin, verifyCompany } from "./people";
 import { PhoneCode, Phones } from "./phone-code";
 import { Offer, type Plans } from "./offer";
+import { ReportedChats, type ReportedChat } from "./reported-chats";
 import { Requests, type RequestCounts } from "./requests";
 
 // Panoul administratorului, doar în română. Datele vin numai după parolă și codul de pe
@@ -76,24 +77,27 @@ function Panel() {
   const [requests, setRequests] = useState<RequestCounts | null>(null);
   const [changes, setChanges] = useState<Change[]>([]);
   const [workerChanges, setWorkerChanges] = useState<Change[]>([]);
+  const [chats, setChats] = useState<ReportedChat[]>([]);
   const [openId, setOpenId] = useState<string>(); // fișa deschisă dintr-o cerere
   const [days, setDays] = useState<(typeof DAYS)[number]>(7);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
   const load = useCallback(async () => {
-    const [o, c, r, p, h, w] = await Promise.all([
+    const [o, c, r, p, h, w, d] = await Promise.all([
       supabase.rpc("admin_overview"),
       supabase.rpc("partner_admin_list"),
       supabase.rpc("admin_requests", { p_status: "new", p_offset: 0 }),
       supabase.rpc("admin_plans"),
       supabase.rpc("admin_changes"),
       supabase.rpc("admin_worker_changes"),
+      supabase.rpc("admin_chats"),
     ]);
-    if (!o.data || !c.data || !r.data || !p.data || !h.data || !w.data) return setFailed(true);
+    if (!o.data || !c.data || !r.data || !p.data || !h.data || !w.data || !d.data) return setFailed(true);
     setRequests(r.data.counts);
     setChanges(h.data as Change[]);
     setWorkerChanges(w.data as Change[]);
+    setChats(d.data as ReportedChat[]);
     setPlans(p.data as Plans);
     setOverview(o.data as Overview);
     setChecks(c.data as AdminData);
@@ -129,7 +133,7 @@ function Panel() {
     </div>
   );
 
-  const toCheck = checks ? checks.companies.length + checks.reports.length : 0;
+  const toCheck = checks ? checks.companies.length + checks.reports.length + chats.length : 0;
   const newRequests = requests?.new ?? 0;
   const todo: { icon: IconName; n: number; label: string; text: string; go?: () => void }[] =
     overview && checks
@@ -139,6 +143,7 @@ function Panel() {
           { icon: "user", n: workerChanges.length, label: "Modificări cerute de muncitori", text: "Le accepți sau le refuzi", go: () => setTab("cereri") },
           { icon: "building", n: checks.companies.length, label: "Firme de verificat", text: "Așteaptă aprobarea ta", go: () => setTab("verificari") },
           { icon: "partners", n: checks.reports.length, label: "Anunțuri raportate", text: "Le păstrezi sau le scoți", go: () => setTab("verificari") },
+          { icon: "chat", n: chats.length, label: "Discuții raportate", text: "Le citești și hotărăști", go: () => setTab("verificari") },
           { icon: "mail", n: overview.unpaid.length, label: "Abonamente neplătite", text: overview.unpaid.map((u) => `${u.name} (din ${dateTime(u.since)})`).join("; ") },
         ]
       : [];
@@ -203,6 +208,12 @@ function Panel() {
         <section className={`${cardClass} mt-6`}>
           <h2 className="section-title no-toggle">Verificări</h2>
           <PartnerAdmin data={checks} busy={busy} onVerify={verify} onReport={closeReport} />
+          <ReportedChats
+            chats={chats}
+            busy={busy}
+            onClose={(id, lock) => run(async () => (await supabase.rpc("admin_chat_close", { p_chat: id, p_lock: lock })).data)}
+            onOpen={openCard}
+          />
         </section>
       )}
 
