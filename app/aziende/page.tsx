@@ -131,6 +131,7 @@ function Aziende() {
   const [subMessage, setSubMessage] = useState<Message | "">("");
   // Personalul ales de firmă; null cât nu e încărcat (sau dacă tabelul lipsește).
   const [chosen, setChosen] = useState<Set<string> | null>(null);
+  const [removing, setRemoving] = useState(""); // omul pentru care se cere confirmarea scoaterii
   // Câți sunt în total, scris pe butoanele UE / extracomunitari.
   const [counts, setCounts] = useState<{ eu: number; nonEu: number } | null>(null);
 
@@ -388,18 +389,19 @@ function Aziende() {
   const subscribed = plan !== null;
   const contactsLeft = plan === "basic" ? Math.max(0, BASIC_CONTACTS - (subscription?.contacts_used ?? 0)) : 0;
 
-  // „☆ Alege”: firma își păstrează oamenii care o interesează în „Personal ales”.
-  async function toggleChosen(id: string) {
+  // „+ Alege”: firma își păstrează oamenii care o interesează în „Personal ales”. Din listă doar se
+  // adaugă; se scot numai din „Personal ales”, cu confirmare, ca o apăsare din greșeală să nu șteargă.
+  async function setChosenWorker(id: string, keep: boolean) {
     if (!chosen) return;
     const before = chosen;
     const next = new Set(chosen);
-    const remove = next.has(id);
-    if (remove) next.delete(id);
-    else next.add(id);
+    if (keep) next.add(id);
+    else next.delete(id);
+    setRemoving("");
     setChosen(next);
-    const { error } = remove
-      ? await supabase.from("saved_workers").delete().eq("worker_id", id)
-      : await supabase.from("saved_workers").insert({ worker_id: id });
+    const { error } = keep
+      ? await supabase.from("saved_workers").insert({ worker_id: id })
+      : await supabase.from("saved_workers").delete().eq("worker_id", id);
     if (error) setChosen(before);
   }
 
@@ -429,16 +431,19 @@ function Aziende() {
             )}
             <p className="mt-0.5 text-xs text-slate-300">{categoryLabel(t, categories[w.id] ?? "altele")}</p>
           </div>
-          {chosen && (
+          {chosen && section !== "personal-ales" && (chosen.has(w.id) ? (
+            <span className="shrink-0 whitespace-nowrap rounded-full border border-emerald-300/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-200">
+              {t.chosenWorker}
+            </span>
+          ) : (
             <button
               type="button"
-              aria-pressed={chosen.has(w.id)}
-              onClick={() => toggleChosen(w.id)}
-              className={`btn shrink-0 whitespace-nowrap px-3 py-1 text-xs ${chosen.has(w.id) ? "btn-primary" : "btn-ghost"}`}
+              onClick={() => setChosenWorker(w.id, true)}
+              className="btn btn-ghost shrink-0 whitespace-nowrap px-3 py-1 text-xs"
             >
-              {chosen.has(w.id) ? t.chosenWorker : t.chooseWorker}
+              {t.chooseWorker}
             </button>
-          )}
+          ))}
         </div>
         <p className="mt-3 border-t border-white/10 pt-3 text-sm text-slate-100">
           {[w.city, w.age != null && t.ageYears(w.age)].filter(Boolean).join(" · ")}
@@ -531,6 +536,27 @@ function Aziende() {
               {t.unlockContact(CONTACT_PRICE_EUR)}
             </button>
           )}
+          {section === "personal-ales" && (removing === w.id ? (
+            <div role="group" aria-label={t.removeChosen} className="mt-3 rounded-xl border border-rose-300/40 bg-rose-500/10 p-3">
+              <p className="text-sm text-rose-50">{t.removeChosenAsk}</p>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <button type="button" autoFocus onClick={() => setRemoving("")} className="btn btn-primary px-2 py-2.5 text-sm">
+                  {t.cancel}
+                </button>
+                <button type="button" onClick={() => setChosenWorker(w.id, false)} className="btn btn-ghost px-2 py-2.5 text-sm">
+                  {t.removeChosenYes}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setRemoving(w.id)}
+              className="mx-auto mt-3 block px-3 py-1.5 text-sm text-slate-300 underline underline-offset-2 transition hover:text-white"
+            >
+              {t.removeChosen}
+            </button>
+          ))}
         </div>
       </div>
     );
