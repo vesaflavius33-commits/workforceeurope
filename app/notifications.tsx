@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useAccountPost } from "./change-request";
 import { useLanguage, useTexts } from "./i18n";
 import { PUSH } from "./i18n/push";
-import { disablePush, enablePush, pushEndpoint, pushState, type PushState } from "./push-client";
+import { askPush, disablePush, enablePush, PUSH_CHANGED, pushEndpoint, pushState, type PushState } from "./push-client";
 import { cardClass } from "./ui";
 
 // „Notificări”: se activează pe fiecare telefon sau calculator în parte.
@@ -12,7 +11,6 @@ export function Notifications({ role }: { role: "company" | "worker" | "admin" }
   const t = useTexts();
   const language = useLanguage();
   const p = PUSH[language];
-  const post = useAccountPost();
   const [state, setState] = useState<PushState>("loading");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<"" | "failed" | "testSent" | "too_many">("");
@@ -22,11 +20,12 @@ export function Notifications({ role }: { role: "company" | "worker" | "admin" }
     check();
     // Poate le-a permis sau le-a oprit între timp din setările telefonului.
     document.addEventListener("visibilitychange", check);
-    return () => document.removeEventListener("visibilitychange", check);
+    window.addEventListener(PUSH_CHANGED, check);
+    return () => {
+      document.removeEventListener("visibilitychange", check);
+      window.removeEventListener(PUSH_CHANGED, check);
+    };
   }, []);
-
-  const ask = async (body: Record<string, unknown>) =>
-    (await post("/api/push", body))?.json().catch(() => null) as Promise<{ result?: string; key?: string } | null>;
 
   async function run(step: () => Promise<typeof message | void>) {
     setBusy(true);
@@ -35,7 +34,7 @@ export function Notifications({ role }: { role: "company" | "worker" | "admin" }
     setBusy(false);
   }
   const enable = () => run(async () => {
-    const next = await enablePush(language, async () => (await ask({ action: "key" }))?.key ?? null);
+    const next = await enablePush(language, async () => (await askPush({ action: "key" }))?.key ?? null);
     if (next === "failed") return "failed";
     setState(next);
   });
@@ -44,7 +43,7 @@ export function Notifications({ role }: { role: "company" | "worker" | "admin" }
     setState("off");
   });
   const test = () => run(async () => {
-    const result = (await ask({ action: "test", endpoint: await pushEndpoint() }))?.result;
+    const result = (await askPush({ action: "test", endpoint: await pushEndpoint() }))?.result;
     return result === "ok" ? "testSent" : result === "too_many" ? "too_many" : "failed";
   });
 

@@ -5,6 +5,20 @@ import { supabase } from "./supabase";
 // Notificările pe dispozitivul acesta: pornite, oprite, ținute la zi.
 export type PushState = "loading" | "ios" | "old" | "denied" | "off" | "on";
 
+// Se trimite când notificările pornesc sau se opresc, ca secțiunea și fereastra să arate la fel.
+export const PUSH_CHANGED = "fidelis-push-changed";
+const changed = () => window.dispatchEvent(new Event(PUSH_CHANGED));
+
+export async function askPush(body: Record<string, unknown>): Promise<{ result?: string; key?: string } | null> {
+  const { data } = await supabase.auth.getSession();
+  const res = await fetch("/api/push", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...body, accessToken: data.session?.access_token }),
+  }).catch(() => null);
+  return (await res?.json().catch(() => null)) ?? null;
+}
+
 const isIOS = () =>
   /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const isInstalled = () =>
@@ -41,22 +55,33 @@ export async function enablePush(language: string, getKey: () => Promise<string 
   try {
     const permission = await Notification.requestPermission();
     if (permission !== "granted") return permission === "denied" ? "denied" : "off";
-    await navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" });
-    const registration = await navigator.serviceWorker.ready;
-    const key = await getKey();
-    if (!key) return "failed";
-    const options = { userVisibleOnly: true, applicationServerKey: bytes(key) };
-    const subscription = await registration.pushManager.subscribe(options).catch(async () => {
-      // O înscriere veche, făcută cu altă cheie.
-      await (await registration.pushManager.getSubscription())?.unsubscribe();
-      return registration.pushManager.subscribe(options);
-    });
-    if (await save(subscription, language)) return "on";
-    await subscription.unsubscribe();
-    return "failed";
+    // Dacă browserul nu răspunde, omul vede că nu a mers și poate încerca din nou.
+    return await Promise.race([
+      subscribe(language, getKey),
+      new Promise<"failed">((done) => setTimeout(() => done("failed"), 20_000)),
+    ]);
   } catch {
     return "failed";
   }
+}
+
+async function subscribe(language: string, getKey: () => Promise<string | null>): Promise<PushState | "failed"> {
+  await navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" });
+  const registration = await navigator.serviceWorker.ready;
+  const key = await getKey();
+  if (!key) return "failed";
+  const options = { userVisibleOnly: true, applicationServerKey: bytes(key) };
+  const subscription = await registration.pushManager.subscribe(options).catch(async () => {
+    // O înscriere veche, făcută cu altă cheie.
+    await (await registration.pushManager.getSubscription())?.unsubscribe();
+    return registration.pushManager.subscribe(options);
+  });
+  if (await save(subscription, language)) {
+    changed();
+    return "on";
+  }
+  await subscription.unsubscribe();
+  return "failed";
 }
 
 // Și la ieșirea din cont, ca notificările să nu ajungă la altcineva pe același telefon.
@@ -68,6 +93,7 @@ export async function disablePush() {
       subscription.unsubscribe(),
       supabase.rpc("push_remove", { p_endpoint: subscription.endpoint }),
     ]);
+    changed();
     return stopped;
   } catch {
     return false;

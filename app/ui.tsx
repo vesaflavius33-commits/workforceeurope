@@ -13,6 +13,7 @@ import { TEAM } from "./i18n/team";
 import { MESSAGES } from "./i18n/messages";
 import { PUSH } from "./i18n/push";
 import { disablePush, syncPush } from "./push-client";
+import { PushPrompt } from "./push-prompt";
 import { useUnread, useUnreadCheck } from "./unread";
 
 export const inputClass =
@@ -465,6 +466,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
       >
         {panel(!wide, false)}
       </aside>
+      {(account || admin) && <PushPrompt admin={admin} />}
     </>
   );
 }
