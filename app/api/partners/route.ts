@@ -305,7 +305,23 @@ async function notify(body: Record<string, unknown>, userId: string) {
   await notifyPhones({ partners: ad.company_id }, (l) => ({
     title: PARTNERS[l].mail.requestTitle, body: oneLine(ad.title).slice(0, 120),
   }), "/aziende#parteneriate", `anunt-${adId}`);
+  // Firma fără abonament află doar că a fost contactată, nu și de cine.
+  const { data: plan } = await server
+    .from("subscriptions").select("company_id").eq("company_id", ad.company_id)
+    .in("status", ["active", "trialing"]).maybeSingle().throwOnError();
   const c = await company(requester);
+  if (!c.verified_at) await tellUs("Firmă de verificat: a trimis o cerere", requester);
+  if (!plan) {
+    await send(await partnerEmails(ad.company_id), {
+      language,
+      title: m.requestTitle,
+      intro: m.requestLocked,
+      sections: [{ title: m.ad, heading: oneLine(ad.title), rows: [] }],
+      button: { href: PLANS_URL, label: PLANS[language].seePlans },
+      footer: m.footer,
+    });
+    return;
+  }
   await send(await partnerEmails(ad.company_id), {
     language,
     title: m.requestTitle,
@@ -324,5 +340,4 @@ async function notify(body: Record<string, unknown>, userId: string) {
     button,
     footer: m.footer,
   });
-  if (!c.verified_at) await tellUs("Firmă de verificat: a trimis o cerere", requester);
 }

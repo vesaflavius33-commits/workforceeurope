@@ -31,6 +31,8 @@ type Ad = {
   title?: string;
   period?: string;
   details?: string;
+  company?: string | null; // doar când amândouă firmele au abonament
+  slow?: boolean; // firma nu are abonament: nu poate răspunde încă
 };
 type Received = {
   id: string;
@@ -40,6 +42,7 @@ type Received = {
   field: string;
   verified: boolean;
   contact: Contact | null;
+  locked?: boolean; // fără abonament se vede doar că cineva a scris
 };
 type MyAd = Omit<Ad, "opened" | "request"> & {
   phone: string;
@@ -48,9 +51,9 @@ type MyAd = Omit<Ad, "opened" | "request"> & {
   removed: boolean;
   requests: Received[];
 };
-type Sent = { id: string; status: Status; title: string; industry: string; city: string; kind: Kind; by: string | null; contact: Contact | null };
-// max: 5 pe lună cu Basic (monthly); fără abonament, niciunul.
-type Overview = { verified: boolean; unlimited: boolean; monthly: boolean; max: number; published: number; opened: number; phone: string };
+type Sent = { id: string; status: Status; title: string; industry: string; city: string; kind: Kind; by: string | null; slow: boolean; late: boolean; contact: Contact | null };
+// Cu Basic (monthly): 5 deschise (max) și 5 publicate (publish_max) pe lună. Fără abonament: niciunul deschis, unul publicat, în total.
+type Overview = { verified: boolean; unlimited: boolean; monthly: boolean; max: number; publish_max: number; published: number; opened: number; phone: string };
 type ErrorKey = keyof PartnerTexts["errors"];
 
 const box = "rounded-xl border px-4 py-3 text-sm";
@@ -78,9 +81,11 @@ function AdCard({
   ad,
   verified,
   by,
+  company,
   children,
 }: {
   by?: string | null;
+  company?: string | null;
   ad: Pick<Ad, "kind" | "industry" | "city" | "title" | "period" | "details">;
   verified?: boolean;
   children?: React.ReactNode;
@@ -109,6 +114,7 @@ function AdCard({
       </p>
       {ad.details && <p className="mt-1.5 whitespace-pre-line break-words text-sm text-slate-300">{ad.details}</p>}
       {by && <p className="mt-1.5 break-words text-sm text-slate-300">{TEAM[language].by(by)}</p>}
+      {company && <p className="mt-2 break-words font-semibold text-white">{company}</p>}
       {verified && <p className="mt-1.5 text-sm text-emerald-200">✓ {p.verified}</p>}
       {children && <div className="mt-auto grid gap-3 pt-4">{children}</div>}
     </article>
@@ -266,22 +272,23 @@ export function Partnerships({
   const shown = ads.filter((ad) => (!kind || ad.kind === kind) && (!industries.length || industries.includes(ad.industry)));
   const hasPlan = overview.unlimited || overview.monthly;
   const canOpen = overview.unlimited || (overview.monthly && overview.opened < overview.max);
-  const canPublish = overview.unlimited || (overview.monthly && overview.published < overview.max);
+  const canPublish = overview.unlimited || overview.published < overview.publish_max;
   const liveAds = mine.filter((ad) => !ad.removed);
   const showForm = canPublish && (adding || liveAds.length === 0);
 
-  // Cât a folosit din luna aceasta sau, fără abonament, că are nevoie de unul.
+  const plansLink = (
+    <Link href="/aziende#abonament" className="btn btn-primary mt-3 px-5 py-2.5">
+      {PLANS[language].seePlans}
+    </Link>
+  );
+  // Cât a folosit din ce are inclus sau de ce are nevoie ca să continue.
   const usageNote = (text: string, limit: string, left: boolean) =>
     overview.unlimited ? null : left ? (
       <p role="status" className={`${box} border-white/15 bg-white/5 text-center text-slate-200`}>{text}</p>
     ) : (
       <div role="status" className={`${box} border-amber-200/40 bg-amber-200/10 text-center text-amber-50`}>
-        <p>{member ? TEAM[language].limitReached : hasPlan ? limit : p.needPlan}</p>
-        {!member && (
-          <Link href="/aziende#abonament" className="btn btn-primary mt-3 px-5 py-2.5">
-            {PLANS[language].seePlans}
-          </Link>
-        )}
+        <p>{member ? TEAM[language].limitReached : limit}</p>
+        {!member && plansLink}
       </div>
     );
 
@@ -335,11 +342,11 @@ export function Partnerships({
               }}
             />
           </div>
-          {usageNote(p.monthSeen(overview.opened, overview.max), p.monthSeenLimit(overview.max), canOpen)}
+          {usageNote(p.monthSeen(overview.opened, overview.max), hasPlan ? p.monthSeenLimit(overview.max) : p.needPlan, canOpen)}
           {shown.length === 0 && <p className="text-slate-300">{p.noAds}</p>}
           <div className="grid gap-4 md:grid-cols-2">
             {shown.slice(0, visible).map((ad) => (
-              <AdCard key={ad.id} ad={ad} verified>
+              <AdCard key={ad.id} ad={ad} company={ad.company} verified>
                 {!ad.opened ? (
                   <button
                     type="button"
@@ -351,6 +358,9 @@ export function Partnerships({
                   </button>
                 ) : (
                   <>
+                    {ad.slow && (!ad.request || ad.request === "pending") && (
+                      <p className="text-sm text-amber-100">{p.slow} {overview.monthly && p.slowBasic}</p>
+                    )}
                     {ad.request ? (
                       <p role="status" className={`${box} border-emerald-300/20 bg-emerald-500/10 text-center font-medium text-emerald-100`}>
                         {ad.request === "pending" ? p.requested : ad.request === "refused" ? p.refused : p.connected}
@@ -390,8 +400,12 @@ export function Partnerships({
 
       {tab === "mine" && (
         <div className="mt-5 grid gap-4">
-          {usageNote(p.monthPublished(overview.published, overview.max), p.monthPublishedLimit(overview.max), canPublish)}
-          {!overview.verified && (hasPlan || liveAds.length > 0) && (
+          {usageNote(
+            hasPlan ? p.monthPublished(overview.published, overview.publish_max) : p.freeOne,
+            hasPlan ? p.monthPublishedLimit(overview.publish_max) : p.freeUsed,
+            canPublish,
+          )}
+          {!overview.verified && (canPublish || liveAds.length > 0) && (
             <p className={`${box} border-amber-200/40 bg-amber-200/10 text-amber-50`}>{p.waiting}</p>
           )}
 
@@ -456,7 +470,7 @@ export function Partnerships({
                     </div>
                     {removing === ad.id ? (
                       <div className="grid gap-2 text-center text-sm">
-                        <p>{p.removeSure}{overview.monthly && <span className="block text-xs text-slate-300">{p.removedMonth(overview.max)}</span>}</p>
+                        <p>{p.removeSure}{!overview.unlimited && <span className="block text-xs text-slate-300">{overview.monthly ? p.removedMonth(overview.publish_max) : p.freeRemove}</span>}</p>
                         <div className="grid grid-cols-2 gap-2">
                           <button type="button" onClick={() => setRemoving("")} className="btn btn-ghost px-2 py-2.5 text-sm">{p.cancel}</button>
                           <button type="button" disabled={busy} onClick={() => rpc("partner_remove", { p_ad: ad.id })} className="btn btn-primary px-2 py-2.5 text-sm">{p.remove}</button>
@@ -474,7 +488,16 @@ export function Partnerships({
               <div className="grid min-w-0 gap-3">
                 <h4 className="text-sm font-semibold text-slate-200">{p.received} ({ad.requests.length})</h4>
                 {ad.requests.length === 0 && <p className="text-sm text-slate-300">{p.noRequests}</p>}
-                {ad.requests.map((r) => (
+                {ad.requests.some((r) => r.locked) && (
+                  <div className={`${box} border-amber-200/40 bg-amber-200/10 text-amber-50`}>
+                    <p className="text-base font-semibold">
+                      {ad.requests.filter((r) => r.locked).length > 1 ? p.wantsMany(ad.requests.filter((r) => r.locked).length) : p.wants}
+                    </p>
+                    <p className="mt-1">{p.locked}</p>
+                    {plansLink}
+                  </div>
+                )}
+                {ad.requests.filter((r) => !r.locked).map((r) => (
                   <div key={r.id} className="rounded-2xl border border-white/15 bg-white/5 p-4">
                     <p className="font-semibold">{p.wants}</p>
                     <p className="mt-1 break-words text-sm text-slate-300">
@@ -514,9 +537,26 @@ export function Partnerships({
               {r.contact ? (
                 <ContactBox contact={r.contact} p={p} onWrite={() => onWrite({ request: r.id, name: r.contact!.name, about: r.title })} />
               ) : (
-                <p className={`${box} border-white/15 bg-black/20 text-center text-slate-200`}>
-                  {r.status === "pending" ? p.pending : p.refused}
-                </p>
+                <>
+                  <p className={`${box} border-white/15 bg-black/20 text-center text-slate-200`}>
+                    {r.status === "refused" ? p.refused : r.late ? p.late : p.pending}
+                  </p>
+                  {r.slow && !r.late && <p className="text-sm text-amber-100">{p.slow}</p>}
+                  {(r.late || r.status === "refused") && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setKind(r.kind);
+                        setIndustries([r.industry]);
+                        setVisible(PAGE);
+                        setTab("ads");
+                      }}
+                      className="btn btn-ghost w-full px-5 py-2.5 text-sm"
+                    >
+                      {p.similar}
+                    </button>
+                  )}
+                </>
               )}
             </AdCard>
           ))}

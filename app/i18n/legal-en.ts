@@ -90,7 +90,7 @@ export const en: LegalTexts = {
         heading: "Who has access to companies' data",
         text: [
           "Only the total number of registered companies is shown publicly.",
-          "In the “Partnerships” section, other companies with an account can see the industry, city, text of the listing and the label “Verified company”. The company name, contact person, phone number and email address are disclosed only after the connection has been accepted, mutually between the two companies.",
+          "In the “Partnerships” section, other companies with an account can see the industry, city and the label “Verified company”. Companies with a subscription can also see the text of the listing and the company name, if that company has an active subscription too. The contact person, phone number and email address, and in all other cases the name as well, are disclosed only after the connection has been accepted, mutually between the two companies.",
           "A company with an active subscription can create accounts for its colleagues. They see the contacts unlocked by the company and, if the company allows it, partnership listings and requests. The holder of the main account sees the name, email address and status of the colleagues' accounts, as well as the actions they take on behalf of the company. In partnerships, once the connection has been accepted, the other company sees the name and email address of the colleague handling the collaboration.",
           "The messages in a conversation are visible to its parties. On the company side, conversations with candidates can be read by the holder of the main account and by colleagues with access, and conversations with other companies by the holder and by colleagues with access to “Partnerships”. The Operator consults only reported conversations, in order to resolve the report.",
         ],
@@ -287,7 +287,8 @@ export const en: LegalTexts = {
       {
         heading: "Partnership listings between companies",
         text: [
-          "Companies with an active subscription or in the free Premium period can publish and open listings for work, subcontracting and services.",
+          "Listings concern work, subcontracting and services. Any company with an account can publish a single free listing for the whole life of the account; a withdrawn listing still counts. Companies with an active subscription or in the free Premium period can publish more listings and open those of other companies, within the limits of the subscription.",
+          "The name of the company that published a listing is visible only between companies with an active subscription. A company without a subscription is told that it has received a request, but can see who sent it and answer only after activating a subscription. Phone number and email address are exchanged only after the request has been accepted.",
           "Listings appear after the company has been verified by its VAT number. The label “Verified company” confirms only this check and is not a guarantee of the company's reliability or solvency.",
           "The following are not allowed:",
           [
@@ -296,7 +297,7 @@ export const en: LegalTexts = {
             "advertising unrelated to a collaboration;",
             "contact details written in the text of the listing.",
           ],
-          "With the Basic subscription, withdrawn listings still count towards the monthly limit. Regardless of the subscription, no more than 20 listings can be published and no more than 20 requests sent per day.",
+          "With the Basic subscription, withdrawn listings still count towards the monthly limit, while an opened listing no longer counts if the request sent has gone unanswered for 7 days. Regardless of the subscription, no more than 20 listings can be published and no more than 20 requests sent per day.",
           "Data received from another company may be used only for that collaboration.",
           "The Operator only facilitates the connection between companies, is not a party to their contracts and takes no commission. Responsibility for the legality, truthfulness and performance of the contracts lies exclusively with the companies involved.",
         ],

@@ -92,7 +92,7 @@ export const ro: LegalTexts = {
         heading: "Cine are acces la datele firmelor",
         text: [
           "Public este afișat numai numărul total al firmelor înscrise.",
-          "În secțiunea „Parteneriate”, celelalte firme cu cont pot vedea domeniul, orașul, textul anunțului și mențiunea „Firmă verificată”. Denumirea firmei, persoana de contact, telefonul și adresa de e-mail sunt dezvăluite numai după ce legătura a fost acceptată, reciproc între cele două firme.",
+          "În secțiunea „Parteneriate”, celelalte firme cu cont pot vedea domeniul, orașul și mențiunea „Firmă verificată”. Firmele cu abonament pot vedea și textul anunțului, precum și denumirea firmei, dacă și aceasta are abonament activ. Persoana de contact, telefonul și adresa de e-mail, iar în celelalte cazuri și denumirea, sunt dezvăluite numai după ce legătura a fost acceptată, reciproc între cele două firme.",
           "Firma cu abonament activ poate crea conturi pentru colegii săi. Aceștia văd contactele deblocate de firmă și, dacă firma le permite, anunțurile și cererile de parteneriat. Titularul contului principal vede numele, adresa de e-mail și starea conturilor colegilor, precum și acțiunile făcute de aceștia în numele firmei. La parteneriate, după acceptarea legăturii, cealaltă firmă vede numele și adresa de e-mail ale colegului care se ocupă de colaborare.",
           "Mesajele unei discuții sunt vizibile părților acesteia. Din partea firmei, discuțiile cu candidații pot fi citite de titularul contului principal și de colegii cu acces, iar discuțiile cu alte firme, de titular și de colegii cu acces la „Parteneriate”. Operatorul consultă numai discuțiile raportate, pentru soluționarea raportării.",
         ],
@@ -289,7 +289,8 @@ export const ro: LegalTexts = {
       {
         heading: "Anunțuri de parteneriat între firme",
         text: [
-          "Firmele cu abonament activ sau aflate în perioada gratuită Premium pot publica și deschide anunțuri privind lucrări, subcontractare și servicii.",
+          "Anunțurile privesc lucrări, subcontractare și servicii. Orice firmă cu cont poate publica un singur anunț gratuit pe toată durata contului; anunțul retras rămâne socotit. Firmele cu abonament activ sau aflate în perioada gratuită Premium pot publica mai multe anunțuri și pot deschide anunțurile altor firme, în limitele abonamentului.",
+          "Denumirea firmei care a publicat anunțul este vizibilă numai între firme cu abonament activ. O firmă fără abonament este informată că a primit o cerere, dar poate vedea cine a trimis-o și poate răspunde numai după activarea unui abonament. Telefonul și adresa de e-mail se comunică reciproc numai după acceptarea cererii.",
           "Anunțurile apar după verificarea firmei pe baza codului fiscal. Mențiunea „Firmă verificată” confirmă numai această verificare și nu reprezintă o garanție privind seriozitatea sau solvabilitatea firmei.",
           "Nu sunt permise:",
           [
@@ -298,7 +299,7 @@ export const ro: LegalTexts = {
             "publicitatea fără legătură cu o colaborare;",
             "datele de contact scrise în textul anunțului.",
           ],
-          "Cu abonamentul Basic, anunțurile retrase rămân incluse în limita lunară. Indiferent de abonament, se pot publica cel mult 20 de anunțuri și transmite cel mult 20 de cereri pe zi.",
+          "Cu abonamentul Basic, anunțurile retrase rămân incluse în limita lunară, iar un anunț deschis nu se mai socotește dacă cererea trimisă a rămas fără răspuns timp de 7 zile. Indiferent de abonament, se pot publica cel mult 20 de anunțuri și transmite cel mult 20 de cereri pe zi.",
           "Datele primite de la altă firmă pot fi folosite numai pentru colaborarea respectivă.",
           "Operatorul facilitează numai legătura dintre firme, nu este parte în contractele acestora și nu percepe comision. Răspunderea pentru legalitatea, veridicitatea și executarea contractelor revine exclusiv firmelor implicate.",
         ],

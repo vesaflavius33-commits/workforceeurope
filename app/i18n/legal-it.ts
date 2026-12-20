@@ -90,7 +90,7 @@ export const it: LegalTexts = {
         heading: "Chi ha accesso ai dati delle aziende",
         text: [
           "Pubblicamente è visibile soltanto il numero totale delle aziende iscritte.",
-          "Nella sezione «Partnership», le altre aziende con un account possono vedere il settore, la città, il testo dell'annuncio e la dicitura «Azienda verificata». La denominazione dell'azienda, la persona di contatto, il telefono e l'indirizzo email vengono comunicati soltanto dopo l'accettazione del contatto, reciprocamente tra le due aziende.",
+          "Nella sezione «Partnership», le altre aziende con un account possono vedere il settore, la città e la dicitura «Azienda verificata». Le aziende abbonate possono vedere anche il testo dell'annuncio e la denominazione dell'azienda, se anche questa ha un abbonamento attivo. La persona di contatto, il telefono e l'indirizzo email, e negli altri casi anche la denominazione, vengono comunicati soltanto dopo l'accettazione del contatto, reciprocamente tra le due aziende.",
           "L'azienda con abbonamento attivo può creare account per i propri colleghi. Questi vedono i contatti sbloccati dall'azienda e, se l'azienda lo permette, gli annunci e le richieste di partnership. Il titolare dell'account principale vede nome, indirizzo email e stato degli account dei colleghi, oltre alle azioni da loro svolte a nome dell'azienda. Nelle partnership, dopo l'accettazione del contatto, l'altra azienda vede il nome e l'indirizzo email del collega che segue la collaborazione.",
           "I messaggi di una conversazione sono visibili alle parti che vi partecipano. Per l'azienda, le conversazioni con i candidati possono essere lette dal titolare dell'account principale e dai colleghi con accesso, mentre quelle con altre aziende dal titolare e dai colleghi con accesso a «Partnership». Il Gestore consulta solo le conversazioni segnalate, per gestire la segnalazione.",
         ],
@@ -287,7 +287,8 @@ export const it: LegalTexts = {
       {
         heading: "Annunci di partnership tra aziende",
         text: [
-          "Le aziende con abbonamento attivo o nel periodo gratuito Premium possono pubblicare e aprire annunci riguardanti lavori, subappalti e servizi.",
+          "Gli annunci riguardano lavori, subappalti e servizi. Ogni azienda con un account può pubblicare un solo annuncio gratuito per tutta la durata dell'account; l'annuncio ritirato resta conteggiato. Le aziende con abbonamento attivo o nel periodo gratuito Premium possono pubblicare più annunci e aprire quelli delle altre aziende, nei limiti dell'abbonamento.",
+          "La denominazione dell'azienda che ha pubblicato l'annuncio è visibile solo tra aziende con abbonamento attivo. Un'azienda senza abbonamento viene informata di aver ricevuto una richiesta, ma può vedere chi l'ha inviata e rispondere solo dopo aver attivato un abbonamento. Telefono e indirizzo email vengono comunicati reciprocamente solo dopo l'accettazione della richiesta.",
           "Gli annunci compaiono dopo la verifica dell'azienda in base alla Partita IVA. La dicitura «Azienda verificata» conferma soltanto questa verifica e non costituisce una garanzia sulla serietà o sulla solvibilità dell'azienda.",
           "Non sono ammessi:",
           [
@@ -296,7 +297,7 @@ export const it: LegalTexts = {
             "la pubblicità non collegata a una collaborazione;",
             "i dati di contatto scritti nel testo dell'annuncio.",
           ],
-          "Con l'abbonamento Basic, gli annunci ritirati restano conteggiati nel limite mensile. Indipendentemente dall'abbonamento, si possono pubblicare al massimo 20 annunci e inviare al massimo 20 richieste al giorno.",
+          "Con l'abbonamento Basic, gli annunci ritirati restano conteggiati nel limite mensile, mentre un annuncio aperto non viene più conteggiato se la richiesta inviata resta senza risposta per 7 giorni. Indipendentemente dall'abbonamento, si possono pubblicare al massimo 20 annunci e inviare al massimo 20 richieste al giorno.",
           "I dati ricevuti da un'altra azienda possono essere utilizzati soltanto per quella collaborazione.",
           "Il Gestore facilita soltanto il contatto tra le aziende, non è parte dei loro contratti e non percepisce commissioni. La responsabilità per la legalità, la veridicità e l'esecuzione dei contratti spetta esclusivamente alle aziende coinvolte.",
         ],

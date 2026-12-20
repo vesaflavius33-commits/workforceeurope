@@ -90,7 +90,7 @@ export const de: LegalTexts = {
         heading: "Wer Zugang zu den Daten der Firmen hat",
         text: [
           "Öffentlich wird nur die Gesamtzahl der registrierten Firmen angezeigt.",
-          "Im Bereich „Partnerschaften“ sehen andere Firmen mit Konto die Branche, die Stadt, den Text der Anzeige und den Hinweis „Geprüfte Firma“. Firmenname, Ansprechperson, Telefonnummer und E-Mail-Adresse werden erst nach Annahme des Kontakts gegenseitig zwischen den beiden Firmen offengelegt.",
+          "Im Bereich „Partnerschaften“ sehen andere Firmen mit Konto die Branche, die Stadt und den Hinweis „Geprüfte Firma“. Firmen mit Abo sehen außerdem den Text der Anzeige und den Firmennamen, wenn auch diese Firma ein aktives Abo hat. Ansprechperson, Telefonnummer und E-Mail-Adresse, in allen anderen Fällen auch der Firmenname, werden erst nach Annahme des Kontakts gegenseitig zwischen den beiden Firmen offengelegt.",
           "Eine Firma mit aktivem Abo kann Konten für ihre Kollegen anlegen. Diese sehen die von der Firma freigeschalteten Kontakte und, wenn die Firma es erlaubt, die Partnerschaftsanzeigen und Anfragen. Der Inhaber des Hauptkontos sieht Name, E-Mail-Adresse und Status der Konten der Kollegen sowie die Aktionen, die sie im Namen der Firma ausführen. Bei Partnerschaften sieht die andere Firma nach Annahme des Kontakts den Namen und die E-Mail-Adresse des Kollegen, der die Zusammenarbeit betreut.",
           "Die Nachrichten eines Gesprächs sind für die Beteiligten sichtbar. Aufseiten der Firma können Gespräche mit Bewerbern vom Inhaber des Hauptkontos und von Kollegen mit Zugang gelesen werden, Gespräche mit anderen Firmen vom Inhaber und von Kollegen mit Zugang zu „Partnerschaften“. Der Betreiber sieht nur gemeldete Gespräche ein, um die Meldung zu bearbeiten.",
         ],
@@ -287,7 +287,8 @@ export const de: LegalTexts = {
       {
         heading: "Partnerschaftsanzeigen zwischen Firmen",
         text: [
-          "Firmen mit aktivem Abo oder im kostenlosen Premium-Zeitraum können Anzeigen zu Arbeiten, Unteraufträgen und Dienstleistungen veröffentlichen und öffnen.",
+          "Die Anzeigen betreffen Arbeiten, Unteraufträge und Dienstleistungen. Jede Firma mit Konto kann während der gesamten Dauer des Kontos eine einzige kostenlose Anzeige veröffentlichen; eine zurückgezogene Anzeige zählt weiter. Firmen mit aktivem Abo oder im kostenlosen Premium-Zeitraum können im Rahmen ihres Abos mehrere Anzeigen veröffentlichen und die Anzeigen anderer Firmen öffnen.",
+          "Der Name der Firma, die eine Anzeige veröffentlicht hat, ist nur zwischen Firmen mit aktivem Abo sichtbar. Eine Firma ohne Abo wird darüber informiert, dass sie eine Anfrage erhalten hat, kann aber erst nach Aktivierung eines Abos sehen, von wem sie stammt, und antworten. Telefonnummer und E-Mail-Adresse werden erst nach Annahme der Anfrage gegenseitig mitgeteilt.",
           "Die Anzeigen erscheinen nach der Prüfung der Firma anhand der USt-IdNr. Der Hinweis „Geprüfte Firma“ bestätigt nur diese Prüfung und ist keine Garantie für die Seriosität oder Zahlungsfähigkeit der Firma.",
           "Nicht erlaubt sind:",
           [
@@ -296,7 +297,7 @@ export const de: LegalTexts = {
             "Werbung ohne Bezug zu einer Zusammenarbeit;",
             "Kontaktdaten im Text der Anzeige.",
           ],
-          "Mit dem Abo Basic zählen zurückgezogene Anzeigen weiter zur monatlichen Grenze. Unabhängig vom Abo können pro Tag höchstens 20 Anzeigen veröffentlicht und höchstens 20 Anfragen gesendet werden.",
+          "Mit dem Abo Basic zählen zurückgezogene Anzeigen weiter zur monatlichen Grenze; eine geöffnete Anzeige zählt nicht mehr, wenn die gesendete Anfrage 7 Tage lang unbeantwortet geblieben ist. Unabhängig vom Abo können pro Tag höchstens 20 Anzeigen veröffentlicht und höchstens 20 Anfragen gesendet werden.",
           "Von einer anderen Firma erhaltene Daten dürfen nur für die jeweilige Zusammenarbeit verwendet werden.",
           "Der Betreiber vermittelt nur den Kontakt zwischen den Firmen, ist nicht Partei ihrer Verträge und erhält keine Provision. Die Verantwortung für Rechtmäßigkeit, Richtigkeit und Erfüllung der Verträge liegt ausschließlich bei den beteiligten Firmen.",
         ],
