@@ -243,7 +243,8 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
         </>
       )}
 
-      <div className="grid gap-6">
+      {/* „grid-cols-1”: coloana nu se lățește după un nume lung, deci pagina rămâne cât telefonul. */}
+      <div className="grid grid-cols-1 gap-6">
         {section === "acasa" && (
           <AccountWelcome
             title={t.workerWelcomeTitle}

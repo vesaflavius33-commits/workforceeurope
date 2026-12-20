@@ -73,7 +73,7 @@ export function Messages({ post, role, start = null, onLeave, preview = false }:
       id="mesaje"
       className={`${cardClass} mb-6 scroll-mt-4 ${
         target && chats
-          ? "chat-screen flex flex-col lg:h-[calc(100dvh-17rem)] lg:min-h-80 max-lg:fixed max-lg:inset-x-0 max-lg:top-[var(--chat-top,0px)] max-lg:z-[45] max-lg:mb-0 max-lg:h-[var(--chat-height,100dvh)] max-lg:rounded-none max-lg:border-0 max-lg:bg-[#060b18] max-lg:p-3 max-lg:backdrop-blur-none"
+          ? "flex max-h-[max(19rem,calc(100dvh-19.5rem))] flex-col max-lg:p-3 lg:h-[calc(100dvh-17rem)] lg:max-h-none lg:min-h-80"
           : "max-lg:p-4"
       }`}
     >
@@ -101,7 +101,7 @@ export function Messages({ post, role, start = null, onLeave, preview = false }:
             </div>
           )}
           {chats?.length === 0 && <p className="mt-4 text-slate-300">{role === "worker" ? m.emptyWorker : m.emptyCompany}</p>}
-          <ul className="mt-4 grid max-h-[calc(100dvh-24rem)] min-h-48 content-start gap-2 overflow-y-auto overscroll-contain [scrollbar-color:#64748b_transparent] [scrollbar-width:thin]">
+          <ul className="mt-4 grid grid-cols-1 max-h-[calc(100dvh-24.5rem)] min-h-48 content-start gap-2 overflow-y-auto overscroll-contain [scrollbar-color:#64748b_transparent] [scrollbar-width:thin]">
             {chats?.map((c) => (
               <li key={c.id}>
                 <button
@@ -187,28 +187,6 @@ function Conversation({ id, target, post, role, onCreated, onBack }: {
     void refreshUnread();
   }, [newest]);
 
-  // Pe telefon, tastatura acoperă pagina fără să o micșoreze: discuția ia doar partea rămasă la vedere.
-  useEffect(() => {
-    const view = window.visualViewport;
-    if (!view) return;
-    const root = document.documentElement.style;
-    const fit = () => {
-      if (view.scale > 1.01) return; // omul a mărit pagina cu degetele
-      root.setProperty("--chat-height", `${view.height}px`);
-      root.setProperty("--chat-top", `${view.offsetTop}px`);
-      if (document.activeElement === field.current) box.current?.scrollTo({ top: box.current.scrollHeight });
-    };
-    fit();
-    view.addEventListener("resize", fit);
-    view.addEventListener("scroll", fit);
-    return () => {
-      view.removeEventListener("resize", fit);
-      view.removeEventListener("scroll", fit);
-      root.removeProperty("--chat-height");
-      root.removeProperty("--chat-top");
-    };
-  }, []);
-
   // Căsuța are un rând și crește cu textul, până la limita din stilul ei.
   useEffect(() => {
     const el = field.current;
@@ -293,7 +271,7 @@ function Conversation({ id, target, post, role, onCreated, onBack }: {
             <form onSubmit={report}>
               <label className="grid gap-2">
                 {m.reportAsk}
-                <textarea name="reason" rows={2} maxLength={500} required value={reason} onChange={(e) => setReason(e.target.value)} className={inputClass} />
+                <textarea name="reason" rows={2} maxLength={500} required value={reason} onChange={(e) => setReason(e.target.value)} className={`${inputClass} text-base`} />
               </label>
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <button type="button" onClick={() => setAsking(null)} className="btn btn-ghost px-2 py-2.5">{m.cancel}</button>
