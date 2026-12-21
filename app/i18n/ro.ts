@@ -208,7 +208,7 @@ export const ro = {
   saveProfile: "Salvează profilul",
 
   availableWorkers: "Personal disponibil",
-  findStaffSection: "Forță de muncă",
+  findStaffSection: "Personal",
   staffTotal: (n: number) => `${n} înscriși`,
   contactSection: "Contactează-ne",
   chooseWorker: "+ Alege",

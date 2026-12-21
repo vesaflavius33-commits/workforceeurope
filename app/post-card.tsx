@@ -84,14 +84,14 @@ export function PostTabs<T extends string>({ value, onChange, tabs }: {
   tabs: readonly (readonly [value: T, label: string])[];
 }) {
   return (
-    <div className="feed-filters mt-4 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none]">
+    <div className="feed-filters mt-4 flex gap-1.5 sm:gap-2 overflow-x-auto pb-2 [scrollbar-width:none]">
       {tabs.map(([key, label]) => (
         <button
           key={key}
           type="button"
           aria-pressed={value === key}
           onClick={() => onChange(key)}
-          className={`shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-sm font-semibold transition ${value === key ? "border-ink bg-ink text-white" : "border-ink/30 bg-white text-ink hover:bg-mint/40"}`}
+          className={`shrink-0 whitespace-nowrap rounded-full border px-2.5 py-2 sm:px-3.5 text-sm font-semibold transition ${value === key ? "border-ink bg-ink text-white" : "border-ink/30 bg-white text-ink hover:bg-mint/40"}`}
         >
           {label}
         </button>

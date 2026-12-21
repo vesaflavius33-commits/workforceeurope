@@ -209,7 +209,7 @@ export const de: Texts = {
   saveProfile: "Profil speichern",
 
   availableWorkers: "Verfügbare Arbeitskräfte",
-  findStaffSection: "Arbeitskräfte",
+  findStaffSection: "Personal",
   staffTotal: (n: number) => `${n} registriert`,
   contactSection: "Kontaktieren Sie uns",
   chooseWorker: "+ Merken",

@@ -207,7 +207,7 @@ export const it: Texts = {
   saveProfile: "Salva il profilo",
 
   availableWorkers: "Lavoratori disponibili",
-  findStaffSection: "Forza lavoro",
+  findStaffSection: "Personale",
   staffTotal: (n: number) => `${n} iscritti`,
   contactSection: "Contattaci",
   chooseWorker: "+ Scegli",

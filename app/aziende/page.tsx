@@ -139,7 +139,7 @@ function Aziende() {
   const [picked, setPicked] = useState<string[]>([]); // categoriile alese la filtru
   const [categories, setCategories] = useState<Record<string, string>>({});
   const [nonEuIds, setNonEuIds] = useState<Set<string>>(new Set());
-  // Ce se vede în „Forță de muncă”: lista din UE, cea din afara UE sau oamenii aleși de firmă.
+  // Ce se vede în „Personal”: lista din UE, cea din afara UE sau oamenii aleși de firmă.
   const [view, setView] = useState<"eu" | "nonEu" | "chosen">("eu");
   const showNonEu = view === "nonEu";
   const [certificates, setCertificates] = useState<Record<string, Certificates>>({});
