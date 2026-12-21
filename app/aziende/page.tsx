@@ -840,8 +840,8 @@ function Aziende() {
                 </div>
               )}
 
-              {/* Lista stă într-un chenar cu derulare: se văd cam două persoane odată. */}
-              <div className={`worker-scroll grid gap-4 md:grid-cols-2 ${onlyChosen ? "worker-scroll-tall" : ""}`}>
+              {/* Lista se derulează împreună cu pagina. */}
+              <div className="worker-scroll grid gap-4 md:grid-cols-2">
                 {onlyChosen && chosenWorkers.length === 0 && <p className="text-slate-300">{t.chosenEmpty}</p>}
                 {!onlyChosen && listReady && shown.length === 0 && (subscribed || !showNonEu) && (
                   <div>

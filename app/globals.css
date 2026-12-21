@@ -180,25 +180,12 @@ details[open] > .section-title::after {
   display: none;
 }
 
-/* Listele de personal: chenar cu derulare, cam două persoane la vedere. */
+/* Listele de personal urmează derularea paginii. */
 .worker-scroll {
-  /* Încape în ecran împreună cu titlul și filtrele, ca pagina să nu se mai miște. */
-  max-height: max(13.25rem, calc(100dvh - 38.75rem));
-  min-height: 13.25rem;
-  overflow-y: auto;
-  overscroll-behavior: contain;
   padding: 0.75rem;
-  /* Mai închis decât cartelele, ca ele să iasă în evidență. */
   border-radius: 1rem;
   background: rgb(2 6 23 / 0.75);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
-  scrollbar-width: thin;
-  scrollbar-color: rgb(148 163 184 / 0.5) transparent;
-}
-
-/* La „Aleși” nu sunt filtre deasupra, deci lista poate fi mai înaltă. */
-.worker-scroll-tall {
-  max-height: max(13.25rem, calc(100dvh - 31.25rem));
 }
 
 /* Ecranul de deschidere al aplicației de pe telefon (vezi app/app-intro.tsx). */
@@ -408,6 +395,9 @@ details[open] > .section-title::after {
     width: 100%;
     min-width: 0;
     padding: 1rem 0.85rem;
+  }
+  .mobile-workspace .workspace-content #personal {
+    scroll-margin-top: calc(5.5rem + env(safe-area-inset-top, 0px));
   }
   .mobile-workspace .workspace-content :is(h1, h2, h3, p, li) {
     overflow-wrap: anywhere;
