@@ -91,7 +91,7 @@ export function PostTabs<T extends string>({ value, onChange, tabs }: {
   tabs: readonly (readonly [value: T, label: string])[];
 }) {
   return (
-    <div className="mt-4 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none]">
+    <div className="feed-filters mt-4 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none]">
       {tabs.map(([key, label]) => (
         <button
           key={key}

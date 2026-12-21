@@ -4,63 +4,78 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { FIRST_PAGE, useAccountInfo } from "./account";
+import { companyPageCopy } from "./company-page-copy";
+import { HOME_UI } from "./home-ui";
+import { useLanguage, usePublicLink } from "./i18n";
 import { LoginForm } from "./login-form";
-import { useTexts } from "./i18n";
-import { Offer } from "./offer";
 import { LaunchOffer } from "./plans";
-import { PageShell } from "./ui";
-
-// Cele două butoane mari: același stil, culori diferite.
-const heroButton =
-  "btn w-full px-5 py-3 app-low:py-2.5 app-tiny:py-2 sm:h-20";
+import { Icon, PageShell } from "./ui";
+import { workerPageCopy } from "./worker-page-copy";
 
 export function Home() {
-  const t = useTexts();
+  const language = useLanguage();
+  const copy = HOME_UI[language];
+  const company = companyPageCopy[language];
+  const worker = workerPageCopy[language];
+  const link = usePublicLink();
   const { account, admin } = useAccountInfo();
   const router = useRouter();
 
-  // Cine e conectat nu mai vede pagina de prezentare: ajunge direct în contul lui.
   useEffect(() => {
     if (account) router.replace(admin ? "/admin" : FIRST_PAGE[account]);
   }, [account, admin, router]);
 
-  return (
-    <PageShell fit>
-      <section className="mx-auto mb-4 max-w-2xl text-center sm:mb-10 lg:mb-5 lg:max-w-4xl app:my-auto app:w-full">
-        {!account && <LaunchOffer short />}
-        <h1 className="text-[2rem] font-bold leading-tight app:text-2xl app:leading-tight app-tiny:text-xl sm:text-5xl lg:text-[2.5rem]">
-          {t.homeTitle}{" "}
-          <span className="inline-block bg-gradient-to-r from-violet-400 to-sky-400 bg-clip-text text-transparent">
-            {t.homeTitleAccent}
-          </span>
-        </h1>
-        <p className="mt-3 whitespace-pre-line text-slate-200 app:mt-1.5 app:text-sm app-tiny:hidden">{t.homeIntro}</p>
-        {/* Pe calculator: conectarea în stânga, înregistrarea în dreapta, totul într-un ecran. */}
-        <div className={account ? "" : "mt-5 grid gap-3 app:mt-3 app-tiny:mt-2 app-low:gap-2 lg:grid-cols-2 lg:gap-5"}>
-        {!account && <LoginForm />}
-        <div className={`grid gap-3 app-low:gap-2 ${account ? "" : "sm:grid-cols-2 lg:grid-cols-1 lg:content-center lg:gap-5"}`}>
-          {account !== "company" && (
-            <div className="grid content-start gap-3">
-              <Link
-                href={account ? FIRST_PAGE.worker : "/inregistrare"}
-                className={`${heroButton} btn-worker`}
-              >
-                {account ? t.goToMyPage : t.findJob}
-              </Link>
-            </div>
-          )}
-          {account !== "worker" && (
-            <div className="grid content-start gap-3">
-              <Link href={account ? FIRST_PAGE.company : "/aziende?nou"} className={`${heroButton} btn-company`}>
-                {account ? t.findWorkers : t.registerCompany}
-              </Link>
-            </div>
-          )}
-        </div>
-        </div>
-      </section>
+  if (account) return null;
 
-      <Offer />
+  return (
+    <PageShell width="max-w-4xl">
+      <div className="home-presentation">
+        <LaunchOffer short />
+        <section className="home-hero">
+          <span className="home-eyebrow">Fidelis WorkForce</span>
+          <h1>{copy.title} <span>{copy.accent}</span></h1>
+          <p>{copy.intro}</p>
+          <div className="home-actions">
+            <Link href="/aziende?nou" className="home-join home-company">{copy.companyJoin}</Link>
+            <Link href="/inregistrare" className="home-join home-worker">{copy.workerJoin}</Link>
+          </div>
+        </section>
+
+        <h2 className="home-section-title">{copy.explore}</h2>
+        <div className="home-cards">
+          <section className="home-card">
+            <span className="home-icon home-icon-company"><Icon name="building" /></span>
+            <h3>{copy.companies}</h3>
+            <p>{company.intro}</p>
+            <ul>
+              <li>{company.peoplePoints[0]}</li>
+              <li>{company.partnersBody}</li>
+              <li>{company.nonEuTitle}</li>
+            </ul>
+            <div className="home-card-actions">
+              <Link href="/aziende?nou" className="home-join home-company">{copy.companyJoin}</Link>
+              <Link href={link("/companii")} className="home-more">{copy.learnMore} →</Link>
+            </div>
+          </section>
+          <section className="home-card">
+            <span className="home-icon home-icon-worker"><Icon name="user" /></span>
+            <h3>{copy.professionals}</h3>
+            <p>{worker.benefits[0].body}</p>
+            <ul>
+              {worker.benefits.slice(1, 4).map((benefit) => <li key={benefit.title}>{benefit.title}</li>)}
+            </ul>
+            <div className="home-card-actions">
+              <Link href="/inregistrare" className="home-join home-worker">{copy.workerJoin}</Link>
+              <Link href={link("/pentru-muncitori")} className="home-more">{copy.learnMore} →</Link>
+            </div>
+          </section>
+        </div>
+        <section className="home-login">
+          <h2>{copy.login}</h2>
+          <p>{copy.loginIntro}</p>
+          <LoginForm />
+        </section>
+      </div>
     </PageShell>
   );
 }

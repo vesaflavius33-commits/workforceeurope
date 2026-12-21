@@ -1,3 +1,124 @@
+.home-presentation {
+  max-width: 62rem;
+  margin: 0 auto;
+  color: #193149;
+}
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(1.3rem, 4vw, 2.5rem);
+  border: 1px solid #294d70;
+  border-radius: 1.35rem;
+  background: linear-gradient(120deg, #102943 15%, #19466d 75%, #31688d);
+  color: #fff;
+}
+.home-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 23rem;
+  height: 23rem;
+  right: -9rem;
+  top: -11rem;
+  border: 1px solid #a8c9e335;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2rem #a8c9e310, 0 0 0 4rem #a8c9e310, 0 0 0 6rem #a8c9e310;
+}
+.home-eyebrow {
+  display: inline-block;
+  padding: .3rem .65rem;
+  border: 1px solid #e5c27e66;
+  border-radius: 2rem;
+  color: #f1d59d;
+  font-size: .8rem;
+  font-weight: 650;
+}
+.home-hero h1 {
+  margin: .9rem 0 .65rem;
+  max-width: 44rem;
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  color: #fff;
+  font-weight: 750;
+}
+.home-hero h1 span { color: #f0d093; }
+.home-hero p { max-width: 40rem; color: #e0eaf4; line-height: 1.55; }
+.home-actions, .home-card-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.home-actions { margin-top: 1.3rem; }
+.home-join, .home-more {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: .7rem;
+}
+.home-join { padding: .75rem 1rem; text-align: center; }
+.home-company { background: #e5c27e; color: #302208; }
+.home-worker { background: #155a98; color: #fff; }
+.home-section-title { margin: 1.6rem 0 .85rem; font-size: 1.45rem; color: #193149; font-weight: 700; }
+.home-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.home-card, .home-login {
+  background: #fff;
+  border: 1px solid #d5e0e9;
+  border-radius: 1rem;
+  padding: 1.2rem;
+  color: #193149;
+  box-shadow: 0 3px 12px rgb(22 54 83 / 5%);
+}
+.home-card { display: flex; flex-direction: column; align-items: flex-start; }
+.home-icon, .feed-composer-avatar {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: .8rem;
+  margin-bottom: .7rem;
+}
+.home-icon-company { color: #745415; background: #fbefd6; }
+.home-icon-worker, .feed-composer-avatar { color: #155a98; background: #e6f1fa; }
+.home-card h3, .home-login h2 { font-size: 1.25rem; color: #193149; font-weight: 700; }
+.home-card p, .home-card li, .home-login > p { color: #52677b; line-height: 1.5; }
+.home-card p, .home-login > p { margin-top: .35rem; }
+.home-card ul { margin: .75rem 0 1rem; padding: 0; list-style: none; }
+.home-card li { display: flex; gap: .45rem; margin: .4rem 0; }
+.home-card li::before { content: "✓"; color: #155a98; font-weight: 700; }
+.home-card-actions { align-items: center; margin-top: auto; }
+.home-more { color: #155a98; padding: .65rem .3rem; }
+.home-login { margin-top: 1rem; max-width: 34rem; }
+.home-login form { margin-top: .8rem; }
+.feed-composer {
+  padding: 1rem;
+  border: 1px solid #d5e0e9;
+  border-radius: 1rem;
+  background: #fff;
+  color: #193149;
+  box-shadow: 0 3px 12px rgb(22 54 83 / 5%);
+}
+.feed-composer-row { display: flex; align-items: center; gap: .7rem; }
+.feed-composer-avatar { flex-shrink: 0; margin: 0; border-radius: 50%; }
+.feed-composer-trigger {
+  flex: 1;
+  min-width: 0;
+  padding: .7rem .9rem;
+  border: 1px solid #c5d5e3;
+  border-radius: 2rem;
+  background: #f3f7fa;
+  color: #52677b;
+  text-align: left;
+}
+.feed-composer-options { margin-top: .8rem; border-top: 1px solid #d5e0e9; padding-top: .8rem; }
+.feed-composer-options p { margin-bottom: .6rem; color: #52677b; font-size: .9rem; }
+@media (max-width: 680px) {
+  .home-cards { grid-template-columns: 1fr; gap: .7rem; }
+  .home-card, .home-login { padding: 1rem; }
+  .home-card-actions { width: 100%; }
+  .home-card-actions .home-join { width: 100%; }
+  .home-actions .home-join { flex: 1; padding: .65rem .5rem; font-size: .9rem; }
+}
+
 /* Designul pentru telefon. Pe ecrane mari rămâne stilul existent. */
 @media (max-width: 1023.98px) {
   .mobile-workspace {

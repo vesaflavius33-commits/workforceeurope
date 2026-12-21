@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { openSection } from "../back";
 import type { Post } from "../change-request";
 import { Dropdown } from "../dropdown";
+import { FeedComposer } from "../feed-composer";
 import { Field, RequiredMark, TextInput } from "../field";
 import { useLanguage, useTexts } from "../i18n";
 import { JOBS } from "../i18n/jobs";
@@ -108,24 +109,6 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
       <h2 className="section-title no-toggle">{j.menu}</h2>
       <p className="mt-2 text-sm text-slate-300">{j.introCompany}</p>
 
-      <div className={`mt-4 grid gap-2 ${partners ? "grid-cols-2" : ""}`}>
-        <button
-          type="button"
-          onClick={() => {
-            setView("mine");
-            setAdding(true);
-          }}
-          className="btn btn-company px-2 py-3 text-sm leading-tight"
-        >
-          + {j.publishJob}
-        </button>
-        {partners && (
-          <button type="button" onClick={() => openSection("parteneriate")} className="btn btn-ghost px-2 py-3 text-sm leading-tight">
-            + {j.publishWork}
-          </button>
-        )}
-      </div>
-
       <div className="mt-3 grid grid-cols-2 gap-2">
         {(["feed", "mine"] as const).map((key) => (
           <button key={key} type="button" aria-pressed={view === key} onClick={() => setView(key)} className={`btn min-w-0 px-2 py-2.5 text-sm leading-tight ${view === key ? "btn-primary" : "btn-ghost"}`}>
@@ -134,11 +117,21 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
         ))}
       </div>
 
+      <div className="mt-4">
+        <FeedComposer
+          partners={partners}
+          onJob={() => {
+            setView("mine");
+            setAdding(true);
+          }}
+          onPartner={() => openSection("parteneriate")}
+        />
+      </div>
+
       {error && <p role="alert" className="mt-4 text-sm text-rose-300">{j.errors[error]}</p>}
       {!feed && !error && <p role="status" className="mt-4 text-slate-300">{t.loading}</p>}
 
-      {view === "feed" && feed && (
-        <>
+      {view === "feed" && (
           <PostTabs
             value={tab}
             onChange={(next) => {
@@ -147,6 +140,9 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
             }}
             tabs={[["all", j.all], ["fits", j.forYou], ...(partners ? ([["work", j.works]] as const) : []), ["person", j.people]]}
           />
+      )}
+      {view === "feed" && feed && (
+        <>
           {list.length === 0 && <p className="mt-4 text-slate-300">{j.emptyFeed}</p>}
           <div className="mx-auto mt-3 grid max-w-2xl grid-cols-1 gap-3">
             {list.slice(0, shown).map((x) =>

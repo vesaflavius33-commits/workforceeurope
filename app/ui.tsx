@@ -7,6 +7,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { setAdminView, useAccount, useAccountInfo, useHash, type Account } from "./account";
 import { supabase } from "./supabase";
 import { LanguageSwitcher, useLanguage, usePublicLink, useTexts } from "./i18n";
+import { HOME_UI } from "./home-ui";
 import { PARTNERS } from "./i18n/partners";
 import { PLANS } from "./i18n/plans";
 import { TEAM } from "./i18n/team";
@@ -295,8 +296,8 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
           ]
         : [
             { href: link("/"), icon: "home", label: t.homeShort },
-            { href: link("/pentru-muncitori"), icon: "user", label: t.workersInfo },
-            { href: link("/companii"), icon: "building", label: t.companiesInfo },
+            { href: link("/companii"), icon: "building", label: HOME_UI[language].companies },
+            { href: link("/pentru-muncitori"), icon: "user", label: HOME_UI[language].professionals },
             { href: link("/contact"), icon: "mail", label: t.contactShort },
             { href: link("/login"), icon: "key", label: t.signIn },
           ];
