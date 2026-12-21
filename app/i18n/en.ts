@@ -117,7 +117,6 @@ export const en: Texts = {
     altele: { label: "Other", examples: "Any other trade" },
   },
 
-  freeForWorkers: "100% free for workers",
   registerTitle: "Your skills",
   registerTitleAccent: "are in demand",
   registerIntro:

@@ -118,7 +118,6 @@ export const ro = {
     altele: { label: "Altele", examples: "Orice altă meserie" },
   },
 
-  freeForWorkers: "100% gratuit pentru tine",
   registerTitle: "Meseria ta",
   registerTitleAccent: "are căutare",
   registerIntro:

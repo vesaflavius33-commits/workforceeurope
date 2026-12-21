@@ -138,10 +138,7 @@ export default function Inregistrare() {
   return (
     <PageShell width="max-w-md">
       <div className="mb-8 text-center">
-        <span className="rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1 text-sm text-violet-200">
-          {t.freeForWorkers}
-        </span>
-        <h1 className="mt-5 text-4xl font-bold leading-tight">
+        <h1 className="text-4xl font-bold leading-tight">
           {t.registerTitle}{" "}
           <span className="inline-block bg-gradient-to-r from-violet-400 to-sky-400 bg-clip-text text-transparent">
             {t.registerTitleAccent}

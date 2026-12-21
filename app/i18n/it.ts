@@ -117,7 +117,6 @@ export const it: Texts = {
     altele: { label: "Altro", examples: "Qualsiasi altro mestiere" },
   },
 
-  freeForWorkers: "100% gratis per i lavoratori",
   registerTitle: "Il tuo mestiere",
   registerTitleAccent: "è richiesto",
   registerIntro:
