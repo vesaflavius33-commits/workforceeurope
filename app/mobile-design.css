@@ -408,7 +408,7 @@
     max-width: none;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
   }
-  .plan-card-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  .plan-card-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
   /* Numele câmpului și valoarea stau aproape una de alta. */
   .wide-facts { grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); column-gap: 3rem; }
   .mobile-menu-sheet { max-height: min(92dvh, 48rem); }

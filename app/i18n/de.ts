@@ -77,7 +77,7 @@ export const de: Texts = {
     "Kostenlos registrieren, in wenigen Minuten",
     "Wählen Sie, wann Sie anfangen können: sofort, nach der Kündigungsfrist oder ab einem Datum",
     "Firmen, die Leute wie Sie brauchen, melden sich direkt bei Ihnen",
-    "Name und Telefon sehen nur Firmen, die dafür bezahlen",
+    "Name und Telefon sehen nur Firmen, die Ihren Kontakt öffnen",
   ],
   offerCompaniesTitle: "Für Firmen",
   offerCompaniesBadge: "Personal nach Kategorie",

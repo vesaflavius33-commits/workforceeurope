@@ -6,7 +6,6 @@ import { PartnerAdmin, type AdminData } from "../aziende/partner-admin";
 import { ChangePassword } from "../change-password";
 import { industryName } from "../industries";
 import { LoginForm } from "../login-form";
-import { PLAN_KEYS, PLAN_PRICES, type Plan } from "../prices";
 import { supabase } from "../supabase";
 import { cardClass, Icon, PageShell, type IconName } from "../ui";
 import { Changes, type Change } from "./changes";
@@ -155,7 +154,7 @@ function Panel() {
       : [];
   const period = days === 365 ? "într-un an" : days === 30 ? "în 30 de zile" : "în 7 zile";
   const added = overview?.added[days];
-  const income = plans ? PLAN_KEYS.reduce((sum, plan: Plan) => sum + plans[plan] * PLAN_PRICES[plan], 0) : 0;
+  const income = Number(plans?.income ?? 0);
 
   return (
     <>
@@ -280,7 +279,7 @@ function Panel() {
             {overview.test > 0 && <p className="mt-3 text-xs text-slate-400">Conturile TEST ({overview.test}) nu sunt socotite.</p>}
           </section>
 
-          <Offer open={plans.offer} trial={plans.trial} busy={busy} onSet={(open) => run(async () => (await supabase.rpc("admin_set_offer", { p_open: open })).data)} />
+          <Offer open={plans.offer} trial={plans.trial} founders={plans.founders} busy={busy} onSet={(open) => run(async () => (await supabase.rpc("admin_set_offer", { p_open: open })).data)} />
 
           <div className="grid gap-6 md:grid-cols-2">
             <Bars title="Muncitori pe meserii" rows={overview.jobs} />

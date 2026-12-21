@@ -7,7 +7,7 @@ import { PARTNERS } from "../../i18n/partners";
 import { PLANS } from "../../i18n/plans";
 import { industryName } from "../../industries";
 import { DEFAULT_LANGUAGE, isLanguage } from "../../languages";
-import { PLAN_PRICES } from "../../prices";
+import { FREE_CONTACTS, PLAN_PRICES } from "../../prices";
 import { countryName } from "../../vat";
 import { siteEmail } from "../email";
 import { PUSH } from "../../i18n/push";
@@ -19,6 +19,7 @@ import { notifyAdmin, notifyPhones } from "../push";
 // iar după ce a reușit, anunțăm cealaltă parte sau pe noi.
 
 const ACCOUNT_URL = "https://www.fidelisworkforce.com/aziende#parteneriate";
+const STAFF_URL = "https://www.fidelisworkforce.com/aziende#personal";
 const PLANS_URL = "https://www.fidelisworkforce.com/aziende#abonament";
 const PROFILE_URL = "https://www.fidelisworkforce.com/aziende#datele-firmei";
 const WORKER_URL = "https://www.fidelisworkforce.com/muncitor#datele-mele";
@@ -238,7 +239,6 @@ async function notify(body: Record<string, unknown>, userId: string) {
       .order("created_at", { ascending: false }).limit(1);
     const { data: offer } = await server.rpc("company_offer", { p_company: id });
     const free = offer === "ready";
-    if (!ads?.length && !free) return; // nu are nimic nou de făcut în cont
     const { data: account } = await server.auth.admin.getUserById(id);
     // Limba anunțului, apoi cea de la înscriere, apoi cea a țării.
     const country = oneLine((await company(id)).country).toLowerCase();
@@ -249,9 +249,9 @@ async function notify(body: Record<string, unknown>, userId: string) {
     await send(account.user?.email, {
       language,
       title: free ? p.mailTitle : m.verifiedTitle,
-      intro: [free && p.mailText(PLAN_PRICES.premium), ads?.length && m.verifiedText].filter(Boolean).join(" "),
+      intro: [p.mailFree(FREE_CONTACTS), free && p.mailText(PLAN_PRICES.premium), ads?.length && m.verifiedText].filter(Boolean).join(" "),
       sections: [],
-      button: free ? { href: PLANS_URL, label: p.mailButton } : { href: ACCOUNT_URL, label: m.button },
+      button: free ? { href: PLANS_URL, label: p.mailButton } : { href: ads?.length ? ACCOUNT_URL : STAFF_URL, label: p.mailButton },
       footer: m.footer,
     });
     return;

@@ -6,7 +6,7 @@ import { useLanguage, usePublicLink, useTexts } from "../i18n";
 import { PARTNERS } from "../i18n/partners";
 import { PLANS } from "../i18n/plans";
 import { gold, goldText, LaunchOffer, PlanCards } from "../plans";
-import { CONTACT_PRICE_EUR } from "../prices";
+import { CONTACT_PRICE_EUR, FOUNDERS } from "../prices";
 import { Icon, PageShell } from "../ui";
 
 const blue = "bg-gradient-to-br from-[#9fd0ff] via-[#4a90dc] to-[#1f4f84]";
@@ -105,6 +105,11 @@ export function CompaniesContent() {
   const link = usePublicLink();
   const copy = companyPageCopy[language];
   const p = PLANS[language];
+  const signUp = (
+    <Link href="/aziende?nou" className="btn btn-company w-full px-5 py-3">
+      {copy.createAccount}
+    </Link>
+  );
 
   return (
     <PageShell width="max-w-4xl">
@@ -242,13 +247,8 @@ export function CompaniesContent() {
             <p className="mt-2 text-balance text-slate-200">{copy.pricingIntro}</p>
           </div>
           <LaunchOffer />
-          <PlanCards
-            action={() => (
-              <Link href="/aziende?nou" className="btn btn-company w-full px-5 py-3">
-                {copy.createAccount}
-              </Link>
-            )}
-          />
+          <PlanCards free={signUp} action={() => signUp} />
+          <p className="mt-4 rounded-2xl border border-[#d3bd88]/40 bg-[#d3bd88]/10 px-5 py-4 text-center text-sm font-medium text-[#f6ebcd] sm:text-base">{p.founders(FOUNDERS)}</p>
           <section className="mt-4 flex flex-col gap-x-6 gap-y-3 rounded-2xl border border-sky-300/30 bg-gradient-to-r from-[#12386b]/80 to-[#0b1f40]/80 p-5 sm:flex-row sm:items-center">
             <div className="min-w-0 flex-1">
               <h3 className="text-lg font-semibold text-white">{copy.individualTitle}</h3>

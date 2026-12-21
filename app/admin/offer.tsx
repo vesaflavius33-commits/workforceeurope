@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { PLAN_PRICES, type Plan } from "../prices";
+import { FOUNDERS, PLAN_PRICES, type Plan } from "../prices";
 import { cardClass } from "../ui";
 
 // Ce întoarce admin_plans(): abonamente plătite din fiecare fel, câte sunt în lunile gratuite
 // și dacă promoția este pornită.
-export type Plans = Record<Plan, number> & { trial: number; offer: boolean };
+export type Plans = Record<Plan, number> & { trial: number; income: number; founders: number; offer: boolean };
 
-export function Offer({ open, trial, busy, onSet }: { open: boolean; trial: number; busy: boolean; onSet: (open: boolean) => Promise<void> }) {
+export function Offer({ open, trial, founders, busy, onSet }: { open: boolean; trial: number; founders: number; busy: boolean; onSet: (open: boolean) => Promise<void> }) {
   const [asking, setAsking] = useState(false);
   return (
     <section className={cardClass}>
@@ -19,8 +19,9 @@ export function Offer({ open, trial, busy, onSet }: { open: boolean; trial: numb
         </span>
       </div>
       <p className="mt-3 text-sm text-slate-300">
-        2 luni Premium gratuite pentru firme noi, după ce le aprobi. Firma dă cardul, apoi plătește {PLAN_PRICES.premium} € pe lună dacă nu anulează. Acum în lunile gratuite: {trial}.
+        2 luni Premium gratuite pentru firme noi, după ce le aprobi. Fără card. Dacă firma adaugă un card, continuă cu {PLAN_PRICES.premium} € pe lună; dacă nu, se oprește singur. Acum în lunile gratuite: {trial}.
       </p>
+      <p className="mt-2 text-sm text-slate-300">Primele {FOUNDERS} de firme aprobate au prețul garantat 12 luni. Locuri ocupate: {founders} din {FOUNDERS}.</p>
       {asking ? (
         <div className="mt-4 rounded-xl border border-amber-200/40 bg-amber-200/10 p-4 text-sm text-amber-50">
           <p>{open ? "Oprești oferta? Firmele înscrise până acum o păstrează; cele noi nu o mai primesc." : "Pornești oferta? O primesc firmele care nu au avut abonament."}</p>

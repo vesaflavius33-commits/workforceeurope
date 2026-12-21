@@ -10,7 +10,7 @@ import {
   type Availability,
   type AvailabilityColor,
 } from "../availability";
-import { BASIC_CONTACTS, CONTACT_PRICE_EUR } from "../prices";
+import { CONTACT_PRICE_EUR, FREE_CONTACTS } from "../prices";
 import { LaunchOffer } from "../plans";
 import { FIRST_PAGE, useHash, useHashTarget } from "../account";
 import { NON_EU } from "../categories";
@@ -306,7 +306,7 @@ function Aziende() {
     setRequests((r) => ({ ...r, [id]: res?.ok ? "sent" : "failed" }));
   }
 
-  // Cu Basic: contactul intră în cele incluse luna aceasta.
+  // Gratuit sau cu Basic: contactul intră în cele incluse luna aceasta.
   async function openContact(id: string) {
     setOpening(id);
     setStatus("");
@@ -435,9 +435,9 @@ function Aziende() {
   const teamTexts = TEAM[language];
   const plan = activePlan(subscription);
   const hasSubscription = isOpen(subscription);
-  // Lista din afara UE vine cu orice abonament; contactele, cu Basic, se deschid unul câte unul.
+  // Lista din afara UE vine cu orice abonament; contactele, gratuit sau cu Basic, se deschid unul câte unul.
   const subscribed = plan !== null;
-  const contactsLeft = plan === "basic" ? Math.max(0, BASIC_CONTACTS - (subscription?.contacts_used ?? 0)) : 0;
+  const contactsLeft = Math.max(0, (subscription?.contacts_max ?? 0) - (subscription?.contacts_used ?? 0));
 
   // „+ Alege”: firma își păstrează oamenii care o interesează în „Personal ales”. Din listă doar se
   // adaugă; se scot numai din „Personal ales”, cu confirmare, ca o apăsare din greșeală să nu șteargă.
@@ -830,8 +830,10 @@ function Aziende() {
               )}
               {status && <p className="mb-4 text-rose-300">{t.messages[status]}</p>}
 
-              {plan === "basic" && !showNonEu && !onlyChosen && (
-                <p className="mb-6 text-sm text-slate-300">{p.contactsUsed(subscription?.contacts_used ?? 0, BASIC_CONTACTS)}</p>
+              {subscription && plan !== "premium" && !showNonEu && !onlyChosen && (
+                <p className="mb-6 text-sm text-slate-300">
+                  {subscription.contacts_max ? p.contactsUsed(subscription.contacts_used, subscription.contacts_max) : p.freeWaiting(FREE_CONTACTS)}
+                </p>
               )}
               {showNonEu && (
                 <div className="mb-6 text-sm text-slate-300">

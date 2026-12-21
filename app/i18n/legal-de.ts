@@ -79,10 +79,10 @@ export const de: LegalTexts = {
           "Firmen erhalten in zwei Stufen Zugang zu den Daten:",
           [
             "**Vor der Freischaltung des Kontakts** sehen Firmen mit Konto die Arbeitsbereiche, den Beruf, die Stadt, das Alter, die Erfahrung, die Verfügbarkeit, die angegebenen Nachweise und ob Sie aus der EU oder einem Drittstaat kommen. Das Geburtsdatum wird nicht angezeigt;",
-            "**Nach der Freischaltung des Kontakts** durch Einzelzahlung oder mit einem aktiven Abo sieht die Firma den Namen, die Telefonnummer und die Dateien der Nachweise.",
+            "**Nach der Freischaltung des Kontakts** über die kostenlosen Kontakte der vom Betreiber freigegebenen Firmen, durch Einzelzahlung oder mit einem aktiven Abo sieht die Firma den Namen, die Telefonnummer und die Dateien der Nachweise.",
           ],
           "Eine Firma, die Ihren Kontakt sehen kann, kann Ihnen im Bereich „Nachrichten“ schreiben. Sie sehen den Firmennamen und den Namen der Person, die Ihnen geschrieben hat. Sie können kostenlos antworten und das Gespräch blockieren oder melden.",
-          "Wenn Sie bei einer Stelle „Interessiert mich“ drücken oder der Firma schreiben, erfährt diese Ihren Beruf, Ihre Stadt und Ihre Erfahrung. Name, Telefonnummer und Nachricht sieht sie nur, wenn sie über ein Abo oder eine Freischaltung Zugang zu Ihrem Kontakt hat. Sie können Ihr Interesse jederzeit im Bereich „Neuigkeiten“ zurücknehmen.",
+          "Wenn Sie bei einer Stelle „Interessiert mich“ drücken oder der Firma schreiben, erfährt diese Ihren Beruf, Ihre Stadt und Ihre Erfahrung. Name, Telefonnummer und Nachricht sieht sie nur, wenn sie über einen kostenlosen Kontakt, ein Abo oder eine Freischaltung Zugang zu Ihrem Kontakt hat. Sie können Ihr Interesse jederzeit im Bereich „Neuigkeiten“ zurücknehmen.",
           "Die Profile von Kandidaten aus Drittstaaten sind nur für Firmen mit aktivem Abo sichtbar. Name, Telefonnummer und Dokumente werden nur Firmen mitgeteilt, die diese Personen einstellen möchten und mit denen der Betreiber einen Preis vereinbart hat.",
           "Die Firmen dürfen die erhaltenen Daten ausschließlich für die eigene Personalsuche verwenden. Ab dem Erhalt der Daten ist jede Firma selbst für die Einhaltung des Datenschutzrechts verantwortlich.",
         ],
@@ -248,6 +248,7 @@ export const de: LegalTexts = {
         text: [
           "Firmen können eine der folgenden Möglichkeiten wählen:",
           [
+            "**Kostenloses Konto – 0 €, ohne Karte:** nach Freigabe der Firma durch den Betreiber 3 Kontakte von Kandidaten aus der EU in jedem Kalendermonat und 2 gleichzeitig aktive Stellen;",
             "**Einzelne Freischaltung – {contact} €, einmalige Zahlung:** Zugang zum Kontakt eines Kandidaten aus der EU;",
             "**Abo Basic – {basic} € pro Monat:** 10 Kontakte von Kandidaten aus der EU, Öffnen von 5 Partnerschaftsanzeigen und Veröffentlichung von 5 eigenen Anzeigen in jedem bezahlten Monat, 5 gleichzeitig aktive Stellen sowie ein zusätzliches Konto für einen Kollegen;",
             "**Abo Premium – {premium} € pro Monat:** Zugang zu den Kontakten aller verfügbaren Kandidaten aus der EU, Partnerschaften und Stellen ohne monatliche Grenze und 5 zusätzliche Konten für Kollegen.",
@@ -256,11 +257,12 @@ export const de: LegalTexts = {
           "Werden mehr Konten benötigt, als das Abo enthält, werden Anzahl und Preis schriftlich mit dem Betreiber vereinbart. Endet das Abo oder sinkt die Zahl der enthaltenen Konten, wird der Zugang der Kollegen oberhalb der Grenze ausgesetzt.",
           "Die Preise sind in Euro angegeben und enthalten keine Mehrwertsteuer; diese richtet sich nach dem Gesetz. Für Firmen aus anderen EU-Mitgliedstaaten mit einer im System VIES gültigen USt-IdNr. gilt die Umkehrung der Steuerschuldnerschaft: Die Rechnung wird ohne Mehrwertsteuer ausgestellt, und der Kunde meldet die Steuer in seinem Staat an.",
           "Die Zahlungen werden über Stripe abgewickelt. Der Betreiber hat keinen Zugang zu den Kartendaten.",
+          "Für die ersten 100 vom Betreiber freigegebenen Firmen ist der Preis der Abos Basic und Premium 12 Monate ab der Freigabe garantiert: In dieser Zeit steigt er für sie nicht. Die Garantie umfasst nicht die Mehrwertsteuer und gilt einmal pro Firma.",
           "Das Startangebot umfasst 2 kostenlose Monate des Abos Premium unter folgenden Bedingungen:",
           [
             "die Firma hat sich vor dem Ende des Angebots registriert, hatte noch nie ein Abo und wurde vom Betreiber freigegeben;",
-            "das Angebot gilt einmal pro Firma und USt-IdNr. und erfordert eine Bankkarte;",
-            "nach den 2 Monaten läuft das Abo automatisch zum Preis von {premium} € pro Monat weiter, wenn es nicht vorher gekündigt wird;",
+            "das Angebot gilt einmal pro Firma und USt-IdNr. und erfordert keine Bankkarte;",
+            "nach den 2 Monaten endet das Abo von selbst, ohne jede Zahlung. Hat die Firma im kostenlosen Zeitraum eine Karte hinzugefügt, läuft es automatisch zum Preis von {premium} € pro Monat weiter, wenn es nicht vorher gekündigt wird;",
             "der Betreiber kann das Angebot für neue Firmen jederzeit beenden; bereits aktivierte Monate bleiben gültig.",
           ],
         ],
@@ -283,7 +285,7 @@ export const de: LegalTexts = {
         text: [
           "Die Abos verlängern sich automatisch jeden Monat bis zur Kündigung.",
           "Die Firma kann das Abo jederzeit im Konto über die Schaltfläche „Abo verwalten“ kündigen. Um eine neue Zahlung zu vermeiden, muss die Kündigung vor dem nächsten Verlängerungsdatum erfolgen.",
-          "Nach dem Ende des Abos bleiben einzeln freigeschaltete und mit dem Abo Basic geöffnete Kontakte sichtbar.",
+          "Nach dem Ende des Abos bleiben einzeln freigeschaltete und kostenlos oder mit dem Abo Basic geöffnete Kontakte sichtbar.",
           "Da der Zugang zu den Daten sofort gewährt wird, werden Zahlungen für einen freigeschalteten Kontakt oder für einen bereits begonnenen Abo-Zeitraum nicht erstattet, außer in den gesetzlich vorgesehenen Fällen.",
           "Ausnahmsweise kann die Firma unter {email} die Prüfung einer Erstattung verlangen, wenn die Daten eines freigeschalteten Kontakts offensichtlich falsch sind.",
         ],
@@ -309,7 +311,7 @@ export const de: LegalTexts = {
       {
         heading: "Von Firmen veröffentlichte Stellen",
         text: [
-          "Firmen mit aktivem Abo oder im kostenlosen Premium-Zeitraum können Stellen veröffentlichen: höchstens 5 gleichzeitig aktive mit Basic und ohne Grenze mit Premium, jedoch höchstens 20 pro Tag. Die Anzeigen erscheinen nach der Prüfung der Firma und werden ausgeblendet, wenn das Abo endet.",
+          "Jede Firma mit Konto kann Stellen veröffentlichen: höchstens 2 gleichzeitig aktive ohne Abo, höchstens 5 mit Basic und ohne Grenze mit Premium, auch im kostenlosen Zeitraum, jedoch höchstens 20 pro Tag. Die Anzeigen erscheinen nach der Prüfung der Firma. Endet das Abo, werden die Anzeigen über der Grenze ausgeblendet.",
           "Die Firma bestätigt, dass die Stelle existiert und dass die Angaben zu Tätigkeit, Lohn, Unterkunft und Transport wahr und vollständig sind. Nicht erlaubt sind:",
           [
             "Geldforderungen an Bewerber in jeder Form;",
@@ -317,7 +319,7 @@ export const de: LegalTexts = {
             "Arbeit ohne Vertrag oder unter Bedingungen, die dem Recht des Arbeitsortes widersprechen;",
             "Anzeigen ohne Bezug zu einer Stelle.",
           ],
-          "Bewerber sehen den Firmennamen, können Interesse zeigen und der Firma kostenlos schreiben. Die Firma sieht Name, Telefonnummer und Nachricht des Bewerbers nach den Bedingungen ihres Abos; mit Basic zählt das Öffnen eines Kontakts zu den 10 pro Monat enthaltenen. Für Bewerber aus Drittstaaten gelten die Regeln in Abschnitt 7.",
+          "Bewerber sehen den Firmennamen, können Interesse zeigen und der Firma kostenlos schreiben. Die Firma sieht Name, Telefonnummer und Nachricht des Bewerbers nach den Bedingungen ihres Kontos oder Abos; das Öffnen eines Kontakts zählt zu den 3 kostenlosen oder, mit Basic, zu den 10 pro Monat enthaltenen. Für Bewerber aus Drittstaaten gelten die Regeln in Abschnitt 7.",
           "Der Betreiber ist nicht Arbeitgeber, ist nicht Partei des Arbeitsvertrags und garantiert keine Einstellung. Gemeldete oder gegen diese Bedingungen verstoßende Anzeigen können entfernt werden.",
         ],
       },

@@ -79,10 +79,10 @@ export const it: LegalTexts = {
           "L'accesso delle aziende ai dati avviene in due fasi:",
           [
             "**Prima dello sblocco del contatto,** le aziende con un account possono vedere i settori di attività, il mestiere, la città, l'età, l'esperienza, la disponibilità, gli attestati dichiarati e se è cittadino UE o extracomunitario. La data di nascita non viene mostrata;",
-            "**Dopo lo sblocco del contatto,** tramite pagamento singolo o abbonamento attivo, l'azienda può vedere il nome, il numero di telefono e i file degli attestati.",
+            "**Dopo lo sblocco del contatto,** tramite i contatti gratuiti delle aziende approvate dal Gestore, pagamento singolo o abbonamento attivo, l'azienda può vedere il nome, il numero di telefono e i file degli attestati.",
           ],
           "L'azienda che può vedere il Suo contatto può scriverLe nella sezione «Messaggi». Lei vede la denominazione dell'azienda e il nome della persona che Le ha scritto. Può rispondere gratuitamente e può bloccare o segnalare la conversazione.",
-          "Quando preme «Mi interessa» su un posto di lavoro o scrive all'azienda, questa viene a sapere il Suo mestiere, la città e l'esperienza. Il nome, il telefono e il messaggio li vede solo se ha accesso al Suo contatto tramite abbonamento o sblocco. Può ritirare in qualsiasi momento l'interesse mostrato, dalla sezione «Novità».",
+          "Quando preme «Mi interessa» su un posto di lavoro o scrive all'azienda, questa viene a sapere il Suo mestiere, la città e l'esperienza. Il nome, il telefono e il messaggio li vede solo se ha accesso al Suo contatto tramite un contatto gratuito, un abbonamento o uno sblocco. Può ritirare in qualsiasi momento l'interesse mostrato, dalla sezione «Novità».",
           "I profili dei candidati extracomunitari sono visibili soltanto alle aziende con abbonamento attivo. Il loro nome, il telefono e i documenti vengono comunicati soltanto alle aziende che chiedono di assumerli e con cui il Gestore ha concordato un prezzo.",
           "Le aziende possono utilizzare i dati ricevuti esclusivamente per la propria selezione del personale. Dal momento in cui riceve i dati, ogni azienda risponde in proprio del rispetto della normativa sulla protezione dei dati.",
         ],
@@ -248,6 +248,7 @@ export const it: LegalTexts = {
         text: [
           "Le aziende possono scegliere una delle seguenti opzioni:",
           [
+            "**Account gratuito – 0 €, senza carta:** dopo l'approvazione dell'azienda da parte del Gestore, 3 contatti di candidati UE per ogni mese di calendario e 2 posti di lavoro attivi contemporaneamente;",
             "**Sblocco singolo – {contact} €, pagamento unico:** accesso al contatto di un candidato UE;",
             "**Abbonamento Basic – {basic} € al mese:** 10 contatti di candidati UE, apertura di 5 annunci di partnership e pubblicazione di 5 annunci propri per ogni mese pagato, 5 posti di lavoro attivi contemporaneamente, oltre a un account aggiuntivo per un collega;",
             "**Abbonamento Premium – {premium} € al mese:** accesso ai contatti di tutti i candidati UE disponibili, partnership e posti di lavoro senza limite mensile e 5 account aggiuntivi per i colleghi.",
@@ -256,11 +257,12 @@ export const it: LegalTexts = {
           "Per un numero di account superiore a quello incluso nell'abbonamento, quantità e prezzo si concordano per iscritto con il Gestore. Se l'abbonamento cessa o il numero di account inclusi diminuisce, l'accesso dei colleghi oltre il limite viene sospeso.",
           "I prezzi sono espressi in euro e non includono l'IVA, che si applica secondo la legge. Per le aziende di altri Stati membri dell'UE, con una Partita IVA valida nel sistema VIES, si applica il meccanismo dell'inversione contabile: la fattura è emessa senza IVA e l'imposta è dichiarata dal cliente nel proprio Stato.",
           "I pagamenti sono gestiti tramite Stripe. Il Gestore non ha accesso ai dati della carta.",
+          "Per le prime 100 aziende approvate dal Gestore il prezzo degli abbonamenti Basic e Premium è garantito per 12 mesi dall'approvazione: in questo periodo per loro il prezzo non aumenta. La garanzia non comprende l'IVA ed è concessa una sola volta per ogni azienda.",
           "L'offerta di lancio consiste in 2 mesi gratuiti di abbonamento Premium, alle seguenti condizioni:",
           [
             "l'azienda si è iscritta prima della fine dell'offerta, non ha mai avuto un abbonamento ed è stata approvata dal Gestore;",
-            "l'offerta è concessa una sola volta per ogni azienda e Partita IVA e richiede una carta bancaria;",
-            "dopo i 2 mesi l'abbonamento continua automaticamente al prezzo di {premium} € al mese, se non viene annullato prima;",
+            "l'offerta è concessa una sola volta per ogni azienda e Partita IVA e non richiede una carta bancaria;",
+            "dopo i 2 mesi l'abbonamento termina da solo, senza alcun pagamento. Se l'azienda ha aggiunto una carta durante il periodo gratuito, continua automaticamente al prezzo di {premium} € al mese, se non viene annullato prima;",
             "il Gestore può chiudere l'offerta per le nuove aziende in qualsiasi momento; i mesi già attivati restano validi.",
           ],
         ],
@@ -283,7 +285,7 @@ export const it: LegalTexts = {
         text: [
           "Gli abbonamenti si rinnovano automaticamente ogni mese, fino all'annullamento.",
           "L'azienda può annullare l'abbonamento in qualsiasi momento, dall'account, con il pulsante «Gestisci l'abbonamento». Per evitare un nuovo addebito, l'annullamento deve avvenire prima della data del rinnovo successivo.",
-          "Dopo la fine dell'abbonamento restano visibili i contatti sbloccati singolarmente e quelli aperti con l'abbonamento Basic.",
+          "Dopo la fine dell'abbonamento restano visibili i contatti sbloccati singolarmente e quelli aperti gratuitamente o con l'abbonamento Basic.",
           "Poiché l'accesso ai dati è immediato, le somme pagate per un contatto sbloccato o per un periodo di abbonamento già iniziato non vengono rimborsate, salvo i casi previsti dalla legge.",
           "In via eccezionale, se i dati di un contatto sbloccato sono palesemente falsi, l'azienda può chiedere la valutazione di un rimborso scrivendo a {email}.",
         ],
@@ -309,7 +311,7 @@ export const it: LegalTexts = {
       {
         heading: "Posti di lavoro pubblicati dalle aziende",
         text: [
-          "Le aziende con abbonamento attivo o nel periodo gratuito Premium possono pubblicare posti di lavoro: al massimo 5 attivi contemporaneamente con Basic e senza limite con Premium, ma non più di 20 al giorno. Gli annunci compaiono dopo la verifica dell'azienda e vengono nascosti quando l'abbonamento cessa.",
+          "Ogni azienda con un account può pubblicare posti di lavoro: al massimo 2 attivi contemporaneamente senza abbonamento, al massimo 5 con Basic e senza limite con Premium, anche nel periodo gratuito, ma non più di 20 al giorno. Gli annunci compaiono dopo la verifica dell'azienda. Quando l'abbonamento cessa, vengono nascosti quelli oltre il limite.",
           "L'azienda conferma che il posto di lavoro esiste e che le informazioni su attività, stipendio, alloggio e trasporto sono reali e complete. Non sono consentiti:",
           [
             "la richiesta di denaro ai candidati, in qualsiasi forma;",
@@ -317,7 +319,7 @@ export const it: LegalTexts = {
             "il lavoro senza contratto o in condizioni contrarie alla legge dello Stato in cui si lavora;",
             "gli annunci non legati a un posto di lavoro.",
           ],
-          "I candidati vedono la denominazione dell'azienda, possono mostrare interesse e scriverle gratuitamente. L'azienda vede il nome, il telefono e il messaggio del candidato alle condizioni del proprio abbonamento; con Basic, l'apertura di un contatto rientra nei 10 inclusi al mese. Per i candidati extracomunitari si applicano le regole della sezione 7.",
+          "I candidati vedono la denominazione dell'azienda, possono mostrare interesse e scriverle gratuitamente. L'azienda vede il nome, il telefono e il messaggio del candidato alle condizioni del proprio account o abbonamento; l'apertura di un contatto rientra nei 3 gratuiti o, con Basic, nei 10 inclusi al mese. Per i candidati extracomunitari si applicano le regole della sezione 7.",
           "Il Gestore non è il datore di lavoro, non è parte del contratto di lavoro e non garantisce l'assunzione. Gli annunci segnalati o contrari a questi termini possono essere ritirati.",
         ],
       },

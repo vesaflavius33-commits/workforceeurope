@@ -12,4 +12,4 @@ export const COMPANY = {
 };
 
 // Data ultimei modificări a celor două documente.
-export const LEGAL_UPDATED = "2026-12-20";
+export const LEGAL_UPDATED = "2026-12-21";

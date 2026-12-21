@@ -77,7 +77,7 @@ export const it: Texts = {
     "Ti iscrivi gratis, in pochi minuti",
     "Scegli quando puoi iniziare: subito, dopo il preavviso o da una data",
     "Le aziende che cercano persone come te ti contattano direttamente",
-    "Nome e telefono li vedono solo le aziende che pagano per vederli",
+    "Nome e telefono li vedono solo le aziende che aprono il tuo contatto",
   ],
   offerCompaniesTitle: "Per le aziende",
   offerCompaniesBadge: "Personale per categoria",

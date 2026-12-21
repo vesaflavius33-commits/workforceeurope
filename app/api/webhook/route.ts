@@ -27,6 +27,8 @@ async function syncSubscription(subscriptionId: string) {
     status: sub.status,
     // Abonamentele făcute înainte de Basic și Premium dădeau acces la tot.
     plan: isPlan(plan) ? plan : "premium",
+    // Prețul rămâne cel de la înscriere, chiar dacă pe site se schimbă.
+    price_eur: item?.price.unit_amount != null ? item.price.unit_amount / 100 : null,
     // De la începutul lunii plătite se numără limitele lui Basic.
     period_start: date(item?.current_period_start ?? null),
     period_end: date(item?.current_period_end ?? null),

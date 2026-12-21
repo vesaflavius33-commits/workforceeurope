@@ -120,12 +120,12 @@ export function LaunchOffer({ short = false }: { short?: boolean }) {
   );
 }
 
-// Abonamentele, unul lângă altul; butonul îl dă pagina care le arată.
-export function PlanCards({ plans = PLAN_KEYS, action }: { plans?: readonly Plan[]; action: (plan: Plan) => React.ReactNode }) {
+// Abonamentele, unul lângă altul; butonul îl dă pagina care le arată. Cu `free`, și contul gratuit.
+export function PlanCards({ plans = PLAN_KEYS, action, free }: { plans?: readonly Plan[]; action: (plan: Plan) => React.ReactNode; free?: React.ReactNode }) {
   const p = PLANS[useLanguage()];
   return (
     <div className="plan-card-list grid grid-cols-1 gap-3">
-      {plans.map((plan) => (
+      {[...(free ? (["free"] as const) : []), ...plans].map((plan) => (
         <section
           key={plan}
           className={`plan-card flex min-w-0 flex-col rounded-2xl border p-5 ${
@@ -133,13 +133,13 @@ export function PlanCards({ plans = PLAN_KEYS, action }: { plans?: readonly Plan
           }`}
         >
           <h3 className="text-lg font-semibold text-white">{p.names[plan]}</h3>
-          <p className="mt-2 text-2xl font-bold text-sky-200">{p.perMonth(PLAN_PRICES[plan])}</p>
+          <p className="mt-2 text-2xl font-bold text-sky-200">{plan === "free" ? "0 €" : p.perMonth(PLAN_PRICES[plan])}</p>
           <ul className="mb-5 mt-3 grid gap-1.5 text-sm text-slate-200">
             {p.features[plan].map((feature) => (
               <li key={feature} className="flex gap-2"><span aria-hidden className="text-emerald-300">✓</span>{feature}</li>
             ))}
           </ul>
-          <div className="mt-auto">{action(plan)}</div>
+          <div className="mt-auto">{plan === "free" ? free : action(plan)}</div>
         </section>
       ))}
     </div>

@@ -79,10 +79,10 @@ export const en: LegalTexts = {
           "Companies access the data in two stages:",
           [
             "**Before the contact is unlocked,** companies with an account can see the fields of work, trade, city, age, experience, availability, declared certificates and whether you are an EU or non-EU citizen. The date of birth is not shown;",
-            "**After the contact is unlocked,** through a one-time payment or an active subscription, the company can see the name, phone number and certificate files.",
+            "**After the contact is unlocked,** through the free contacts of companies approved by the Operator, a one-time payment or an active subscription, the company can see the name, phone number and certificate files.",
           ],
           "A company that can see your contact can write to you in the “Messages” section. You see the company name and the name of the person who wrote to you. You can reply for free, and you can block or report the conversation.",
-          "When you press “I'm interested” on a job or write to the company, it learns your trade, city and experience. It sees your name, phone number and message only if it has access to your contact through a subscription or an unlock. You can withdraw your interest at any time in the “News” section.",
+          "When you press “I'm interested” on a job or write to the company, it learns your trade, city and experience. It sees your name, phone number and message only if it has access to your contact through a free contact, a subscription or an unlock. You can withdraw your interest at any time in the “News” section.",
           "Profiles of non-EU candidates are visible only to companies with an active subscription. Their name, phone number and documents are given only to companies that ask to hire them and with which the Operator has agreed a price.",
           "Companies may use the data received exclusively for their own recruitment. Once it receives the data, each company is itself responsible for complying with data protection law.",
         ],
@@ -248,6 +248,7 @@ export const en: LegalTexts = {
         text: [
           "Companies can choose one of the following options:",
           [
+            "**Free account – €0, no card:** once the Operator has approved the company, 3 contacts of EU candidates in each calendar month and 2 jobs active at the same time;",
             "**Single unlock – €{contact}, one-time payment:** access to the contact of one EU candidate;",
             "**Basic subscription – €{basic} per month:** 10 contacts of EU candidates, opening 5 partnership listings and publishing 5 listings of your own in each paid month, 5 jobs active at the same time, plus one additional account for a colleague;",
             "**Premium subscription – €{premium} per month:** access to the contacts of all available EU candidates, partnerships and jobs without a monthly limit and 5 additional accounts for colleagues.",
@@ -256,11 +257,12 @@ export const en: LegalTexts = {
           "If more accounts are needed than the subscription includes, the number and price are agreed in writing with the Operator. If the subscription ends or the number of included accounts decreases, access is suspended for colleagues above the limit.",
           "Prices are in euros and do not include VAT, which applies according to the law. For companies in other EU member states with a VAT number valid in the VIES system, the reverse charge mechanism applies: the invoice is issued without VAT and the customer declares the tax in its own state.",
           "Payments are processed through Stripe. The Operator has no access to card details.",
+          "For the first 100 companies approved by the Operator, the price of the Basic and Premium subscriptions is guaranteed for 12 months from approval: during this time the price does not go up for them. The guarantee does not cover VAT and is granted once per company.",
           "The launch offer consists of 2 free months of the Premium subscription, under the following conditions:",
           [
             "the company registered before the offer closed, has never had a subscription and has been approved by the Operator;",
-            "the offer is granted once per company and VAT number and requires a bank card;",
-            "after the 2 months, the subscription continues automatically at €{premium} per month, unless it is cancelled first;",
+            "the offer is granted once per company and VAT number and does not require a bank card;",
+            "after the 2 months, the subscription ends by itself, without any payment. If the company added a card during the free period, it continues automatically at €{premium} per month, unless it is cancelled first;",
             "the Operator may close the offer to new companies at any time, and months already activated remain valid.",
           ],
         ],
@@ -283,7 +285,7 @@ export const en: LegalTexts = {
         text: [
           "Subscriptions renew automatically every month until cancelled.",
           "The company can cancel the subscription at any time, from the account, using the “Manage subscription” button. To avoid a new payment, cancellation must take place before the next renewal date.",
-          "After the subscription ends, individually unlocked contacts and those opened with the Basic subscription remain visible.",
+          "After the subscription ends, individually unlocked contacts and those opened for free or with the Basic subscription remain visible.",
           "Because access to the data is granted immediately, amounts paid for an unlocked contact or for a subscription period that has already started are not refunded, except in the cases provided by law.",
           "As an exception, if the data of an unlocked contact is clearly false, the company can ask for a refund to be considered at {email}.",
         ],
@@ -309,7 +311,7 @@ export const en: LegalTexts = {
       {
         heading: "Jobs posted by companies",
         text: [
-          "Companies with an active subscription or in the free Premium period can post jobs: no more than 5 active at the same time with Basic and without limit with Premium, but no more than 20 per day. Jobs appear after the company has been verified and are hidden when the subscription ends.",
+          "Any company with an account can post jobs: no more than 2 active at the same time without a subscription, no more than 5 with Basic and without limit with Premium, including the free period, but no more than 20 per day. Jobs appear after the company has been verified. When the subscription ends, those above the limit are hidden.",
           "The company confirms that the job exists and that the information about the work, pay, housing and transport is true and complete. The following are not allowed:",
           [
             "asking candidates for money, in any form;",
@@ -317,7 +319,7 @@ export const en: LegalTexts = {
             "work without a contract or under conditions contrary to the law of the state where the work is done;",
             "posts unrelated to a job.",
           ],
-          "Candidates see the company name, can show that they are interested and can write to the company for free. The company sees the candidate's name, phone number and message under the terms of its subscription; with Basic, opening a contact counts towards the 10 included per month. For candidates from outside the European Union, the rules in section 7 apply.",
+          "Candidates see the company name, can show that they are interested and can write to the company for free. The company sees the candidate's name, phone number and message under the terms of its account or subscription; opening a contact counts towards the 3 free ones or, with Basic, the 10 included per month. For candidates from outside the European Union, the rules in section 7 apply.",
           "The Operator is not the employer, is not a party to the employment contract and does not guarantee employment. Jobs that are reported or breach these terms can be removed.",
         ],
       },

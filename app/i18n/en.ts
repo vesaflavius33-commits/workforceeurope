@@ -77,7 +77,7 @@ export const en: Texts = {
     "Sign up for free in a few minutes",
     "Choose when you can start: right away, after notice or from a date",
     "Companies that need people like you contact you directly",
-    "Only companies that pay for it see your name and phone",
+    "Only companies that open your contact see your name and phone",
   ],
   offerCompaniesTitle: "For companies",
   offerCompaniesBadge: "Staff by category",

@@ -187,26 +187,17 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
 
       {view === "mine" && mine && (
         <div className="mt-4 grid grid-cols-1 gap-4">
-          {!mine.plan ? (
+          {mine.plan !== "premium" && (full ? (
             <div className={note}>
-              <p>{mine.active > 0 ? j.needPlanHidden : j.needPlan}</p>
+              <p>{member ? TEAM[language].limitReached : j.limit(mine.max)}</p>
               {plansLink}
             </div>
           ) : (
-            <>
-              {mine.plan === "basic" && (full ? (
-                <div className={note}>
-                  <p>{member ? TEAM[language].limitReached : j.limit(mine.max)}</p>
-                  {plansLink}
-                </div>
-              ) : (
-                <p className="text-sm text-slate-300">{j.active(mine.active, mine.max)}</p>
-              ))}
-              {!mine.verified && <p className={note}>{j.waiting}</p>}
-            </>
-          )}
+            <p className="text-sm text-slate-300">{j.active(mine.active, mine.max)}</p>
+          ))}
+          {!mine.verified && <p className={note}>{j.waiting}</p>}
 
-          {mine.plan && !full && adding && (
+          {!full && adding && (
             <form onSubmit={publish} className="grid grid-cols-1 gap-4 rounded-2xl border border-white/15 bg-white/5 p-4">
               <p className="text-sm text-slate-300"><RequiredMark /> {t.requiredFields}</p>
               <Field label={j.form.title} required>
@@ -271,7 +262,6 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
               </PostCard>
               <div className="grid min-w-0 grid-cols-1 gap-2.5">
                 <h3 className="text-sm font-semibold text-slate-100">{j.interestedList(x.count)}</h3>
-                {x.count > 0 && !mine.plan && <p className="text-sm text-slate-300">{j.seeInterested}</p>}
                 {x.workers.map((w) => (
                   <div key={w.id} className="min-w-0 rounded-2xl border border-white/15 bg-white/5 p-4">
                     <p className="flex items-baseline justify-between gap-3">

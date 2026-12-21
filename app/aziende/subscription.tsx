@@ -4,17 +4,20 @@ import { useLanguage, useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
 import { PLANS } from "../i18n/plans";
 import { OfferCard, PlanCards } from "../plans";
-import { BASIC_CONTACTS, freeUntil, PLAN_KEYS, PLAN_PRICES, type Plan } from "../prices";
+import { FREE_CONTACTS, freeUntil, PLAN_KEYS, PLAN_PRICES, type Plan } from "../prices";
 import { cardClass } from "../ui";
 
-// Ce întoarce my_subscription() din supabase/doua-abonamente.sql.
+// Ce întoarce my_subscription() din supabase/preturi-lansare.sql.
 export type Subscription = {
   status: string | null;
   plan: Plan | null;
+  price: number | null; // cel de la înscriere
   trial_end: string | null;
   cancel_at: string | null;
   period_end: string | null;
-  contacts_used: number; // luna aceasta, cu Basic
+  contacts_used: number; // luna aceasta, gratuit sau cu Basic
+  contacts_max: number; // 0 cu Premium sau cât firma nu este aprobată
+  founder_until: string | null; // prețul garantat al primelor firme
   offer: "ready" | "approval" | null; // cele 2 luni gratuite
 };
 
@@ -36,6 +39,7 @@ export function SubscriptionSection({ subscription: s, error, openStripe }: {
   const plan = activePlan(s);
   const open = isOpen(s);
   const trial = s?.status === "trialing";
+  const price = s?.price ?? (plan ? PLAN_PRICES[plan] : 0);
   // Se trece doar de la Basic la Premium, nu și înapoi.
   const canSwitch = plan === "basic" && s?.status === "active" && !s.cancel_at;
   const box = "mt-5 rounded-xl border p-4 text-sm";
@@ -49,14 +53,24 @@ export function SubscriptionSection({ subscription: s, error, openStripe }: {
       {s && open && (
         <div className={`${box} ${plan ? "border-emerald-300/30 bg-emerald-500/10" : "border-amber-200/40 bg-amber-200/10"}`}>
           <p className="text-base font-semibold">{plan ? `${p.current}: ${p.names[plan]}` : `⚠ ${t.subscriptionUnpaidShort}`}</p>
-          {plan && !trial && !s.cancel_at && <p className="mt-1">{p.perMonth(PLAN_PRICES[plan])}</p>}
+          {plan && !trial && !s.cancel_at && <p className="mt-1">{p.perMonth(price)}</p>}
           {plan === "basic" && (
-            <p className="mt-1">{p.contactsUsed(s.contacts_used, BASIC_CONTACTS)}{s.period_end && !s.cancel_at ? ` ${p.renewsOn(date(s.period_end))}` : ""}</p>
+            <p className="mt-1">{p.contactsUsed(s.contacts_used, s.contacts_max)}{s.period_end && !s.cancel_at ? ` ${p.renewsOn(date(s.period_end))}` : ""}</p>
           )}
           {plan && s.cancel_at && <p className="mt-1">{p.endsOn(date(s.cancel_at))}</p>}
-          {plan && trial && !s.cancel_at && s.trial_end && <p className="mt-1">{p.freeUntil(date(s.trial_end), PLAN_PRICES[plan])}</p>}
+          {plan && trial && !s.cancel_at && s.trial_end && <p className="mt-1">{p.freeUntil(date(s.trial_end), price)}</p>}
           <button type="button" onClick={() => openStripe("/api/portal", {})} className="btn btn-ghost mt-3 px-4 py-2.5">{t.manageSubscription}</button>
         </div>
+      )}
+
+      {s && !open && (
+        <div className={`${box} border-white/15 bg-white/5`}>
+          <p className="text-base font-semibold">{p.current}: {p.names.free}</p>
+          <p className="mt-1">{s.contacts_max ? p.contactsUsed(s.contacts_used, s.contacts_max) : p.freeWaiting(FREE_CONTACTS)}</p>
+        </div>
+      )}
+      {s?.founder_until && (
+        <p className={`${box} border-[#d3bd88]/40 bg-[#d3bd88]/10 text-[#f6ebcd]`}>{p.founderUntil(date(s.founder_until))}</p>
       )}
 
       {s?.offer && (

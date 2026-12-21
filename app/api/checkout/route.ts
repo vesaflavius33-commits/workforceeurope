@@ -80,8 +80,15 @@ export async function POST(request: Request) {
         : { customer_email: userData.user.email }),
       subscription_data: {
         metadata: { companyId },
-        ...(trial ? { trial_end: Math.floor(freeUntil().getTime() / 1000) } : {}),
+        ...(trial
+          ? {
+              trial_end: Math.floor(freeUntil().getTime() / 1000),
+              // Fără card adăugat până atunci, abonamentul se oprește singur.
+              trial_settings: { end_behavior: { missing_payment_method: "cancel" as const } },
+            }
+          : {}),
       },
+      ...(trial ? { payment_method_collection: "if_required" as const } : {}),
       // O pagină de plată uitată deschisă nu mai poate fi folosită după o jumătate de oră.
       expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
       success_url: `${origin}/aziende?subscribed=1#abonament`,

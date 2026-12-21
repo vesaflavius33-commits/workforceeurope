@@ -77,7 +77,7 @@ export const ro = {
     "Te înscrii gratuit, în câteva minute",
     "Alegi când poți începe: imediat, după preaviz sau de la o dată",
     "Firmele care au nevoie de oameni ca tine te contactează direct",
-    "Numele și telefonul tău le văd doar firmele care plătesc pentru ele",
+    "Numele și telefonul tău le văd doar firmele care îți deschid contactul",
   ],
   offerCompaniesTitle: "Pentru firme",
   offerCompaniesBadge: "Personal pe categorii",

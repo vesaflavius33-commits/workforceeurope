@@ -81,10 +81,10 @@ export const ro: LegalTexts = {
           "Accesul firmelor la date se face în două etape:",
           [
             "**Înainte de deblocarea contactului,** firmele cu cont pot vedea domeniile de activitate, meseria, orașul, vârsta, experiența, disponibilitatea, atestatele declarate și dacă sunteți cetățean din UE sau din afara UE. Data nașterii nu este afișată;",
-            "**După deblocarea contactului,** prin plată individuală sau printr-un abonament activ, firma poate vedea numele, numărul de telefon și fișierele atestatelor.",
+            "**După deblocarea contactului,** prin contactele gratuite ale firmelor aprobate de Operator, prin plată individuală sau printr-un abonament activ, firma poate vedea numele, numărul de telefon și fișierele atestatelor.",
           ],
           "Firma care vă poate vedea contactul vă poate scrie în secțiunea „Mesaje”. Vedeți denumirea firmei și numele persoanei care v-a scris. Puteți răspunde gratuit și puteți bloca sau raporta discuția.",
-          "Când apăsați „Mă interesează” la un loc de muncă sau îi scrieți firmei, aceasta află meseria, orașul și experiența dumneavoastră. Numele, telefonul și mesajul le vede numai dacă are acces la contactul dumneavoastră prin abonament sau deblocare. Puteți renunța oricând la interesul arătat, din secțiunea „Noutăți”.",
+          "Când apăsați „Mă interesează” la un loc de muncă sau îi scrieți firmei, aceasta află meseria, orașul și experiența dumneavoastră. Numele, telefonul și mesajul le vede numai dacă are acces la contactul dumneavoastră printr-un contact gratuit, prin abonament sau prin deblocare. Puteți renunța oricând la interesul arătat, din secțiunea „Noutăți”.",
           "Profilurile candidaților din afara UE sunt vizibile numai firmelor cu abonament activ. Numele, telefonul și documentele acestora sunt comunicate numai firmelor care solicită angajarea lor și cu care Operatorul a convenit un preț.",
           "Firmele pot folosi datele primite exclusiv în scopul recrutării proprii. Din momentul primirii datelor, fiecare firmă răspunde în nume propriu pentru respectarea legislației privind protecția datelor.",
         ],
@@ -250,6 +250,7 @@ export const ro: LegalTexts = {
         text: [
           "Firmele pot alege una dintre următoarele variante:",
           [
+            "**Cont gratuit – 0 €, fără card:** după aprobarea firmei de către Operator, 3 contacte de candidați din UE în fiecare lună calendaristică și 2 locuri de muncă active în același timp;",
             "**Deblocare individuală – {contact} €, plată unică:** acces la contactul unui candidat din UE;",
             "**Abonament Basic – {basic} € pe lună:** 10 contacte de candidați din UE, deschiderea a 5 anunțuri de parteneriat și publicarea a 5 anunțuri proprii în fiecare lună plătită, 5 locuri de muncă active în același timp, precum și un cont suplimentar pentru un coleg;",
             "**Abonament Premium – {premium} € pe lună:** acces la contactele tuturor candidaților disponibili din UE, parteneriate și locuri de muncă fără limită lunară și 5 conturi suplimentare pentru colegi.",
@@ -258,11 +259,12 @@ export const ro: LegalTexts = {
           "Pentru mai multe conturi decât cele incluse în abonament, numărul și prețul se stabilesc în scris cu Operatorul. Dacă abonamentul încetează sau numărul de conturi incluse scade, accesul colegilor care depășesc limita se suspendă.",
           "Prețurile sunt exprimate în euro și nu includ TVA, care se aplică potrivit legii. Pentru firmele din alte state membre ale UE, cu un cod de TVA valid în sistemul VIES, se aplică mecanismul taxării inverse: factura se emite fără TVA, iar taxa este declarată de beneficiar în statul său.",
           "Plățile sunt procesate prin Stripe. Operatorul nu are acces la datele cardului.",
+          "Primele 100 de firme aprobate de Operator au prețul abonamentelor Basic și Premium garantat timp de 12 luni de la aprobare: în acest interval prețul nu crește pentru ele. Garanția nu include TVA și se acordă o singură dată pentru fiecare firmă.",
           "Oferta de lansare constă în 2 luni gratuite de abonament Premium, în următoarele condiții:",
           [
             "firma s-a înscris înainte de încheierea ofertei, nu a mai avut abonament și a fost aprobată de Operator;",
-            "oferta se acordă o singură dată pentru fiecare firmă și cod fiscal și necesită un card bancar;",
-            "după cele 2 luni, abonamentul continuă automat la prețul de {premium} € pe lună, dacă nu este anulat înainte;",
+            "oferta se acordă o singură dată pentru fiecare firmă și cod fiscal și nu necesită un card bancar;",
+            "după cele 2 luni, abonamentul se oprește singur, fără nicio plată. Dacă firma a adăugat un card în perioada gratuită, continuă automat la prețul de {premium} € pe lună, dacă nu este anulat înainte;",
             "Operatorul poate încheia oferta pentru firmele noi în orice moment, iar lunile deja activate rămân valabile.",
           ],
         ],
@@ -285,7 +287,7 @@ export const ro: LegalTexts = {
         text: [
           "Abonamentele se reînnoiesc automat în fiecare lună, până la anulare.",
           "Firma poate anula abonamentul în orice moment, din cont, cu butonul „Gestionează abonamentul”. Pentru a evita o nouă plată, anularea trebuie făcută înainte de data următoarei reînnoiri.",
-          "După încetarea abonamentului rămân vizibile contactele deblocate individual și cele deschise cu abonamentul Basic.",
+          "După încetarea abonamentului rămân vizibile contactele deblocate individual și cele deschise gratuit sau cu abonamentul Basic.",
           "Deoarece accesul la date este acordat imediat, sumele achitate pentru un contact deblocat sau pentru o perioadă de abonament deja începută nu se rambursează, cu excepția cazurilor prevăzute de lege.",
           "Prin excepție, dacă datele unui contact deblocat sunt evident false, firma poate solicita analizarea rambursării la {email}.",
         ],
@@ -311,7 +313,7 @@ export const ro: LegalTexts = {
       {
         heading: "Locuri de muncă publicate de firme",
         text: [
-          "Firmele cu abonament activ sau aflate în perioada gratuită Premium pot publica locuri de muncă: cel mult 5 active în același timp cu Basic și fără limită cu Premium, dar cel mult 20 pe zi. Anunțurile apar după verificarea firmei și se ascund când abonamentul încetează.",
+          "Orice firmă cu cont poate publica locuri de muncă: cel mult 2 active în același timp fără abonament, cel mult 5 cu Basic și fără limită cu Premium, inclusiv în perioada gratuită, dar cel mult 20 pe zi. Anunțurile apar după verificarea firmei. Când abonamentul încetează, se ascund cele care depășesc limita.",
           "Firma confirmă că locul de muncă există și că informațiile despre activitate, salariu, cazare și transport sunt reale și complete. Nu sunt permise:",
           [
             "solicitarea de bani de la candidați, sub orice formă;",
@@ -319,7 +321,7 @@ export const ro: LegalTexts = {
             "munca fără contract sau în condiții contrare legii din statul în care se lucrează;",
             "anunțurile fără legătură cu un loc de muncă.",
           ],
-          "Candidații văd denumirea firmei, pot arăta că sunt interesați și îi pot scrie gratuit. Firma vede numele, telefonul și mesajul candidatului în condițiile abonamentului său; cu Basic, deschiderea unui contact se socotește în cele 10 incluse pe lună. Pentru candidații din afara Uniunii Europene se aplică regulile din secțiunea 7.",
+          "Candidații văd denumirea firmei, pot arăta că sunt interesați și îi pot scrie gratuit. Firma vede numele, telefonul și mesajul candidatului în condițiile contului sau abonamentului său; deschiderea unui contact se socotește în cele 3 gratuite sau, cu Basic, în cele 10 incluse pe lună. Pentru candidații din afara Uniunii Europene se aplică regulile din secțiunea 7.",
           "Operatorul nu este angajator, nu este parte în contractul de muncă și nu garantează angajarea. Anunțurile raportate sau contrare acestor termeni pot fi retrase.",
         ],
       },
