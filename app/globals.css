@@ -318,7 +318,7 @@ details[open] > .section-title::after {
   .mobile-workspace {
     background: #0b1728;
     color: #f1f5f9;
-    padding: 0;
+    padding: 0 0 calc(5.5rem + env(safe-area-inset-bottom, 0px));
     min-height: 100dvh;
   }
   .mobile-workspace.mobile-account {

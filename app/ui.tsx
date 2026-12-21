@@ -494,6 +494,24 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
         </header>
       )}
 
+      {!account && !admin && (
+        <nav aria-label={t.menuOpen} className="workspace-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t px-1 pb-[max(0.35rem,env(safe-area-inset-bottom))] pt-1 lg:hidden">
+          {([
+            ...items,
+            { href: link("/login"), icon: "key", label: t.signIn },
+          ] as MenuItem[]).map((item) => {
+            const active = pathname === item.href;
+            return (
+              <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined}
+                className="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-center text-[0.65rem] font-semibold leading-tight">
+                <Icon name={item.icon} />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+      )}
+
       {account && !admin && (
         <nav
           aria-label={t.menuOpen}
