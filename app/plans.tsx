@@ -54,7 +54,7 @@ export function HomeLaunchOffer({ initial }: { initial: boolean }) {
 export function OfferCard({ step, children }: { step: number; children?: React.ReactNode }) {
   const p = PLANS[useLanguage()];
   return (
-    <section className={`rounded-3xl p-px shadow-xl shadow-black/50 ${gold}`}>
+    <section className={`offer-card rounded-3xl p-px shadow-xl shadow-black/50 ${gold}`}>
       <div className="relative overflow-hidden rounded-[calc(1.5rem-1px)] bg-[#0b1020] px-5 py-6 text-center sm:px-7">
         {/* O lumină caldă, din colțul de sus. */}
         <div aria-hidden className="pointer-events-none glow absolute -top-40 left-1/2 h-80 w-[34rem] max-w-full -translate-x-1/2 text-[#d3bd88]/30" />

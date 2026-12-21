@@ -115,7 +115,7 @@ export function CompaniesContent() {
     <PageShell width="max-w-4xl">
       <article className="space-y-12 pb-6 sm:space-y-16">
         {/* Cele două lumi: albastru pentru oameni, auriu pentru firme. */}
-        <section className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-[#070d1c] px-5 py-9 text-center shadow-2xl shadow-black/60 sm:px-10 sm:py-12">
+        <section className="edge-card relative overflow-hidden rounded-[2rem] border border-white/15 bg-[#070d1c] px-5 py-9 text-center shadow-2xl shadow-black/60 sm:px-10 sm:py-12">
           <div aria-hidden className="pointer-events-none glow absolute -left-44 -top-44 size-[30rem] text-sky-500/45" />
           <div aria-hidden className="pointer-events-none glow absolute -bottom-44 -right-44 size-[30rem] text-amber-400/40" />
           <div className="relative">
@@ -135,7 +135,7 @@ export function CompaniesContent() {
           </div>
         </section>
 
-        <section aria-labelledby="company-people-title" className="relative overflow-hidden rounded-[2rem] border border-sky-300/30 bg-gradient-to-br from-[#174a86] via-[#0b1f40] to-[#07101f] p-6 shadow-2xl shadow-black/50 sm:p-10">
+        <section aria-labelledby="company-people-title" className="edge-card relative overflow-hidden rounded-[2rem] border border-sky-300/30 bg-gradient-to-br from-[#174a86] via-[#0b1f40] to-[#07101f] p-6 shadow-2xl shadow-black/50 sm:p-10">
           <div className="grid items-center gap-8 sm:grid-cols-[1.25fr_1fr]">
             <div className="text-center sm:text-left">
               <p className={`mx-auto flex w-fit items-center gap-2 rounded-full px-3.5 py-1 text-sm font-bold text-slate-950 sm:mx-0 ${blue}`}>
@@ -171,7 +171,7 @@ export function CompaniesContent() {
           </div>
         </section>
 
-        <section id="parteneriate" aria-labelledby="company-partners-title" className="relative scroll-mt-6 overflow-hidden rounded-[2rem] border border-[#d3bd88]/50 bg-gradient-to-br from-[#5c471c] via-[#241b0c] to-[#0d0b0a] p-6 text-center shadow-2xl shadow-black/50 sm:p-10">
+        <section id="parteneriate" aria-labelledby="company-partners-title" className="edge-card relative scroll-mt-6 overflow-hidden rounded-[2rem] border border-[#d3bd88]/50 bg-gradient-to-br from-[#5c471c] via-[#241b0c] to-[#0d0b0a] p-6 text-center shadow-2xl shadow-black/50 sm:p-10">
           <div aria-hidden className="pointer-events-none glow absolute -top-56 left-1/2 h-[26rem] w-[44rem] max-w-full -translate-x-1/2 text-[#f6d68a]/30" />
           <div className="relative">
             <p className={`mx-auto flex w-fit items-center gap-2 rounded-full px-3.5 py-1 text-sm font-bold text-[#1c1508] ${gold}`}>
@@ -211,7 +211,7 @@ export function CompaniesContent() {
           <h2 id="company-sectors-title" className={h2}>{copy.sectorsTitle}</h2>
           <div className="mt-7 grid gap-4 min-[420px]:grid-cols-2">
             {INDUSTRIES.map(({ key, color, glow, icon }) => (
-              <div key={key} className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#0a1020] p-5 text-center sm:p-6">
+              <div key={key} className="edge-card relative overflow-hidden rounded-3xl border border-white/15 bg-[#0a1020] p-5 text-center sm:p-6">
                 <div aria-hidden className={`pointer-events-none glow absolute -right-20 -top-20 size-60 ${glow}`} />
                 <span className={`relative mx-auto grid size-14 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-lg shadow-black/40 ${color}`}>
                   <svg aria-hidden viewBox="0 0 24 24" className="size-8" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -225,7 +225,7 @@ export function CompaniesContent() {
           </div>
         </section>
 
-        <section aria-labelledby="company-process-title" className="rounded-[2rem] border border-white/15 bg-[#070d1c]/90 px-5 py-9 sm:px-10">
+        <section aria-labelledby="company-process-title" className="edge-card rounded-[2rem] border border-white/15 bg-[#070d1c]/90 px-5 py-9 sm:px-10">
           <h2 id="company-process-title" className={h2}>{copy.stepsTitle}</h2>
           <ol className="mt-8 grid gap-7 sm:grid-cols-3 sm:gap-4">
             {copy.steps.map((step, i) => (
@@ -241,7 +241,7 @@ export function CompaniesContent() {
           </ol>
         </section>
 
-        <section id="preturi" aria-labelledby="company-pricing-title" className="scroll-mt-6 rounded-[2rem] border border-white/15 bg-[#070d1c]/90 p-5 shadow-xl sm:p-8">
+        <section id="preturi" aria-labelledby="company-pricing-title" className="edge-card scroll-mt-6 rounded-[2rem] border border-white/15 bg-[#070d1c]/90 p-5 shadow-xl sm:p-8">
           <div className="mx-auto mb-6 max-w-2xl text-center">
             <h2 id="company-pricing-title" className={h2}>{copy.pricingTitle}</h2>
             <p className="mt-2 text-balance text-slate-200">{copy.pricingIntro}</p>
@@ -265,7 +265,7 @@ export function CompaniesContent() {
           <h2 id="company-faq-title" className={`mb-6 ${h2}`}>{copy.faqTitle}</h2>
           <div className="space-y-3">
             {copy.faqs.map((faq) => (
-              <details key={faq.question} className="group rounded-2xl border border-white/15 bg-[#0a1020]/90 p-4 open:border-[#d3bd88]/50 sm:px-5">
+              <details key={faq.question} className="edge-card group rounded-2xl border border-white/15 bg-[#0a1020]/90 p-4 open:border-[#d3bd88]/50 sm:px-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white marker:hidden">
                   <span>{faq.question}</span>
                   <span aria-hidden className={`grid size-7 shrink-0 place-items-center rounded-full text-lg leading-none text-[#1c1508] transition group-open:rotate-45 ${gold}`}>+</span>
@@ -276,7 +276,7 @@ export function CompaniesContent() {
           </div>
         </section>
 
-        <section className="rounded-[2rem] border border-white/20 bg-gradient-to-r from-[#174a86] via-[#14203a] to-[#6b5321] p-7 text-center shadow-2xl shadow-black/50 sm:p-12">
+        <section className="edge-card rounded-[2rem] border border-white/20 bg-gradient-to-r from-[#174a86] via-[#14203a] to-[#6b5321] p-7 text-center shadow-2xl shadow-black/50 sm:p-12">
           <h2 className={h2}>{copy.finalTitle}</h2>
           <p className="mx-auto mt-3 max-w-xl text-balance text-slate-100">{copy.finalIntro}</p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">

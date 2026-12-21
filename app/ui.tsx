@@ -152,7 +152,7 @@ export function AccountWelcome({
           <a
             key={tile.href}
             href={tile.href}
-            className="group flex min-h-[5.5rem] items-center gap-4 rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition hover:border-sky-400/40 hover:bg-white/10"
+            className="edge-card group flex min-h-[5.5rem] items-center gap-4 rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition hover:border-sky-400/40 hover:bg-white/10"
           >
             <span className="grid size-11 shrink-0 place-items-center rounded-xl silver shadow-md shadow-black/40 [&_svg]:size-6">
               <Icon name={tile.icon} />

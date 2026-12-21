@@ -422,3 +422,30 @@
   .login-presentation-form { display: grid; align-content: center; justify-items: center; padding: 3rem; }
   .login-presentation-form > form { width: 100%; max-width: 32rem; }
 }
+
+/* Pe telefon și tabletă, chenarele merg dintr-o margine în alta a ecranului: fără spațiu lateral,
+   fără colțuri rotunjite. Cele aflate în interiorul altui chenar rămân cum sunt. „edge-card” = un
+   chenar care nu are deja o clasă a lui. */
+@media (max-width: 1023.98px) {
+  .side-menu-space { overflow-x: clip; }
+  .side-menu-space :is(
+    .mobile-surface:not(#noutati, #personal, #parteneriate, #mesaje, .mobile-surface .mobile-surface),
+    .edge-card, .feed-post, .feed-composer, .partnership-card, .message-list, .worker-scroll, .wide-form,
+    .home-hero, .home-offer, .home-card, .home-login, .login-presentation, .offer-card:not(.mobile-surface .offer-card, .edge-card .offer-card)
+  ) {
+    width: 100vw !important;
+    max-width: none !important;
+    margin-inline: calc(50% - 50vw) !important;
+  }
+  .side-menu-space :is(
+    .mobile-surface:not(.mobile-surface .mobile-surface),
+    .edge-card, .feed-post, .feed-composer, .partnership-card, .message-preview-card, .worker-result-card, .wide-form,
+    .home-hero, .home-offer, .home-card, .home-login, .login-presentation, .offer-card:not(.mobile-surface .offer-card, .edge-card .offer-card)
+  ) {
+    border-inline-width: 0 !important;
+    border-radius: 0 !important;
+  }
+  .side-menu-space :is(.message-preview-card, .worker-result-card) { max-width: none; }
+  .offer-card:not(.mobile-surface .offer-card, .edge-card .offer-card) { padding-inline: 0; }
+  .offer-card:not(.mobile-surface .offer-card, .edge-card .offer-card) > div { border-radius: 0; }
+}

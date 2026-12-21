@@ -17,7 +17,7 @@ export function WorkersContent() {
   return (
     <PageShell width="max-w-4xl">
       <article className="space-y-12 pb-6">
-        <section className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-slate-950/95 via-indigo-950/80 to-slate-950/90 p-6 text-center shadow-2xl backdrop-blur sm:p-10">
+        <section className="edge-card overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-slate-950/95 via-indigo-950/80 to-slate-950/90 p-6 text-center shadow-2xl backdrop-blur sm:p-10">
           <h1 className="mx-auto max-w-3xl text-center text-balance text-3xl font-bold leading-tight text-white sm:text-5xl">{copy.title}</h1>
           <p className="mx-auto mt-5 max-w-3xl text-pretty leading-relaxed text-slate-200 sm:text-lg">{copy.intro}</p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
@@ -30,7 +30,7 @@ export function WorkersContent() {
           <h2 id="worker-benefits-title" className="mb-5 text-center text-2xl font-bold text-white sm:text-3xl">{copy.benefitsTitle}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {copy.benefits.map((benefit, index) => (
-              <section key={benefit.title} className="rounded-2xl border border-white/10 bg-slate-950/65 p-5 shadow-lg backdrop-blur">
+              <section key={benefit.title} className="edge-card rounded-2xl border border-white/10 bg-slate-950/65 p-5 shadow-lg backdrop-blur">
                 <div className="mb-4 flex min-h-11 items-center gap-3">
                   <span className="grid size-11 shrink-0 place-items-center rounded-xl silver"><Icon name={BENEFIT_ICONS[index]} /></span>
                   <h3 className="text-lg font-semibold text-white">{benefit.title}</h3>
@@ -41,7 +41,7 @@ export function WorkersContent() {
           </div>
         </section>
 
-        <section aria-labelledby="worker-sectors-title" className="rounded-2xl border border-white/10 bg-slate-950/55 p-5 sm:p-7">
+        <section aria-labelledby="worker-sectors-title" className="edge-card rounded-2xl border border-white/10 bg-slate-950/55 p-5 sm:p-7">
           <h2 id="worker-sectors-title" className="text-center text-2xl font-bold text-white">{copy.sectorsTitle}</h2>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {INDUSTRY_KEYS.map((key) => (
@@ -57,7 +57,7 @@ export function WorkersContent() {
           <h2 id="worker-process-title" className="mb-5 text-center text-2xl font-bold text-white sm:text-3xl">{copy.stepsTitle}</h2>
           <ol className="grid gap-4 sm:grid-cols-2">
             {copy.steps.map((step, index) => (
-              <li key={step.title} className="flex flex-col items-center gap-3 rounded-2xl border border-white/10 bg-slate-950/60 p-5 text-center">
+              <li key={step.title} className="edge-card flex flex-col items-center gap-3 rounded-2xl border border-white/10 bg-slate-950/60 p-5 text-center">
                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sky-400/15 font-bold text-sky-200 ring-1 ring-sky-300/25">{index + 1}</span>
                 <div><h3 className="font-semibold text-white">{step.title}</h3><p className="mt-1 text-sm leading-relaxed text-slate-300">{step.body}</p></div>
               </li>
@@ -69,7 +69,7 @@ export function WorkersContent() {
           <h2 id="worker-reasons-title" className="mb-5 text-center text-2xl font-bold text-white sm:text-3xl">{copy.whyTitle}</h2>
           <div className="grid gap-4 sm:grid-cols-3">
             {copy.reasons.map((reason, index) => (
-              <section key={reason.title} className="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+              <section key={reason.title} className="edge-card rounded-2xl border border-white/10 bg-slate-950/60 p-5">
                 <div className="mb-3 flex min-h-6 items-center gap-2">
                   <span className="inline-flex shrink-0 text-sky-200"><Icon name={REASON_ICONS[index]} /></span>
                   <h3 className="font-semibold text-white">{reason.title}</h3>
@@ -92,7 +92,7 @@ export function WorkersContent() {
           </div>
         </section>
 
-        <section className="rounded-3xl border border-sky-300/20 bg-gradient-to-r from-violet-950/75 to-sky-950/75 p-6 text-center shadow-xl sm:p-9">
+        <section className="edge-card rounded-3xl border border-sky-300/20 bg-gradient-to-r from-violet-950/75 to-sky-950/75 p-6 text-center shadow-xl sm:p-9">
           <h2 className="text-2xl font-bold text-white sm:text-3xl">{copy.finalTitle}</h2>
           <p className="mx-auto mt-3 max-w-2xl text-slate-200">{copy.finalIntro}</p>
           <Link href="/inregistrare" className="btn btn-worker mt-6 px-6 py-3">{copy.finalCta}</Link>

@@ -498,7 +498,7 @@ export function Partnerships({
                   </div>
                 )}
                 {ad.requests.filter((r) => !r.locked).map((r) => (
-                  <div key={r.id} className="rounded-2xl border border-white/15 bg-white/5 p-4">
+                  <div key={r.id} className="edge-card rounded-2xl border border-white/15 bg-white/5 p-4">
                     <p className="font-semibold">{p.wants}</p>
                     <p className="mt-1 break-words text-sm text-slate-300">
                       {[r.fields.map((id) => industryName(id, language)).join(", ") || r.field, r.city].filter(Boolean).join(" · ")}
