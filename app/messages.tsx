@@ -97,31 +97,31 @@ export function Messages({ post, role, start = null, onLeave, preview = false, c
       ) : (
         <>
           <h2 className="section-title no-toggle">{m.menu}</h2>
-          {!chats && !failed && <p role="status" className="mt-4 text-slate-300">{t.loading}</p>}
+          {!chats && !failed && <p role="status" className="mt-4 text-ink-soft">{t.loading}</p>}
           {failed && (
-            <div role="alert" className="mt-4 text-sm text-rose-300">
+            <div role="alert" className="mt-4 text-sm text-rose-800">
               <p>{m.errors.failed}</p>
               <button type="button" onClick={load} className="btn btn-ghost mt-3 px-4 py-2">{m.retry}</button>
             </div>
           )}
-          {chats?.length === 0 && <p className="mt-4 text-slate-300">{role === "worker" ? m.emptyWorker : m.emptyCompany}</p>}
+          {chats?.length === 0 && <p className="mt-4 text-ink-soft">{role === "worker" ? m.emptyWorker : m.emptyCompany}</p>}
           <ul className="message-list mt-4 grid grid-cols-1 max-h-[calc(100dvh-24.5rem)] lg:max-h-[calc(100dvh-21.5rem)] min-h-48 content-start gap-2 overflow-y-auto overscroll-contain [scrollbar-color:#64748b_transparent] [scrollbar-width:thin]">
             {chats?.map((c) => (
               <li key={c.id}>
                 <button
                   type="button"
                   onClick={() => setTarget({ id: c.id, worker: c.worker ?? undefined, name: c.name, about: c.about })}
-                  className={`message-preview-card w-full rounded-2xl border px-4 py-4 text-left transition hover:bg-white/10 ${c.unread ? "border-sky-300/50 bg-sky-400/10" : "border-white/10 bg-[#14263e]"}`}
+                  className={`message-preview-card w-full rounded-2xl border px-4 py-4 text-left transition hover:bg-ink/10 ${c.unread ? "border-petrol/40 bg-mint/40" : "border-ink/15 bg-white"}`}
                 >
                   <span className="flex items-baseline justify-between gap-3">
                     <span className="min-w-0 truncate font-semibold">{c.name}</span>
-                    <span className="shrink-0 text-xs text-slate-400">{time(c.at)}</span>
+                    <span className="shrink-0 text-xs text-ink-soft">{time(c.at)}</span>
                   </span>
-                  {c.about && <span className="block truncate text-xs text-violet-200">{c.about}</span>}
+                  {c.about && <span className="block truncate text-xs text-petrol">{c.about}</span>}
                   <span className="mt-1 flex items-center justify-between gap-3">
-                    <span className={`min-w-0 truncate text-sm ${c.unread ? "text-white" : "text-slate-300"}`}>{c.mine ? c.by : ""}{c.mine && ": "}{c.locked ? `🔒 ${m.lockedText}` : c.text}</span>
+                    <span className={`min-w-0 truncate text-sm ${c.unread ? "text-ink" : "text-ink-soft"}`}>{c.mine ? c.by : ""}{c.mine && ": "}{c.locked ? `🔒 ${m.lockedText}` : c.text}</span>
                     {c.unread > 0 && (
-                      <span aria-label={m.unread(c.unread)} className="shrink-0 rounded-full bg-rose-600 px-2 py-0.5 text-xs font-bold text-white">{c.unread}</span>
+                      <span aria-label={m.unread(c.unread)} className="shrink-0 rounded-full bg-rose-700 px-2 py-0.5 text-xs font-bold text-white">{c.unread}</span>
                     )}
                   </span>
                 </button>
@@ -256,14 +256,14 @@ function Conversation({ id, target, post, role, contactAction, onCreated, onBack
   }
 
   const state = chat?.state ?? "ok";
-  const quiet = "text-slate-300 underline underline-offset-2 hover:text-white";
+  const quiet = "text-ink-soft underline underline-offset-2 hover:text-ink";
   return (
     <>
       <div className="flex shrink-0 items-center gap-2">
         <button type="button" onClick={onBack} aria-label={m.back} title={m.back} className="btn btn-ghost grid size-10 shrink-0 place-items-center p-0"><span aria-hidden>←</span></button>
         <div className="min-w-0 flex-1 leading-tight">
           <h2 className="truncate text-base font-bold">{chat?.name ?? target.name}</h2>
-          {(chat?.about ?? target.about) && <p className="truncate text-xs text-violet-200">{chat?.about ?? target.about}</p>}
+          {(chat?.about ?? target.about) && <p className="truncate text-xs text-petrol">{chat?.about ?? target.about}</p>}
         </div>
         {chat && (
           <button
@@ -272,7 +272,7 @@ function Conversation({ id, target, post, role, contactAction, onCreated, onBack
             aria-label={m.options}
             aria-expanded={!!asking}
             title={m.options}
-            className="grid size-10 shrink-0 place-items-center rounded-full text-xl leading-none text-slate-200 transition hover:bg-white/10"
+            className="grid size-10 shrink-0 place-items-center rounded-full text-xl leading-none text-ink transition hover:bg-ink/10"
           >
             <span aria-hidden>⋮</span>
           </button>
@@ -280,7 +280,7 @@ function Conversation({ id, target, post, role, contactAction, onCreated, onBack
       </div>
 
       {chat && asking && (
-        <div className="mt-2 shrink-0 rounded-xl border border-white/10 bg-white/5 p-2.5 text-sm">
+        <div className="mt-2 shrink-0 rounded-xl border border-ink/15 bg-cream p-2.5 text-sm">
           {asking === "block" ? (
             <div>
               <p>{m.blockAsk}</p>
@@ -304,7 +304,7 @@ function Conversation({ id, target, post, role, contactAction, onCreated, onBack
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
               {state === "ok" && <button type="button" onClick={() => setAsking("block")} className={quiet}>{m.block}</button>}
               {chat.reported ? (
-                <p role="status" className="text-slate-300">{m.reported}</p>
+                <p role="status" className="text-ink-soft">{m.reported}</p>
               ) : (
                 <button type="button" onClick={() => setAsking("report")} className={quiet}>{m.report}</button>
               )}
@@ -313,29 +313,29 @@ function Conversation({ id, target, post, role, contactAction, onCreated, onBack
         </div>
       )}
 
-      <div ref={box} className="mt-2.5 flex flex-col gap-1.5 overflow-y-auto overscroll-contain [scrollbar-color:#64748b_transparent] [scrollbar-width:thin] rounded-xl border border-white/10 bg-black/30 p-2.5 min-h-0 flex-1" role="log" aria-label={m.menu} tabIndex={0}>
-        {id && !chat && !error && <p role="status" className="text-sm text-slate-300">{t.loading}</p>}
-        {!id && <p className="text-sm text-slate-300">{m.newChat}</p>}
+      <div ref={box} className="mt-2.5 flex flex-col gap-1.5 overflow-y-auto overscroll-contain [scrollbar-color:#64748b_transparent] [scrollbar-width:thin] rounded-xl border border-ink/15 bg-cream p-2.5 min-h-0 flex-1" role="log" aria-label={m.menu} tabIndex={0}>
+        {id && !chat && !error && <p role="status" className="text-sm text-ink-soft">{t.loading}</p>}
+        {!id && <p className="text-sm text-ink-soft">{m.newChat}</p>}
         {more && chat && (
           <button type="button" onClick={() => load(chat.messages[0].id)} className={`self-center text-sm ${quiet}`}>{m.older}</button>
         )}
         {chat?.messages.map((x, i, all) => (
-          <div key={x.id} className={`max-w-[min(82%,42rem)] shrink-0 rounded-2xl px-3 py-1.5 ${x.mine ? "self-end bg-[#2b4c7e]" : "self-start bg-white/10"}`}>
+          <div key={x.id} className={`max-w-[min(82%,42rem)] shrink-0 rounded-2xl px-3 py-1.5 ${x.mine ? "self-end bg-mint" : "self-start bg-white shadow-sm"}`}>
             {/* Mai mulți colegi pot scrie pentru aceeași firmă: numele apare de câte ori se schimbă cine scrie. */}
             {(all[i - 1]?.name !== x.name || all[i - 1].mine !== x.mine) && (
-              <p className="break-words text-[0.7rem] font-semibold leading-4 text-sky-200">{x.name}</p>
+              <p className="break-words text-[0.7rem] font-semibold leading-4 text-petrol">{x.name}</p>
             )}
             <p className="flow-root whitespace-pre-wrap text-[0.85rem] leading-[1.15rem] [overflow-wrap:anywhere]">
               {x.text}
-              <span className="float-right ml-2.5 mt-0.5 whitespace-nowrap text-[0.65rem] text-slate-300">{time(x.at)}</span>
+              <span className="float-right ml-2.5 mt-0.5 whitespace-nowrap text-[0.65rem] text-ink-soft">{time(x.at)}</span>
             </p>
           </div>
         ))}
       </div>
 
-      {error && <p role="alert" className="mt-2 shrink-0 text-sm text-rose-300">{m.errors[error]}</p>}
+      {error && <p role="alert" className="mt-2 shrink-0 text-sm text-rose-800">{m.errors[error]}</p>}
       {state !== "ok" ? (
-        <div className="mt-2.5 shrink-0 rounded-xl border border-amber-200/40 bg-amber-200/10 px-4 py-3 text-sm text-amber-50">
+        <div className="mt-2.5 shrink-0 rounded-xl border border-amber-600/40 bg-sun/25 px-4 py-3 text-sm text-amber-950">
           <p>{m.state[state]}</p>
           {state === "contact" && target.worker && contactAction && <div className="mt-3">{contactAction(target.worker, chat?.name ?? target.name)}</div>}
           {state === "blocked" && (
@@ -355,11 +355,11 @@ function Conversation({ id, target, post, role, contactAction, onCreated, onBack
               required
               value={text}
               onChange={(e) => setText(e.target.value)}
-              className="max-h-28 min-w-0 flex-1 resize-none rounded-2xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-base leading-5 text-white placeholder-slate-400 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-500/40"
+              className="max-h-28 min-w-0 flex-1 resize-none rounded-2xl border border-ink/45 bg-white px-3.5 py-2.5 text-base leading-5 text-ink placeholder-ink-soft outline-none transition focus:border-petrol/40 focus:ring-2 focus:ring-petrol/40"
             />
             <button type="submit" disabled={busy || !text.trim()} aria-busy={busy} className="btn btn-primary shrink-0 px-4 py-2.5 text-sm">{m.send}</button>
           </div>
-          {role === "worker" && <p className="mt-1.5 text-center text-[0.7rem] leading-4 text-slate-300">{m.safety}</p>}
+          {role === "worker" && <p className="mt-1.5 text-center text-[0.7rem] leading-4 text-ink-soft">{m.safety}</p>}
         </form>
       )}
     </>

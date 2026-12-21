@@ -42,23 +42,23 @@ function ActivityList({ rows, total, failed, load, named = false }: ReturnType<t
   const a = TEAM[language].activity;
   return (
     <>
-      {!rows && !failed && <p role="status" className="mt-3 text-sm text-slate-300">{t.loading}</p>}
-      {rows?.length === 0 && <p className="mt-3 text-sm text-slate-300">{a.empty}</p>}
-      <ul className="divide-y divide-white/10 text-sm">
+      {!rows && !failed && <p role="status" className="mt-3 text-sm text-ink-soft">{t.loading}</p>}
+      {rows?.length === 0 && <p className="mt-3 text-sm text-ink-soft">{a.empty}</p>}
+      <ul className="divide-y divide-ink/15 text-sm">
         {rows?.map((r) => (
           <li key={r.id} className="py-3">
             {named && <p className="break-words font-semibold">{r.name}</p>}
-            <p className="break-words text-slate-300">
+            <p className="break-words text-ink-soft">
               {a.actions[r.action]}
-              {r.subject && <>: <span className="text-slate-100">{r.subject}</span></>}
+              {r.subject && <>: <span className="text-ink">{r.subject}</span></>}
             </p>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="mt-0.5 text-xs text-ink-soft">
               {new Date(r.at).toLocaleString(language, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}
             </p>
           </li>
         ))}
       </ul>
-      {failed && <p role="alert" className="mt-3 text-sm text-rose-300">{TEAM[language].errors.failed}</p>}
+      {failed && <p role="alert" className="mt-3 text-sm text-rose-800">{TEAM[language].errors.failed}</p>}
       {(failed || (rows && rows.length < total)) && (
         <button type="button" onClick={() => load(rows?.length ?? 0)} className="btn btn-ghost mt-3 w-full px-4 py-2.5">
           {failed ? a.retry : a.more}
@@ -77,13 +77,13 @@ export function MemberActivity({ who, name }: { who: Who; name: string }) {
   const a = TEAM[useLanguage()].activity;
   const [open, setOpen] = useState(false);
   return (
-    <div className="mt-3 border-t border-white/10 pt-3">
+    <div className="mt-3 border-t border-ink/15 pt-3">
       <button
         type="button"
         aria-expanded={open}
         aria-label={`${a.title}: ${name}`}
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between gap-3 py-1 text-left font-semibold text-sky-200"
+        className="flex w-full items-center justify-between gap-3 py-1 text-left font-semibold text-petrol"
       >
         {a.title}
         <span aria-hidden className={`transition ${open ? "rotate-90" : ""}`}>›</span>
@@ -101,7 +101,7 @@ export function OthersActivity() {
   return (
     <div className={`${cardClass} mb-6`}>
       <h2 className="section-title no-toggle">{a.others}</h2>
-      <p className="mt-3 text-sm text-slate-300">{a.othersIntro}</p>
+      <p className="mt-3 text-sm text-ink-soft">{a.othersIntro}</p>
       <ActivityList {...state} named />
     </div>
   );

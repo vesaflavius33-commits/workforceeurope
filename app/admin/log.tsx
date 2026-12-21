@@ -67,18 +67,18 @@ export function shown(key: string, value: unknown) {
 
 export function LogRows({ rows, names = true }: { rows: LogEntry[]; names?: boolean }) {
   return (
-    <ul className="divide-y divide-white/10 text-sm">
+    <ul className="divide-y divide-ink/15 text-sm">
       {rows.map((r, i) => (
         <li key={i} className="py-3">
           <div className="flex flex-wrap justify-between gap-x-4">
             <span className="min-w-0 break-words font-semibold">
               {ACTIONS[r.action] ?? r.action}
-              {names && r.name && <span className="font-normal text-slate-200">: {r.name}</span>}
+              {names && r.name && <span className="font-normal text-ink">: {r.name}</span>}
             </span>
-            <span className="text-xs text-slate-400">{dayTime(r.at)}</span>
+            <span className="text-xs text-ink-soft">{dayTime(r.at)}</span>
           </div>
           {r.action === "edit" ? (
-            <ul className="mt-1 grid gap-0.5 text-slate-300">
+            <ul className="mt-1 grid gap-0.5 text-ink-soft">
               {Object.entries(r.details)
                 // La firmă, „field” urmează singur primul domeniu.
                 .filter(([key]) => r.kind === "worker" || key !== "field")
@@ -86,14 +86,14 @@ export function LogRows({ rows, names = true }: { rows: LogEntry[]; names?: bool
                   const [before, after] = value as [unknown, unknown];
                   return (
                     <li key={key} className="break-words">
-                      {LABELS[key] ?? key}: <s className="text-slate-400">{shown(key, before)}</s> → {shown(key, after)}
+                      {LABELS[key] ?? key}: <s className="text-ink-soft">{shown(key, before)}</s> → {shown(key, after)}
                     </li>
                   );
                 })}
             </ul>
           ) : (
             !!(r.details.reason || r.details.title) && (
-              <p className="mt-1 break-words text-slate-300">{String(r.details.reason ?? r.details.title)}</p>
+              <p className="mt-1 break-words text-ink-soft">{String(r.details.reason ?? r.details.title)}</p>
             )
           )}
         </li>
@@ -122,11 +122,11 @@ export function Log() {
   return (
     <section className={`${cardClass} mt-6`}>
       <h2 className="section-title no-toggle">Jurnal</h2>
-      <p className="mt-3 text-sm text-slate-300">Ce ai schimbat din panou. Se scrie singur și nu se poate modifica de aici.</p>
-      {!rows && !failed && <p role="status" className="mt-4 text-slate-300">Se încarcă…</p>}
-      {rows?.length === 0 && <p className="mt-4 text-slate-300">Încă nimic.</p>}
+      <p className="mt-3 text-sm text-ink-soft">Ce ai schimbat din panou. Se scrie singur și nu se poate modifica de aici.</p>
+      {!rows && !failed && <p role="status" className="mt-4 text-ink-soft">Se încarcă…</p>}
+      {rows?.length === 0 && <p className="mt-4 text-ink-soft">Încă nimic.</p>}
       {rows && <div className="mt-2"><LogRows rows={rows} /></div>}
-      {failed && <p role="alert" className="mt-4 text-sm text-rose-300">Jurnalul nu s-a putut încărca. Verifică internetul.</p>}
+      {failed && <p role="alert" className="mt-4 text-sm text-rose-800">Jurnalul nu s-a putut încărca. Verifică internetul.</p>}
       {(failed || (rows && rows.length < total)) && (
         <button type="button" onClick={() => load(rows?.length ?? 0)} className="btn btn-ghost mt-3 w-full px-4 py-2.5">
           {failed ? "Încearcă din nou" : "Arată mai multe"}

@@ -50,30 +50,30 @@ export function ViesCheck({ id, change, name, country, vat, auto }: { id: string
   const again = (label: string) => (
     <button type="button" disabled={busy} onClick={check} className="btn btn-ghost mt-2 w-full px-3 py-2 text-sm">{label}</button>
   );
-  if (busy) return <p role="status" className={`${box} border-white/10 bg-black/20 text-slate-300`}>Caut în registrul european…</p>;
+  if (busy) return <p role="status" className={`${box} border-ink/15 bg-cream text-ink-soft`}>Caut în registrul european…</p>;
   if (!answer) return again("Caută în registrul european");
 
   if (answer.status === "valid") {
     const same = !!answer.name && words(answer.name) === words(name);
     return (
-      <div className={`${box} border-emerald-300/30 bg-emerald-500/10`}>
-        <p className="font-semibold text-emerald-200">✓ Codul există în registrul european</p>
+      <div className={`${box} border-emerald-700/30 bg-emerald-600/10`}>
+        <p className="font-semibold text-emerald-800">✓ Codul există în registrul european</p>
         {answer.name ? (
           <>
             <p className="mt-1 break-words font-semibold">{answer.name}</p>
-            {answer.address && <p className="break-words text-slate-200">{answer.address}</p>}
-            <p className={`mt-2 ${same ? "text-emerald-200" : "text-amber-200"}`}>
+            {answer.address && <p className="break-words text-ink">{answer.address}</p>}
+            <p className={`mt-2 ${same ? "text-emerald-800" : "text-amber-950"}`}>
               {same ? "✓ Numele este același. Compară și adresa." : "⚠ Numele nu este scris la fel. Compară-l cu cel de mai sus."}
             </p>
           </>
         ) : (
-          <p className="mt-1 text-slate-200">Țara aceasta nu arată numele firmei. Compară datele cu un document de la firmă.</p>
+          <p className="mt-1 text-ink">Țara aceasta nu arată numele firmei. Compară datele cu un document de la firmă.</p>
         )}
       </div>
     );
   }
   return (
-    <div className={`${box} border-amber-200/40 bg-amber-200/10 text-amber-50`}>
+    <div className={`${box} border-amber-600/40 bg-sun/25 text-amber-950`}>
       {answer.status === "invalid" && (
         <>
           <p className="font-semibold">⚠ Codul nu apare în registrul european</p>

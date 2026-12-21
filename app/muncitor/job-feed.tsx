@@ -58,10 +58,10 @@ export function JobFeed({ post, onWrite, preview = false }: {
   return (
     <section id="noutati" className={`${cardClass} scroll-mt-4 max-sm:p-4`}>
       <h2 className="section-title no-toggle">{j.menu}</h2>
-      <p className="mt-3 text-sm text-slate-300">{j.introWorker}</p>
-      {feed?.non_eu && <p className="mt-4 rounded-xl border border-amber-200/40 bg-amber-200/10 px-4 py-3 text-sm text-amber-50">{j.nonEu}</p>}
+      <p className="mt-3 text-sm text-ink-soft">{j.introWorker}</p>
+      {feed?.non_eu && <p className="mt-4 rounded-xl border border-amber-600/40 bg-sun/25 px-4 py-3 text-sm text-amber-950">{j.nonEu}</p>}
       {feed && !feed.visible && (
-        <div className="mt-4 rounded-xl border border-amber-200/40 bg-amber-200/10 px-4 py-3 text-sm text-amber-50">
+        <div className="mt-4 rounded-xl border border-amber-600/40 bg-sun/25 px-4 py-3 text-sm text-amber-950">
           <p>{j.hidden}</p>
           <a href="#disponibilitate" className="btn btn-primary mt-3 px-4 py-2">{j.toAvailability}</a>
         </div>
@@ -74,21 +74,21 @@ export function JobFeed({ post, onWrite, preview = false }: {
         }}
         tabs={[["all", j.all], ["fits", j.forYou], ["picked", j.picked]]}
       />
-      {!feed && !failed && <p role="status" className="mt-4 text-slate-300">{t.loading}</p>}
+      {!feed && !failed && <p role="status" className="mt-4 text-ink-soft">{t.loading}</p>}
       {failed && (
-        <div role="alert" className="mt-4 text-sm text-rose-300">
+        <div role="alert" className="mt-4 text-sm text-rose-800">
           <p>{j.errors.failed}</p>
           <button type="button" onClick={load} className="btn btn-ghost mt-3 px-4 py-2">↻</button>
         </div>
       )}
       {feed && list.length === 0 && (
-        <p className="mt-4 text-slate-300">{!jobs.length ? j.emptyJobs : tab === "picked" ? j.emptyPicked : j.emptyFits}</p>
+        <p className="mt-4 text-ink-soft">{!jobs.length ? j.emptyJobs : tab === "picked" ? j.emptyPicked : j.emptyFits}</p>
       )}
       <div className="wide-list mt-3 grid grid-cols-1 gap-3">
         {list.slice(0, shown).map((x) => (
           <PostCard
             key={x.id}
-            tone="job"
+            industry={x.industry}
             who={x.company}
             sub={[x.city, industryName(x.industry, language)].join(" · ")}
             at={x.at}
@@ -96,17 +96,18 @@ export function JobFeed({ post, onWrite, preview = false }: {
             tag={j.job}
             fits={x.fits}
             title={x.title}
+            price={x.salary}
             facts={jobFacts(x, j)}
             text={x.details}
           >
             {x.interested && (
-              <p role="status" className="flex flex-wrap items-center justify-center gap-x-3 rounded-xl border border-emerald-300/20 bg-emerald-500/10 px-3 py-2 text-center text-sm font-medium text-emerald-100">
+              <p role="status" className="flex flex-wrap items-center justify-center gap-x-3 rounded-xl border border-emerald-700/30 bg-emerald-600/10 px-3 py-2 text-center text-sm font-medium text-emerald-800">
                 ✓ {j.interestedDone}
                 <button
                   type="button"
                   disabled={busy === x.id}
                   onClick={() => act(x.id, async () => (await supabase.rpc("job_interest", { p_job: x.id, p_on: false })).data as string)}
-                  className="text-xs text-slate-200 underline underline-offset-2 hover:text-white"
+                  className="text-xs text-ink underline underline-offset-2 hover:text-ink"
                 >
                   {j.undo}
                 </button>
@@ -129,11 +130,11 @@ export function JobFeed({ post, onWrite, preview = false }: {
                 </button>
               </div>
             )}
-            {error?.id === x.id && <p role="alert" className="text-center text-sm text-rose-300">{j.errors[error.key]}</p>}
+            {error?.id === x.id && <p role="alert" className="text-center text-sm text-rose-800">{j.errors[error.key]}</p>}
             {x.reported ? (
-              <p role="status" className="text-center text-xs text-slate-300">{j.reported}</p>
+              <p role="status" className="text-center text-xs text-ink-soft">{j.reported}</p>
             ) : (
-              <button type="button" disabled={busy === x.id || preview} onClick={() => act(x.id, server("report", x.id))} className="justify-self-center text-xs text-slate-300 underline underline-offset-2 hover:text-white">
+              <button type="button" disabled={busy === x.id || preview} onClick={() => act(x.id, server("report", x.id))} className="justify-self-center text-xs text-ink-soft underline underline-offset-2 hover:text-ink">
                 {j.report}
               </button>
             )}

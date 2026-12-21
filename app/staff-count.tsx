@@ -24,7 +24,7 @@ export function StaffCount() {
   return (
     <section className={`${cardClass} flex items-center justify-between gap-4`}>
       <h2 className="text-2xl font-bold">{t.registeredStaff}</h2>
-      <p className="min-h-10 text-4xl font-bold text-violet-200">{total}</p>
+      <p className="min-h-10 text-4xl font-bold text-petrol">{total}</p>
     </section>
   );
 }

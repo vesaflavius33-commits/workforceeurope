@@ -16,15 +16,15 @@ export function ContactContent() {
     <PageShell width="max-w-2xl" wide homeLink>
       <div className="mb-8 text-center">
         <h1 className="text-4xl font-bold leading-tight">{t.contactTitle}</h1>
-        <p className="mt-3 text-slate-300">{t.contactIntro}</p>
+        <p className="mt-3 text-ink-soft">{t.contactIntro}</p>
       </div>
 
       <ContactForm />
 
-      <p className="mt-5 text-center text-sm text-slate-300">
+      <p className="mt-5 text-center text-sm text-ink-soft">
         {t.contactDirect} <ContactEmailLink />
       </p>
-      <p className="mt-1 text-center text-sm text-slate-400">{t.contactReply}</p>
+      <p className="mt-1 text-center text-sm text-ink-soft">{t.contactReply}</p>
     </PageShell>
   );
 }
@@ -64,13 +64,13 @@ export function ContactForm({ defaultWho = "" }: { defaultWho?: "" | "firma" | "
     <>
       {state === "sent" ? (
         <div className={`${cardClass} text-center`} role="status">
-          <span className="mx-auto flex size-16 items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-500/20 text-emerald-300">
+          <span className="mx-auto flex size-16 items-center justify-center rounded-full border border-emerald-700/30 bg-emerald-600/20 text-emerald-800">
             <svg aria-hidden viewBox="0 0 24 24" className="size-8">
               <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </span>
           <h2 className="mt-4 text-2xl font-bold">{t.formSentTitle}</h2>
-          <p className="mt-2 text-slate-300">{t.formSentText}</p>
+          <p className="mt-2 text-ink-soft">{t.formSentText}</p>
           <button type="button" onClick={() => setState("idle")} className={`${secondaryButton} mt-5`}>
             {t.formNewMessage}
           </button>
@@ -85,7 +85,7 @@ export function ContactForm({ defaultWho = "" }: { defaultWho?: "" | "firma" | "
             }
             send(e.currentTarget);
           }}
-          className={`wide-form ${fixedWho ? "" : "wide-form-3"} grid gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur`}
+          className={`wide-form ${fixedWho ? "" : "wide-form-3"} grid gap-4 rounded-3xl border border-ink/15 bg-white p-6`}
         >
           <input name="name" required minLength={2} maxLength={100} autoComplete="name" placeholder={t.formName} className={inputClass} />
           <input name="email" type="email" required maxLength={200} autoComplete="email" placeholder={t.formEmail} className={inputClass} />
@@ -107,15 +107,15 @@ export function ContactForm({ defaultWho = "" }: { defaultWho?: "" | "firma" | "
           <button type="submit" disabled={state === "sending"} className={primaryButton}>
             {state === "sending" ? t.formSending : t.formSend}
           </button>
-          {state === "invalid" && <p className="text-center text-sm text-rose-300">{t.formInvalid}</p>}
-          {state === "too_many" && <p className="text-center text-sm text-rose-300">{t.formTooMany}</p>}
+          {state === "invalid" && <p className="text-center text-sm text-rose-800">{t.formInvalid}</p>}
+          {state === "too_many" && <p className="text-center text-sm text-rose-800">{t.formTooMany}</p>}
           {state === "error" && (
-            <p className="text-center text-sm text-rose-300">
+            <p className="text-center text-sm text-rose-800">
               {t.formError}
               {emailLink}
             </p>
           )}
-          <p className="text-center text-xs text-slate-400">
+          <p className="text-center text-xs text-ink-soft">
             {t.formPrivacy}{" "}
             <Link href={link("/privacy")} className="underline">{t.privacyShort}</Link>
           </p>
@@ -127,7 +127,7 @@ export function ContactForm({ defaultWho = "" }: { defaultWho?: "" | "firma" | "
 
 function ContactEmailLink() {
   return (
-    <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-sky-300 underline">
+    <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-petrol underline">
       {CONTACT_EMAIL}
     </a>
   );

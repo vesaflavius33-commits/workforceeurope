@@ -55,7 +55,7 @@ function Accepted({ id, text, onSeen }: { id?: string; text: string; onSeen: () 
     };
   }, [id]);
   return (
-    <p ref={ref} role="status" className="mt-4 rounded-xl border border-emerald-300/30 bg-emerald-500/10 p-3 text-emerald-100">✓ {text}</p>
+    <p ref={ref} role="status" className="mt-4 rounded-xl border border-emerald-700/30 bg-emerald-600/10 p-3 text-emerald-800">✓ {text}</p>
   );
 }
 
@@ -120,11 +120,11 @@ export function ChangeRequest<F>({ kind, post, start, toData, rows, example, chi
     setBusy(false);
   }
 
-  const alert = error && <p role="alert" className="mt-3 text-rose-300">{c.errors[error]}</p>;
+  const alert = error && <p role="alert" className="mt-3 text-rose-800">{c.errors[error]}</p>;
   if (form) {
     return (
-      <form onSubmit={send} className={`mt-4 grid gap-4 ${kind === "company" ? "border-t border-white/10 pt-4" : ""}`}>
-        <p className="text-slate-300">{c.intro}</p>
+      <form onSubmit={send} className={`mt-4 grid gap-4 ${kind === "company" ? "border-t border-ink/15 pt-4" : ""}`}>
+        <p className="text-ink-soft">{c.intro}</p>
         {children(form, setForm)}
         {alert}
         <div className="grid grid-cols-2 gap-2">
@@ -136,17 +136,17 @@ export function ChangeRequest<F>({ kind, post, start, toData, rows, example, chi
   }
   if (change?.status === "pending") {
     return (
-      <div className="mt-4 rounded-xl border border-amber-200/40 bg-amber-200/10 p-4">
-        <p className="font-semibold text-amber-50">{c.pending}</p>
+      <div className="mt-4 rounded-xl border border-amber-600/40 bg-sun/25 p-4">
+        <p className="font-semibold text-amber-950">{c.pending}</p>
         <dl className="mt-2 grid gap-1">
           {rows(change.changes).map(([label, value]) => (
             <div key={label} className="flex flex-wrap justify-between gap-x-4">
-              <dt className="text-slate-300">{label}</dt>
+              <dt className="text-ink-soft">{label}</dt>
               <dd className="min-w-0 break-words font-semibold">{value}</dd>
             </div>
           ))}
         </dl>
-        <p className="mt-3 text-slate-200">
+        <p className="mt-3 text-ink">
           {example ? "Exemplu pentru admin: cererea nu se trimite și nu apare în panou." : c.pendingText}
         </p>
         {alert}
@@ -158,11 +158,11 @@ export function ChangeRequest<F>({ kind, post, start, toData, rows, example, chi
     <>
       {change?.status === "accepted" && <Accepted id={change.id} text={c.accepted} onSeen={() => setChange(null)} />}
       {change?.status === "refused" && (
-        <p role="status" className="mt-4 break-words rounded-xl border border-rose-300/40 bg-rose-500/10 p-3 text-rose-50">
+        <p role="status" className="mt-4 break-words rounded-xl border border-rose-600/40 bg-rose-500/10 p-3 text-rose-800">
           {c.refused}{change.reason && ` ${c.reason}: ${change.reason}`}
         </p>
       )}
-      <p className="mt-4 text-slate-300">{kind === "company" ? c.note : c.worker.note}</p>
+      <p className="mt-4 text-ink-soft">{kind === "company" ? c.note : c.worker.note}</p>
       {alert}
       <button type="button" onClick={() => { setError(""); setForm(start); }} className={`${secondaryButton} mt-3 w-full`}>
         {c.ask}

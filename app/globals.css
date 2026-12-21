@@ -6,21 +6,27 @@
 @custom-variant app-tiny (@media (display-mode: standalone) and (max-width: 1023.98px) and (max-height: 619.98px));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5f2ea;
+  --foreground: #0d3b3e;
+  color-scheme: light;
+  accent-color: #0f6a68;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-site), Arial, sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Culorile site-ului: verde petrol pentru text și acțiuni, galben de vestă pentru ce este ales,
+     fundal cald și patru culori de afiș pentru domenii. */
+  --color-ink: #0d3b3e;
+  --color-ink-soft: #45605f;
+  --color-petrol: #0f6a68;
+  --color-cream: #f5f2ea;
+  --color-sand: #e6dfcd;
+  --color-sun: #ffc629;
+  --color-clay: #fa9468;
+  --color-mint: #a9d8c8;
+  --color-lilac: #d9c7f0;
 }
 
 /* Bara de derulare mereu prezentă: antetul nu se mută între pagini scurte și lungi. */
@@ -39,7 +45,7 @@ body {
   word-spacing: 0.1em;
 }
 
-/* Butoanele site-ului: pastilă rotunjită, degradeu cu luciu sus și o strălucire discretă.
+/* Butoanele site-ului: pastilă rotunjită, în culori pline.
    În stratul „components”, ca mărimile (px-, py-, w-) puse în cod să le poată schimba. */
 @layer components {
   .btn {
@@ -68,57 +74,83 @@ body {
     cursor: not-allowed;
   }
   .btn:focus-visible {
-    outline: 2px solid #f8fafc;
+    outline: 3px solid #0f6a68;
     outline-offset: 2px;
   }
 
-  /* Argintiu cu scris închis: acțiunea principală și ce este ales (meniu, liste, iconițe). */
-  .btn-primary,
+  /* Ce este ales (meniu, liste, iconițe): galben de vestă. */
   .silver {
-    color: #0f172a;
-    background-image: linear-gradient(170deg, #d0d6de 0%, #a7b0bc 36%, #7d8896 74%, #98a2af 100%);
+    color: #3b2a00;
+    background-color: #ffc629;
   }
+  /* Acțiunea principală: verde petrol. */
   .btn-primary {
-    border-color: rgb(255 255 255 / 0.3);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -1px 0 rgb(15 23 42 / 0.18),
-      0 10px 22px -12px rgb(0 0 0 / 0.9);
+    background-color: #0d3b3e;
   }
   .btn-primary:hover {
-    filter: brightness(1.06);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65), inset 0 -1px 0 rgb(15 23 42 / 0.18),
-      0 12px 26px -12px rgb(203 213 225 / 0.6);
+    background-color: #14565a;
   }
-
-  /* Cele două drumuri, în culorile siglei: muncitorii albastru safir, firmele auriu. */
+  /* Intrarea pe site și publicarea: galben. */
   .btn-worker,
   .btn-company {
-    border-color: rgb(255 255 255 / 0.3);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 -1px 0 rgb(0 0 0 / 0.25),
-      0 10px 22px -12px rgb(0 0 0 / 0.9);
-  }
-  .btn-worker {
-    color: #fff;
-    background-image: linear-gradient(170deg, #3470b4 0%, #24598f 40%, #163c6b 78%, #1f4f84 100%);
-  }
-  .btn-company {
-    color: #1c1508;
-    background-image: linear-gradient(170deg, #ecdfbd 0%, #d3bd88 38%, #ab9058 76%, #c3aa72 100%);
+    color: #3b2a00;
+    background-color: #ffc629;
   }
   .btn-worker:hover,
   .btn-company:hover {
-    filter: brightness(1.08);
+    background-color: #ffd561;
   }
-
-  /* Acțiuni secundare: sticlă mată, peste fundalul întunecat. */
+  /* Acțiuni secundare. */
   .btn-ghost {
-    background-color: rgb(30 41 59 / 0.88);
-    border-color: rgb(255 255 255 / 0.18);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+    color: #0d3b3e;
+    background-color: #fff;
+    border-color: rgb(13 59 62 / 0.35);
   }
   .btn-ghost:hover {
-    background-color: rgb(51 65 85 / 0.95);
-    border-color: rgb(255 255 255 / 0.3);
+    background-color: #e3efeb;
+    border-color: #0d3b3e;
   }
+}
+
+/* Pe verde petrol, acțiunea principală și conturul de focus sunt galbene. */
+.bg-ink .btn-primary {
+  color: #3b2a00;
+  background-color: #ffc629;
+}
+.bg-ink :focus-visible,
+.home-hero :focus-visible {
+  outline-color: #ffc629;
+}
+
+/* Anunțul-afiș: fundal în culoarea domeniului, cu desenul lui în colț. */
+.poster {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #0d3b3e;
+}
+.poster-art {
+  position: absolute;
+  z-index: -1;
+  right: -1.25rem;
+  top: 2.25rem;
+  width: 10.5rem;
+  height: 10.5rem;
+  opacity: 0.2;
+}
+.poster .btn-ghost {
+  background-color: rgb(255 255 255 / 0.55);
+}
+.poster .btn-ghost:hover {
+  background-color: #fff;
+}
+.poster .text-ink-soft {
+  color: #0d3b3e;
+}
+.poster [role="alert"] {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  background: #fff;
 }
 
 /* Titlurile chenarelor care se deschid (Profilul firmei, Forță de muncă...):
@@ -142,7 +174,7 @@ body {
   height: 1.6rem;
   flex-shrink: 0;
   border-radius: 9999px;
-  background-image: linear-gradient(180deg, #a78bfa, #38bdf8);
+  background-color: #ffc629;
 }
 .section-title::after {
   content: "";
@@ -151,14 +183,14 @@ body {
   height: 2.25rem;
   flex-shrink: 0;
   border-radius: 9999px;
-  border: 1px solid rgb(255 255 255 / 0.18);
-  background: rgb(30 41 59 / 0.9)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z'/%3E%3C/svg%3E")
+  border: 1px solid rgb(13 59 62 / 0.3);
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%230d3b3e'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z'/%3E%3C/svg%3E")
     center / 1.15rem no-repeat;
   transition: transform 0.3s ease, background-color 0.2s ease;
 }
 .section-title:hover::after {
-  background-color: rgb(51 65 85 / 0.95);
+  background-color: #e3efeb;
 }
 details[open] > .section-title::after {
   transform: rotate(180deg);
@@ -172,9 +204,9 @@ html {
   padding-top: calc(6rem + env(safe-area-inset-top, 0px));
 }
 .workspace-mobile-nav {
-  background: #10243e;
-  color: #c4d2e3;
-  border-color: #405770;
+  background: #0d3b3e;
+  color: #cfe0dc;
+  border-color: #0d3b3e;
   padding-top: calc(0.3rem + env(safe-area-inset-top, 0px));
   padding-bottom: 0.3rem;
   box-shadow: 0 3px 14px rgb(0 0 0 / 25%);
@@ -182,13 +214,25 @@ html {
 .workspace-mobile-nav a {
   min-height: 3.25rem;
 }
+/* Pagina deschisă: iconița stă pe o pastilă galbenă. */
+.workspace-mobile-nav svg {
+  box-sizing: content-box;
+  padding: 0.15rem 0.75rem;
+  border-radius: 9999px;
+}
 .workspace-mobile-nav [aria-current="page"] {
-  background: #254768;
   color: #fff;
+}
+.workspace-mobile-nav [aria-current="page"] svg {
+  background: #ffc629;
+  color: #3b2a00;
+}
+.workspace-mobile-nav :focus-visible {
+  outline: 2px solid #ffc629;
 }
 @media (hover: hover) {
   .workspace-mobile-nav :is(a, button):not([aria-current="page"]):hover {
-    background: #1b3553;
+    background: #14565a;
     color: #fff;
   }
 }
@@ -209,8 +253,7 @@ html {
 .worker-scroll {
   padding: 0.75rem;
   border-radius: 1rem;
-  background: rgb(2 6 23 / 0.75);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  background: rgb(13 59 62 / 0.05);
 }
 
 /* Ecranul de deschidere al aplicației de pe telefon (vezi app/app-intro.tsx). */
@@ -321,15 +364,15 @@ html {
   }
 }
 
-/* Aspect mobil. Culorile textelor rămân cele ale componentelor pe suprafețe întunecate. */
+/* Aspect mobil. */
 .workspace-mobile-header {
   display: none;
 }
 
 @media (max-width: 1023.98px) {
   .mobile-workspace {
-    background: #0b1728;
-    color: #f1f5f9;
+    background: #f5f2ea;
+    color: #0d3b3e;
     padding: calc(5.5rem + env(safe-area-inset-top, 0px)) 0 env(safe-area-inset-bottom, 0px);
     min-height: 100dvh;
   }
@@ -350,7 +393,7 @@ html {
     justify-content: center;
     gap: 0.75rem;
     padding: calc(0.65rem + env(safe-area-inset-top, 0px)) 1rem 0.65rem;
-    background: #10243e;
+    background: #0d3b3e;
     color: #fff;
     box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
   }
@@ -360,10 +403,10 @@ html {
     width: 2.75rem;
     height: 2.75rem;
     flex-shrink: 0;
-    border: 1px solid #405770;
+    border: 1px solid #d9d3c4;
     border-radius: 0.8rem;
-    background: #203650;
-    color: #f1f5f9;
+    background: #fff;
+    color: #0d3b3e;
   }
   .mobile-workspace .workspace-menu-button svg {
     width: 1.4rem;
@@ -384,14 +427,14 @@ html {
     width: 2.15rem;
     height: 2.15rem;
     flex-shrink: 0;
-    border: 1px solid #dcb875;
+    border: 1px solid #ffc629;
     border-radius: 0.65rem;
-    background: #214365;
-    color: #f0cd88;
+    background: #14565a;
+    color: #ffc629;
     font-weight: 800;
   }
   .mobile-workspace .workspace-brand small {
-    color: #e5c27e;
+    color: #ffc629;
     font-size: 0.72em;
     letter-spacing: 0;
   }
@@ -414,19 +457,21 @@ html {
   .mobile-workspace .workspace-content :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
     max-width: 100%;
     min-width: 0;
-    color: #f1f5f9;
-    background-color: #1b2c42;
-    border-color: #41556b;
+    color: #0d3b3e;
+    background-color: #fff;
+    border-color: #8a9d9a;
   }
   .mobile-workspace .workspace-content :is(input, textarea)::placeholder {
-    color: #a9b9cb;
+    color: #5c6f70;
   }
   .mobile-workspace :is(.mobile-surface, .feed-post) {
-    background: #14263e;
-    border: 1px solid #344a63;
+    border: 1px solid #d9d3c4;
     border-radius: 1rem;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+    box-shadow: none;
     backdrop-filter: none;
+  }
+  .mobile-workspace .mobile-surface {
+    background: #fff;
   }
   .mobile-workspace .mobile-surface#noutati {
     background: transparent;
@@ -437,27 +482,7 @@ html {
   .mobile-workspace .feed-post {
     padding: 1rem;
   }
-  .mobile-workspace .btn {
-    border-radius: 0.75rem;
-    box-shadow: none;
-  }
-  .mobile-workspace .btn-primary,
-  .mobile-workspace .btn-worker {
-    background: #195897;
-    border-color: #3475b5;
-    color: #fff;
-  }
-  .mobile-workspace .btn-company {
-    background: #e7c682;
-    border-color: #d2ae66;
-    color: #302208;
-  }
-  .mobile-workspace .btn-ghost {
-    background: #203650;
-    border-color: #405770;
-    color: #f1f5f9;
-  }
   .mobile-workspace .worker-scroll {
-    background: #0e1c30;
+    background: transparent;
   }
 }

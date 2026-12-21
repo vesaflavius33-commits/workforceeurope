@@ -9,23 +9,44 @@ import { HOME_UI } from "./home-ui";
 import { useLanguage, usePublicLink } from "./i18n";
 import { LoginForm } from "./login-form";
 import { HomeLaunchOffer } from "./plans";
+import { SectorTiles } from "./sectors";
 import { Icon, PageShell } from "./ui";
 import { workerPageCopy } from "./worker-page-copy";
 
+// Trei meserii, pe un soare galben: constructor, femeie la birou, bucătar.
 function WelcomeIllustration() {
+  const smile = { fill: "none", strokeWidth: 2.4, strokeLinecap: "round" } as const;
   return (
-    <svg className="welcome-illustration" viewBox="0 0 280 230" fill="none" aria-hidden>
-      <circle cx="142" cy="114" r="95" stroke="#a9d0ef" strokeOpacity=".16" />
-      <circle cx="142" cy="114" r="72" stroke="#a9d0ef" strokeOpacity=".18" />
-      <path d="M75 132 140 70 210 137 75 132" stroke="#b6d5ed" strokeOpacity=".55" strokeWidth="1.5" strokeDasharray="4 5" />
-      <rect x="106" y="33" width="68" height="68" rx="18" fill="#264e71" stroke="#e4c78c" />
-      <path d="M125 81V53h20v28m0-19h12v19m-36 0h40m-29-21h5m-5 7h5m-5 7h5m13-3h4m-4 7h4" stroke="#f3d9a1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="40" y="105" width="65" height="65" rx="18" fill="#1e405f" stroke="#80b5dc" />
-      <circle cx="72.5" cy="127" r="9" stroke="#c5e2f9" strokeWidth="2" />
-      <path d="M55 155c2-10 9-15 17.5-15S88 145 90 155" stroke="#c5e2f9" strokeWidth="2" strokeLinecap="round" />
-      <rect x="180" y="108" width="65" height="65" rx="18" fill="#1e405f" stroke="#80b5dc" />
-      <path d="M197 128h30v17h-16l-8 7v-7h-6z" stroke="#c5e2f9" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="142" cy="197" r="3" fill="#e4c78c" />
+    <svg className="welcome-illustration" viewBox="20 10 300 210" aria-hidden>
+      <circle cx="170" cy="128" r="106" fill="#ffc629" />
+      <path d="M44 220V46M30 60H150M44 46 30 60M44 46l70 14M136 60v22" stroke="#fa9468" strokeWidth="5" fill="none" />
+      <rect x="125" y="82" width="22" height="11" rx="2" fill="#a9d8c8" />
+      <path d="M208 220v-44q0-34 38-34t38 34v44z" fill="#fff" />
+      <rect x="237" y="124" width="18" height="24" fill="#dba079" />
+      <path d="M230 142l16 12 16-12" stroke="#fa9468" strokeWidth="6" fill="none" strokeLinejoin="round" />
+      <circle cx="246" cy="108" r="23" fill="#f0c09c" />
+      <path d="M223 98v-8q-11-3-8-14 3-10 14-8 6-11 18-8 12-5 19 5 12-2 14 9 1 11-10 15v9q-23-7-47 0z" fill="#fff" />
+      <path d="M223 91q23-7 47 0" stroke="#d9d3c4" strokeWidth="2" fill="none" />
+      <circle cx="238" cy="107" r="2" fill="#3a2418" /><circle cx="254" cy="107" r="2" fill="#3a2418" />
+      <path d="M239 116q7 7 14 0" stroke="#7a4427" {...smile} />
+      <circle cx="246" cy="172" r="3" fill="#0d3b3e" /><circle cx="246" cy="190" r="3" fill="#0d3b3e" />
+      <path d="M134 220v-52q0-34 38-34t38 34v52z" fill="#0f6a68" />
+      <path d="M144 112q-8-46 28-46t28 46l4 22q-32 14-64 0z" fill="#2c1a12" />
+      <rect x="163" y="114" width="18" height="24" fill="#a96f4a" />
+      <path d="M160 135l12 27 12-27z" fill="#fff" />
+      <circle cx="172" cy="99" r="22" fill="#c18660" />
+      <path d="M150 97q2-24 24-22 20 1 20 22-15-3-24-13-7 10-20 13z" fill="#2c1a12" />
+      <circle cx="164" cy="101" r="2" fill="#2c1a12" /><circle cx="180" cy="101" r="2" fill="#2c1a12" />
+      <path d="M165 109q7 7 14 0" stroke="#5a2e19" {...smile} />
+      <path d="M60 220v-46q0-34 38-34t38 34v46z" fill="#fa9468" />
+      <path d="M78 143v77M118 143v77M61 190h74" stroke="#fff3cf" strokeWidth="8" />
+      <rect x="89" y="122" width="18" height="24" fill="#cf9069" />
+      <circle cx="98" cy="106" r="23" fill="#e9b48c" />
+      <path d="M72 102q0-29 26-29t26 29z" fill="#fff" />
+      <path d="M94 74h8v18h-8z" fill="#e6dfcd" />
+      <rect x="66" y="99" width="64" height="7" rx="3.5" fill="#e6dfcd" />
+      <circle cx="90" cy="111" r="2" fill="#3a2418" /><circle cx="106" cy="111" r="2" fill="#3a2418" />
+      <path d="M91 118q7 6 14 0" stroke="#7a4427" {...smile} />
     </svg>
   );
 }
@@ -50,15 +71,17 @@ export function Home({ offerOpen }: { offerOpen: boolean }) {
       <div className="home-presentation welcome-page">
         <section className="home-hero welcome-hero">
           <div className="welcome-hero-copy">
-            <h1>{copy.title} <span>{copy.accent}</span></h1>
+            <h1>{copy.titleTop} <span>{copy.titleAccent}</span></h1>
             <p>{copy.intro}</p>
             <div className="home-actions">
-              <Link href="/aziende?nou" className="home-join home-company">{copy.companyJoin}</Link>
               <Link href="/inregistrare" className="home-join home-worker">{copy.workerJoin}</Link>
+              <Link href="/aziende?nou" className="home-join home-company">{copy.companyJoin}</Link>
             </div>
           </div>
           <WelcomeIllustration />
         </section>
+
+        <SectorTiles />
 
         <HomeLaunchOffer initial={offerOpen} />
 

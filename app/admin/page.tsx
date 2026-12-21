@@ -50,16 +50,16 @@ function Bars({ title, rows }: { title: string; rows: [string, number][] }) {
   return (
     <section className={`${cardClass} min-w-0`}>
       <h2 className="font-semibold">{title}</h2>
-      {rows.length === 0 && <p className="mt-3 text-sm text-slate-300">Încă nimic.</p>}
+      {rows.length === 0 && <p className="mt-3 text-sm text-ink-soft">Încă nimic.</p>}
       <ul className="mt-4 grid gap-3 text-sm">
         {rows.map(([label, n]) => (
           <li key={label}>
             <div className="flex justify-between gap-3">
-              <span className="min-w-0 break-words text-slate-200">{label}</span>
+              <span className="min-w-0 break-words text-ink">{label}</span>
               <span className="font-semibold tabular-nums">{n}</span>
             </div>
-            <div aria-hidden className="mt-1.5 h-2 rounded-r bg-white/5">
-              <div className="h-full rounded-r bg-[#3987e5]" style={{ width: `${(n / max) * 100}%` }} />
+            <div aria-hidden className="mt-1.5 h-2 rounded-r bg-ink/5">
+              <div className="h-full rounded-r bg-petrol" style={{ width: `${(n / max) * 100}%` }} />
             </div>
           </li>
         ))}
@@ -132,7 +132,7 @@ function Panel() {
   }
 
   const alert = failed && (
-    <div role="alert" className="mt-5 rounded-xl border border-rose-300/40 bg-rose-500/10 px-4 py-3 text-center text-sm text-rose-100">
+    <div role="alert" className="mt-5 rounded-xl border border-rose-600/40 bg-rose-500/10 px-4 py-3 text-center text-sm text-rose-800">
       <p>Nu a mers. Verifică internetul și încearcă din nou.</p>
       <button type="button" onClick={() => run(async () => "ok")} className="btn btn-ghost mt-3 px-4 py-2 text-sm">Încearcă din nou</button>
     </div>
@@ -172,12 +172,12 @@ function Panel() {
             className={`btn min-w-0 gap-1 px-1.5 py-2.5 text-sm max-[359px]:text-xs sm:gap-1.5 ${tab === value ? "btn-primary" : "btn-ghost"}`}
           >
             {label}
-            {count > 0 && <span className="rounded-full bg-rose-600 px-1.5 py-0.5 text-xs font-bold leading-none text-white">{count}</span>}
+            {count > 0 && <span className="rounded-full bg-rose-700 px-1.5 py-0.5 text-xs font-bold leading-none text-white">{count}</span>}
           </button>
         ))}
       </div>
       {alert}
-      {(tab === "acasa" || tab === "verificari") && !overview && !failed && <p role="status" className="mt-6 text-center text-slate-300">Se încarcă…</p>}
+      {(tab === "acasa" || tab === "verificari") && !overview && !failed && <p role="status" className="mt-6 text-center text-ink-soft">Se încarcă…</p>}
 
       {tab === "siguranta" && (
         <div className="mt-6 grid gap-2">
@@ -229,21 +229,21 @@ function Panel() {
             <h2 className="section-title no-toggle">De rezolvat ({todo.reduce((sum, item) => sum + item.n, 0)})</h2>
             <div className="mt-4 grid gap-3">
               {todo.map((item) => {
-                const row = "flex w-full min-w-0 items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left";
+                const row = "flex w-full min-w-0 items-center gap-3 rounded-xl border border-ink/15 bg-cream px-4 py-3 text-left";
                 const inner = (
                   <>
                     <span className="silver grid size-10 shrink-0 place-items-center rounded-xl"><Icon name={item.icon} /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold leading-snug">{item.label}</span>
-                      <span className="block break-words text-sm text-slate-300">{item.n ? item.text : "Nimic de făcut"}</span>
+                      <span className="block break-words text-sm text-ink-soft">{item.n ? item.text : "Nimic de făcut"}</span>
                     </span>
-                    <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-sm font-bold ${item.n ? "bg-rose-600 text-white" : "bg-emerald-500/15 text-emerald-200"}`}>
+                    <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-sm font-bold ${item.n ? "bg-rose-700 text-white" : "bg-emerald-600/15 text-emerald-800"}`}>
                       {item.n || "✓"}
                     </span>
                   </>
                 );
                 return item.go ? (
-                  <button key={item.label} type="button" onClick={item.go} className={`${row} transition hover:border-sky-400/40 hover:bg-white/10`}>{inner}</button>
+                  <button key={item.label} type="button" onClick={item.go} className={`${row} transition hover:border-petrol/40 hover:bg-ink/10`}>{inner}</button>
                 ) : (
                   <div key={item.label} className={row}>{inner}</div>
                 );
@@ -267,16 +267,16 @@ function Panel() {
                 { label: "Abonamente active", value: overview.subscriptions.toLocaleString("ro-RO"), note: `+${added.subscriptions} ${period}` },
                 { label: "Venit lunar estimat", value: `${income.toLocaleString("ro-RO")} €`, note: `Basic ${plans.basic} · Premium ${plans.premium}${plans.trial ? ` · în lunile gratuite ${plans.trial}` : ""}` },
               ].map((f) => (
-                <div key={f.label} className="flex min-w-0 flex-col rounded-xl border border-white/10 bg-white/5 p-4">
-                  <dt className="text-sm text-slate-300">{f.label}</dt>
+                <div key={f.label} className="flex min-w-0 flex-col rounded-xl border border-ink/15 bg-cream p-4">
+                  <dt className="text-sm text-ink-soft">{f.label}</dt>
                   <dd className="mt-auto pt-2">
                     <span className="block text-2xl font-bold sm:text-3xl">{f.value}</span>
-                    <span className="mt-1 block text-xs text-slate-300">{f.note}</span>
+                    <span className="mt-1 block text-xs text-ink-soft">{f.note}</span>
                   </dd>
                 </div>
               ))}
             </dl>
-            {overview.test > 0 && <p className="mt-3 text-xs text-slate-400">Conturile TEST ({overview.test}) nu sunt socotite.</p>}
+            {overview.test > 0 && <p className="mt-3 text-xs text-ink-soft">Conturile TEST ({overview.test}) nu sunt socotite.</p>}
           </section>
 
           <Offer open={plans.offer} trial={plans.trial} founders={plans.founders} busy={busy} onSet={(open) => run(async () => (await supabase.rpc("admin_set_offer", { p_open: open })).data)} />
@@ -288,13 +288,13 @@ function Panel() {
 
           <section className={cardClass}>
             <h2 className="section-title no-toggle">Ultimele noutăți</h2>
-            {overview.recent.length === 0 && <p className="mt-3 text-sm text-slate-300">Încă nimic.</p>}
-            <ul className="mt-3 divide-y divide-white/10">
+            {overview.recent.length === 0 && <p className="mt-3 text-sm text-ink-soft">Încă nimic.</p>}
+            <ul className="mt-3 divide-y divide-ink/15">
               {overview.recent.map((r, i) => (
                 <li key={i} className="flex items-center gap-3 py-3 text-sm">
-                  <span className="text-sky-200"><Icon name={RECENT[r.kind].icon} /></span>
+                  <span className="text-petrol"><Icon name={RECENT[r.kind].icon} /></span>
                   <span className="min-w-0 flex-1 break-words">{RECENT[r.kind].label}: {r.text}</span>
-                  <span className="shrink-0 text-xs text-slate-400">{dateTime(r.at)}</span>
+                  <span className="shrink-0 text-xs text-ink-soft">{dateTime(r.at)}</span>
                 </li>
               ))}
             </ul>
@@ -322,7 +322,7 @@ export default function AdminPage() {
 
   return (
     <PageShell width={step === "panel" ? "max-w-4xl" : "max-w-md"} wide={step === "login"}>
-      {step === "loading" && <p role="status" className="text-center text-slate-300">Se încarcă…</p>}
+      {step === "loading" && <p role="status" className="text-center text-ink-soft">Se încarcă…</p>}
       {step === "login" && <LoginForm />}
       {step === "code" && <PhoneCode onDone={() => setStep("panel")} />}
       {step === "panel" && <Panel />}

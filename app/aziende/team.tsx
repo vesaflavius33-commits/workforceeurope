@@ -22,10 +22,10 @@ export type MyTeam =
 type Post = (path: string, body: Record<string, unknown>) => Promise<Response | null>;
 
 const STATUS_COLORS: Record<Member["status"], string> = {
-  active: "border-emerald-300/30 bg-emerald-500/10 text-emerald-200",
-  paused: "border-amber-200/40 bg-amber-200/10 text-amber-100",
-  invited: "border-sky-300/30 bg-sky-500/10 text-sky-200",
-  expired: "border-white/20 text-slate-300",
+  active: "border-emerald-700/30 bg-emerald-600/10 text-emerald-800",
+  paused: "border-amber-600/40 bg-sun/25 text-amber-950",
+  invited: "border-petrol/40 bg-mint/40 text-petrol",
+  expired: "border-ink/15 text-ink-soft",
 };
 
 // „Echipa”: doar contul principal invită, dă voie la parteneriate și scoate colegi.
@@ -65,15 +65,15 @@ export function TeamSection({ team, reload, post }: { team: OwnerTeam; reload: (
   return (
     <div id="echipa" className={`${cardClass} mb-6 scroll-mt-4`}>
       <h2 className="section-title no-toggle">{t.menu}</h2>
-      <p className="mt-3 text-sm text-slate-300">{t.intro}</p>
-      <p className="mt-2 text-sm text-slate-300">{t.activity.intro}</p>
+      <p className="mt-3 text-sm text-ink-soft">{t.intro}</p>
+      <p className="mt-2 text-sm text-ink-soft">{t.activity.intro}</p>
 
       {team.plan ? (
-        <p className="mt-4 w-fit rounded-full border border-sky-400/40 bg-sky-500/15 px-3 py-1 text-sm font-semibold text-sky-200">
+        <p className="mt-4 w-fit rounded-full border border-petrol/40 bg-mint/40 px-3 py-1 text-sm font-semibold text-petrol">
           {t.used(used, team.seats)}
         </p>
       ) : (
-        <div className="mt-4 rounded-xl border border-amber-200/40 bg-amber-200/10 p-4 text-sm text-amber-50">
+        <div className="mt-4 rounded-xl border border-amber-600/40 bg-sun/25 p-4 text-sm text-amber-950">
           <p>{team.members.length ? t.paused : t.noPlan}</p>
           <Link href="/aziende#abonament" className="btn btn-primary mt-3 px-5 py-2.5">{PLANS[language].seePlans}</Link>
         </div>
@@ -83,31 +83,31 @@ export function TeamSection({ team, reload, post }: { team: OwnerTeam; reload: (
         <p
           role={message.good ? "status" : "alert"}
           className={`mt-4 break-words rounded-xl border px-4 py-3 text-sm ${
-            message.good ? "border-emerald-300/30 bg-emerald-500/10 text-emerald-100" : "border-rose-300/40 bg-rose-500/10 text-rose-100"
+            message.good ? "border-emerald-700/30 bg-emerald-600/10 text-emerald-800" : "border-rose-600/40 bg-rose-500/10 text-rose-800"
           }`}
         >
           {message.text}
         </p>
       )}
 
-      {team.members.length === 0 && team.plan && <p className="mt-5 text-slate-300">{t.empty}</p>}
+      {team.members.length === 0 && team.plan && <p className="mt-5 text-ink-soft">{t.empty}</p>}
       <ul className="mt-5 grid gap-3">
-        <li className="min-w-0 rounded-2xl border border-white/15 bg-white/5 p-4 text-sm">
+        <li className="min-w-0 rounded-2xl border border-ink/15 bg-cream p-4 text-sm">
           <p className="text-base font-semibold">{t.activity.owner}</p>
           <MemberActivity who="owner" name={t.activity.owner} />
         </li>
         {team.members.map((m) => {
           const pending = m.status === "invited" || m.status === "expired";
           return (
-            <li key={m.id} className="min-w-0 rounded-2xl border border-white/15 bg-white/5 p-4 text-sm">
+            <li key={m.id} className="min-w-0 rounded-2xl border border-ink/15 bg-cream p-4 text-sm">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="break-words text-base font-semibold">{m.name}</p>
-                  <p className="break-all text-slate-300">{m.email}</p>
+                  <p className="break-all text-ink-soft">{m.email}</p>
                 </div>
                 <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${STATUS_COLORS[m.status]}`}>{t.status[m.status]}</span>
               </div>
-              <label className="mt-3 flex w-fit items-center gap-2.5 text-slate-200">
+              <label className="mt-3 flex w-fit items-center gap-2.5 text-ink">
                 <input
                   type="checkbox"
                   checked={m.partners}
@@ -121,8 +121,8 @@ export function TeamSection({ team, reload, post }: { team: OwnerTeam; reload: (
                 {t.partners}
               </label>
               {asking === m.id ? (
-                <div role="group" className="mt-3 rounded-xl border border-rose-300/40 bg-rose-500/10 p-3">
-                  <p className="break-words text-rose-50">{pending ? t.withdrawAsk : t.removeAsk(m.name)}</p>
+                <div role="group" className="mt-3 rounded-xl border border-rose-600/40 bg-rose-500/10 p-3">
+                  <p className="break-words text-rose-800">{pending ? t.withdrawAsk : t.removeAsk(m.name)}</p>
                   <div className="mt-3 grid grid-cols-2 gap-2">
                     <button type="button" autoFocus onClick={() => setAsking("")} className="btn btn-primary px-2 py-2.5">{t.cancel}</button>
                     <button type="button" disabled={busy} onClick={() => run(() => rpc("team_remove", { p_id: m.id }))} className="btn btn-ghost px-2 py-2.5">
@@ -135,7 +135,7 @@ export function TeamSection({ team, reload, post }: { team: OwnerTeam; reload: (
                   {pending && team.plan && (
                     <button type="button" disabled={busy} onClick={() => invite(m.email, m.name, m.partners)} className="btn btn-ghost px-4 py-2">{t.resend}</button>
                   )}
-                  <button type="button" disabled={busy} onClick={() => setAsking(m.id)} className="text-slate-300 underline underline-offset-2 transition hover:text-white">
+                  <button type="button" disabled={busy} onClick={() => setAsking(m.id)} className="text-ink-soft underline underline-offset-2 transition hover:text-ink">
                     {pending ? t.withdraw : t.remove}
                   </button>
                 </div>
@@ -160,7 +160,7 @@ export function TeamSection({ team, reload, post }: { team: OwnerTeam; reload: (
             const ok = await invite(String(data.get("email")).trim().toLowerCase(), String(data.get("name")).trim(), data.has("partners"));
             if (ok) setAdding(false);
           }}
-          className="mt-5 grid gap-4 rounded-2xl border border-white/15 bg-white/5 p-4"
+          className="mt-5 grid gap-4 rounded-2xl border border-ink/15 bg-cream p-4"
         >
           <h3 className="font-semibold">{t.add}</h3>
           <Field label={t.name} required>
@@ -169,11 +169,11 @@ export function TeamSection({ team, reload, post }: { team: OwnerTeam; reload: (
           <Field label={t.email} required>
             <input name="email" type="email" required maxLength={254} autoComplete="off" className={inputClass} />
           </Field>
-          <label className="flex items-start gap-2.5 text-sm text-slate-200">
+          <label className="flex items-start gap-2.5 text-sm text-ink">
             <input type="checkbox" name="partners" className="mt-0.5 size-4 shrink-0" />
             <span>
               {t.partners}
-              <span className="mt-0.5 block text-slate-400">{t.partnersHelp}</span>
+              <span className="mt-0.5 block text-ink-soft">{t.partnersHelp}</span>
             </span>
           </label>
           <div className="grid gap-2 sm:grid-cols-2">
@@ -184,8 +184,8 @@ export function TeamSection({ team, reload, post }: { team: OwnerTeam; reload: (
       )}
 
       {team.plan && (
-        <div className="mt-6 border-t border-white/10 pt-4 text-sm">
-          {!free && <p className="mb-1 font-semibold text-amber-100">{t.full}</p>}
+        <div className="mt-6 border-t border-ink/15 pt-4 text-sm">
+          {!free && <p className="mb-1 font-semibold text-amber-950">{t.full}</p>}
           {wantsMore ? (
             <form
               onSubmit={async (e) => {
@@ -195,7 +195,7 @@ export function TeamSection({ team, reload, post }: { team: OwnerTeam; reload: (
               }}
               className="grid gap-3"
             >
-              <p className="text-slate-300">{t.moreText}</p>
+              <p className="text-ink-soft">{t.moreText}</p>
               <Field label={t.moreCount} required>
                 <input name="count" type="number" inputMode="numeric" required min={team.seats + 1} max={500} step={1} className={inputClass} />
               </Field>
@@ -205,7 +205,7 @@ export function TeamSection({ team, reload, post }: { team: OwnerTeam; reload: (
               </div>
             </form>
           ) : (
-            <button type="button" onClick={() => { setWantsMore(true); setMessage(null); }} className="text-sky-200 underline underline-offset-2">{t.more}</button>
+            <button type="button" onClick={() => { setWantsMore(true); setMessage(null); }} className="text-petrol underline underline-offset-2">{t.more}</button>
           )}
         </div>
       )}

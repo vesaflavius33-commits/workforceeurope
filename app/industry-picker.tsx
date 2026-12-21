@@ -106,7 +106,7 @@ export function IndustryPicker({
           }}
           className={`${inputClass} flex items-center justify-between gap-3 text-left`}
         >
-          <span className={value.length ? "" : "text-slate-400"}>
+          <span className={value.length ? "" : "text-ink-soft"}>
             {value.length ? chosen : placeholder ?? t.industriesChoose}
           </span>
           <svg aria-hidden viewBox="0 0 12 12" className={`size-3 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}>
@@ -114,8 +114,8 @@ export function IndustryPicker({
           </svg>
         </button>
         {open && (
-          <div className="absolute left-0 top-full mt-2 w-full overflow-hidden rounded-2xl border border-white/15 bg-slate-900 shadow-2xl">
-            <div className="border-b border-white/10 p-1.5">
+          <div className="absolute left-0 top-full mt-2 w-full overflow-hidden rounded-2xl border border-ink/15 bg-white shadow-2xl">
+            <div className="border-b border-ink/15 p-1.5">
               <input
                 type="text"
                 value={query}
@@ -133,7 +133,7 @@ export function IndustryPicker({
             <div role="listbox" aria-multiselectable={!single} aria-label={label} className="scheme-dark max-h-64 overflow-y-auto p-1.5">
               {groups.map(({ group, items }) => (
                 <div key={group || "alt"} role="group" aria-label={group || undefined} className="mb-1">
-                  {group && <p aria-hidden className="px-3 pb-1 pt-2 text-xs font-semibold text-slate-400">{group}</p>}
+                  {group && <p aria-hidden className="px-3 pb-1 pt-2 text-xs font-semibold text-ink-soft">{group}</p>}
                   {items.map(({ id, names }) => (
                     <button
                       key={id}
@@ -142,20 +142,20 @@ export function IndustryPicker({
                       aria-selected={value.includes(id)}
                       disabled={full && !value.includes(id)}
                       onClick={() => toggle(id)}
-                      className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-slate-200 transition hover:bg-white/10 focus:bg-white/10 focus:outline-none disabled:opacity-40"
+                      className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-ink transition hover:bg-ink/10 focus:bg-ink/10 focus:outline-none disabled:opacity-40"
                     >
                       <span
                         aria-hidden
                         className={`grid size-5 shrink-0 place-items-center rounded-md border text-xs font-bold ${
-                          value.includes(id) ? "silver border-white/40" : "border-white/30"
+                          value.includes(id) ? "silver border-ink/15" : "border-ink/15"
                         }`}
                       >
                         {value.includes(id) && "✓"}
                       </span>
                       {count ? (
                         <>
-                          <span className={`min-w-0 flex-1 ${count(id) ? "" : "text-slate-400"}`}>{names[language]}</span>
-                          <span className={`tabular-nums ${count(id) ? "font-bold" : "text-slate-400"}`}>{count(id)}</span>
+                          <span className={`min-w-0 flex-1 ${count(id) ? "" : "text-ink-soft"}`}>{names[language]}</span>
+                          <span className={`tabular-nums ${count(id) ? "font-bold" : "text-ink-soft"}`}>{count(id)}</span>
                         </>
                       ) : (
                         names[language]
@@ -165,11 +165,11 @@ export function IndustryPicker({
                 </div>
               ))}
               {groups.length === 0 && (
-                <p role="status" className="px-3 py-3 text-sm text-slate-300">{t.industriesNone}</p>
+                <p role="status" className="px-3 py-3 text-sm text-ink-soft">{t.industriesNone}</p>
               )}
             </div>
-            <div className={`border-t border-white/10 p-1.5 ${single ? "hidden" : ""}`}>
-              {full && <p role="status" className="px-2 pb-2 pt-1 text-center text-sm text-amber-100">{t.industriesMax(max)}</p>}
+            <div className={`border-t border-ink/15 p-1.5 ${single ? "hidden" : ""}`}>
+              {full && <p role="status" className="px-2 pb-2 pt-1 text-center text-sm text-amber-950">{t.industriesMax(max)}</p>}
               <button
                 type="button"
                 onClick={() => {
@@ -192,7 +192,7 @@ export function IndustryPicker({
                 type="button"
                 onClick={() => toggle(id)}
                 aria-label={t.industriesRemove(industryName(id, language))}
-                className="flex max-w-full items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-left text-sm text-slate-100 transition hover:bg-white/20"
+                className="flex max-w-full items-center gap-2 rounded-full border border-ink/15 bg-ink/10 px-3 py-1 text-left text-sm text-ink transition hover:bg-ink/10"
               >
                 <span className="min-w-0 break-words">{industryName(id, language)}</span>
                 <span aria-hidden>×</span>

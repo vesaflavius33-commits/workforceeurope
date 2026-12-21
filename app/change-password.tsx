@@ -41,7 +41,7 @@ export function ChangePassword({ nested = false }: { nested?: boolean }) {
         />
         <button type="submit" className={secondaryButton}>{t.changePassword}</button>
         {status && (
-          <p className={`text-center text-sm ${status === "ok" ? "text-emerald-300" : "text-rose-300"}`}>
+          <p className={`text-center text-sm ${status === "ok" ? "text-emerald-800" : "text-rose-800"}`}>
             {status === "ok" ? t.passwordChanged : t.messages[status]}
           </p>
         )}

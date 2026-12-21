@@ -47,11 +47,11 @@ export function SubscriptionSection({ subscription: s, error, openStripe }: {
   return (
     <div id="abonament" className={`${cardClass} mb-6 scroll-mt-4`}>
       <h2 className="section-title no-toggle">{p.title}</h2>
-      {error && <p role="alert" className="mt-4 text-rose-300">{t.messages[error]}</p>}
-      {!s && !error && <p role="status" className="mt-5 text-slate-300">{t.loading}</p>}
+      {error && <p role="alert" className="mt-4 text-rose-800">{t.messages[error]}</p>}
+      {!s && !error && <p role="status" className="mt-5 text-ink-soft">{t.loading}</p>}
 
       {s && open && (
-        <div className={`${box} ${plan ? "border-emerald-300/30 bg-emerald-500/10" : "border-amber-200/40 bg-amber-200/10"}`}>
+        <div className={`${box} ${plan ? "border-emerald-700/30 bg-emerald-600/10" : "border-amber-600/40 bg-sun/25"}`}>
           <p className="text-base font-semibold">{plan ? `${p.current}: ${p.names[plan]}` : `⚠ ${t.subscriptionUnpaidShort}`}</p>
           {plan && !trial && !s.cancel_at && <p className="mt-1">{p.perMonth(price)}</p>}
           {plan === "basic" && (
@@ -64,13 +64,13 @@ export function SubscriptionSection({ subscription: s, error, openStripe }: {
       )}
 
       {s && !open && (
-        <div className={`${box} border-white/15 bg-white/5`}>
+        <div className={`${box} border-ink/15 bg-cream`}>
           <p className="text-base font-semibold">{p.current}: {p.names.free}</p>
           <p className="mt-1">{s.contacts_max ? p.contactsUsed(s.contacts_used, s.contacts_max) : p.freeWaiting}</p>
         </div>
       )}
       {s?.founder_until && (
-        <p className={`${box} border-[#d3bd88]/40 bg-[#d3bd88]/10 text-[#f6ebcd]`}>{p.founderUntil(date(s.founder_until))}</p>
+        <p className={`${box} border-amber-600/40 bg-sun/25 text-ink`}>{p.founderUntil(date(s.founder_until))}</p>
       )}
 
       {s?.offer && (
@@ -82,7 +82,7 @@ export function SubscriptionSection({ subscription: s, error, openStripe }: {
                 {p.offerButton}
               </button>
             )}
-            <p className="mt-2 text-xs text-slate-400">{p.offerLost}</p>
+            <p className="mt-2 text-xs text-ink-soft">{p.offerLost}</p>
           </OfferCard>
         </div>
       )}
@@ -98,7 +98,7 @@ export function SubscriptionSection({ subscription: s, error, openStripe }: {
                   {p.switchTo(p.names[wanted])}
                 </button>
               ) : open ? (
-                <p className="text-sm text-slate-300">{trial ? p.trialSwitch : p.cancelSwitch}</p>
+                <p className="text-sm text-ink-soft">{trial ? p.trialSwitch : p.cancelSwitch}</p>
               ) : (
                 <button type="button" onClick={() => openStripe("/api/checkout", { plan: wanted })} className={`btn w-full px-4 py-2.5 ${wanted === "premium" && s.offer !== "ready" ? "btn-primary" : "btn-ghost"}`}>
                   {p.choose}
@@ -108,7 +108,7 @@ export function SubscriptionSection({ subscription: s, error, openStripe }: {
           />
         </div>
       )}
-      <div className="mt-4 grid gap-1 text-sm text-slate-300">
+      <div className="mt-4 grid gap-1 text-sm text-ink-soft">
         <p>{p.renewNote}{canSwitch ? ` ${p.switchNote}` : ""}</p>
         <p>{p.nonEuNote}</p>
       </div>

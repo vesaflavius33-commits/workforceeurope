@@ -60,7 +60,7 @@ type Worker = Availability & {
 };
 
 const DOT_COLORS: Record<AvailabilityColor, string> = {
-  green: "bg-emerald-400 shadow-emerald-400/70",
+  green: "bg-emerald-600 shadow-emerald-400/70",
   yellow: "bg-yellow-300 shadow-yellow-300/70",
   red: "bg-red-500 shadow-red-500/70",
 };
@@ -361,7 +361,7 @@ function Aziende() {
       return (
         <PageShell width="max-w-md" wide homeLink>
           {status === "sessionExpired" && (
-            <p role="alert" className="mb-4 text-center text-amber-200">{t.messages[status]}</p>
+            <p role="alert" className="mb-4 text-center text-amber-950">{t.messages[status]}</p>
           )}
           <LoginForm />
           <Link href="/aziende?nou" className={`${secondaryButton} mt-4 block lg:mx-auto lg:max-w-md`}>{t.createAccount}</Link>
@@ -371,16 +371,16 @@ function Aziende() {
     return (
       <PageShell width="max-w-md" wide homeLink>
         <div className="mb-8 text-center">
-          <span className="rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1 text-sm text-violet-200">
+          <span className="rounded-full border border-petrol/40 bg-mint/40 px-4 py-1 text-sm text-petrol">
             {t.forCompanies}
           </span>
           <h1 className="mt-5 text-4xl font-bold leading-tight">
             {t.accountTitle}{" "}
-            <span className="bg-gradient-to-r from-violet-400 to-sky-400 bg-clip-text text-transparent">
+            <span className="text-petrol">
               {t.accountTitleAccent}
             </span>
           </h1>
-          <p className="mt-3 text-slate-300">
+          <p className="mt-3 text-ink-soft">
             {t.accountIntro}
           </p>
         </div>
@@ -389,9 +389,9 @@ function Aziende() {
             e.preventDefault();
             signUp();
           }}
-          className="wide-form wide-form-3 grid gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur"
+          className="wide-form wide-form-3 grid gap-4 rounded-3xl border border-ink/15 bg-white p-6"
         >
-          <p className="text-sm text-slate-300">
+          <p className="text-sm text-ink-soft">
             <RequiredMark /> {t.requiredFields}
           </p>
           <Field label={t.email} required>
@@ -421,7 +421,7 @@ function Aziende() {
           </button>
           <Link href="/login" className={`${secondaryButton} text-center`}>{t.haveAccount}</Link>
           {status && (
-            <p className="text-center text-sm text-rose-300">{t.messages[status]}</p>
+            <p className="text-center text-sm text-rose-800">{t.messages[status]}</p>
           )}
         </form>
         {/* Reclama stă sub formular, ca firma să vadă întâi câmpurile de completat. */}
@@ -461,7 +461,7 @@ function Aziende() {
       <div className="grid gap-2">
         <a
           href={`tel:${contacts[id].phone.replace(/[^\d+]/g, "")}`}
-          className="block rounded-xl border border-emerald-300/30 bg-emerald-500/10 px-4 py-2.5 text-center text-base font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
+          className="block rounded-xl border border-emerald-700/30 bg-emerald-600/10 px-4 py-2.5 text-center text-base font-semibold text-emerald-800 transition hover:bg-emerald-600/20"
         >
           {contacts[id].phone}
         </a>
@@ -482,7 +482,7 @@ function Aziende() {
         {p.openContact(contactsLeft)}
       </button>
     ) : member ? (
-      <p className="rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-center text-sm text-slate-300">{teamTexts.ownerUnlocks}</p>
+      <p className="rounded-xl border border-ink/15 bg-cream px-3 py-2.5 text-center text-sm text-ink-soft">{teamTexts.ownerUnlocks}</p>
     ) : (
       <button
         onClick={() => openStripe("/api/checkout", { workerId: id })}
@@ -513,22 +513,22 @@ function Aziende() {
     return (
       <div
         key={w.id}
-        className="worker-result-card flex h-full min-w-0 flex-col rounded-2xl border border-sky-200/30 bg-gradient-to-br from-[#2b4468] to-[#1d3050] p-4 max-[359px]:p-3 shadow-lg shadow-black/40 transition hover:border-sky-200/60"
+        className="worker-result-card flex h-full min-w-0 flex-col rounded-2xl border border-petrol/40 bg-white p-4 max-[359px]:p-3 transition hover:border-petrol/40"
       >
         {/* Sus: cine este; dedesubt, pe un rând, datele lui. */}
         <div className="flex items-start gap-2">
           {dot}
           <div className="min-w-0 flex-1">
-            <h3 className="break-words text-base font-semibold leading-snug text-white max-[359px]:text-sm">
+            <h3 className="break-words text-base font-semibold leading-snug text-ink max-[359px]:text-sm">
               {contacts[w.id]?.full_name ?? w.field}
             </h3>
             {contacts[w.id] && (
-              <p className="mt-0.5 break-words text-sm font-medium text-violet-200">{w.field}</p>
+              <p className="mt-0.5 break-words text-sm font-medium text-petrol">{w.field}</p>
             )}
-            <p className="mt-0.5 break-words text-xs text-slate-300">{categoryLabel(t, language, categories[w.id] ?? "alt")}</p>
+            <p className="mt-0.5 break-words text-xs text-ink-soft">{categoryLabel(t, language, categories[w.id] ?? "alt")}</p>
           </div>
           {chosen && !onlyChosen && (chosen.has(w.id) ? (
-            <span className="shrink-0 whitespace-nowrap rounded-full border border-emerald-300/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-200">
+            <span className="shrink-0 whitespace-nowrap rounded-full border border-emerald-700/30 bg-emerald-600/10 px-3 py-1 text-xs font-semibold text-emerald-800">
               {t.chosenWorker}
             </span>
           ) : (
@@ -549,15 +549,15 @@ function Aziende() {
               title={t.removeChosen}
               className="group -mr-2 -mt-2 grid size-11 shrink-0 place-items-center"
             >
-              <span className="grid size-8 place-items-center rounded-full bg-rose-600 text-white shadow-md shadow-black/40 transition group-hover:bg-rose-500 [&_svg]:size-4">
+              <span className="grid size-8 place-items-center rounded-full bg-rose-700 text-white transition group-hover:bg-rose-600 [&_svg]:size-4">
                 <Icon name="trash" />
               </span>
             </button>
           )}
         </div>
         {onlyChosen && removing === w.id && (
-          <div role="group" aria-label={t.removeChosen} className="mt-3 rounded-xl border border-rose-300/40 bg-rose-500/10 p-3">
-            <p className="text-sm text-rose-50">{t.removeChosenAsk}</p>
+          <div role="group" aria-label={t.removeChosen} className="mt-3 rounded-xl border border-rose-600/40 bg-rose-500/10 p-3">
+            <p className="text-sm text-rose-800">{t.removeChosenAsk}</p>
             <div className="mt-3 grid grid-cols-2 gap-2">
               <button type="button" autoFocus onClick={() => setRemoving("")} className="btn btn-primary px-2 py-2.5 text-sm">
                 {t.cancel}
@@ -568,7 +568,7 @@ function Aziende() {
             </div>
           </div>
         )}
-        <p className="mt-3 border-t border-white/10 pt-3 text-sm text-slate-100">
+        <p className="mt-3 border-t border-ink/15 pt-3 text-sm text-ink">
           {[w.city, w.age != null && t.ageYears(w.age)].filter(Boolean).join(" · ")}
           {/* Pe telefon experiența are rândul ei, ca să nu se rupă la mijloc. */}
           <span className="max-sm:hidden"> · </span>
@@ -577,14 +577,14 @@ function Aziende() {
         {/* La verde ajunge bulina. La galben se văd zilele sau data; la roșu firma știe, înainte
             să plătească, că omul nu caută acum, dar îi poate face o ofertă. */}
         {(color === "yellow" || color === "red" || w.employed) && (
-          <p className="mt-1.5 text-sm text-slate-300">
+          <p className="mt-1.5 text-sm text-ink-soft">
             {[color === "yellow" ? when : color === "red" && t.offerAnyway, w.employed && t.hasContract]
               .filter(Boolean)
               .join(" · ")}
           </p>
         )}
         {certificates[w.id] && (
-          <div className="mt-1.5 text-sm text-slate-300">
+          <div className="mt-1.5 text-sm text-ink-soft">
             <p className="break-words">
               <span className="font-semibold">{t.declaredCertificates}</span>{" "}
               {certificates[w.id].certificates || t.seeFiles}
@@ -600,7 +600,7 @@ function Aziende() {
                       href={url}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-violet-300 underline"
+                      className="text-petrol underline"
                     >
                       {t.certificate} {i + 1}
                     </a>
@@ -619,7 +619,7 @@ function Aziende() {
         <div className="mt-auto pt-4">
           {nonEuIds.has(w.id) ? (
             requests[w.id] === "sent" ? (
-              <p className="rounded-xl border border-emerald-300/20 bg-emerald-500/10 px-4 py-3 text-center text-sm font-medium text-emerald-200">{t.requestSent}</p>
+              <p className="rounded-xl border border-emerald-700/30 bg-emerald-600/10 px-4 py-3 text-center text-sm font-medium text-emerald-800">{t.requestSent}</p>
             ) : (
               <>
                 <button
@@ -630,7 +630,7 @@ function Aziende() {
                   {requests[w.id] === "sending" ? t.requestSending : t.requestWorker}
                 </button>
                 {requests[w.id] === "failed" && (
-                  <p role="alert" className="mt-2 text-sm text-red-300">
+                  <p role="alert" className="mt-2 text-sm text-rose-800">
                     {t.requestFailed} <span className="whitespace-nowrap text-xs opacity-80">({requestCode})</span>
                   </p>
                 )}
@@ -673,10 +673,10 @@ function Aziende() {
           {team ? (
             <>
               <h1 className="text-xl font-bold">{teamTexts.noAccessTitle}</h1>
-              <p className="mt-3 text-slate-300">{teamTexts.noAccess}</p>
+              <p className="mt-3 text-ink-soft">{teamTexts.noAccess}</p>
             </>
           ) : (
-            <p role="status" className="text-slate-300">{teamFailed ? teamTexts.errors.failed : t.loading}</p>
+            <p role="status" className="text-ink-soft">{teamFailed ? teamTexts.errors.failed : t.loading}</p>
           )}
         </div>
       )}
@@ -684,9 +684,9 @@ function Aziende() {
         <div id="datele-firmei" className={`${cardClass} mb-6 scroll-mt-4`}>
           <h2 className="section-title no-toggle">{teamTexts.account}</h2>
           <p className="mt-4 break-words text-lg font-semibold">{team.name}</p>
-          <p className="mt-1 break-words text-slate-300">{teamTexts.member(team.company)}</p>
-          <p className="mt-2 text-sm text-slate-300">{teamTexts.named}</p>
-          <div className="mt-6 border-t border-white/10 pt-4"><ChangePassword nested /></div>
+          <p className="mt-1 break-words text-ink-soft">{teamTexts.member(team.company)}</p>
+          <p className="mt-2 text-sm text-ink-soft">{teamTexts.named}</p>
+          <div className="mt-6 border-t border-ink/15 pt-4"><ChangePassword nested /></div>
         </div>
       )}
 
@@ -704,11 +704,11 @@ function Aziende() {
           // Abonamentul, mereu la vedere sub „Profilul firmei”: activ, neplătit sau de făcut.
           <div className="flex flex-wrap items-center gap-3">
             {plan ? (
-              <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
+              <span className="rounded-full border border-emerald-700/30 bg-emerald-600/15 px-3 py-1 text-xs font-semibold text-emerald-800">
                 ✓ {t.subscriptionActiveShort}: {p.names[plan]}
               </span>
             ) : hasSubscription ? (
-              <span className="rounded-full border border-amber-400/40 bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-200">
+              <span className="rounded-full border border-amber-600/40 bg-sun/25 px-3 py-1 text-xs font-semibold text-amber-950">
                 ⚠ {t.subscriptionUnpaidShort}
               </span>
             ) : null}
@@ -718,7 +718,7 @@ function Aziende() {
             {hasSubscription && (
               <button
                 onClick={() => openStripe("/api/portal", {})}
-                className="text-xs text-slate-300 underline underline-offset-2 transition hover:text-white"
+                className="text-xs text-ink-soft underline underline-offset-2 transition hover:text-ink"
               >
                 {t.manageSubscription}
               </button>
@@ -778,7 +778,7 @@ function Aziende() {
                 {t.findStaffSection}
                 {/* Totalul celor înscriși pe site, UE și extracomunitari, la vedere ca bulina abonamentului. */}
                 {counts && (
-                  <span className="inline-block rounded-full border border-sky-400/40 bg-sky-500/15 px-3 py-1 align-middle text-xs font-semibold text-sky-200">
+                  <span className="inline-block rounded-full border border-petrol/40 bg-mint/40 px-3 py-1 align-middle text-xs font-semibold text-petrol">
                     {t.staffTotal(counts.eu + counts.nonEu)}
                   </span>
                 )}
@@ -828,15 +828,15 @@ function Aziende() {
               />
               </>
               )}
-              {status && <p className="mb-4 text-rose-300">{t.messages[status]}</p>}
+              {status && <p className="mb-4 text-rose-800">{t.messages[status]}</p>}
 
               {subscription && plan !== "premium" && !showNonEu && !onlyChosen && (
-                <p className="mb-6 text-sm text-slate-300">
+                <p className="mb-6 text-sm text-ink-soft">
                   {subscription.contacts_max ? p.contactsUsed(subscription.contacts_used, subscription.contacts_max) : p.freeWaiting}
                 </p>
               )}
               {showNonEu && (
-                <div className="mb-6 text-sm text-slate-300">
+                <div className="mb-6 text-sm text-ink-soft">
                   <p>{subscribed ? p.nonEuNote : t.nonEuIntro}</p>
                   {subscription && !subscribed && !member && (
                     <Link href="/aziende#abonament" className="btn btn-primary mt-3 px-5 py-2.5">{p.seePlans}</Link>
@@ -846,10 +846,10 @@ function Aziende() {
 
               {/* Lista se derulează împreună cu pagina. */}
               <div className="worker-scroll grid grid-cols-1 gap-3">
-                {onlyChosen && chosenWorkers.length === 0 && <p className="text-slate-300">{t.chosenEmpty}</p>}
+                {onlyChosen && chosenWorkers.length === 0 && <p className="text-ink-soft">{t.chosenEmpty}</p>}
                 {!onlyChosen && listReady && shown.length === 0 && (subscribed || !showNonEu) && (
                   <div>
-                    <p className="text-slate-300">{t.noWorkers}</p>
+                    <p className="text-ink-soft">{t.noWorkers}</p>
                     {(picked.length > 0 || filter) && (
                       <button
                         onClick={() => {
@@ -867,7 +867,7 @@ function Aziende() {
               </div>
 
               {/* Ce înseamnă bulinele de pe cartele. */}
-              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300 sm:justify-center">
+              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-soft sm:justify-center">
                 <li className="flex items-center gap-2">
                   <AvailabilityDot color="green" /> {t.availableNow}
                 </li>
@@ -903,7 +903,7 @@ function Aziende() {
             team?.role === "member" && !team.partners ? (
               <div id="parteneriate" className={`${cardClass} mb-6 scroll-mt-4`}>
                 <h2 className="section-title no-toggle">{PARTNERS[language].menu}</h2>
-                <p className="mt-4 text-slate-300">{teamTexts.noPartners}</p>
+                <p className="mt-4 text-ink-soft">{teamTexts.noPartners}</p>
               </div>
             ) : (
               <Partnerships post={postAsCompany} member={member} onWrite={openChat} />
@@ -919,7 +919,7 @@ function Aziende() {
             ) : (
               <div id="echipa" className={`${cardClass} mb-6 scroll-mt-4`}>
                 <h2 className="section-title no-toggle">{teamTexts.menu}</h2>
-                <p role="status" className="mt-4 text-slate-300">{teamFailed || team ? teamTexts.errors.failed : t.loading}</p>
+                <p role="status" className="mt-4 text-ink-soft">{teamFailed || team ? teamTexts.errors.failed : t.loading}</p>
               </div>
             )
           )}

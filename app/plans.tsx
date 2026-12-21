@@ -21,9 +21,6 @@ function useLaunchOffer(initial = false) {
   return open;
 }
 
-export const gold = "bg-gradient-to-br from-[#f6ebcd] via-[#d9c28c] to-[#b3975d]";
-export const goldText = `${gold} bg-clip-text text-transparent`;
-
 // Oferta de pe pagina de pornire, afișată doar când promoția este activă.
 export function HomeLaunchOffer({ initial }: { initial: boolean }) {
   const language = useLanguage();
@@ -50,45 +47,44 @@ export function HomeLaunchOffer({ initial }: { initial: boolean }) {
     </aside>
   );
 }
-// Cartela ofertei, în auriul butoanelor pentru firme. `step`: la ce pas a ajuns firma (0, 1 sau 2).
+
+// Cartela ofertei, ca un afiș portocaliu. `step`: la ce pas a ajuns firma (0, 1 sau 2).
 export function OfferCard({ step, children }: { step: number; children?: React.ReactNode }) {
   const p = PLANS[useLanguage()];
   return (
-    <section className={`offer-card rounded-3xl p-px shadow-xl shadow-black/50 ${gold}`}>
-      <div className="relative overflow-hidden rounded-[calc(1.5rem-1px)] bg-[#0b1020] px-5 py-6 text-center sm:px-7">
-        {/* O lumină caldă, din colțul de sus. */}
-        <div aria-hidden className="pointer-events-none glow absolute -top-40 left-1/2 h-80 w-[34rem] max-w-full -translate-x-1/2 text-[#d3bd88]/30" />
+    <section className="offer-card rounded-3xl">
+      <div className="relative overflow-hidden rounded-3xl bg-clay text-ink px-5 py-6 text-center sm:px-7">
         <div className="relative">
-          <p className={`mx-auto w-fit rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#1c1508] ${gold}`}>{p.offerBadge}</p>
-          <h3 className="mt-4 text-balance font-bold leading-none text-white">
-            <span className={`block pb-1 text-5xl sm:text-6xl ${goldText}`}>{p.offerBig}</span>
+          <p className="mx-auto w-fit rounded-full bg-ink px-3.5 py-1 text-xs font-bold text-white">{p.offerBadge}</p>
+          <h3 className="mt-4 text-balance font-bold leading-none">
+            <span className="block pb-1 text-6xl sm:text-7xl">{p.offerBig}</span>
             <span className="mt-1 block text-2xl sm:text-3xl">{p.offerFree}</span>
           </h3>
-          <p className="mx-auto mt-3 max-w-md text-balance text-sm leading-relaxed text-slate-200 sm:text-base">{p.offerLine}</p>
+          <p className="mx-auto mt-3 max-w-md text-balance text-sm leading-relaxed sm:text-base">{p.offerLine}</p>
 
-          <dl className="mx-auto mt-5 grid max-w-md grid-cols-2 divide-x divide-white/15 rounded-2xl border border-white/10 bg-white/5 py-3">
+          <dl className="mx-auto mt-5 grid max-w-md grid-cols-2 divide-x divide-ink/15 rounded-2xl bg-white/55 py-3">
             {[[p.offerFirst, 0], [p.offerThen, PLAN_PRICES.premium]].map(([label, eur]) => (
               <div key={label} className="px-2">
-                <dt className="text-xs text-slate-300">{label}</dt>
-                <dd className={`mt-0.5 text-2xl font-bold leading-tight ${eur === 0 ? goldText : "text-white"}`}>
-                  {eur} €{eur !== 0 && <> <span className="inline-block whitespace-nowrap text-sm font-medium text-slate-300">{p.offerPerMonth}</span></>}
+                <dt className="text-xs">{label}</dt>
+                <dd className="mt-0.5 text-2xl font-bold leading-tight">
+                  {eur} €{eur !== 0 && <> <span className="inline-block whitespace-nowrap text-sm font-medium">{p.offerPerMonth}</span></>}
                 </dd>
               </div>
             ))}
           </dl>
 
-          <ol className="mx-auto mt-5 grid max-w-lg grid-cols-3 gap-2 max-[400px]:-mx-3 text-xs text-slate-200 sm:text-sm">
+          <ol className="mx-auto mt-5 grid max-w-lg grid-cols-3 gap-2 max-[400px]:-mx-3 text-xs sm:text-sm">
             {p.offerSteps.map((text, i) => (
               <li key={text} aria-current={i === step ? "step" : undefined} className="relative flex min-w-0 flex-col items-center gap-1.5">
-                {i > 0 && <span aria-hidden className="absolute right-[calc(50%+1.25rem)] top-4 h-px w-[calc(100%-2rem)] bg-[#d3bd88]/40" />}
-                <span className={`grid size-8 place-items-center rounded-full text-sm font-bold ${i <= step ? `text-[#1c1508] ${gold}` : "border border-[#d3bd88]/60 text-[#ecdfbd]"}`}>
+                {i > 0 && <span aria-hidden className="absolute right-[calc(50%+1.25rem)] top-4 h-px w-[calc(100%-2rem)] bg-ink/40" />}
+                <span className={`grid size-8 place-items-center rounded-full text-sm font-bold ${i <= step ? "bg-ink text-white" : "border border-ink/60"}`}>
                   {i < step ? "✓" : i + 1}
                 </span>
-                <span className={`max-w-full text-balance leading-snug ${i === step ? "font-semibold text-white" : ""}`}>{text}</span>
+                <span className={`max-w-full text-balance leading-snug ${i === step ? "font-semibold" : ""}`}>{text}</span>
               </li>
             ))}
           </ol>
-          <div className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-slate-300">{children ?? p.offerNote}</div>
+          <div className="mx-auto mt-5 max-w-xl text-sm leading-relaxed">{children ?? p.offerNote}</div>
         </div>
       </div>
     </section>
@@ -103,12 +99,12 @@ export function LaunchOffer({ short = false }: { short?: boolean }) {
     return (
       <Link
         href="/aziende?nou"
-        className={`mx-auto mb-3 block w-fit rounded-full p-px shadow-lg shadow-black/50 transition hover:brightness-110 app:mb-2 app-low:mb-0 ${gold}`}
+        className="mx-auto mb-3 block w-fit rounded-full transition hover:brightness-105 app:mb-2 app-low:mb-0"
       >
-        <span className="flex items-center gap-2 rounded-full bg-[#0b1020]/95 px-4 py-1.5 text-sm font-semibold leading-snug app:py-1 app-low:py-0.5 app-low:text-xs">
-          <span aria-hidden className={goldText}>✦</span>
-          <span className={goldText}>{p.offerShort}</span>
-          <span aria-hidden className={goldText}>›</span>
+        <span className="flex items-center gap-2 rounded-full bg-clay text-ink px-4 py-1.5 text-sm font-semibold leading-snug app:py-1 app-low:py-0.5 app-low:text-xs">
+          <span aria-hidden>✦</span>
+          <span>{p.offerShort}</span>
+          <span aria-hidden>›</span>
         </span>
       </Link>
     );
@@ -129,14 +125,14 @@ export function PlanCards({ plans = PLAN_KEYS, action, free }: { plans?: readonl
         <section
           key={plan}
           className={`plan-card flex min-w-0 flex-col rounded-2xl border p-5 ${
-            plan === "premium" ? "border-sky-300/40 bg-sky-950/40 shadow-lg shadow-sky-950/30" : "border-white/15 bg-white/5"
+            plan === "premium" ? "border-ink bg-ink text-white" : "border-ink/15 bg-white"
           }`}
         >
-          <h3 className="text-lg font-semibold text-white">{p.names[plan]}</h3>
-          <p className="mt-2 text-2xl font-bold text-sky-200">{plan === "free" ? "0 €" : p.perMonth(PLAN_PRICES[plan])}</p>
-          <ul className="mb-5 mt-3 grid gap-1.5 text-sm text-slate-200">
+          <h3 className="text-lg font-semibold">{p.names[plan]}</h3>
+          <p className={`mt-1 text-3xl font-bold ${plan === "premium" ? "text-sun" : ""}`}>{plan === "free" ? "0 €" : p.perMonth(PLAN_PRICES[plan])}</p>
+          <ul className="mb-5 mt-3 grid gap-1.5 text-sm">
             {p.features[plan].map((feature) => (
-              <li key={feature} className="flex gap-2"><span aria-hidden className="text-emerald-300">✓</span>{feature}</li>
+              <li key={feature} className="flex gap-2"><span aria-hidden className="font-bold">✓</span>{feature}</li>
             ))}
           </ul>
           <div className="mt-auto">{plan === "free" ? free : action(plan)}</div>

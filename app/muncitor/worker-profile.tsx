@@ -31,7 +31,7 @@ export type MyWorker = Availability & {
   birth_date: string | null; // AAAA-LL-ZZ; lipsește la cine s-a înscris înainte
 };
 
-const labelClass = "grid gap-1 text-sm text-slate-300";
+const labelClass = "grid gap-1 text-sm text-ink-soft";
 
 // Omul de exemplu al adminului: ce schimbă la el se ține minte doar în browserul lui.
 const SAMPLE_KEY = "fidelis-admin-sample";
@@ -86,15 +86,15 @@ function DetailRow({
 }) {
   if (editing && children) {
     return (
-      <div className="grid gap-1 border-b border-white/5 pb-2 last:border-0 last:pb-0">
-        <dt className="text-slate-300">{label}</dt>
+      <div className="grid gap-1 border-b border-ink/15 pb-2 last:border-0 last:pb-0">
+        <dt className="text-ink-soft">{label}</dt>
         <dd>{children}</dd>
       </div>
     );
   }
   return (
-    <div className="flex flex-wrap justify-between gap-x-4 border-b border-white/5 pb-2 last:border-0 last:pb-0">
-      <dt className="text-slate-400">{label}</dt>
+    <div className="flex flex-wrap justify-between gap-x-4 border-b border-ink/15 pb-2 last:border-0 last:pb-0">
+      <dt className="text-ink-soft">{label}</dt>
       <dd className="break-all text-right font-semibold">{value || "—"}</dd>
     </div>
   );
@@ -211,9 +211,9 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
     return (
       <p role="status" className="text-center text-sm">
         {result.ok ? (
-          <span className="text-emerald-300">✓ {t.changesSaved}</span>
+          <span className="text-emerald-800">✓ {t.changesSaved}</span>
         ) : (
-          <span className="text-rose-300">{t.messages.profileSaveFailed}</span>
+          <span className="text-rose-800">{t.messages.profileSaveFailed}</span>
         )}
       </p>
     );
@@ -228,10 +228,10 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
   }
 
   const statusColor = !saved.available
-    ? "text-amber-300"
+    ? "text-amber-950"
     : saved.start_type === "unavailable"
-      ? "text-red-300"
-      : "text-emerald-300";
+      ? "text-rose-800"
+      : "text-emerald-800";
 
   const statusText = saved.available
     ? availabilityText(t, language, saved) ?? t.chooseAvailability
@@ -304,13 +304,13 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
           <div>
             <div className="grid gap-4 pt-4">
               {/* Situația de acum, într-un chenar. */}
-              <div className="grid gap-2 rounded-xl border border-white/10 bg-black/20 p-4 text-sm">
+              <div className="grid gap-2 rounded-xl border border-ink/15 bg-cream p-4 text-sm">
                 <p className={`font-semibold ${statusColor}`}>
                   {saved.available
                     ? availabilityText(t, language, saved) ?? t.chooseAvailability
                     : t.profileHidden}
                 </p>
-                {saved.employed && <p className="text-slate-300">✓ {t.employedNow}</p>}
+                {saved.employed && <p className="text-ink-soft">✓ {t.employedNow}</p>}
               </div>
               <ExpandButton
                 label={t.editAvailability}
@@ -320,7 +320,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
               <Collapse open={editingAvailability}>
                 <form
                   onSubmit={saveSection("availability")}
-                  className="grid gap-4 rounded-xl border border-violet-400/30 bg-violet-500/5 p-4"
+                  className="grid gap-4 rounded-xl border border-petrol/40 bg-mint/40 p-4"
                 >
                   <label className="flex items-start gap-3">
                     <input
@@ -336,11 +336,11 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
                               : saved.start_type,
                         })
                       }
-                      className="mt-0.5 size-5 shrink-0 accent-violet-500"
+                      className="mt-0.5 size-5 shrink-0 accent-petrol"
                     />
                     <span>
                       {t.lookingForWork}
-                      <span className="block text-sm text-slate-300">{t.lookingForWorkHelp}</span>
+                      <span className="block text-sm text-ink-soft">{t.lookingForWorkHelp}</span>
                     </span>
                   </label>
 
@@ -349,7 +349,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
                       type="checkbox"
                       checked={form.employed}
                       onChange={(e) => change({ employed: e.target.checked })}
-                      className="size-5 shrink-0 accent-violet-500"
+                      className="size-5 shrink-0 accent-petrol"
                     />
                     {t.employedNow}
                   </label>
@@ -371,7 +371,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
                           required
                           checked={form.start_type === key}
                           onChange={() => change({ start_type: key })}
-                          className="size-5 shrink-0 accent-violet-500"
+                          className="size-5 shrink-0 accent-petrol"
                         />
                         {label}
                       </label>
@@ -408,16 +408,16 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
                   </fieldset>
                   )}
 
-                  <label className="flex items-start gap-3 border-t border-white/10 pt-4">
+                  <label className="flex items-start gap-3 border-t border-ink/15 pt-4">
                     <input
                       type="checkbox"
                       checked={!form.available}
                       onChange={(e) => change({ available: !e.target.checked })}
-                      className="mt-0.5 size-5 shrink-0 accent-violet-500"
+                      className="mt-0.5 size-5 shrink-0 accent-petrol"
                     />
                     <span>
                       {t.hideProfile}
-                      <span className="block text-sm text-slate-300">{t.hideProfileHelp}</span>
+                      <span className="block text-sm text-ink-soft">{t.hideProfileHelp}</span>
                     </span>
                   </label>
                   {saveButton("availability")}
@@ -438,7 +438,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
               <form onSubmit={saveSection("details")} className="grid gap-4">
                 <div
                   className={`rounded-xl border p-4 text-sm transition-colors ${
-                    editing ? "border-violet-400/40 bg-violet-500/5" : "border-white/10 bg-black/20"
+                    editing ? "border-petrol/40 bg-mint/40" : "border-ink/15 bg-cream"
                   }`}
                 >
                   <dl className="wide-facts grid gap-2">
@@ -547,7 +547,7 @@ function PersonalChange({ saved, preview }: { saved: MyWorker; preview: boolean 
   const labels = { full_name: t.fullName, birth_date: t.birthDate, phone: t.phone, city: t.city };
   const post = useAccountPost();
   return (
-    <div className="rounded-xl border border-white/10 bg-black/20 px-4 pb-4 text-sm">
+    <div className="rounded-xl border border-ink/15 bg-cream px-4 pb-4 text-sm">
       <ChangeRequest
         kind="worker"
         post={post}
@@ -604,9 +604,9 @@ function AddBirthDate({ onSaved }: { onSaved: (birthDate: string) => void }) {
   }
 
   return (
-    <div className="grid gap-2 rounded-xl border border-amber-400/40 bg-amber-500/10 p-4 text-sm">
-      <p className="font-semibold text-amber-100">{t.addBirthDate}</p>
-      <label className="grid gap-1 text-slate-300">
+    <div className="grid gap-2 rounded-xl border border-amber-600/40 bg-sun/25 p-4 text-sm">
+      <p className="font-semibold text-amber-950">{t.addBirthDate}</p>
+      <label className="grid gap-1 text-ink-soft">
         {t.birthDate}
         <input
           type="date"
@@ -628,7 +628,7 @@ function AddBirthDate({ onSaved }: { onSaved: (birthDate: string) => void }) {
       >
         {t.saveBirthDate}
       </button>
-      {failed && <p className="text-rose-300">{t.birthDateFailed}</p>}
+      {failed && <p className="text-rose-800">{t.birthDateFailed}</p>}
     </div>
   );
 }

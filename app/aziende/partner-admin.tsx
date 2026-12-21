@@ -17,7 +17,7 @@ export type AdminData = {
   }[];
 };
 
-const card = "min-w-0 rounded-2xl border border-white/15 bg-white/5 p-4 text-sm";
+const card = "min-w-0 rounded-2xl border border-ink/15 bg-cream p-4 text-sm";
 
 export function PartnerAdmin({
   data,
@@ -33,14 +33,14 @@ export function PartnerAdmin({
   return (
     <div className="mt-5 grid gap-4">
       <h3 className="font-semibold">Firme de verificat ({data.companies.length})</h3>
-      <p className="text-sm text-slate-300">
+      <p className="text-sm text-ink-soft">
         Codul fiscal se caută singur în{" "}
-        <a href="https://ec.europa.eu/taxation_customs/vies/" target="_blank" rel="noreferrer" className="text-sky-200 underline">
+        <a href="https://ec.europa.eu/taxation_customs/vies/" target="_blank" rel="noreferrer" className="text-petrol underline">
           registrul european VIES
         </a>.{" "}
         Compară numele și adresa, apoi hotărăști tu. Abia după ce o aprobi, anunțurile ei devin vizibile și poate activa cele 2 luni gratuite.
       </p>
-      {data.companies.length === 0 && <p className="text-slate-300">Nicio firmă de verificat.</p>}
+      {data.companies.length === 0 && <p className="text-ink-soft">Nicio firmă de verificat.</p>}
       <div className="grid gap-4 md:grid-cols-2">
         {data.companies.map((c, i) => (
           <div key={c.id} className={card}>
@@ -57,7 +57,7 @@ export function PartnerAdmin({
                 ["Anunțuri", c.ads.join("; ")],
               ].map(([label, value]) => (
                 <div key={label} className="flex flex-wrap justify-between gap-x-4">
-                  <dt className="text-slate-400">{label}</dt>
+                  <dt className="text-ink-soft">{label}</dt>
                   <dd className="min-w-0 break-words font-medium">{value || "—"}</dd>
                 </div>
               ))}
@@ -72,14 +72,14 @@ export function PartnerAdmin({
       </div>
 
       <h3 className="mt-2 font-semibold">Anunțuri raportate ({data.reports.length})</h3>
-      {data.reports.length === 0 && <p className="text-slate-300">Niciun anunț raportat.</p>}
+      {data.reports.length === 0 && <p className="text-ink-soft">Niciun anunț raportat.</p>}
       <div className="grid gap-4 md:grid-cols-2">
         {data.reports.map((r) => (
           <div key={r.id} className={card}>
             <p className="break-words text-base font-semibold">{r.title}</p>
-            <p className="text-slate-300">{industryName(r.industry, "ro")} · {r.city}</p>
+            <p className="text-ink-soft">{industryName(r.industry, "ro")} · {r.city}</p>
             {r.details && <p className="mt-1 whitespace-pre-line break-words">{r.details}</p>}
-            <p className="mt-2 break-words text-slate-300">{r.company} · {r.email} · raportări: {r.count}</p>
+            <p className="mt-2 break-words text-ink-soft">{r.company} · {r.email} · raportări: {r.count}</p>
             <div className="mt-4 grid grid-cols-2 gap-2">
               <button type="button" disabled={busy} onClick={() => onReport(r.id, false)} className="btn btn-ghost px-3 py-2.5">E în regulă</button>
               <button type="button" disabled={busy} onClick={() => onReport(r.id, true)} className="btn btn-primary px-3 py-2.5">Scoate anunțul</button>

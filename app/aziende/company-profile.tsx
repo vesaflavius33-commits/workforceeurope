@@ -173,7 +173,7 @@ export function CompanyFields({ profile, onChange, current }: {
           onChange={(fields) => onChange({ ...profile, fields })}
         />
       </Field>
-      {!current && <p className="text-sm text-slate-300">{t.publicNotice} {CHANGES[language].note}</p>}
+      {!current && <p className="text-sm text-ink-soft">{t.publicNotice} {CHANGES[language].note}</p>}
     </>
   );
 }
@@ -186,18 +186,18 @@ function CompanyDetails({ profile, post }: { profile: SavedProfile; post: Post }
   const language = useLanguage();
   const labels = useLabels();
   return (
-    <div className="mt-4 rounded-xl border border-white/10 bg-black/20 p-4 text-sm">
+    <div className="mt-4 rounded-xl border border-ink/15 bg-cream p-4 text-sm">
       <dl className="wide-facts grid gap-2">
         {KEYS.map((key) => (
           <div key={key} className="flex flex-wrap justify-between gap-x-4">
-            <dt className="text-slate-400">{labels[key]}</dt>
+            <dt className="text-ink-soft">{labels[key]}</dt>
             <dd className="min-w-0 break-words font-semibold">
               {(key === "country" ? countryName(profile.country, language) : profile[key]) || "—"}
             </dd>
           </div>
         ))}
         <div className="flex flex-wrap justify-between gap-x-4">
-          <dt className="text-slate-400">{t.companyField}</dt>
+          <dt className="text-ink-soft">{t.companyField}</dt>
           {/* Firmele vechi au domeniul scris de ele, nu ales din listă. */}
           <dd className="min-w-0 break-words font-semibold">
             {profile.fields.map((id) => industryName(id, language)).join(", ") || profile.field || "—"}
@@ -303,7 +303,7 @@ export function CompanyProfile({
 
   const form = (
     <form onSubmit={handleSubmit} className="mt-4 grid gap-4">
-      <p className="text-sm text-slate-300">
+      <p className="text-sm text-ink-soft">
         <RequiredMark /> {t.requiredFields}
       </p>
       <CompanyFields profile={profile} onChange={setProfile} />
@@ -316,7 +316,7 @@ export function CompanyProfile({
   return (
     <div id="datele-firmei" className={`${cardClass} mb-6 scroll-mt-4`}>
       {state === "loading" && !message && (
-        <p className="text-slate-300">{t.loading}</p>
+        <p className="text-ink-soft">{t.loading}</p>
       )}
       {state === "missing" && (
         <>
@@ -329,9 +329,9 @@ export function CompanyProfile({
       {state === "admin" && (
         <>
           <h2 className="section-title no-toggle">Cont de administrator</h2>
-          <p className="mt-2 text-sm text-slate-300">
+          <p className="mt-2 text-sm text-ink-soft">
             Contul nu are o firmă. Verificările, telefoanele legate și parola sunt în{" "}
-            <Link href="/admin" className="text-sky-200 underline">Panoul admin</Link>.
+            <Link href="/admin" className="text-petrol underline">Panoul admin</Link>.
           </p>
         </>
       )}
@@ -340,11 +340,11 @@ export function CompanyProfile({
           <h2 className="section-title no-toggle">{t.companyProfile}</h2>
           <CompanyDetails profile={profile} post={post} />
           {/* Parola, sub datele firmei. */}
-          {children && <div className="mt-6 border-t border-white/10 pt-4">{children}</div>}
+          {children && <div className="mt-6 border-t border-ink/15 pt-4">{children}</div>}
         </>
       )}
       {state === "saved" && badge && <div className="mt-3">{badge}</div>}
-      {message && <p className="mt-3 text-sm text-slate-200">{t.messages[message]}</p>}
+      {message && <p className="mt-3 text-sm text-ink">{t.messages[message]}</p>}
     </div>
   );
 }

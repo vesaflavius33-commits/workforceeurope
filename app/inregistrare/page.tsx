@@ -140,21 +140,21 @@ export default function Inregistrare() {
       <div className="mb-8 text-center">
         <h1 className="text-4xl font-bold leading-tight">
           {t.registerTitle}{" "}
-          <span className="inline-block bg-gradient-to-r from-violet-400 to-sky-400 bg-clip-text text-transparent">
+          <span className="inline-block text-petrol">
             {t.registerTitleAccent}
           </span>
         </h1>
-        <p className="mt-3 text-slate-300">{t.registerIntro}</p>
-        <Link href="/login" className="mt-3 inline-block text-sm text-violet-300 underline">
+        <p className="mt-3 text-ink-soft">{t.registerIntro}</p>
+        <Link href="/login" className="mt-3 inline-block text-sm text-petrol underline">
           {t.homeLoginTitle}
         </Link>
       </div>
 
       <form
         onSubmit={handleSubmit}
-        className="wide-form wide-form-3 grid gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur"
+        className="wide-form wide-form-3 grid gap-4 rounded-3xl border border-ink/15 bg-white p-6"
       >
-        <p className="text-sm text-slate-300">
+        <p className="text-sm text-ink-soft">
           <RequiredMark /> {t.requiredFields}
         </p>
         <Field label={t.lastName} required>
@@ -216,7 +216,7 @@ export default function Inregistrare() {
         <Field label={t.experienceYears}>
           <input name="experience_years" type="number" min="0" max="70" className={inputClass} />
         </Field>
-        <fieldset className="grid min-w-0 grid-cols-1 gap-3 rounded-xl border border-white/10 p-4">
+        <fieldset className="grid min-w-0 grid-cols-1 gap-3 rounded-xl border border-ink/15 p-4">
           <legend className="px-1 text-sm font-semibold">
             {t.certificatesTitle}
           </legend>
@@ -232,20 +232,20 @@ export default function Inregistrare() {
             accept={Object.keys(FILE_EXTENSIONS).join(",")}
             label={t.certificatesUpload}
           />
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-ink-soft">
             {t.certificatesHelp(MAX_FILES, MAX_FILE_MB)}
           </p>
         </fieldset>
-        <label className="wide-full flex items-start gap-3 text-sm text-slate-300">
+        <label className="wide-full flex items-start gap-3 text-sm text-ink-soft">
           <input
             name="consent"
             type="checkbox"
             required
-            className="mt-0.5 h-5 w-5 shrink-0 accent-violet-500"
+            className="mt-0.5 h-5 w-5 shrink-0 accent-petrol"
           />
           <span>
             {t.consentBefore}
-            <Link href="/privacy" target="_blank" className="text-violet-300 underline">
+            <Link href="/privacy" target="_blank" className="text-petrol underline">
               {t.consentLink}
             </Link>
             <RequiredMark />
@@ -259,7 +259,7 @@ export default function Inregistrare() {
           {loading ? t.sending : t.register}
         </button>
         {status && (
-          <p className="text-center text-rose-300">{t.messages[status]}</p>
+          <p className="text-center text-rose-800">{t.messages[status]}</p>
         )}
       </form>
     </PageShell>

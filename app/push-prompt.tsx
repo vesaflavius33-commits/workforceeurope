@@ -85,23 +85,23 @@ export function PushPrompt({ admin }: { admin: boolean }) {
   return (
     <section
       aria-label={p.menu}
-      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 mx-auto max-h-[80dvh] max-w-md overflow-y-auto rounded-2xl border border-sky-300/30 bg-slate-950 p-5 text-white shadow-2xl shadow-black lg:left-auto lg:right-6 lg:mx-0"
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 mx-auto max-h-[80dvh] max-w-md overflow-y-auto rounded-2xl border border-petrol/40 bg-white p-5 text-ink shadow-2xl shadow-ink/30 lg:left-auto lg:right-6 lg:mx-0"
     >
       {view === "done" ? (
-        <p role="status" className="text-emerald-100">✓ {p.on}</p>
+        <p role="status" className="text-emerald-800">✓ {p.on}</p>
       ) : (
         <>
           <h2 className="text-lg font-semibold leading-snug">{admin ? p.askAdmin : p.ask}</h2>
           {view === "ios" && (
-            <div className="mt-2 text-sm text-slate-200">
+            <div className="mt-2 text-sm text-ink">
               <p>{p.iosTitle}</p>
               <ol className="mt-2 list-decimal space-y-1 pl-5">
                 {p.iosSteps.map((step) => <li key={step}>{step}</li>)}
               </ol>
             </div>
           )}
-          {view === "ask" && <p className="mt-1 text-sm text-slate-300">{p.askNote}</p>}
-          {failed && <p role="alert" className="mt-2 text-sm text-rose-300">{p.failed}</p>}
+          {view === "ask" && <p className="mt-1 text-sm text-ink-soft">{p.askNote}</p>}
+          {failed && <p role="alert" className="mt-2 text-sm text-rose-800">{p.failed}</p>}
           <div className="mt-4 grid gap-2">
             {view === "ask" && (
               <button type="button" disabled={busy} onClick={enable} className="btn btn-primary px-4 py-2.5">{busy ? t.loading : p.enable}</button>

@@ -1,7 +1,7 @@
 import type { Language } from "./languages";
 
 type HomeCopy = {
-  title: string; accent: string; intro: string; explore: string;
+  titleTop: string; titleAccent: string; intro: string; explore: string;
   companies: string; candidates: string; companyJoin: string; workerJoin: string;
   learnMore: string; login: string; loginIntro: string;
   publishPrompt: string; publishChoice: string;
@@ -9,7 +9,7 @@ type HomeCopy = {
 
 export const HOME_UI: Record<Language, HomeCopy> = {
   ro: {
-    title: "Companii și personal,", accent: "față în față.",
+    titleTop: "Oameni buni. Lucrări bune.", titleAccent: "Vorbiți direct.",
     intro: "O rețea profesională pentru locuri de muncă, personal disponibil și parteneriate între firme din Europa. Vorbiți direct, prin chatul de pe site.",
     explore: "Ce poți face aici", companies: "Pentru companii", candidates: "Pentru candidați",
     companyJoin: "Înregistrează-ți compania", workerJoin: "Creează un profil gratuit",
@@ -17,7 +17,7 @@ export const HOME_UI: Record<Language, HomeCopy> = {
     publishPrompt: "Publică un anunț…", publishChoice: "Ce dorești să publici?",
   },
   en: {
-    title: "Companies and staff,", accent: "face to face.",
+    titleTop: "Good people. Good jobs.", titleAccent: "Talk directly.",
     intro: "A professional network for jobs, available workers and partnerships between companies across Europe. Talk directly through the chat on the site.",
     explore: "What you can do here", companies: "For companies", candidates: "For candidates",
     companyJoin: "Register your company", workerJoin: "Create a free profile",
@@ -25,7 +25,7 @@ export const HOME_UI: Record<Language, HomeCopy> = {
     publishPrompt: "Publish a listing…", publishChoice: "What would you like to publish?",
   },
   it: {
-    title: "Aziende e personale,", accent: "faccia a faccia.",
+    titleTop: "Brave persone. Buoni lavori.", titleAccent: "Parlatevi direttamente.",
     intro: "Una rete professionale per offerte di lavoro, personale disponibile e partnership tra aziende in Europa. Vi parlate direttamente nella chat del sito.",
     explore: "Cosa puoi fare qui", companies: "Per le aziende", candidates: "Per i candidati",
     companyJoin: "Registra la tua azienda", workerJoin: "Crea un profilo gratuito",
@@ -33,7 +33,7 @@ export const HOME_UI: Record<Language, HomeCopy> = {
     publishPrompt: "Pubblica un annuncio…", publishChoice: "Cosa vuoi pubblicare?",
   },
   de: {
-    title: "Unternehmen und Personal,", accent: "direkt miteinander.",
+    titleTop: "Gute Leute. Gute Arbeit.", titleAccent: "Direkt im Gespräch.",
     intro: "Ein berufliches Netzwerk für Stellen, verfügbares Personal und Partnerschaften zwischen Unternehmen in Europa. Ihr schreibt euch direkt im Chat der Website.",
     explore: "Was du hier tun kannst", companies: "Für Unternehmen", candidates: "Für Bewerber",
     companyJoin: "Unternehmen registrieren", workerJoin: "Kostenloses Profil erstellen",

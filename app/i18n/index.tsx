@@ -129,7 +129,7 @@ export function LanguageSwitcher({ up = false }: { up?: boolean }) {
         aria-label={`${TEXTS[language].language}: ${LANGUAGES[language]}`}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-white transition hover:bg-white/10"
+        className="flex w-full items-center justify-between rounded-full border border-ink/15 bg-cream px-3 py-1.5 text-ink transition hover:bg-ink/10"
       >
         <span className="flex items-center gap-2">
           <Flag language={language} />
@@ -144,7 +144,7 @@ export function LanguageSwitcher({ up = false }: { up?: boolean }) {
         </svg>
       </button>
       {open && (
-        <ul className={`absolute left-0 ${up ? "bottom-full mb-2" : "top-full mt-2"} w-full space-y-1 rounded-2xl border border-white/15 bg-slate-900 p-1.5 shadow-2xl`}>
+        <ul className={`absolute left-0 ${up ? "bottom-full mb-2" : "top-full mt-2"} w-full space-y-1 rounded-2xl border border-ink/15 bg-white p-1.5 shadow-2xl`}>
           {(Object.keys(LANGUAGES) as Language[]).map((key) => (
             <li key={key}>
               <button
@@ -160,7 +160,7 @@ export function LanguageSwitcher({ up = false }: { up?: boolean }) {
                 className={`flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left transition ${
                   key === language
                     ? "silver font-semibold"
-                    : "text-slate-200 hover:bg-white/10"
+                    : "text-ink hover:bg-ink/10"
                 }`}
               >
                 <Flag language={key} />

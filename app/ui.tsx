@@ -20,7 +20,7 @@ import { PushPrompt } from "./push-prompt";
 import { useUnread, useUnreadCheck } from "./unread";
 
 export const inputClass =
-  "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-slate-400 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-500/40";
+  "w-full rounded-xl border border-ink/45 bg-white px-4 py-3 text-ink placeholder-ink-soft outline-none transition focus:border-petrol/40 focus:ring-2 focus:ring-petrol/40";
 
 export const primaryButton =
   "btn btn-primary px-5 py-3";
@@ -29,13 +29,13 @@ export const secondaryButton =
   "btn btn-ghost px-5 py-3";
 
 export const cardClass =
-  "mobile-surface rounded-2xl border border-white/10 bg-slate-950/70 p-5 shadow-xl backdrop-blur";
+  "mobile-surface rounded-2xl border border-ink/15 bg-white p-5";
 
 export function Footer() {
   const t = useTexts();
   const link = usePublicLink();
   return (
-    <footer className="mt-10 text-center text-sm text-slate-400">
+    <footer className="mt-10 text-center text-sm text-ink-soft">
       © Fidelis WorkForce ·{" "}
       <Link href={link("/privacy")} className="underline">{t.privacyShort}</Link> ·{" "}
       <Link href={link("/termini")} className="underline">{t.termsShort}</Link> ·{" "}
@@ -123,7 +123,7 @@ function UnreadBadge() {
   const unread = useUnread();
   if (!unread) return null;
   return (
-    <span aria-label={m.unread(unread)} className="shrink-0 rounded-full bg-rose-600 px-2 py-0.5 text-xs font-bold leading-none text-white">{unread}</span>
+    <span aria-label={m.unread(unread)} className="shrink-0 rounded-full bg-rose-700 px-2 py-0.5 text-xs font-bold leading-none text-white">{unread}</span>
   );
 }
 
@@ -142,27 +142,27 @@ export function AccountWelcome({
   return (
     <section className="mb-6">
       {/* Bun venit: fără fundal propriu, se vede fundalul paginii prin spate. */}
-      <div className="relative mb-6 px-2 pt-2 text-center [text-shadow:0_2px_8px_rgba(2,6,23,0.85)]">
+      <div className="relative mb-6 px-2 pt-2 text-center">
         <h1 className="relative text-balance text-2xl font-bold leading-tight sm:text-3xl">{title}</h1>
         {subtitle}
-        <p className="relative mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-100 sm:text-base">{intro}</p>
+        <p className="relative mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink sm:text-base">{intro}</p>
       </div>
       <div className="wide-list grid gap-3 sm:grid-cols-2">
         {tiles.map((tile) => (
           <a
             key={tile.href}
             href={tile.href}
-            className="edge-card group flex min-h-[5.5rem] items-center gap-4 rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition hover:border-sky-400/40 hover:bg-white/10"
+            className="edge-card group flex min-h-[5.5rem] items-center gap-4 rounded-xl border border-ink/15 bg-white px-4 py-3 transition hover:border-petrol/40 hover:bg-ink/10"
           >
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl silver shadow-md shadow-black/40 [&_svg]:size-6">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl silver [&_svg]:size-6">
               <Icon name={tile.icon} />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block font-semibold leading-snug text-white">{tile.label}</span>
-              <span className="mt-0.5 block text-sm leading-snug text-slate-300">{tile.text}</span>
+              <span className="block font-semibold leading-snug text-ink">{tile.label}</span>
+              <span className="mt-0.5 block text-sm leading-snug text-ink-soft">{tile.text}</span>
             </span>
             {tile.href === "#mesaje" && <UnreadBadge />}
-            <span aria-hidden className="text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-sky-300">›</span>
+            <span aria-hidden className="text-ink-soft transition group-hover:translate-x-0.5 group-hover:text-petrol">›</span>
           </a>
         ))}
       </div>
@@ -316,7 +316,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
     return (
       <div className="flex h-full flex-col gap-4 p-4">
         <div className="flex items-center justify-between">
-          <span className="flex items-center gap-2.5 text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">
+          <span className="flex items-center gap-2.5 text-sm font-semibold uppercase tracking-[0.2em] text-ink-soft">
             <Image src="/aplicatie/glob-192.png" alt="" width={28} height={28} className="size-7" />
             {t.menuOpen}
           </span>
@@ -324,7 +324,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
             type="button"
             onClick={() => setOpen(false)}
             aria-label={t.menuClose}
-            className="rounded-full p-2 text-slate-300 hover:bg-white/10"
+            className="rounded-full p-2 text-ink-soft hover:bg-ink/10"
           >
             <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <path d="M6 6l12 12M18 6 6 18" />
@@ -335,15 +335,15 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
         {account && (
           // Ieșirea din cont stă lângă „Conectat”.
           <div className="flex h-9 shrink-0 items-center justify-between gap-2">
-            <span className="flex items-center gap-2 whitespace-nowrap rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
-              <span aria-hidden className="size-2 rounded-full bg-emerald-400" />
+            <span className="flex items-center gap-2 whitespace-nowrap rounded-full border border-emerald-700/30 bg-emerald-600/15 px-3 py-1 text-xs font-semibold text-emerald-800">
+              <span aria-hidden className="size-2 rounded-full bg-emerald-600" />
               {t.signedIn}
             </span>
             <button
               type="button"
               onClick={signOut}
               aria-label={t.signOut}
-              className="flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl px-2 text-sm font-medium text-rose-300 transition hover:bg-white/10"
+              className="flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl px-2 text-sm font-medium text-rose-800 transition hover:bg-ink/10"
             >
               <Icon name="logout" />
               <span>{t.signOut}</span>
@@ -354,8 +354,8 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
         {admin && (
           // Doar contul de admin: trece de la contul de firmă la cel de muncitor fără deconectare.
           <div className="grid gap-1.5">
-            <span className="text-xs font-semibold uppercase tracking-wider text-amber-300">{t.adminViewAs}</span>
-            <div className="grid grid-cols-2 gap-1 rounded-xl border border-amber-400/30 bg-amber-500/10 p-1">
+            <span className="text-xs font-semibold uppercase tracking-wider text-amber-950">{t.adminViewAs}</span>
+            <div className="grid grid-cols-2 gap-1 rounded-xl border border-amber-600/40 bg-sun/25 p-1">
               {(["company", "worker"] as const).map((view) => (
                 <button
                   key={view}
@@ -367,7 +367,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
                     if (hash) window.location.replace(page);
                     else window.location.assign(page);
                   }}
-                  className={`rounded-lg px-2 py-1.5 text-sm font-semibold transition ${account === view && pathname !== "/admin" ? "bg-amber-400 text-slate-950" : "text-amber-100 hover:bg-white/10"}`}
+                  className={`rounded-lg px-2 py-1.5 text-sm font-semibold transition ${account === view && pathname !== "/admin" ? "bg-sun text-ink" : "text-amber-950 hover:bg-ink/10"}`}
                 >
                   {view === "worker" ? t.adminWorker : t.adminCompany}
                 </button>
@@ -380,7 +380,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
           {items.map((item) => {
             const [path, itemHash] = item.href.split("#");
             const active = pathname === path && (path === "/admin" || (itemHash ?? "") === current);
-            const cls = `${itemClass} ${active ? "silver font-semibold" : "text-slate-200 hover:bg-white/10"}`;
+            const cls = `${itemClass} ${active ? "silver font-semibold" : "text-ink hover:bg-ink/10"}`;
             const inner = (
               <>
                 <Icon name={item.icon} />
@@ -407,20 +407,20 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
             type="button"
             onClick={() => void handleInstall()}
             aria-expanded={installHelp}
-            className={`${itemClass} text-sky-200 hover:bg-sky-400/10`}
+            className={`${itemClass} text-petrol hover:bg-mint/40`}
           >
             <Icon name="install" />
             <span>{t.installApp}</span>
           </button>
           {installHelp && (
-            <p className="mx-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs leading-relaxed text-slate-300">
+            <p className="mx-3 rounded-xl border border-ink/15 bg-cream px-3 py-2 text-xs leading-relaxed text-ink-soft">
               {installed ? t.installAlready : isIOS ? t.installIOSHelp : t.installBrowserHelp}
             </p>
           )}
         </div>
         )}
 
-        <div className="mt-auto border-t border-white/10 pt-4">
+        <div className="mt-auto border-t border-ink/15 pt-4">
           <LanguageSwitcher up />
         </div>
       </div>
@@ -429,7 +429,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
 
   const mobileMenuButton = (
     <button type="button" onClick={() => setOpen(true)} aria-label={t.menuOpen} aria-expanded={open} aria-haspopup="dialog"
-      className="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-center text-[0.65rem] font-semibold leading-tight lg:text-sm text-slate-300">
+      className="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-center text-[0.65rem] font-semibold leading-tight lg:text-sm">
       <Icon name="panel" />
       <span>{t.menuOpen}</span>
     </button>
@@ -481,7 +481,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
                 href={fragment || mobile ? href : `${href}#noutati`}
                 aria-current={active ? "page" : undefined}
                 title={item.label}
-                className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-center text-[0.65rem] font-semibold leading-tight lg:text-sm ${active ? "bg-sky-400/15 text-sky-200" : "text-slate-300"}`}
+                className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-center text-[0.65rem] font-semibold leading-tight lg:text-sm ${active ? "" : ""}`}
               >
                 <span className="relative">
                   <Icon name={!fragment ? "news" : fragment === "contul-meu" ? "user" : item.icon} />
@@ -522,7 +522,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
         />
         <aside
           role="dialog" aria-modal={open ? true : undefined} aria-label={t.menuOpen}
-          className={`mobile-menu-sheet absolute inset-x-0 top-0 lg:left-auto lg:right-8 lg:w-88 overflow-y-auto rounded-b-2xl border border-white/10 bg-slate-950 text-white shadow-2xl transition-transform duration-300 ${open ? "translate-y-0" : "-translate-y-full"}`}
+          className={`mobile-menu-sheet absolute inset-x-0 top-0 lg:left-auto lg:right-8 lg:w-88 overflow-y-auto rounded-b-2xl border border-ink/15 bg-cream text-ink shadow-2xl transition-transform duration-300 ${open ? "translate-y-0" : "-translate-y-full"}`}
         >
           {panel()}
         </aside>
@@ -560,19 +560,10 @@ export function PageShell({
   const showBack = homeLink && pathname !== accountPage;
   return (
     <main
-      className={`side-menu-space mobile-workspace isolate min-h-screen px-4 py-8 text-white ${account ? "mobile-account max-lg:pb-24" : ""} ${
+      className={`side-menu-space mobile-workspace isolate min-h-screen bg-cream px-4 py-8 text-ink ${account ? "mobile-account max-lg:pb-24" : ""} ${
         fit ? "app:flex app:min-h-dvh app:flex-col app:pb-3 app:[&_footer]:mt-3 app-tiny:[&_footer]:mt-1 app-tiny:[&_footer]:text-xs" : ""
       }`}
     >
-      {/* Fundalul stă pe loc, pe stratul lui: cu „bg-fixed”, telefonul îl redesena la fiecare derulare. */}
-      <div
-        aria-hidden
-        className="workspace-background fixed inset-x-0 top-0 -z-10 h-lvh bg-cover bg-center"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('/sfondo.webp')",
-        }}
-      />
       <Header />
       <div className={`workspace-content mx-auto ${width} ${wide ? "wide-page" : ""} ${fit ? "app:flex app:w-full app:flex-1 app:flex-col" : ""}`}>
         {children}

@@ -76,10 +76,10 @@ export async function postAsAdmin(body: Record<string, unknown>): Promise<string
 
 function Tag({ tone = "plain", children }: { tone?: "plain" | "good" | "warn" | "bad"; children: React.ReactNode }) {
   const color = {
-    plain: "border-white/20 text-slate-200",
-    good: "border-emerald-300/30 bg-emerald-500/10 text-emerald-200",
-    warn: "border-amber-200/40 bg-amber-200/10 text-amber-100",
-    bad: "border-rose-300/40 bg-rose-500/15 text-rose-100",
+    plain: "border-ink/15 text-ink",
+    good: "border-emerald-700/30 bg-emerald-600/10 text-emerald-800",
+    warn: "border-amber-600/40 bg-sun/25 text-amber-950",
+    bad: "border-rose-600/40 bg-rose-500/15 text-rose-800",
   }[tone];
   return <span className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${color}`}>{children}</span>;
 }
@@ -141,23 +141,23 @@ export function People({ kind, initialId, onChanged }: { kind: Kind; initialId?:
         />
         <Dropdown label="Arată" value={filter} onChange={setFilter} options={t.filters.map(([value, label]) => ({ value, label }))} />
       </div>
-      <label className="mt-3 flex w-fit items-center gap-2 text-sm text-slate-300">
+      <label className="mt-3 flex w-fit items-center gap-2 text-sm text-ink-soft">
         <input type="checkbox" checked={test} onChange={(e) => setTest(e.target.checked)} className="size-4" />
         Arată și conturile TEST
       </label>
 
-      {!list && !failed && <p role="status" className="mt-5 text-slate-300">Se încarcă…</p>}
-      {list?.rows.length === 0 && <p role="status" className="mt-5 text-slate-300">Nu am găsit nimic.</p>}
+      {!list && !failed && <p role="status" className="mt-5 text-ink-soft">Se încarcă…</p>}
+      {list?.rows.length === 0 && <p role="status" className="mt-5 text-ink-soft">Nu am găsit nimic.</p>}
       <ul className="mt-5 grid gap-2 md:grid-cols-2">
         {list?.rows.map((r) => (
           <li key={r.id} className="min-w-0">
             <button
               type="button"
               onClick={() => setOpenId(r.id)}
-              className="h-full w-full min-w-0 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left transition hover:border-sky-400/40 hover:bg-white/10"
+              className="h-full w-full min-w-0 rounded-xl border border-ink/15 bg-cream px-4 py-3 text-left transition hover:border-petrol/40 hover:bg-ink/10"
             >
               <span className="block break-words font-semibold">{r.name}</span>
-              <span className="block break-words text-sm text-slate-300">
+              <span className="block break-words text-sm text-ink-soft">
                 {[r.fields?.map((f) => industryName(f, "ro")).join(", ") || r.field, r.city].filter(Boolean).join(" · ")}
               </span>
               <span className="mt-2 flex flex-wrap items-center gap-1.5">
@@ -168,13 +168,13 @@ export function People({ kind, initialId, onChanged }: { kind: Kind; initialId?:
                 {r.non_eu && <Tag>Din afara UE</Tag>}
                 {r.start_type === "unavailable" && <Tag tone="warn">Indisponibil</Tag>}
                 {r.test && <Tag>TEST</Tag>}
-                <span className="text-xs text-slate-400">din {day(r.created_at)}</span>
+                <span className="text-xs text-ink-soft">din {day(r.created_at)}</span>
               </span>
             </button>
           </li>
         ))}
       </ul>
-      {failed && <p role="alert" className="mt-4 text-sm text-rose-300">{FAILED}</p>}
+      {failed && <p role="alert" className="mt-4 text-sm text-rose-800">{FAILED}</p>}
       {(failed || (list && list.rows.length < list.total)) && (
         <button type="button" onClick={() => load(failed ? 0 : list!.rows.length)} className="btn btn-ghost mt-4 w-full px-4 py-2.5">
           {failed ? "Încearcă din nou" : "Arată mai multe"}
@@ -235,12 +235,12 @@ function Card({ kind, id, onBack, onChanged }: { kind: Kind; id: string; onBack:
     setBusy(false);
   }
 
-  const back = <button type="button" onClick={onBack} className="text-sm text-sky-200 underline">← Înapoi la listă</button>;
+  const back = <button type="button" onClick={onBack} className="text-sm text-petrol underline">← Înapoi la listă</button>;
   const note = message && (
     <p
       role={message.good ? "status" : "alert"}
       className={`mt-4 rounded-xl border px-4 py-3 text-sm ${
-        message.good ? "border-emerald-300/30 bg-emerald-500/10 text-emerald-100" : "border-rose-300/40 bg-rose-500/10 text-rose-100"
+        message.good ? "border-emerald-700/30 bg-emerald-600/10 text-emerald-800" : "border-rose-600/40 bg-rose-500/10 text-rose-800"
       }`}
     >
       {message.text}
@@ -250,7 +250,7 @@ function Card({ kind, id, onBack, onChanged }: { kind: Kind; id: string; onBack:
     return (
       <section className={`${cardClass} mt-6`}>
         {back}
-        {busy ? <p role="status" className="mt-4 text-slate-300">Se încarcă…</p> : note}
+        {busy ? <p role="status" className="mt-4 text-ink-soft">Se încarcă…</p> : note}
       </section>
     );
   }
@@ -297,7 +297,7 @@ function Card({ kind, id, onBack, onChanged }: { kind: Kind; id: string; onBack:
       {note}
 
       {card.block && (
-        <div className="mt-4 rounded-xl border border-rose-300/40 bg-rose-500/10 p-4 text-sm text-rose-50">
+        <div className="mt-4 rounded-xl border border-rose-600/40 bg-rose-500/10 p-4 text-sm text-rose-800">
           <p className="break-words">
             Cont blocat din {day(card.block.at)}. {card.block.reason ? `Motiv: ${card.block.reason}` : "Fără motiv scris."}
           </p>
@@ -317,10 +317,10 @@ function Card({ kind, id, onBack, onChanged }: { kind: Kind; id: string; onBack:
         />
       ) : (
         <>
-          <dl className="mt-4 grid gap-2 rounded-xl border border-white/10 bg-black/20 p-4 text-sm">
+          <dl className="mt-4 grid gap-2 rounded-xl border border-ink/15 bg-cream p-4 text-sm">
             {details.map(([label, value]) => (
               <div key={label} className="flex flex-wrap justify-between gap-x-4">
-                <dt className="text-slate-400">{label}</dt>
+                <dt className="text-ink-soft">{label}</dt>
                 <dd className="min-w-0 break-words font-semibold">{value}</dd>
               </div>
             ))}
@@ -337,7 +337,7 @@ function Card({ kind, id, onBack, onChanged }: { kind: Kind; id: string; onBack:
             files ? (
               <ul className="mt-3 flex flex-wrap gap-3 text-sm">
                 {files.map((url, i) => (
-                  <li key={url}><a href={url} target="_blank" rel="noreferrer" className="text-sky-200 underline">Fișierul {i + 1}</a></li>
+                  <li key={url}><a href={url} target="_blank" rel="noreferrer" className="text-petrol underline">Fișierul {i + 1}</a></li>
                 ))}
               </ul>
             ) : (
@@ -346,11 +346,11 @@ function Card({ kind, id, onBack, onChanged }: { kind: Kind; id: string; onBack:
           )}
 
           {mode === "block" ? (
-            <div className="mt-4 rounded-xl border border-rose-300/40 bg-rose-500/10 p-4 text-sm">
+            <div className="mt-4 rounded-xl border border-rose-600/40 bg-rose-500/10 p-4 text-sm">
               <p className="font-semibold">Blochezi contul „{name}”?</p>
-              <p className="mt-1 text-slate-200">{TEXTS[kind].block}</p>
+              <p className="mt-1 text-ink">{TEXTS[kind].block}</p>
               {company && isActive(company.subscription) && (
-                <p className="mt-2 text-amber-100">⚠ Are abonament. Plata nu se oprește de aici: oprește abonamentul din Stripe.</p>
+                <p className="mt-2 text-amber-950">⚠ Are abonament. Plata nu se oprește de aici: oprește abonamentul din Stripe.</p>
               )}
               <input
                 type="text"
@@ -382,7 +382,7 @@ function Card({ kind, id, onBack, onChanged }: { kind: Kind; id: string; onBack:
           )}
 
           <h3 className="mt-6 font-semibold">Schimbări făcute din panou</h3>
-          {card.history.length ? <LogRows rows={card.history} names={false} /> : <p className="mt-2 text-sm text-slate-300">Încă nimic.</p>}
+          {card.history.length ? <LogRows rows={card.history} names={false} /> : <p className="mt-2 text-sm text-ink-soft">Încă nimic.</p>}
         </>
       )}
     </section>
@@ -414,20 +414,20 @@ function CompanyTeam({ id, busy, onSave }: { id: string; busy: boolean; onSave: 
   }
 
   return (
-    <div className="mt-3 rounded-xl border border-white/10 bg-black/20 p-4 text-sm">
+    <div className="mt-3 rounded-xl border border-ink/15 bg-cream p-4 text-sm">
       <h3 className="font-semibold">Echipa</h3>
-      {!team && <p className="mt-2 text-slate-300">{failed ? FAILED : "Se încarcă…"}</p>}
+      {!team && <p className="mt-2 text-ink-soft">{failed ? FAILED : "Se încarcă…"}</p>}
       {team && (
         <>
-          <p className="mt-1 text-slate-300">
+          <p className="mt-1 text-ink-soft">
             Conturi pentru colegi: {team.members.length} din {team.seats}
             {team.custom !== null ? ` (stabilit de tine: ${team.custom}, abonamentul include ${team.included})` : " (cât include abonamentul)"}
           </p>
           <ul className="mt-2 grid gap-1">
             {team.members.map((m) => (
               <li key={m.email} className="break-words">
-                {m.name} · <span className="break-all text-slate-300">{m.email}</span>
-                <span className="text-slate-400"> · {m.joined ? `din ${day(m.joined)}` : "invitat"}</span>
+                {m.name} · <span className="break-all text-ink-soft">{m.email}</span>
+                <span className="text-ink-soft"> · {m.joined ? `din ${day(m.joined)}` : "invitat"}</span>
               </li>
             ))}
           </ul>
@@ -442,7 +442,7 @@ function CompanyTeam({ id, busy, onSave }: { id: string; busy: boolean; onSave: 
               <Field label="Câți colegi are voie firma, în total" required>
                 <input name="seats" type="number" inputMode="numeric" required min={0} max={500} step={1} defaultValue={team.custom ?? team.seats} className={inputClass} />
               </Field>
-              <p className="text-slate-300">Prețul pentru conturile în plus nu se încasează de aici. Stabilește-l cu firma.</p>
+              <p className="text-ink-soft">Prețul pentru conturile în plus nu se încasează de aici. Stabilește-l cu firma.</p>
               <div className="grid grid-cols-2 gap-2">
                 <button type="submit" disabled={busy} className="btn btn-primary px-3 py-2.5">Salvează</button>
                 <button type="button" onClick={() => setEditing(false)} className="btn btn-ghost px-3 py-2.5">Renunță</button>
@@ -452,7 +452,7 @@ function CompanyTeam({ id, busy, onSave }: { id: string; busy: boolean; onSave: 
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
               <button type="button" disabled={busy} onClick={() => setEditing(true)} className="btn btn-ghost px-4 py-2">Schimbă numărul</button>
               {team.custom !== null && (
-                <button type="button" disabled={busy} onClick={() => save(null)} className="text-slate-300 underline">Înapoi la cât include abonamentul</button>
+                <button type="button" disabled={busy} onClick={() => save(null)} className="text-ink-soft underline">Înapoi la cât include abonamentul</button>
               )}
             </div>
           )}
@@ -562,7 +562,7 @@ function EditForm({ company, worker, busy, onCancel, onSave }: {
           <div className="sm:col-span-2">{text("certificates", "first", 200)}</div>
         </>
       )}
-      <p className="text-sm text-slate-300 sm:col-span-2">E-mailul de conectare nu se schimbă de aici. Ce modifici rămâne scris în jurnal.</p>
+      <p className="text-sm text-ink-soft sm:col-span-2">E-mailul de conectare nu se schimbă de aici. Ce modifici rămâne scris în jurnal.</p>
       <button type="button" onClick={onCancel} className="btn btn-ghost px-4 py-2.5">Renunță</button>
       <button type="submit" disabled={busy} className="btn btn-primary px-4 py-2.5">Salvează</button>
     </form>

@@ -8,7 +8,7 @@ import { useLanguage, usePublicLink, useTexts } from "./i18n";
 import { CONTACT_PRICE_EUR, PLAN_PRICES } from "./prices";
 import { Header } from "./ui";
 
-const linkClass = "text-violet-300 underline";
+const linkClass = "text-petrol underline";
 const COMPANY_KEYS = ["name", "address", "register", "taxCode", "phone", "email"] as const;
 
 export function LegalPage({ page }: { page: "privacy" | "termini" }) {
@@ -20,7 +20,7 @@ export function LegalPage({ page }: { page: "privacy" | "termini" }) {
 
   function companyValue(key: (typeof COMPANY_KEYS)[number]) {
     const value = COMPANY[key];
-    if (!value) return <span className="italic text-slate-400">{t.legal.pending}</span>;
+    if (!value) return <span className="italic text-ink-soft">{t.legal.pending}</span>;
     if (key === "phone") return <a href={`tel:${value.replace(/^00/, "+")}`} className={linkClass}>{value}</a>;
     if (key === "email") return <a href={`mailto:${value}`} className={linkClass}>{value}</a>;
     return value;
@@ -30,7 +30,7 @@ export function LegalPage({ page }: { page: "privacy" | "termini" }) {
   function fill(text: string): ReactNode {
     return text.split(/(\{\w+\}|\*\*.+?\*\*)/).map((part, i): ReactNode => {
       if (part.startsWith("**")) {
-        return <strong key={i} className="font-semibold text-white">{fill(part.slice(2, -2))}</strong>;
+        return <strong key={i} className="font-semibold text-ink">{fill(part.slice(2, -2))}</strong>;
       }
       switch (part) {
         case "{email}":
@@ -57,46 +57,46 @@ export function LegalPage({ page }: { page: "privacy" | "termini" }) {
   }
 
   return (
-    <main className="side-menu-space min-h-screen bg-slate-950 px-4 py-8 text-slate-200">
+    <main className="side-menu-space min-h-screen bg-cream px-4 py-8 text-ink">
       <Header />
       <div className="mx-auto max-w-2xl space-y-4 lg:max-w-none">
         <Link href={link("/")} className={linkClass}>← {t.back}</Link>
-        <h1 className="text-3xl font-bold text-white">{title}</h1>
-        <p className="text-sm text-slate-400">{t.legal.updated}: {updated}</p>
-        {t.legalNotice && <p className="text-sm text-slate-400">{t.legalNotice}</p>}
-        <dl className="edge-card grid gap-x-6 gap-y-3 rounded-2xl border border-white/10 bg-white/5 p-5 sm:grid-cols-2 lg:grid-cols-3">
+        <h1 className="text-3xl font-bold text-ink">{title}</h1>
+        <p className="text-sm text-ink-soft">{t.legal.updated}: {updated}</p>
+        {t.legalNotice && <p className="text-sm text-ink-soft">{t.legalNotice}</p>}
+        <dl className="edge-card grid gap-x-6 gap-y-3 rounded-2xl border border-ink/15 bg-white p-5 sm:grid-cols-2 lg:grid-cols-3">
           {COMPANY_KEYS.map((key) => (
             <div key={key} className="min-w-0">
-              <dt className="text-sm text-slate-400">{t.legal.company[key]}</dt>
-              <dd className="break-words text-white">{companyValue(key)}</dd>
+              <dt className="text-sm text-ink-soft">{t.legal.company[key]}</dt>
+              <dd className="break-words text-ink">{companyValue(key)}</dd>
             </div>
           ))}
         </dl>
         <p className="leading-relaxed">{intro}</p>
-        <nav aria-label={t.legal.contents} className="edge-card rounded-2xl border border-white/10 bg-white/5 p-5">
-          <h2 className="font-semibold text-white">{t.legal.contents}</h2>
+        <nav aria-label={t.legal.contents} className="edge-card rounded-2xl border border-ink/15 bg-white p-5">
+          <h2 className="font-semibold text-ink">{t.legal.contents}</h2>
           <ol className="mt-3 grid list-inside list-decimal gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
             {sections.map((section, i) => (
               <li key={i}>
-                <a href={`#s${i + 1}`} className="hover:text-white hover:underline">{section.heading}</a>
+                <a href={`#s${i + 1}`} className="hover:text-ink hover:underline">{section.heading}</a>
               </li>
             ))}
           </ol>
         </nav>
         {sections.map((section, i) => (
-          <section key={i} id={`s${i + 1}`} className="scroll-mt-6 border-t border-white/10 pt-6 leading-relaxed lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-x-10">
-            <h2 className="text-xl font-semibold text-white">{i + 1}. {section.heading}</h2>
+          <section key={i} id={`s${i + 1}`} className="scroll-mt-6 border-t border-ink/15 pt-6 leading-relaxed lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-x-10">
+            <h2 className="text-xl font-semibold text-ink">{i + 1}. {section.heading}</h2>
             {/* Pe ecrane late textul curge pe două coloane, ca rândurile să nu fie prea lungi. */}
             <div className="mt-3 lg:mt-0 lg:columns-[34rem] lg:gap-10 [&>*]:mb-3">
             {section.text.map((text, j) =>
               Array.isArray(text) ? (
-                <ul key={j} className="list-disc space-y-1.5 pl-9 marker:text-slate-500">
+                <ul key={j} className="list-disc space-y-1.5 pl-9 marker:text-ink-soft">
                   {text.map((item, k) => <li key={k}>{fill(item)}</li>)}
                 </ul>
               ) : (
                 <p key={j}>
                   {/* Listele nu au număr, deci nu se socotesc. */}
-                  <span className="text-slate-400">
+                  <span className="text-ink-soft">
                     {i + 1}.{section.text.slice(0, j + 1).filter((x) => !Array.isArray(x)).length}.
                   </span>{" "}
                   {fill(text)}

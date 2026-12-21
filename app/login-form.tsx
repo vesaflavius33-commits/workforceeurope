@@ -56,38 +56,38 @@ export function LoginForm({ styled = false }: { styled?: boolean }) {
     else setSent(true);
   }
 
-  const boxClass = "wide-form grid gap-3 app-low:gap-2 app-low:p-3 app-tiny:gap-1.5 app-tiny:p-2.5 rounded-2xl border border-white/10 bg-slate-950/70 p-4 text-left shadow-xl backdrop-blur";
+  const boxClass = "wide-form grid gap-3 app-low:gap-2 app-low:p-3 app-tiny:gap-1.5 app-tiny:p-2.5 rounded-2xl border border-ink/15 bg-white p-4 text-left shadow-xl";
 
   if (resetting) {
     return (
       <form key="reset" onSubmit={resetPassword} className={styled ? "login-styled-form" : boxClass}>
-        <h2 className="text-center text-base font-semibold text-slate-100">{t.forgotPassword}</h2>
+        <h2 className="text-center text-base font-semibold text-ink">{t.forgotPassword}</h2>
         {sent ? (
-          <p role="status" className="text-center text-sm text-emerald-300">
+          <p role="status" className="text-center text-sm text-emerald-800">
             <span className="block break-all font-semibold">{email}</span>
             {t.resetSent}
           </p>
         ) : (
           <>
-            <p className="text-center text-sm text-slate-300 app-tiny:text-xs">{t.resetHelp}</p>
+            <p className="text-center text-sm text-ink-soft app-tiny:text-xs">{t.resetHelp}</p>
             <input type="email" required autoFocus autoComplete="email" placeholder={t.email} aria-label={t.email} value={email} onChange={(e) => setEmail(e.target.value)} className={`${inputClass} app-low:py-2`} />
             <button type="submit" disabled={busy} className="btn btn-primary w-full py-2.5 disabled:opacity-60">{t.resetSend}</button>
-            {status && <p role="alert" className="text-center text-sm text-rose-300">{t.messages[status]}</p>}
+            {status && <p role="alert" className="text-center text-sm text-rose-800">{t.messages[status]}</p>}
           </>
         )}
-        <button type="button" onClick={() => showReset(false)} className="text-center text-sm text-sky-200 underline">← {t.backToLogin}</button>
+        <button type="button" onClick={() => showReset(false)} className="text-center text-sm text-petrol underline">← {t.backToLogin}</button>
       </form>
     );
   }
 
   return (
     <form key="login" onSubmit={signIn} className={styled ? "login-styled-form" : boxClass}>
-      <h2 className={styled ? "sr-only" : "text-center text-base font-semibold text-slate-100 app-tiny:sr-only"}>{t.homeLoginTitle}</h2>
+      <h2 className={styled ? "sr-only" : "text-center text-base font-semibold text-ink app-tiny:sr-only"}>{t.homeLoginTitle}</h2>
       <label className={styled ? "login-field" : undefined}>{styled && <span>{t.email}</span>}<input type="email" required autoComplete="email" placeholder={t.email} aria-label={t.email} value={email} onChange={(e) => setEmail(e.target.value)} className={`${inputClass} app-low:py-2`} /></label>
       <label className={styled ? "login-field" : undefined}>{styled && <span>{t.passwordShort}</span>}<input type="password" required autoComplete="current-password" placeholder={t.passwordShort} aria-label={t.passwordShort} value={password} onChange={(e) => setPassword(e.target.value)} className={`${inputClass} app-low:py-2`} /></label>
-      <button type="submit" disabled={busy} className={styled ? "btn btn-primary login-submit" : "btn btn-ghost w-full border border-white/20 py-2.5 app-low:py-2 font-semibold"}>{t.signIn}</button>
-      <button type="button" onClick={() => showReset(true)} className="text-center text-sm text-sky-200 underline">{t.forgotPassword}</button>
-      {status && <p className="text-center text-sm text-rose-300">{t.messages[status]}</p>}
+      <button type="submit" disabled={busy} className={styled ? "btn btn-primary login-submit" : "btn btn-ghost w-full border border-ink/15 py-2.5 app-low:py-2 font-semibold"}>{t.signIn}</button>
+      <button type="button" onClick={() => showReset(true)} className="text-center text-sm text-petrol underline">{t.forgotPassword}</button>
+      {status && <p className="text-center text-sm text-rose-800">{t.messages[status]}</p>}
     </form>
   );
 }

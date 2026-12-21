@@ -170,6 +170,9 @@ const byId = new Map(INDUSTRIES.flatMap((g) => g.items).map((i) => [i.id, i.name
 export const MAX_WORKER_INDUSTRIES = 10;
 export const splitIndustries = (category: string) => category.split(",").filter((id) => byId.has(id));
 
+// A câta grupă este (pentru culoarea afișului); -1 = necunoscut.
+export const industryGroup = (id: string) => INDUSTRIES.findIndex((g) => g.items.some((i) => i.id === splitIndustries(id)[0]));
+
 export function industryName(id: string, language: Language) {
   return byId.get(id)?.[language] ?? id;
 }

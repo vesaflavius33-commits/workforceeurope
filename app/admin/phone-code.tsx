@@ -121,7 +121,7 @@ function CodeForm({ ids, secret, button, onDone }: { ids: string[]; secret?: str
         onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
         className={`${inputClass} text-center text-2xl font-semibold tracking-[0.4em]`}
       />
-      {message && <p role="alert" className="text-sm text-rose-300">{message}</p>}
+      {message && <p role="alert" className="text-sm text-rose-800">{message}</p>}
       <button type="submit" disabled={busy} className="btn btn-primary px-5 py-3">{busy ? "Se verifică…" : button}</button>
     </form>
   );
@@ -130,7 +130,7 @@ function CodeForm({ ids, secret, button, onDone }: { ids: string[]; secret?: str
 function SetupSteps({ setup, button, onDone }: { setup: Setup; button: string; onDone: () => void }) {
   const [copied, setCopied] = useState(false);
   return (
-    <div className="grid gap-4 text-sm text-slate-200">
+    <div className="grid gap-4 text-sm text-ink">
       <p><strong>1.</strong> Instalează pe telefon aplicația <strong>Google Authenticator</strong> și deschide-o.</p>
       <p>
         <strong>2.</strong> În aplicație apasă <strong>„+”</strong>, apoi <strong>„Scanează un cod QR”</strong>.
@@ -138,9 +138,9 @@ function SetupSteps({ setup, button, onDone }: { setup: Setup; button: string; o
       </p>
       {/* eslint-disable-next-line @next/next/no-img-element -- desen primit de la Supabase, nu un fișier al site-ului */}
       <img src={setup.qr} alt="Codul de scanat cu aplicația de pe telefon" width={231} height={231} className="mx-auto size-[231px] rounded-xl bg-white sm:size-[346px]" />
-      <div className="grid gap-2 rounded-xl border border-white/10 bg-white/5 p-3 text-center">
+      <div className="grid gap-2 rounded-xl border border-ink/15 bg-cream p-3 text-center">
         <p>Nu se scanează? În aplicație apasă „+”, apoi „Introdu o cheie de configurare”. Scrie orice nume și cheia aceasta:</p>
-        <p className="select-all break-all rounded-lg bg-black/30 p-2 font-mono text-base">{setup.secret}</p>
+        <p className="select-all break-all rounded-lg bg-cream p-2 font-mono text-base">{setup.secret}</p>
         <div className="grid gap-2 sm:grid-cols-2">
           <button
             type="button"
@@ -152,7 +152,7 @@ function SetupSteps({ setup, button, onDone }: { setup: Setup; button: string; o
           {/* Pe telefon deschide direct aplicația de coduri, cu totul completat. */}
           <a href={setup.uri} className="btn btn-ghost px-3 py-2 text-sm">Deschide aplicația</a>
         </div>
-        <p className="text-xs text-slate-400">Nu trimite nimănui cheia sau desenul.</p>
+        <p className="text-xs text-ink-soft">Nu trimite nimănui cheia sau desenul.</p>
       </div>
       <p>
         <strong>3.</strong> Scrie cele 6 cifre care apar în aplicație. Trebuie să ai un singur rând „Fidelis WorkForce”.
@@ -194,21 +194,21 @@ export function PhoneCode({ onDone }: { onDone: () => void }) {
       <h1 className="text-center text-xl font-bold">{setup ? "Leagă telefonul" : "Codul de pe telefon"}</h1>
       {message ? (
         <>
-          <p role="alert" className="text-center text-sm text-rose-300">{message}</p>
+          <p role="alert" className="text-center text-sm text-rose-800">{message}</p>
           <button type="button" onClick={() => window.location.reload()} className="btn btn-ghost px-5 py-3">Încearcă din nou</button>
         </>
       ) : !phones ? (
-        <p role="status" className="text-center text-slate-300">Se încarcă…</p>
+        <p role="status" className="text-center text-ink-soft">Se încarcă…</p>
       ) : setup ? (
         <>
-          <p className="text-center text-sm text-slate-300">
+          <p className="text-center text-sm text-ink-soft">
             Panoul arată datele tuturor, de aceea cere și un cod de pe telefonul tău. Îl legi o singură dată.
           </p>
           <SetupSteps setup={setup} button="Leagă și intră" onDone={onDone} />
         </>
       ) : (
         <>
-          <p className="text-center text-sm text-slate-300">Scrie cele 6 cifre din aplicația de coduri de pe telefonul tău.</p>
+          <p className="text-center text-sm text-ink-soft">Scrie cele 6 cifre din aplicația de coduri de pe telefonul tău.</p>
           <CodeForm ids={phones.map((p) => p.id)} button="Intră în panou" onDone={onDone} />
         </>
       )}
@@ -256,17 +256,17 @@ export function Phones() {
     <section className={cardClass}>
       <h2 className="section-title no-toggle">Telefoane legate</h2>
       {phones.length === 1 && (
-        <p className="mt-3 rounded-xl border border-amber-200/40 bg-amber-200/10 px-4 py-3 text-sm text-amber-50">
+        <p className="mt-3 rounded-xl border border-amber-600/40 bg-sun/25 px-4 py-3 text-sm text-amber-950">
           Leagă și un al doilea telefon. Dacă îl pierzi pe primul, altfel nu mai poți intra în panou.
         </p>
       )}
       <ul className="mt-3 grid gap-2">
         {phones.map((phone) => (
-          <li key={phone.id} className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm">
+          <li key={phone.id} className="rounded-xl border border-ink/15 bg-cream px-4 py-3 text-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span>
                 <span className="block font-semibold">{phone.name}</span>
-                <span className="text-slate-300">legat la {new Date(phone.since).toLocaleDateString("ro-RO")}</span>
+                <span className="text-ink-soft">legat la {new Date(phone.since).toLocaleDateString("ro-RO")}</span>
               </span>
               {/* Ultimul telefon nu se scoate: panoul ar rămâne fără cod. */}
               {phones.length > 1 && removing !== phone.id && (
@@ -283,7 +283,7 @@ export function Phones() {
           </li>
         ))}
       </ul>
-      {message && <p role="alert" className="mt-3 text-sm text-rose-300">{message}</p>}
+      {message && <p role="alert" className="mt-3 text-sm text-rose-800">{message}</p>}
       {setup ? (
         <div className="mx-auto mt-5 grid max-w-sm gap-3">
           <SetupSteps

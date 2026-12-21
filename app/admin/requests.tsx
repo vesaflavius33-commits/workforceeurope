@@ -18,7 +18,7 @@ type SiteRequest = {
 
 const LANGUAGES: Record<string, string> = { ro: "română", it: "italiană", en: "engleză", de: "germană" };
 const FAILED = "Nu a mers. Verifică internetul și încearcă din nou.";
-const link = "text-sky-200 underline";
+const link = "text-petrol underline";
 
 const time = (iso: string) =>
   new Date(iso).toLocaleString("ro-RO", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -59,8 +59,8 @@ export function Requests({ onChanged, onOpen }: {
           </button>
         ))}
       </div>
-      {!rows && !failed && <p role="status" className="mt-5 text-slate-300">Se încarcă…</p>}
-      {rows?.length === 0 && <p role="status" className="mt-5 text-slate-300">Nicio cerere aici.</p>}
+      {!rows && !failed && <p role="status" className="mt-5 text-ink-soft">Se încarcă…</p>}
+      {rows?.length === 0 && <p role="status" className="mt-5 text-ink-soft">Nicio cerere aici.</p>}
       <div className="mt-5 grid gap-4">
         {rows?.map((r) => (
           <RequestCard
@@ -74,13 +74,13 @@ export function Requests({ onChanged, onOpen }: {
           />
         ))}
       </div>
-      {failed && <p role="alert" className="mt-4 text-sm text-rose-300">{FAILED}</p>}
+      {failed && <p role="alert" className="mt-4 text-sm text-rose-800">{FAILED}</p>}
       {(failed || (rows && rows.length < data!.counts[status])) && (
         <button type="button" onClick={() => load(failed ? 0 : rows!.length)} className="btn btn-ghost mt-4 w-full px-4 py-2.5">
           {failed ? "Încearcă din nou" : "Arată mai multe"}
         </button>
       )}
-      <p className="mt-5 text-xs text-slate-400">Cererile se păstrează 12 luni, apoi se șterg singure.</p>
+      <p className="mt-5 text-xs text-ink-soft">Cererile se păstrează 12 luni, apoi se șterg singure.</p>
     </section>
   );
 }
@@ -111,29 +111,29 @@ function RequestCard({ request: r, onOpen, onDone }: {
   const save = (p_status: Status) => run("admin_request_save", { p_status, p_note: note });
 
   return (
-    <article className="min-w-0 rounded-2xl border border-white/15 bg-white/5 p-4 text-sm">
+    <article className="min-w-0 rounded-2xl border border-ink/15 bg-cream p-4 text-sm">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <p className="font-semibold text-sky-200">
+        <p className="font-semibold text-petrol">
           {r.kind === "non_eu" ? "Cerere: personal din afara UE" : r.who === "firma" ? "Mesaj de la o firmă" : "Mesaj de la cineva care caută de lucru"}
         </p>
-        <p className="text-xs text-slate-400">{time(r.created_at)}</p>
+        <p className="text-xs text-ink-soft">{time(r.created_at)}</p>
       </div>
       <p className="mt-2 break-words text-base font-semibold">{r.name || r.email}</p>
       <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
         {r.email && <a href={`mailto:${r.email}?subject=${encodeURIComponent("Fidelis WorkForce")}`} className={`${link} min-w-0 break-all`}>{r.email}</a>}
         {r.phone && <Phone value={r.phone} />}
-        {LANGUAGES[r.language] && <span className="text-slate-300">Limba: {LANGUAGES[r.language]}</span>}
+        {LANGUAGES[r.language] && <span className="text-ink-soft">Limba: {LANGUAGES[r.language]}</span>}
       </p>
       {r.company_id && (
         <button type="button" onClick={() => onOpen("company", r.company_id!)} className={`${link} mt-1`}>Vezi fișa firmei</button>
       )}
 
-      {r.message && <p className="mt-3 whitespace-pre-line break-words rounded-xl border border-white/10 bg-black/20 p-3">{r.message}</p>}
+      {r.message && <p className="mt-3 whitespace-pre-line break-words rounded-xl border border-ink/15 bg-cream p-3">{r.message}</p>}
       {r.worker && (
-        <div className="mt-3 rounded-xl border border-white/10 bg-black/20 p-3">
-          <p className="text-slate-400">Persoana cerută</p>
+        <div className="mt-3 rounded-xl border border-ink/15 bg-cream p-3">
+          <p className="text-ink-soft">Persoana cerută</p>
           <p className="break-words font-semibold">{r.worker.name}</p>
-          <p className="break-words text-slate-200">{r.worker.field} · {r.worker.city}</p>
+          <p className="break-words text-ink">{r.worker.field} · {r.worker.city}</p>
           <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
             <Phone value={r.worker.phone} />
             <button type="button" onClick={() => onOpen("worker", r.worker!.id)} className={link}>Vezi fișa persoanei</button>
@@ -141,7 +141,7 @@ function RequestCard({ request: r, onOpen, onDone }: {
         </div>
       )}
 
-      <label className="mt-3 grid gap-1.5 text-slate-200">
+      <label className="mt-3 grid gap-1.5 text-ink">
         Notițele tale (le vezi doar tu)
         <textarea rows={2} maxLength={2000} value={note} onChange={(e) => setNote(e.target.value)} className={inputClass} />
       </label>
@@ -158,10 +158,10 @@ function RequestCard({ request: r, onOpen, onDone }: {
           <button type="button" disabled={busy} onClick={() => save("done")} className={`btn px-3 py-2.5 ${r.status === "progress" ? "btn-primary" : "btn-ghost"}`}>Rezolvată</button>
         )}
       </div>
-      {message && <p role={message.good ? "status" : "alert"} className={`mt-3 ${message.good ? "text-emerald-300" : "text-rose-300"}`}>{message.text}</p>}
+      {message && <p role={message.good ? "status" : "alert"} className={`mt-3 ${message.good ? "text-emerald-800" : "text-rose-800"}`}>{message.text}</p>}
 
       {deleting ? (
-        <div className="mt-3 rounded-xl border border-rose-300/40 bg-rose-500/10 p-3">
+        <div className="mt-3 rounded-xl border border-rose-600/40 bg-rose-500/10 p-3">
           <p>Ștergi definitiv cererea și notița? Nu se mai poate recupera.</p>
           <div className="mt-3 grid grid-cols-2 gap-2">
             <button type="button" onClick={() => setDeleting(false)} className="btn btn-ghost px-3 py-2.5">Renunță</button>
@@ -169,7 +169,7 @@ function RequestCard({ request: r, onOpen, onDone }: {
           </div>
         </div>
       ) : (
-        <button type="button" onClick={() => setDeleting(true)} className="mt-3 text-slate-300 underline">Șterge cererea</button>
+        <button type="button" onClick={() => setDeleting(true)} className="mt-3 text-ink-soft underline">Șterge cererea</button>
       )}
     </article>
   );

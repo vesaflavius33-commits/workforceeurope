@@ -18,7 +18,7 @@ export function FilePicker({
   const [files, setFiles] = useState<string[]>([]);
 
   return (
-    <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-white/25 bg-white/5 p-3 transition hover:bg-white/10 focus-within:border-violet-400 focus-within:ring-2 focus-within:ring-violet-500/40">
+    <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-ink/15 bg-cream p-3 transition hover:bg-ink/10 focus-within:border-petrol/40 focus-within:ring-2 focus-within:ring-petrol/40">
       <input
         name={name}
         type="file"
@@ -34,11 +34,11 @@ export function FilePicker({
         </svg>
         {t.chooseFiles}
       </span>
-      <span className="min-w-0 flex-1 text-sm text-slate-300">
+      <span className="min-w-0 flex-1 text-sm text-ink-soft">
         {files.length === 0 ? (
           t.noFilesChosen
         ) : (
-          <span className="block truncate text-white" title={files.join(", ")}>
+          <span className="block truncate text-ink" title={files.join(", ")}>
             {files.length === 1 ? files[0] : t.filesChosen(files.length)}
           </span>
         )}

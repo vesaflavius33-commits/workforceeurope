@@ -36,7 +36,7 @@ type MyJobs = { verified: boolean; plan: Plan | null; max: number; active: numbe
 type ErrorKey = keyof (typeof JOBS)["ro"]["errors"];
 type Tab = "fits" | "all" | "work" | "person";
 const PAGE = 20;
-const note = "rounded-xl border border-amber-200/40 bg-amber-200/10 px-4 py-3 text-sm text-amber-50";
+const note = "rounded-xl border border-amber-600/40 bg-sun/25 px-4 py-3 text-sm text-amber-950";
 
 export function News({ post, member, partners, opened, contactAction, onPerson }: {
   post: Post;
@@ -107,7 +107,7 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
   return (
     <div id="noutati" className={`${cardClass} mb-6 scroll-mt-4 max-sm:p-4`}>
       <h2 className="section-title no-toggle">{j.menu}</h2>
-      <p className="mt-2 text-sm text-slate-300">{j.introCompany}</p>
+      <p className="mt-2 text-sm text-ink-soft">{j.introCompany}</p>
 
       <div className="mt-3 grid grid-cols-2 gap-2">
         {(["feed", "mine"] as const).map((key) => (
@@ -128,8 +128,8 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
         />
       </div>
 
-      {error && <p role="alert" className="mt-4 text-sm text-rose-300">{j.errors[error]}</p>}
-      {!feed && !error && <p role="status" className="mt-4 text-slate-300">{t.loading}</p>}
+      {error && <p role="alert" className="mt-4 text-sm text-rose-800">{j.errors[error]}</p>}
+      {!feed && !error && <p role="status" className="mt-4 text-ink-soft">{t.loading}</p>}
 
       {view === "feed" && (
           <PostTabs
@@ -143,31 +143,31 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
       )}
       {view === "feed" && feed && (
         <>
-          {list.length === 0 && <p className="mt-4 text-slate-300">{j.emptyFeed}</p>}
+          {list.length === 0 && <p className="mt-4 text-ink-soft">{j.emptyFeed}</p>}
           <div className="wide-list mx-auto mt-3 grid max-w-2xl grid-cols-1 gap-3">
             {list.slice(0, shown).map((x) =>
               x.type === "work" ? (
                 <PostCard
                   key={x.id}
-                  tone="work"
+                  industry={x.industry}
                   who={x.company ?? j.verified}
                   sub={[x.city, industryName(x.industry, language)].join(" · ")}
                   at={x.at}
                   verified
                   tag={x.kind === "caut" ? j.seeks : j.offers}
                   fits={!!x.fits}
-                  title={x.title}
+                  title={x.title ?? industryName(x.industry, language)}
                   facts={x.period ? [x.period] : []}
                   text={x.details}
                 >
-                  {mine && !mine.plan && <p className="text-sm text-amber-100">{j.locked}</p>}
+                  {mine && !mine.plan && <p className="text-sm text-amber-950">{j.locked}</p>}
                   <button type="button" onClick={() => openSection("parteneriate")} className="btn btn-ghost w-full px-3 py-2.5 text-sm">{j.seeWork}</button>
                 </PostCard>
               ) : (
                 <PostCard
                   key={x.id}
-                  tone="person"
-                  who={x.field}
+                  industry={x.industry}
+                  title={x.field}
                   sub={[x.city, t.yearsOfExperience(x.years)].join(" · ")}
                   at={x.at}
                   tag={j.person}
@@ -193,13 +193,13 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
               {plansLink}
             </div>
           ) : (
-            <p className="text-sm text-slate-300">{j.active(mine.active, mine.max)}</p>
+            <p className="text-sm text-ink-soft">{j.active(mine.active, mine.max)}</p>
           ))}
           {!mine.verified && <p className={note}>{j.waiting}</p>}
 
           {!full && adding && (
-            <form onSubmit={publish} className="edge-card grid grid-cols-1 gap-4 rounded-2xl border border-white/15 bg-white/5 p-4">
-              <p className="text-sm text-slate-300"><RequiredMark /> {t.requiredFields}</p>
+            <form onSubmit={publish} className="edge-card grid grid-cols-1 gap-4 rounded-2xl border border-ink/15 bg-white p-4">
+              <p className="text-sm text-ink-soft"><RequiredMark /> {t.requiredFields}</p>
               <Field label={j.form.title} required>
                 <TextInput name="title" caps="first" required minLength={2} maxLength={80} pattern=".*\S.*\S.*" title={t.minTwoCharacters} placeholder={j.form.titleExample} />
               </Field>
@@ -229,25 +229,26 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
               <Field label={j.form.details}>
                 <textarea name="details" rows={4} maxLength={600} placeholder={j.form.detailsExample} className={inputClass} />
               </Field>
-              <p className="text-sm text-slate-300">{j.form.note}</p>
+              <p className="text-sm text-ink-soft">{j.form.note}</p>
               <button type="submit" disabled={busy} className="btn btn-company w-full px-5 py-3">{j.form.publish}</button>
               <button type="button" onClick={() => setAdding(false)} className="btn btn-ghost w-full px-5 py-2.5 text-sm">{j.form.cancel}</button>
             </form>
           )}
 
-          {mine.jobs.length === 0 && !adding && <p className="text-slate-300">{j.noJobs}</p>}
+          {mine.jobs.length === 0 && !adding && <p className="text-ink-soft">{j.noJobs}</p>}
           {mine.jobs.map((x) => (
             <div key={x.id} className="grid grid-cols-1 items-start gap-3 md:grid-cols-2">
               <PostCard
-                tone="job"
-                who={x.title}
+                industry={x.industry}
+                title={x.title}
+                price={x.salary}
                 sub={[x.city, industryName(x.industry, language)].join(" · ")}
                 at={x.at}
                 tag={x.live ? j.job : j.notLive}
                 facts={jobFacts(x, j)}
                 text={x.details}
               >
-                {x.by && <p className="break-words text-sm text-slate-300">{TEAM[language].by(x.by)}</p>}
+                {x.by && <p className="break-words text-sm text-ink-soft">{TEAM[language].by(x.by)}</p>}
                 {closing === x.id ? (
                   <div role="group" className="grid gap-2 text-center text-sm">
                     <p>{j.closeAsk}</p>
@@ -261,14 +262,14 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
                 )}
               </PostCard>
               <div className="grid min-w-0 grid-cols-1 gap-2.5">
-                <h3 className="text-sm font-semibold text-slate-100">{j.interestedList(x.count)}</h3>
+                <h3 className="text-sm font-semibold text-ink">{j.interestedList(x.count)}</h3>
                 {x.workers.map((w) => (
-                  <div key={w.id} className="edge-card min-w-0 rounded-2xl border border-white/15 bg-white/5 p-4">
+                  <div key={w.id} className="edge-card min-w-0 rounded-2xl border border-ink/15 bg-white p-4">
                     <p className="flex items-baseline justify-between gap-3">
                       <span className="min-w-0 break-words font-semibold">{w.name ?? w.field}</span>
-                      <span className="shrink-0 text-xs text-slate-300">{ago(w.at)}</span>
+                      <span className="shrink-0 text-xs text-ink-soft">{ago(w.at)}</span>
                     </p>
-                    <p className="mb-3 mt-0.5 break-words text-sm text-slate-300">
+                    <p className="mb-3 mt-0.5 break-words text-sm text-ink-soft">
                       {[w.name && w.field, w.city, t.yearsOfExperience(w.years)].filter(Boolean).join(" · ")}
                     </p>
                     {contactAction(w.id, w.field)}

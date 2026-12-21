@@ -31,20 +31,20 @@ export function ConfirmationCard({
       <div
         ref={card}
         tabIndex={-1}
-        className="edge-card rounded-3xl border border-white/10 bg-white/5 p-8 text-center shadow-2xl outline-none backdrop-blur"
+        className="edge-card rounded-3xl border border-ink/15 bg-white p-8 text-center outline-none"
       >
-        <span className="mx-auto flex size-20 items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-500/20 text-emerald-300">
+        <span className="mx-auto flex size-20 items-center justify-center rounded-full border border-emerald-700/30 bg-emerald-600/20 text-emerald-800">
           <svg aria-hidden viewBox="0 0 24 24" className="size-10">
             <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
         <h1 className="mt-6 text-3xl font-bold">{title}</h1>
         {notice && (
-          <p className="mt-4 rounded-xl border border-amber-300/40 bg-amber-400/10 px-4 py-3 font-semibold text-amber-100">
+          <p className="mt-4 rounded-xl border border-amber-600/40 bg-sun/25 px-4 py-3 font-semibold text-amber-950">
             {notice}
           </p>
         )}
-        <p className="mt-4 text-slate-200">{text}</p>
+        <p className="mt-4 text-ink">{text}</p>
         <Link href={href} className={`${secondaryButton} mt-8 block lg:mx-auto lg:max-w-md`}>
           {linkText}
         </Link>

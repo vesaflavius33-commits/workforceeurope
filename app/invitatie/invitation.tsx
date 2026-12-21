@@ -66,20 +66,20 @@ export function Invitation() {
             <Link href="/login" className="btn btn-primary mt-5 w-full px-5 py-3">{team.join.login}</Link>
           </div>
         ) : !invitation ? (
-          <p role={problem ? "alert" : "status"} className="text-center text-slate-200">{text || t.loading}</p>
+          <p role={problem ? "alert" : "status"} className="text-center text-ink">{text || t.loading}</p>
         ) : (
           <form onSubmit={accept} className="wide-form grid gap-4">
             <h1 className="text-center text-2xl font-bold">{team.join.title}</h1>
-            <p className="break-words text-center text-slate-200">{team.join.text(invitation.company)}</p>
+            <p className="break-words text-center text-ink">{team.join.text(invitation.company)}</p>
             <Field label={team.join.email}>
               <input type="email" name="email" readOnly autoComplete="username" value={invitation.email} className={`${inputClass} opacity-80`} />
             </Field>
             <Field label={t.password} required>
               <input type="password" name="password" required minLength={6} maxLength={72} autoComplete="new-password" className={inputClass} />
             </Field>
-            {text && <p role="alert" className="text-center text-sm text-rose-300">{text}</p>}
+            {text && <p role="alert" className="text-center text-sm text-rose-800">{text}</p>}
             <button type="submit" disabled={busy} className={primaryButton}>{busy ? team.join.busy : team.join.button}</button>
-            <p className="text-center text-xs text-slate-300">
+            <p className="text-center text-xs text-ink-soft">
               {team.join.consent}{" "}
               <Link href="/termini" target="_blank" className="underline">{t.termsShort}</Link> {team.join.and}{" "}
               <Link href="/privacy" target="_blank" className="underline">{t.privacyShort}</Link>.

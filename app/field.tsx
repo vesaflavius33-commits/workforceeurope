@@ -27,7 +27,7 @@ export function Field({
 }) {
   const Tag = group ? "div" : "label";
   return (
-    <Tag className="grid min-w-0 gap-1.5 text-sm text-slate-200">
+    <Tag className="grid min-w-0 gap-1.5 text-sm text-ink">
       <span>
         {label}
         {required && <RequiredMark />}
@@ -39,7 +39,7 @@ export function Field({
 
 export function RequiredMark() {
   // Spațiu care nu se rupe: steluța nu rămâne niciodată singură pe rândul următor.
-  return <span aria-hidden className="font-bold text-rose-400">{"\u00a0*"}</span>;
+  return <span aria-hidden className="font-bold text-rose-800">{"\u00a0*"}</span>;
 }
 
 // Câmp de text care pune singur litera mare, fără să mute cursorul.
