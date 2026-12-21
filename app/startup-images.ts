@@ -1,4 +1,5 @@
-// Imaginea de pornire pe iPhone și iPad: câte una pentru fiecare mărime de ecran
+// Pornirea pe iPhone și iPad: doar fundal verde petrol, ca să apară direct logoul din app/app-intro.tsx
+// (fără imagine, telefonul ar arăta un ecran alb). Câte un fișier pentru fiecare mărime de ecran
 // (lățime, înălțime, densitate). Fișierele sunt în public/aplicatie.
 const SCREENS = [
   [320, 568, 2],
