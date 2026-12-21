@@ -10,7 +10,7 @@ import {
   type Availability,
   type AvailabilityColor,
 } from "../availability";
-import { CONTACT_PRICE_EUR, FREE_CONTACTS } from "../prices";
+import { CONTACT_PRICE_EUR } from "../prices";
 import { LaunchOffer } from "../plans";
 import { FIRST_PAGE, useHash, useHashTarget } from "../account";
 import { NON_EU } from "../categories";
@@ -832,7 +832,7 @@ function Aziende() {
 
               {subscription && plan !== "premium" && !showNonEu && !onlyChosen && (
                 <p className="mb-6 text-sm text-slate-300">
-                  {subscription.contacts_max ? p.contactsUsed(subscription.contacts_used, subscription.contacts_max) : p.freeWaiting(FREE_CONTACTS)}
+                  {subscription.contacts_max ? p.contactsUsed(subscription.contacts_used, subscription.contacts_max) : p.freeWaiting}
                 </p>
               )}
               {showNonEu && (

@@ -4,7 +4,7 @@ import { useLanguage, useTexts } from "../i18n";
 import type { Message } from "../i18n/ro";
 import { PLANS } from "../i18n/plans";
 import { OfferCard, PlanCards } from "../plans";
-import { FREE_CONTACTS, freeUntil, PLAN_KEYS, PLAN_PRICES, type Plan } from "../prices";
+import { freeUntil, PLAN_KEYS, PLAN_PRICES, type Plan } from "../prices";
 import { cardClass } from "../ui";
 
 // Ce întoarce my_subscription() din supabase/preturi-lansare.sql.
@@ -66,7 +66,7 @@ export function SubscriptionSection({ subscription: s, error, openStripe }: {
       {s && !open && (
         <div className={`${box} border-white/15 bg-white/5`}>
           <p className="text-base font-semibold">{p.current}: {p.names.free}</p>
-          <p className="mt-1">{s.contacts_max ? p.contactsUsed(s.contacts_used, s.contacts_max) : p.freeWaiting(FREE_CONTACTS)}</p>
+          <p className="mt-1">{s.contacts_max ? p.contactsUsed(s.contacts_used, s.contacts_max) : p.freeWaiting}</p>
         </div>
       )}
       {s?.founder_until && (

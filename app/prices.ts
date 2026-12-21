@@ -6,8 +6,8 @@ export const CONTACT_PRICE_EUR = 9;
 // au prețul garantat până la data „until”, deci plata trebuie să le dea prețurile de aici.
 export type Plan = "basic" | "premium";
 export const PLAN_PRICES: Record<Plan, number> = { basic: 39, premium: 79 };
-// Fără abonament, după ce firma este aprobată.
-export const FREE_CONTACTS = 3;
+// Fără abonament, după ce firma este aprobată: 1 contact pe lună și 1 loc de muncă activ (supabase/gratuit-un-contact.sql).
+
 export const FOUNDERS = 100;
 export const BASIC_CONTACTS = 10;
 export const BASIC_ADS = 5;

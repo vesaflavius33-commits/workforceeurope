@@ -250,7 +250,7 @@ export const ro: LegalTexts = {
         text: [
           "Firmele pot alege una dintre următoarele variante:",
           [
-            "**Cont gratuit – 0 €, fără card:** după aprobarea firmei de către Operator, 3 contacte de candidați din UE în fiecare lună calendaristică și 2 locuri de muncă active în același timp;",
+            "**Cont gratuit – 0 €, fără card:** după aprobarea firmei de către Operator, un contact de candidat din UE în fiecare lună calendaristică și un loc de muncă activ;",
             "**Deblocare individuală – {contact} €, plată unică:** acces la contactul unui candidat din UE;",
             "**Abonament Basic – {basic} € pe lună:** 10 contacte de candidați din UE, deschiderea a 5 anunțuri de parteneriat și publicarea a 5 anunțuri proprii în fiecare lună plătită, 5 locuri de muncă active în același timp, precum și un cont suplimentar pentru un coleg;",
             "**Abonament Premium – {premium} € pe lună:** acces la contactele tuturor candidaților disponibili din UE, parteneriate și locuri de muncă fără limită lunară și 5 conturi suplimentare pentru colegi.",
@@ -313,7 +313,7 @@ export const ro: LegalTexts = {
       {
         heading: "Locuri de muncă publicate de firme",
         text: [
-          "Orice firmă cu cont poate publica locuri de muncă: cel mult 2 active în același timp fără abonament, cel mult 5 cu Basic și fără limită cu Premium, inclusiv în perioada gratuită, dar cel mult 20 pe zi. Anunțurile apar după verificarea firmei. Când abonamentul încetează, se ascund cele care depășesc limita.",
+          "Orice firmă cu cont poate publica locuri de muncă: unul singur activ fără abonament, cel mult 5 active în același timp cu Basic și fără limită cu Premium, inclusiv în perioada gratuită, dar cel mult 20 pe zi. Anunțurile apar după verificarea firmei. Când abonamentul încetează, se ascund cele care depășesc limita.",
           "Firma confirmă că locul de muncă există și că informațiile despre activitate, salariu, cazare și transport sunt reale și complete. Nu sunt permise:",
           [
             "solicitarea de bani de la candidați, sub orice formă;",
@@ -321,7 +321,7 @@ export const ro: LegalTexts = {
             "munca fără contract sau în condiții contrare legii din statul în care se lucrează;",
             "anunțurile fără legătură cu un loc de muncă.",
           ],
-          "Candidații văd denumirea firmei, pot arăta că sunt interesați și îi pot scrie gratuit. Firma vede numele, telefonul și mesajul candidatului în condițiile contului sau abonamentului său; deschiderea unui contact se socotește în cele 3 gratuite sau, cu Basic, în cele 10 incluse pe lună. Pentru candidații din afara Uniunii Europene se aplică regulile din secțiunea 7.",
+          "Candidații văd denumirea firmei, pot arăta că sunt interesați și îi pot scrie gratuit. Firma vede numele, telefonul și mesajul candidatului în condițiile contului sau abonamentului său; deschiderea unui contact se socotește drept contactul gratuit al lunii sau, cu Basic, în cele 10 incluse pe lună. Pentru candidații din afara Uniunii Europene se aplică regulile din secțiunea 7.",
           "Operatorul nu este angajator, nu este parte în contractul de muncă și nu garantează angajarea. Anunțurile raportate sau contrare acestor termeni pot fi retrase.",
         ],
       },

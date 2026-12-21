@@ -248,7 +248,7 @@ export const en: LegalTexts = {
         text: [
           "Companies can choose one of the following options:",
           [
-            "**Free account – €0, no card:** once the Operator has approved the company, 3 contacts of EU candidates in each calendar month and 2 jobs active at the same time;",
+            "**Free account – €0, no card:** once the Operator has approved the company, one contact of an EU candidate in each calendar month and one active job;",
             "**Single unlock – €{contact}, one-time payment:** access to the contact of one EU candidate;",
             "**Basic subscription – €{basic} per month:** 10 contacts of EU candidates, opening 5 partnership listings and publishing 5 listings of your own in each paid month, 5 jobs active at the same time, plus one additional account for a colleague;",
             "**Premium subscription – €{premium} per month:** access to the contacts of all available EU candidates, partnerships and jobs without a monthly limit and 5 additional accounts for colleagues.",
@@ -311,7 +311,7 @@ export const en: LegalTexts = {
       {
         heading: "Jobs posted by companies",
         text: [
-          "Any company with an account can post jobs: no more than 2 active at the same time without a subscription, no more than 5 with Basic and without limit with Premium, including the free period, but no more than 20 per day. Jobs appear after the company has been verified. When the subscription ends, those above the limit are hidden.",
+          "Any company with an account can post jobs: only one active without a subscription, no more than 5 active at the same time with Basic and without limit with Premium, including the free period, but no more than 20 per day. Jobs appear after the company has been verified. When the subscription ends, those above the limit are hidden.",
           "The company confirms that the job exists and that the information about the work, pay, housing and transport is true and complete. The following are not allowed:",
           [
             "asking candidates for money, in any form;",
@@ -319,7 +319,7 @@ export const en: LegalTexts = {
             "work without a contract or under conditions contrary to the law of the state where the work is done;",
             "posts unrelated to a job.",
           ],
-          "Candidates see the company name, can show that they are interested and can write to the company for free. The company sees the candidate's name, phone number and message under the terms of its account or subscription; opening a contact counts towards the 3 free ones or, with Basic, the 10 included per month. For candidates from outside the European Union, the rules in section 7 apply.",
+          "Candidates see the company name, can show that they are interested and can write to the company for free. The company sees the candidate's name, phone number and message under the terms of its account or subscription; opening a contact counts as the free contact of the month or, with Basic, towards the 10 included per month. For candidates from outside the European Union, the rules in section 7 apply.",
           "The Operator is not the employer, is not a party to the employment contract and does not guarantee employment. Jobs that are reported or breach these terms can be removed.",
         ],
       },

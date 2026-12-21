@@ -7,7 +7,7 @@ import { PARTNERS } from "../../i18n/partners";
 import { PLANS } from "../../i18n/plans";
 import { industryName } from "../../industries";
 import { DEFAULT_LANGUAGE, isLanguage } from "../../languages";
-import { FREE_CONTACTS, PLAN_PRICES } from "../../prices";
+import { PLAN_PRICES } from "../../prices";
 import { countryName } from "../../vat";
 import { siteEmail } from "../email";
 import { PUSH } from "../../i18n/push";
@@ -249,7 +249,7 @@ async function notify(body: Record<string, unknown>, userId: string) {
     await send(account.user?.email, {
       language,
       title: free ? p.mailTitle : m.verifiedTitle,
-      intro: [p.mailFree(FREE_CONTACTS), free && p.mailText(PLAN_PRICES.premium), ads?.length && m.verifiedText].filter(Boolean).join(" "),
+      intro: [p.mailFree, free && p.mailText(PLAN_PRICES.premium), ads?.length && m.verifiedText].filter(Boolean).join(" "),
       sections: [],
       button: free ? { href: PLANS_URL, label: p.mailButton } : { href: ads?.length ? ACCOUNT_URL : STAFF_URL, label: p.mailButton },
       footer: m.footer,

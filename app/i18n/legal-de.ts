@@ -248,7 +248,7 @@ export const de: LegalTexts = {
         text: [
           "Firmen können eine der folgenden Möglichkeiten wählen:",
           [
-            "**Kostenloses Konto – 0 €, ohne Karte:** nach Freigabe der Firma durch den Betreiber 3 Kontakte von Kandidaten aus der EU in jedem Kalendermonat und 2 gleichzeitig aktive Stellen;",
+            "**Kostenloses Konto – 0 €, ohne Karte:** nach Freigabe der Firma durch den Betreiber ein Kontakt eines Kandidaten aus der EU in jedem Kalendermonat und eine aktive Stelle;",
             "**Einzelne Freischaltung – {contact} €, einmalige Zahlung:** Zugang zum Kontakt eines Kandidaten aus der EU;",
             "**Abo Basic – {basic} € pro Monat:** 10 Kontakte von Kandidaten aus der EU, Öffnen von 5 Partnerschaftsanzeigen und Veröffentlichung von 5 eigenen Anzeigen in jedem bezahlten Monat, 5 gleichzeitig aktive Stellen sowie ein zusätzliches Konto für einen Kollegen;",
             "**Abo Premium – {premium} € pro Monat:** Zugang zu den Kontakten aller verfügbaren Kandidaten aus der EU, Partnerschaften und Stellen ohne monatliche Grenze und 5 zusätzliche Konten für Kollegen.",
@@ -311,7 +311,7 @@ export const de: LegalTexts = {
       {
         heading: "Von Firmen veröffentlichte Stellen",
         text: [
-          "Jede Firma mit Konto kann Stellen veröffentlichen: höchstens 2 gleichzeitig aktive ohne Abo, höchstens 5 mit Basic und ohne Grenze mit Premium, auch im kostenlosen Zeitraum, jedoch höchstens 20 pro Tag. Die Anzeigen erscheinen nach der Prüfung der Firma. Endet das Abo, werden die Anzeigen über der Grenze ausgeblendet.",
+          "Jede Firma mit Konto kann Stellen veröffentlichen: nur eine aktive ohne Abo, höchstens 5 gleichzeitig aktive mit Basic und ohne Grenze mit Premium, auch im kostenlosen Zeitraum, jedoch höchstens 20 pro Tag. Die Anzeigen erscheinen nach der Prüfung der Firma. Endet das Abo, werden die Anzeigen über der Grenze ausgeblendet.",
           "Die Firma bestätigt, dass die Stelle existiert und dass die Angaben zu Tätigkeit, Lohn, Unterkunft und Transport wahr und vollständig sind. Nicht erlaubt sind:",
           [
             "Geldforderungen an Bewerber in jeder Form;",
@@ -319,7 +319,7 @@ export const de: LegalTexts = {
             "Arbeit ohne Vertrag oder unter Bedingungen, die dem Recht des Arbeitsortes widersprechen;",
             "Anzeigen ohne Bezug zu einer Stelle.",
           ],
-          "Bewerber sehen den Firmennamen, können Interesse zeigen und der Firma kostenlos schreiben. Die Firma sieht Name, Telefonnummer und Nachricht des Bewerbers nach den Bedingungen ihres Kontos oder Abos; das Öffnen eines Kontakts zählt zu den 3 kostenlosen oder, mit Basic, zu den 10 pro Monat enthaltenen. Für Bewerber aus Drittstaaten gelten die Regeln in Abschnitt 7.",
+          "Bewerber sehen den Firmennamen, können Interesse zeigen und der Firma kostenlos schreiben. Die Firma sieht Name, Telefonnummer und Nachricht des Bewerbers nach den Bedingungen ihres Kontos oder Abos; das Öffnen eines Kontakts zählt als kostenloser Kontakt des Monats oder, mit Basic, zu den 10 pro Monat enthaltenen. Für Bewerber aus Drittstaaten gelten die Regeln in Abschnitt 7.",
           "Der Betreiber ist nicht Arbeitgeber, ist nicht Partei des Arbeitsvertrags und garantiert keine Einstellung. Gemeldete oder gegen diese Bedingungen verstoßende Anzeigen können entfernt werden.",
         ],
       },

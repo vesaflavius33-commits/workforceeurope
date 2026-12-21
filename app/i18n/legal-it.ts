@@ -248,7 +248,7 @@ export const it: LegalTexts = {
         text: [
           "Le aziende possono scegliere una delle seguenti opzioni:",
           [
-            "**Account gratuito – 0 €, senza carta:** dopo l'approvazione dell'azienda da parte del Gestore, 3 contatti di candidati UE per ogni mese di calendario e 2 posti di lavoro attivi contemporaneamente;",
+            "**Account gratuito – 0 €, senza carta:** dopo l'approvazione dell'azienda da parte del Gestore, un contatto di un candidato UE per ogni mese di calendario e un posto di lavoro attivo;",
             "**Sblocco singolo – {contact} €, pagamento unico:** accesso al contatto di un candidato UE;",
             "**Abbonamento Basic – {basic} € al mese:** 10 contatti di candidati UE, apertura di 5 annunci di partnership e pubblicazione di 5 annunci propri per ogni mese pagato, 5 posti di lavoro attivi contemporaneamente, oltre a un account aggiuntivo per un collega;",
             "**Abbonamento Premium – {premium} € al mese:** accesso ai contatti di tutti i candidati UE disponibili, partnership e posti di lavoro senza limite mensile e 5 account aggiuntivi per i colleghi.",
@@ -311,7 +311,7 @@ export const it: LegalTexts = {
       {
         heading: "Posti di lavoro pubblicati dalle aziende",
         text: [
-          "Ogni azienda con un account può pubblicare posti di lavoro: al massimo 2 attivi contemporaneamente senza abbonamento, al massimo 5 con Basic e senza limite con Premium, anche nel periodo gratuito, ma non più di 20 al giorno. Gli annunci compaiono dopo la verifica dell'azienda. Quando l'abbonamento cessa, vengono nascosti quelli oltre il limite.",
+          "Ogni azienda con un account può pubblicare posti di lavoro: uno solo attivo senza abbonamento, al massimo 5 attivi contemporaneamente con Basic e senza limite con Premium, anche nel periodo gratuito, ma non più di 20 al giorno. Gli annunci compaiono dopo la verifica dell'azienda. Quando l'abbonamento cessa, vengono nascosti quelli oltre il limite.",
           "L'azienda conferma che il posto di lavoro esiste e che le informazioni su attività, stipendio, alloggio e trasporto sono reali e complete. Non sono consentiti:",
           [
             "la richiesta di denaro ai candidati, in qualsiasi forma;",
@@ -319,7 +319,7 @@ export const it: LegalTexts = {
             "il lavoro senza contratto o in condizioni contrarie alla legge dello Stato in cui si lavora;",
             "gli annunci non legati a un posto di lavoro.",
           ],
-          "I candidati vedono la denominazione dell'azienda, possono mostrare interesse e scriverle gratuitamente. L'azienda vede il nome, il telefono e il messaggio del candidato alle condizioni del proprio account o abbonamento; l'apertura di un contatto rientra nei 3 gratuiti o, con Basic, nei 10 inclusi al mese. Per i candidati extracomunitari si applicano le regole della sezione 7.",
+          "I candidati vedono la denominazione dell'azienda, possono mostrare interesse e scriverle gratuitamente. L'azienda vede il nome, il telefono e il messaggio del candidato alle condizioni del proprio account o abbonamento; l'apertura di un contatto vale come contatto gratuito del mese o, con Basic, rientra nei 10 inclusi al mese. Per i candidati extracomunitari si applicano le regole della sezione 7.",
           "Il Gestore non è il datore di lavoro, non è parte del contratto di lavoro e non garantisce l'assunzione. Gli annunci segnalati o contrari a questi termini possono essere ritirati.",
         ],
       },

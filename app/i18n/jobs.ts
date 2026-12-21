@@ -42,8 +42,10 @@ const ro = {
   seePerson: "Caută în Forță de muncă",
   publishJob: "Publică un loc de muncă",
   publishWork: "Publică o lucrare",
-  active: (n: number, max: number) => `Ai ${n} din ${max} anunțuri active.`,
-  limit: (max: number) => `Ai deja ${max} anunțuri active. Închide unul sau treci la Premium, fără limită.`,
+  active: (n: number, max: number) => `Ai ${n} din ${max} ${max === 1 ? "anunț activ" : "anunțuri active"}.`,
+  limit: (max: number) => max === 1
+    ? "Ai deja un anunț activ. Închide-l sau alege un abonament ca să publici mai multe."
+    : `Ai deja ${max} anunțuri active. Închide unul sau treci la Premium, fără limită.`,
   waiting: "Anunțurile tale devin vizibile după ce îți verificăm firma, de obicei în 1–2 zile lucrătoare.",
   notLive: "Nu se vede acum",
   form: {
@@ -131,8 +133,10 @@ const it: JobTexts = {
   seePerson: "Cerca in Forza lavoro",
   publishJob: "Pubblica un posto di lavoro",
   publishWork: "Pubblica un lavoro",
-  active: (n, max) => `Hai ${n} annunci attivi su ${max}.`,
-  limit: (max) => `Hai già ${max} annunci attivi. Chiudine uno o passa a Premium, senza limiti.`,
+  active: (n, max) => `Hai ${n} ${max === 1 ? "annuncio attivo" : "annunci attivi"} su ${max}.`,
+  limit: (max) => max === 1
+    ? "Hai già un annuncio attivo. Chiudilo o scegli un abbonamento per pubblicarne di più."
+    : `Hai già ${max} annunci attivi. Chiudine uno o passa a Premium, senza limiti.`,
   waiting: "I tuoi annunci diventano visibili dopo la verifica dell'azienda, di solito in 1–2 giorni lavorativi.",
   notLive: "Ora non è visibile",
   form: {
@@ -218,8 +222,10 @@ const en: JobTexts = {
   seePerson: "Search in Workforce",
   publishJob: "Post a job",
   publishWork: "Post work",
-  active: (n, max) => `You have ${n} of ${max} active jobs.`,
-  limit: (max) => `You already have ${max} active jobs. Close one or move to Premium, with no limit.`,
+  active: (n, max) => `You have ${n} of ${max} active ${max === 1 ? "job" : "jobs"}.`,
+  limit: (max) => max === 1
+    ? "You already have one active job. Close it or choose a subscription to post more."
+    : `You already have ${max} active jobs. Close one or move to Premium, with no limit.`,
   waiting: "Your jobs become visible after we verify your company, usually within 1–2 working days.",
   notLive: "Not visible now",
   form: {
@@ -305,8 +311,10 @@ const de: JobTexts = {
   seePerson: "In Arbeitskräfte suchen",
   publishJob: "Stelle veröffentlichen",
   publishWork: "Auftrag veröffentlichen",
-  active: (n, max) => `Sie haben ${n} von ${max} aktiven Anzeigen.`,
-  limit: (max) => `Sie haben bereits ${max} aktive Anzeigen. Schließen Sie eine oder wechseln Sie zu Premium, ohne Grenze.`,
+  active: (n, max) => `Sie haben ${n} von ${max} ${max === 1 ? "aktiven Anzeige" : "aktiven Anzeigen"}.`,
+  limit: (max) => max === 1
+    ? "Sie haben bereits eine aktive Anzeige. Schließen Sie sie oder wählen Sie ein Abo, um mehr zu veröffentlichen."
+    : `Sie haben bereits ${max} aktive Anzeigen. Schließen Sie eine oder wechseln Sie zu Premium, ohne Grenze.`,
   waiting: "Ihre Anzeigen werden nach der Prüfung Ihrer Firma sichtbar, meist in 1–2 Werktagen.",
   notLive: "Zurzeit nicht sichtbar",
   form: {
