@@ -9,7 +9,7 @@ type HomeCopy = {
 
 export const HOME_UI: Record<Language, HomeCopy> = {
   ro: {
-    titleTop: "Oameni buni. Lucrări bune.", titleAccent: "Vorbiți direct.",
+    titleTop: "Aici încep", titleAccent: "colaborările serioase.",
     intro: "O rețea profesională pentru locuri de muncă, personal disponibil și parteneriate între firme din Europa. Vorbiți direct, prin chatul de pe site.",
     explore: "Ce poți face aici", companies: "Pentru companii", candidates: "Pentru candidați",
     companyJoin: "Înregistrează-ți compania", workerJoin: "Creează un profil gratuit",
@@ -17,7 +17,7 @@ export const HOME_UI: Record<Language, HomeCopy> = {
     publishPrompt: "Publică un anunț…", publishChoice: "Ce dorești să publici?",
   },
   en: {
-    titleTop: "Good people. Good jobs.", titleAccent: "Talk directly.",
+    titleTop: "Serious work", titleAccent: "starts here.",
     intro: "A professional network for jobs, available workers and partnerships between companies across Europe. Talk directly through the chat on the site.",
     explore: "What you can do here", companies: "For companies", candidates: "For candidates",
     companyJoin: "Register your company", workerJoin: "Create a free profile",
@@ -25,7 +25,7 @@ export const HOME_UI: Record<Language, HomeCopy> = {
     publishPrompt: "Publish a listing…", publishChoice: "What would you like to publish?",
   },
   it: {
-    titleTop: "Brave persone. Buoni lavori.", titleAccent: "Parlatevi direttamente.",
+    titleTop: "Qui iniziano", titleAccent: "le collaborazioni serie.",
     intro: "Una rete professionale per offerte di lavoro, personale disponibile e partnership tra aziende in Europa. Vi parlate direttamente nella chat del sito.",
     explore: "Cosa puoi fare qui", companies: "Per le aziende", candidates: "Per i candidati",
     companyJoin: "Registra la tua azienda", workerJoin: "Crea un profilo gratuito",
@@ -33,7 +33,7 @@ export const HOME_UI: Record<Language, HomeCopy> = {
     publishPrompt: "Pubblica un annuncio…", publishChoice: "Cosa vuoi pubblicare?",
   },
   de: {
-    titleTop: "Gute Leute. Gute Arbeit.", titleAccent: "Direkt im Gespräch.",
+    titleTop: "Hier beginnt", titleAccent: "seriöse Zusammenarbeit.",
     intro: "Ein berufliches Netzwerk für Stellen, verfügbares Personal und Partnerschaften zwischen Unternehmen in Europa. Ihr schreibt euch direkt im Chat der Website.",
     explore: "Was du hier tun kannst", companies: "Für Unternehmen", candidates: "Für Bewerber",
     companyJoin: "Unternehmen registrieren", workerJoin: "Kostenloses Profil erstellen",
