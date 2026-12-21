@@ -251,7 +251,7 @@ export default function Inregistrare() {
             <Link href="/privacy" target="_blank" className="text-violet-300 underline">
               {t.consentLink}
             </Link>
-            .<RequiredMark />
+            <RequiredMark />
           </span>
         </label>
         <button

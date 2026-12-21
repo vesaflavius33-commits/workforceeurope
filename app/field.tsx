@@ -38,7 +38,8 @@ export function Field({
 }
 
 export function RequiredMark() {
-  return <span aria-hidden className="font-bold text-rose-400"> *</span>;
+  // Spațiu care nu se rupe: steluța nu rămâne niciodată singură pe rândul următor.
+  return <span aria-hidden className="font-bold text-rose-400">{"\u00a0*"}</span>;
 }
 
 // Câmp de text care pune singur litera mare, fără să mute cursorul.
