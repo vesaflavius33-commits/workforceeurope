@@ -16,7 +16,7 @@ import { PUSH } from "../i18n/push";
 import { Notifications } from "../notifications";
 import { Messages, type ChatStart } from "../messages";
 import { supabase } from "../supabase";
-import { AccountWelcome, cardClass, inputClass, primaryButton } from "../ui";
+import { AccountWelcome, MobileOnly, cardClass, inputClass, primaryButton } from "../ui";
 import { JobFeed } from "./job-feed";
 
 export type MyWorker = Availability & {
@@ -250,6 +250,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
       {/* „grid-cols-1”: coloana nu se lățește după un nume lung, deci pagina rămâne cât telefonul. */}
       <div className="grid grid-cols-1 gap-6">
         {section === "acasa" && (
+          <div className="hidden lg:block">
           <AccountWelcome
             title={t.workerWelcomeTitle}
             intro={t.workerWelcomeIntro}
@@ -263,6 +264,19 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
               { href: "/contact", icon: "mail", label: t.contactShort, text: t.tileContact },
             ]}
           />
+          </div>
+        )}
+        {section === "acasa" && (
+          <MobileOnly>
+            <JobFeed
+              post={post}
+              preview={preview}
+              onWrite={(start) => {
+                setChatStart(start);
+                openSection("mesaje");
+              }}
+            />
+          </MobileOnly>
         )}
         {section === "noutati" && (
           <JobFeed

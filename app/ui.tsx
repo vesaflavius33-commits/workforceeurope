@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { setAdminView, useAccount, useAccountInfo, useHash, type Account } from "./account";
 import { supabase } from "./supabase";
 import { LanguageSwitcher, useLanguage, usePublicLink, useTexts } from "./i18n";
@@ -101,12 +101,46 @@ type InstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
 };
 
+function subscribeDisplayMode(callback: () => void) {
+  const media = window.matchMedia("(display-mode: standalone)");
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+function installedDisplayMode() {
+  return window.matchMedia("(display-mode: standalone)").matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true;
+}
+function subscribeDevice() {
+  return () => {};
+}
+function appleMobileDevice() {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+function falseOnServer() {
+  return false;
+}
+
 export function Icon({ name }: { name: IconName }) {
   return (
     <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
       <path d={ICONS[name]} />
     </svg>
   );
+}
+
+const mobileQuery = "(max-width: 1023.98px)";
+function subscribeMobile(callback: () => void) {
+  const media = window.matchMedia(mobileQuery);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+function isMobile() {
+  return window.matchMedia(mobileQuery).matches;
+}
+export function MobileOnly({ children }: { children: React.ReactNode }) {
+  const mobile = useSyncExternalStore(subscribeMobile, isMobile, () => false);
+  return mobile ? <>{children}</> : null;
 }
 
 type MenuItem = { href: string; icon: IconName; label: string };
@@ -193,25 +227,18 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
   const [wide, setWide] = useState(false);
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
   const [installHelp, setInstallHelp] = useState(false);
-  const [installed, setInstalled] = useState(false);
-  const [isIOS, setIsIOS] = useState(false);
+  const [installedDuringSession, setInstalledDuringSession] = useState(false);
+  const standalone = useSyncExternalStore(subscribeDisplayMode, installedDisplayMode, falseOnServer);
+  const installed = standalone || installedDuringSession;
+  const isIOS = useSyncExternalStore(subscribeDevice, appleMobileDevice, falseOnServer);
 
   useEffect(() => {
-    setInstalled(
-      window.matchMedia("(display-mode: standalone)").matches ||
-        (navigator as Navigator & { standalone?: boolean }).standalone === true,
-    );
-    setIsIOS(
-      /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1),
-    );
-
     const onPrompt = (event: Event) => {
       event.preventDefault();
       setInstallPrompt(event as InstallPromptEvent);
     };
     const onInstalled = () => {
-      setInstalled(true);
+      setInstalledDuringSession(true);
       setInstallPrompt(null);
       setInstallHelp(false);
     };
@@ -294,7 +321,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
       await installPrompt.prompt();
       const { outcome } = await installPrompt.userChoice;
       setInstallPrompt(null);
-      if (outcome === "accepted") setInstalled(true);
+      if (outcome === "accepted") setInstalledDuringSession(true);
       else setInstallHelp(true);
       return;
     }
@@ -453,6 +480,35 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
         </div>
       </header>
 
+      {account && !admin && (
+        <nav
+          aria-label={t.menuOpen}
+          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-sky-200/20 bg-[#10243e] px-1 pb-[max(0.35rem,env(safe-area-inset-bottom))] pt-1 text-slate-300 shadow-[0_-4px_18px_rgba(2,6,23,0.35)] lg:hidden"
+        >
+          {(account === "company"
+            ? ["/aziende", "/aziende#noutati", "/aziende#parteneriate", "/aziende#mesaje", "/aziende#datele-firmei"]
+            : ["/muncitor", "/muncitor#noutati", "/muncitor#mesaje", "/muncitor#notificari", "/muncitor#datele-mele"]
+          ).map((href) => {
+            const item = items.find((entry) => entry.href === href);
+            if (!item) return null;
+            const [path, fragment] = href.split("#");
+            const active = pathname === path && (fragment ?? "") === hash;
+            return (
+              <a
+                key={href}
+                href={href}
+                aria-current={active ? "page" : undefined}
+                title={item.label}
+                className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-center text-[0.65rem] font-semibold leading-tight ${active ? "bg-sky-400/15 text-sky-200" : "text-slate-300"}`}
+              >
+                <Icon name={item.icon} />
+                <span className="max-w-full truncate">{item.label}</span>
+              </a>
+            );
+          })}
+        </nav>
+      )}
+
       {/* Telefon: meniul care iese din stânga, peste pagină. */}
       <div className={`fixed inset-0 z-50 lg:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
         <div
@@ -508,7 +564,7 @@ export function PageShell({
   const showBack = homeLink && pathname !== accountPage;
   return (
     <main
-      className={`side-menu-space isolate min-h-screen px-4 py-8 text-white ${
+      className={`side-menu-space isolate min-h-screen px-4 py-8 text-white ${account ? "max-lg:pb-24" : ""} ${
         fit ? "app:flex app:min-h-dvh app:flex-col app:pb-3 app:[&_footer]:mt-3 app-tiny:[&_footer]:mt-1 app-tiny:[&_footer]:text-xs" : ""
       }`}
     >

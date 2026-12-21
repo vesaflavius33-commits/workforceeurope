@@ -148,7 +148,7 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
             tabs={[["all", j.all], ["fits", j.forYou], ...(partners ? ([["work", j.works]] as const) : []), ["person", j.people]]}
           />
           {list.length === 0 && <p className="mt-4 text-slate-300">{j.emptyFeed}</p>}
-          <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
+          <div className="mx-auto mt-3 grid max-w-2xl grid-cols-1 gap-3">
             {list.slice(0, shown).map((x) =>
               x.type === "work" ? (
                 <PostCard

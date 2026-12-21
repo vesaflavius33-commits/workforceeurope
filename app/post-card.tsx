@@ -50,9 +50,9 @@ export function PostCard({ tone, who, sub, at, verified = false, tag, fits = fal
   const ago = useAgo();
   const look = TONES[tone];
   return (
-    <article className="flex min-w-0 flex-col rounded-2xl border border-sky-200/25 bg-gradient-to-br from-[#22385a] to-[#172844] p-4 shadow-lg shadow-black/40">
+    <article className="flex min-w-0 flex-col rounded-2xl border border-sky-200/20 bg-[#14263e] p-4 shadow-md shadow-black/25 sm:p-5">
       <div className="flex items-center gap-3">
-        <span className={`grid size-11 shrink-0 place-items-center rounded-full bg-gradient-to-br text-white shadow-md shadow-black/40 ${look.avatar}`}>
+        <span className={`grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br text-white shadow-sm shadow-black/30 ${look.avatar}`}>
           <Icon name={look.icon} />
         </span>
         <div className="min-w-0 flex-1 leading-tight">
@@ -66,18 +66,18 @@ export function PostCard({ tone, who, sub, at, verified = false, tag, fits = fal
         </div>
         <span className="shrink-0 self-start text-xs text-slate-300">{ago(at)}</span>
       </div>
-      <p className="mt-3 flex flex-wrap gap-1.5">
+      <p className="mt-4 flex flex-wrap gap-1.5">
         <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${look.tag}`}>{tag}</span>
         {fits && <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-white">★ {j.fits}</span>}
       </p>
-      {title && <h3 className="mt-2 break-words text-base font-bold leading-snug text-white">{title}</h3>}
+      {title && <h3 className="mt-2.5 break-words text-lg font-bold leading-snug text-white">{title}</h3>}
       {facts.length > 0 && (
         <ul className="mt-2.5 flex flex-wrap gap-1.5 text-[0.8rem] text-slate-100">
-          {facts.map((f) => <li key={f} className="max-w-full break-words rounded-lg bg-black/25 px-2 py-1">{f}</li>)}
+          {facts.map((f) => <li key={f} className="max-w-full break-words rounded-lg border border-sky-100/10 bg-[#203650] px-2.5 py-1">{f}</li>)}
         </ul>
       )}
       {text && <p className="mt-2.5 whitespace-pre-line break-words text-sm text-slate-200">{text}</p>}
-      {children && <div className="mt-auto grid gap-2.5 pt-3.5">{children}</div>}
+      {children && <div className="mt-3.5 grid gap-2.5 border-t border-sky-100/10 pt-3.5">{children}</div>}
     </article>
   );
 }
@@ -89,14 +89,14 @@ export function PostTabs<T extends string>({ value, onChange, tabs }: {
   tabs: readonly (readonly [value: T, label: string])[];
 }) {
   return (
-    <div className="mt-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
+    <div className="mt-4 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none]">
       {tabs.map(([key, label]) => (
         <button
           key={key}
           type="button"
           aria-pressed={value === key}
           onClick={() => onChange(key)}
-          className={`btn shrink-0 whitespace-nowrap px-3.5 py-2 text-sm ${value === key ? "btn-primary" : "btn-ghost"}`}
+          className={`shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-sm font-semibold transition ${value === key ? "border-sky-400 bg-[#185493] text-white" : "border-sky-100/20 bg-[#14263e] text-slate-200 hover:bg-[#203650]"}`}
         >
           {label}
         </button>

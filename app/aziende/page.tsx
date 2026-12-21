@@ -24,6 +24,7 @@ import { supabase } from "../supabase";
 import { LoginForm } from "../login-form";
 import {
   AccountWelcome,
+  MobileOnly,
   cardClass,
   inputClass,
   PageShell,
@@ -731,6 +732,7 @@ function Aziende() {
       {profileReady && (
         <>
           {section === "acasa" && (
+            <div className="hidden lg:block">
             <AccountWelcome
               title={t.companyWelcomeTitle}
               intro={member && team?.role === "member" ? teamTexts.member(team.company) : t.companyWelcomeIntro}
@@ -752,6 +754,19 @@ function Aziende() {
                 { href: "#contact-firma", icon: "mail", label: t.contactSection, text: t.tileContact },
               ]}
             />
+            </div>
+          )}
+          {section === "acasa" && (
+            <MobileOnly>
+              <News
+                post={postAsCompany}
+                member={member}
+                partners={team?.role !== "member" || team.partners}
+                opened={Object.keys(contacts).length}
+                contactAction={contactAction}
+                onPerson={showPerson}
+              />
+            </MobileOnly>
           )}
           {/* Ca „Profilul firmei”: secțiuni care se deschid cu un clic. */}
           {section === "personal" && (
