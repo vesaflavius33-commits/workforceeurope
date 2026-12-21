@@ -309,3 +309,62 @@
 @media (min-width: 640px) {
   .message-preview-card { padding: 1.25rem; }
 }
+
+/* Pagina de bun venit pentru vizitatori. */
+.welcome-page { display: grid; gap: 1.4rem; width: 100%; }
+.welcome-page .welcome-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+  align-items: center;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border-radius: 1.5rem;
+}
+.welcome-page .home-hero h1 { margin: 0 0 .85rem; }
+.welcome-page .home-hero p { max-width: 35rem; }
+.welcome-illustration { display: block; width: 100%; max-height: 15rem; }
+.welcome-page .home-actions { margin-top: 1.5rem; gap: .75rem; }
+.welcome-page .home-join { min-height: 2.8rem; padding: .7rem 1rem; }
+.welcome-page .home-offer { margin-top: 0; }
+.welcome-page .home-section-title { margin: 0 0 .9rem; }
+.welcome-page .home-cards {
+  width: 100%;
+  max-width: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.welcome-page .home-card {
+  width: 100%;
+  max-width: none;
+  padding: clamp(1.15rem, 2.5vw, 1.6rem);
+  border-radius: 1.15rem;
+}
+.welcome-page .home-card-heading { margin-bottom: .75rem; }
+.welcome-page .home-card-heading .home-icon { margin: 0; }
+.welcome-page .home-card ul { margin: .85rem 0 1.2rem; }
+.welcome-page .home-card li { align-items: baseline; }
+.welcome-page .home-card-actions { padding-top: .75rem; border-top: 1px solid #344a63; }
+.welcome-page .welcome-login {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(1.2rem, 3vw, 1.8rem);
+  border-radius: 1.15rem;
+}
+.welcome-login .login-styled-form { margin: 0; }
+@media (max-width: 760px) {
+  .welcome-page { gap: 1rem; }
+  .welcome-page .welcome-hero, .welcome-page .welcome-login { grid-template-columns: minmax(0, 1fr); }
+  .welcome-illustration { display: none; }
+  .welcome-page .home-cards { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .welcome-page .home-card-actions .home-join { width: auto; }
+}
+@media (max-width: 420px) {
+  .welcome-page .home-actions { flex-direction: column; }
+  .welcome-page .home-card-actions .home-join { width: 100%; }
+}
