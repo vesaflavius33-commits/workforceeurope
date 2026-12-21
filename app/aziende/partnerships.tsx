@@ -236,18 +236,13 @@ export function Partnerships({
     }
   }
 
-  const heading = (
-    <>
-      <h2 className="section-title no-toggle">{p.title}</h2>
-      <p className="mt-2 text-sm text-ink-soft">{p.intro}</p>
-    </>
-  );
+  const heading = <h2 className="sr-only">{p.title}</h2>;
   // Administratorul fără firmă nu are anunțuri; verificările lui sunt în panou.
   if (!overview && loaded && admin) {
     return (
       <div id="parteneriate" className={`${cardClass} mb-6 scroll-mt-4`}>
         {heading}
-        <p className="mt-5 text-ink-soft">
+        <p className="text-ink-soft">
           Contul de administrator nu are o firmă. Verificările sunt în{" "}
           <Link href="/admin" className="text-petrol underline">Panoul admin</Link>.
         </p>
@@ -258,7 +253,7 @@ export function Partnerships({
     return (
       <div id="parteneriate" className={`${cardClass} mb-6 scroll-mt-4`}>
         {heading}
-        <p role="status" className="mt-5 text-ink-soft">{error || loaded ? p.errors[error || "failed"] : t.loading}</p>
+        <p role="status" className="text-ink-soft">{error || loaded ? p.errors[error || "failed"] : t.loading}</p>
       </div>
     );
   }
@@ -296,7 +291,7 @@ export function Partnerships({
     <div id="parteneriate" className={`${cardClass} mb-6 scroll-mt-4`}>
       {heading}
 
-      <div className="mt-5 grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-3 gap-2">
         {tabs.map(([value, label, count]) => (
           <button
             key={value}

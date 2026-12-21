@@ -106,10 +106,10 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
 
   return (
     <div id="noutati" className={`${cardClass} mb-6 scroll-mt-4 max-sm:p-4`}>
-      <h2 className="section-title no-toggle">{j.menu}</h2>
-      <p className="mt-2 text-sm text-ink-soft">{j.introCompany}</p>
+      {/* Numele secțiunii se vede în bara de navigare; titlul rămâne doar pentru cititoarele de ecran. */}
+      <h2 className="sr-only">{j.menu}</h2>
 
-      <div className="mt-3 grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-2">
         {(["feed", "mine"] as const).map((key) => (
           <button key={key} type="button" aria-pressed={view === key} onClick={() => setView(key)} className={`btn min-w-0 px-2 py-2.5 text-sm leading-tight ${view === key ? "btn-primary" : "btn-ghost"}`}>
             {key === "feed" ? j.feed : j.mine}

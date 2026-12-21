@@ -239,8 +239,8 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
 
   return (
     <>
-      {/* La „Mesaje”, locul este al discuției, ca să încapă pe ecran. În „Contul meu”, numele stă sub titlu. */}
-      {!["mesaje", "noutati", "contul-meu"].includes(section) && (
+      {/* La „Mesaje”, locul este al discuției, ca să încapă pe ecran. „Contul meu” își arată singur numele. */}
+      {!["mesaje", "noutati", "notificari", "contul-meu"].includes(section) && (
         <div className={section === "acasa" ? "lg:hidden" : ""}>
           <h1 className="text-3xl font-bold">{t.hello(saved.full_name)}</h1>
           <p className={`mb-6 mt-2 font-semibold ${statusColor}`}>{statusText}</p>
@@ -259,7 +259,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
                 <p className={`mt-1 font-semibold ${statusColor}`}>{statusText}</p>
               </div>
             }
-            intro={t.workerWelcomeIntro}
+            intro={section === "acasa" ? t.workerWelcomeIntro : undefined}
             tiles={[
               { href: "#noutati", icon: "news", label: JOBS[language].menu, text: JOBS[language].tileWorker },
               { href: "#mesaje", icon: "chat", label: MESSAGES[language].menu, text: MESSAGES[language].tileWorker },

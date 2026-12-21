@@ -135,16 +135,16 @@ export function AccountWelcome({
 }: {
   title: string;
   subtitle?: React.ReactNode;
-  intro: string;
+  intro?: string; // fără el, titlul rămâne doar pentru cititoarele de ecran
   tiles: (MenuItem & { text: string })[];
 }) {
   return (
     <section className="mb-6">
       {/* Bun venit: fără fundal propriu, se vede fundalul paginii prin spate. */}
       <div className="relative mb-6 px-2 pt-2 text-center">
-        <h1 className="relative text-balance text-2xl font-bold leading-tight sm:text-3xl">{title}</h1>
+        <h1 className={intro ? "relative text-balance text-2xl font-bold leading-tight sm:text-3xl" : "sr-only"}>{title}</h1>
         {subtitle}
-        <p className="relative mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink sm:text-base">{intro}</p>
+        {intro && <p className="relative mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink sm:text-base">{intro}</p>}
       </div>
       <div className="wide-list grid gap-3 sm:grid-cols-2">
         {tiles.map((tile) => (

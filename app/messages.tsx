@@ -96,7 +96,7 @@ export function Messages({ post, role, start = null, onLeave, preview = false, c
         />
       ) : (
         <>
-          <h2 className="section-title no-toggle">{m.menu}</h2>
+          <h2 className="sr-only">{m.menu}</h2>
           {!chats && !failed && <p role="status" className="mt-4 text-ink-soft">{t.loading}</p>}
           {failed && (
             <div role="alert" className="mt-4 text-sm text-rose-800">

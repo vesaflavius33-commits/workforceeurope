@@ -6,7 +6,6 @@ const ro = {
   tile: "Află pe telefon când ai ceva nou",
   intro: {
     company: "Primești pe telefon mesajele noi, cererile de colaborare, cine este interesat de locurile tale de muncă și răspunsurile noastre, chiar dacă site-ul este închis.",
-    worker: "Afli imediat când o firmă îți scrie, chiar dacă site-ul este închis.",
     admin: "Afli imediat când apare o cerere, o firmă de verificat sau o raportare.",
   },
   ask: "Vrei să afli imediat când ai un mesaj nou?",
@@ -43,7 +42,6 @@ const it: PushTexts = {
   tile: "Scopri sul telefono quando c'è una novità",
   intro: {
     company: "Ricevi sul telefono i nuovi messaggi, le richieste di collaborazione, chi è interessato ai tuoi posti di lavoro e le nostre risposte, anche a sito chiuso.",
-    worker: "Sai subito quando un'azienda ti scrive, anche a sito chiuso.",
     admin: "Sai subito quando arriva una richiesta, un'azienda da verificare o una segnalazione.",
   },
   ask: "Vuoi sapere subito quando hai un nuovo messaggio?",
@@ -78,7 +76,6 @@ const en: PushTexts = {
   tile: "Know on your phone when something is new",
   intro: {
     company: "Get new messages, collaboration requests, interest in your jobs and our replies on your phone, even when the site is closed.",
-    worker: "Know right away when a company writes to you, even when the site is closed.",
     admin: "Know right away about a new request, a company to verify or a report.",
   },
   ask: "Want to know right away when you get a new message?",
@@ -113,7 +110,6 @@ const de: PushTexts = {
   tile: "Auf dem Handy erfahren, wenn es Neues gibt",
   intro: {
     company: "Sie erhalten neue Nachrichten, Anfragen zur Zusammenarbeit, Interesse an Ihren Stellen und unsere Antworten auf dem Handy, auch wenn die Seite geschlossen ist.",
-    worker: "Sie erfahren sofort, wenn eine Firma Ihnen schreibt, auch wenn die Seite geschlossen ist.",
     admin: "Sie erfahren sofort von neuen Anfragen, zu prüfenden Firmen und Meldungen.",
   },
   ask: "Möchten Sie sofort erfahren, wenn Sie eine neue Nachricht haben?",

@@ -902,8 +902,8 @@ function Aziende() {
           {section === "parteneriate" && (
             team?.role === "member" && !team.partners ? (
               <div id="parteneriate" className={`${cardClass} mb-6 scroll-mt-4`}>
-                <h2 className="section-title no-toggle">{PARTNERS[language].menu}</h2>
-                <p className="mt-4 text-ink-soft">{teamTexts.noPartners}</p>
+                <h2 className="sr-only">{PARTNERS[language].menu}</h2>
+                <p className="text-ink-soft">{teamTexts.noPartners}</p>
               </div>
             ) : (
               <Partnerships post={postAsCompany} member={member} onWrite={openChat} />

@@ -49,8 +49,9 @@ export function Notifications({ role }: { role: "company" | "worker" | "admin" }
 
   return (
     <section id="notificari" className={`${cardClass} mb-6 scroll-mt-4`}>
-      <h2 className="section-title no-toggle">{p.menu}</h2>
-      <p className="mt-4 text-ink-soft">{p.intro[role]}</p>
+      {/* La muncitor secțiunea este în bara de navigare, deci numele ei nu se mai repetă. */}
+      <h2 className={role === "worker" ? "sr-only" : "section-title no-toggle"}>{p.menu}</h2>
+      {role !== "worker" && <p className="mt-4 text-ink-soft">{p.intro[role]}</p>}
       {state === "loading" && <p role="status" className="mt-4 text-ink-soft">{t.loading}</p>}
       {state === "ios" && (
         <div className="mt-4 rounded-xl border border-petrol/40 bg-mint/40 p-4 text-sm">

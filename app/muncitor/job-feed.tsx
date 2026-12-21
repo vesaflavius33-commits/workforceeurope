@@ -57,8 +57,7 @@ export function JobFeed({ post, onWrite, preview = false }: {
 
   return (
     <section id="noutati" className={`${cardClass} scroll-mt-4 max-sm:p-4`}>
-      <h2 className="section-title no-toggle">{j.menu}</h2>
-      <p className="mt-3 text-sm text-ink-soft">{j.introWorker}</p>
+      <h2 className="sr-only">{j.menu}</h2>
       {feed?.non_eu && <p className="mt-4 rounded-xl border border-amber-600/40 bg-sun/25 px-4 py-3 text-sm text-amber-950">{j.nonEu}</p>}
       {feed && !feed.visible && (
         <div className="mt-4 rounded-xl border border-amber-600/40 bg-sun/25 px-4 py-3 text-sm text-amber-950">
