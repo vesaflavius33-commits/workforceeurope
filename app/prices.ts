@@ -1,5 +1,5 @@
 // Prețuri în euro. Se schimbă doar aici; în Stripe prețul nou se creează singur la prima plată.
-export const CONTACT_PRICE_EUR = 29;
+export const CONTACT_PRICE_EUR = 9;
 
 // Limitele le aplică baza de date (supabase/preturi-lansare.sql).
 // Abonamentele deja făcute rămân în Stripe la prețul lor. La o scumpire: firmele din public.founders
