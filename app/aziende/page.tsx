@@ -386,7 +386,7 @@ function Aziende() {
             e.preventDefault();
             signUp();
           }}
-          className="wide-form wide-form-3 grid gap-4 rounded-3xl border border-ink/15 bg-white p-6"
+          className="wide-form wide-form-3 grid gap-4 rounded-3xl border border-[#a8c6c0] bg-gradient-to-br from-[#f2f8f6] to-[#e1eeea] p-6 shadow-sm shadow-ink/10"
         >
           <p className="text-sm text-ink-soft">
             <RequiredMark /> {t.requiredFields}
@@ -510,7 +510,7 @@ function Aziende() {
     return (
       <div
         key={w.id}
-        className="worker-result-card flex h-full min-w-0 flex-col rounded-2xl border border-petrol/40 bg-white p-4 max-[359px]:p-3 transition hover:border-petrol/40"
+        className="worker-result-card flex h-full min-w-0 flex-col rounded-2xl border border-[#82baa5] bg-gradient-to-br from-[#eaf6f1] to-[#d0e9de] p-4 max-[359px]:p-3 shadow-sm shadow-ink/10 transition hover:border-petrol hover:shadow-md hover:shadow-ink/15"
       >
         {/* Sus: cine este; dedesubt, pe un rând, datele lui. */}
         <div className="flex items-start gap-2">

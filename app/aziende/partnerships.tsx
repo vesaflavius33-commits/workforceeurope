@@ -94,7 +94,7 @@ function AdCard({
   const p = PARTNERS[language];
   const industry = industryName(ad.industry, language);
   return (
-    <article className="partnership-card flex min-w-0 flex-col rounded-2xl border border-petrol/40 bg-white p-4">
+    <article className="partnership-card flex min-w-0 flex-col rounded-2xl border border-[#dfbe74] bg-gradient-to-br from-[#fff8e6] to-[#f8e7b8] p-4 shadow-sm shadow-ink/10">
       <div className="flex items-start justify-between gap-2">
         {/* Nedeschis, anunțul arată doar domeniul și orașul. */}
         <h3 className="min-w-0 break-words text-base font-semibold leading-snug">{ad.title ?? industry}</h3>
@@ -493,7 +493,7 @@ export function Partnerships({
                   </div>
                 )}
                 {ad.requests.filter((r) => !r.locked).map((r) => (
-                  <div key={r.id} className="edge-card rounded-2xl border border-ink/15 bg-white p-4">
+                  <div key={r.id} className="edge-card rounded-2xl border border-[#a8c6c0] bg-gradient-to-br from-[#f2f8f6] to-[#e1eeea] p-4 shadow-sm shadow-ink/10">
                     <p className="font-semibold">{p.wants}</p>
                     <p className="mt-1 break-words text-sm text-ink-soft">
                       {[r.fields.map((id) => industryName(id, language)).join(", ") || r.field, r.city].filter(Boolean).join(" · ")}

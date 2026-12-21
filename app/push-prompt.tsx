@@ -85,7 +85,7 @@ export function PushPrompt({ admin }: { admin: boolean }) {
   return (
     <section
       aria-label={p.menu}
-      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 mx-auto max-h-[80dvh] max-w-md overflow-y-auto rounded-2xl border border-petrol/40 bg-white p-5 text-ink shadow-2xl shadow-ink/30 lg:left-auto lg:right-6 lg:mx-0"
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 mx-auto max-h-[80dvh] max-w-md overflow-y-auto rounded-2xl border border-[#82baa5] bg-gradient-to-br from-[#eef7f4] to-[#d8ece4] p-5 text-ink shadow-2xl shadow-ink/30 lg:left-auto lg:right-6 lg:mx-0"
     >
       {view === "done" ? (
         <p role="status" className="text-emerald-800">✓ {p.on}</p>

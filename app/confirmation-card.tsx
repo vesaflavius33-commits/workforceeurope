@@ -31,7 +31,7 @@ export function ConfirmationCard({
       <div
         ref={card}
         tabIndex={-1}
-        className="edge-card rounded-3xl border border-ink/15 bg-white p-8 text-center outline-none"
+        className="edge-card rounded-3xl border border-[#82baa5] bg-gradient-to-br from-[#eef7f4] to-[#d9ece4] p-8 text-center shadow-sm shadow-ink/10 outline-none"
       >
         <span className="mx-auto flex size-20 items-center justify-center rounded-full border border-emerald-700/30 bg-emerald-600/20 text-emerald-800">
           <svg aria-hidden viewBox="0 0 24 24" className="size-10">

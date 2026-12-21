@@ -195,10 +195,11 @@
 
 .login-presentation {
   overflow: hidden;
-  border: 1px solid #d9d3c4;
+  border: 1px solid #a8c6c0;
   border-radius: 1.5rem;
-  background: #fff;
+  background: linear-gradient(145deg, #f2f8f6 0%, #e1eeea 100%);
   color: #0d3b3e;
+  box-shadow: 0 4px 14px -6px rgb(13 59 62 / 0.14);
 }
 .login-presentation-header {
   position: relative;

@@ -111,7 +111,7 @@ export function Messages({ post, role, start = null, onLeave, preview = false, c
                 <button
                   type="button"
                   onClick={() => setTarget({ id: c.id, worker: c.worker ?? undefined, name: c.name, about: c.about })}
-                  className={`message-preview-card w-full rounded-2xl border px-4 py-4 text-left transition hover:bg-ink/10 ${c.unread ? "border-petrol/40 bg-mint/40" : "border-ink/15 bg-white"}`}
+                  className={`message-preview-card w-full rounded-2xl border px-4 py-4 text-left transition hover:brightness-[0.97] ${c.unread ? "border-petrol bg-gradient-to-br from-[#ddf1e9] to-[#c4e5d8]" : "border-[#b4cbc7] bg-[#eef5f3]"}`}
                 >
                   <span className="flex items-baseline justify-between gap-3">
                     <span className="min-w-0 truncate font-semibold">{c.name}</span>

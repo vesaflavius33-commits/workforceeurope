@@ -152,7 +152,7 @@ export default function Inregistrare() {
 
       <form
         onSubmit={handleSubmit}
-        className="wide-form wide-form-3 grid gap-4 rounded-3xl border border-ink/15 bg-white p-6"
+        className="wide-form wide-form-3 grid gap-4 rounded-3xl border border-[#a8c6c0] bg-gradient-to-br from-[#f2f8f6] to-[#e1eeea] p-6 shadow-sm shadow-ink/10"
       >
         <p className="text-sm text-ink-soft">
           <RequiredMark /> {t.requiredFields}

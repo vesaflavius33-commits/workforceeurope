@@ -198,7 +198,7 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
           {!mine.verified && <p className={note}>{j.waiting}</p>}
 
           {!full && adding && (
-            <form onSubmit={publish} className="edge-card grid grid-cols-1 gap-4 rounded-2xl border border-ink/15 bg-white p-4">
+            <form onSubmit={publish} className="edge-card grid grid-cols-1 gap-4 rounded-2xl border border-[#e2be68] bg-gradient-to-br from-[#fff7e0] to-[#fae7b3] p-4 shadow-sm shadow-ink/10">
               <p className="text-sm text-ink-soft"><RequiredMark /> {t.requiredFields}</p>
               <Field label={j.form.title} required>
                 <TextInput name="title" caps="first" required minLength={2} maxLength={80} pattern=".*\S.*\S.*" title={t.minTwoCharacters} placeholder={j.form.titleExample} />
@@ -264,7 +264,7 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
               <div className="grid min-w-0 grid-cols-1 gap-2.5">
                 <h3 className="text-sm font-semibold text-ink">{j.interestedList(x.count)}</h3>
                 {x.workers.map((w) => (
-                  <div key={w.id} className="edge-card min-w-0 rounded-2xl border border-ink/15 bg-white p-4">
+                  <div key={w.id} className="edge-card min-w-0 rounded-2xl border border-[#82baa5] bg-gradient-to-br from-[#eaf6f1] to-[#d0e9de] p-4 shadow-sm shadow-ink/10">
                     <p className="flex items-baseline justify-between gap-3">
                       <span className="min-w-0 break-words font-semibold">{w.name ?? w.field}</span>
                       <span className="shrink-0 text-xs text-ink-soft">{ago(w.at)}</span>
