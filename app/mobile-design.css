@@ -207,7 +207,8 @@
   color: #3b2a00;
 }
 .login-presentation-mark svg { width: 2rem; height: 2rem; }
-.login-presentation-brand { margin-top: .8rem; color: #ffc629; font-size: .8rem; font-weight: 650; }
+.login-presentation-brand { margin: .4rem 0 1.4rem; color: #ffc629; font-size: clamp(2.6rem, 12vw, 3.75rem); font-weight: 800; line-height: 1; letter-spacing: -.025em; text-align: center; }
+.login-presentation-brand span { display: block; }
 .login-presentation-header h1 { margin: .35rem 0; color: #fff; font-size: clamp(1.7rem, 5vw, 2.25rem); font-weight: 750; line-height: 1.15; letter-spacing: -.025em; }
 .login-presentation-header p { color: #d8e6e3; font-size: .95rem; line-height: 1.5; }
 .login-presentation-form { padding: clamp(1.4rem, 5vw, 2rem); }

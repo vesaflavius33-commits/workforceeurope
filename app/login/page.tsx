@@ -28,7 +28,7 @@ export default function LoginPage() {
     <PageShell width="max-w-md" wide homeLink>
       <section className="login-presentation">
         <header className="login-presentation-header">
-          <div className="login-presentation-brand">Fidelis WorkForce</div>
+          <div className="login-presentation-brand"><span>Fidelis</span> <span>WorkForce</span></div>
           <h1>{text.title}</h1>
           <p>{text.intro}</p>
         </header>
