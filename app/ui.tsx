@@ -299,7 +299,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
             { href: link("/companii"), icon: "building", label: HOME_UI[language].companies },
             { href: link("/pentru-muncitori"), icon: "user", label: HOME_UI[language].candidates },
             { href: link("/contact"), icon: "mail", label: t.contactShort },
-            { href: link("/login"), icon: "key", label: t.signIn },
+            { href: "/login", icon: "key", label: t.signIn },
           ];
 
   const adminPanel = admin && pathname === "/admin";
