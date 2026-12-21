@@ -74,7 +74,7 @@ export function Messages({ post, role, start = null, onLeave, preview = false, c
   return (
     <section
       id="mesaje"
-      className={`${cardClass} mb-6 scroll-mt-4 ${
+      className={`${cardClass} ${!target ? "message-list-section" : ""} mb-6 scroll-mt-4 ${
         target && chats
           ? "flex max-h-[max(19rem,calc(100dvh-19.5rem))] flex-col max-lg:p-3 lg:h-[calc(100dvh-17rem)] lg:max-h-none lg:min-h-80"
           : "max-lg:p-4"
@@ -105,13 +105,13 @@ export function Messages({ post, role, start = null, onLeave, preview = false, c
             </div>
           )}
           {chats?.length === 0 && <p className="mt-4 text-slate-300">{role === "worker" ? m.emptyWorker : m.emptyCompany}</p>}
-          <ul className="mt-4 grid grid-cols-1 max-h-[calc(100dvh-24.5rem)] min-h-48 content-start gap-2 overflow-y-auto overscroll-contain [scrollbar-color:#64748b_transparent] [scrollbar-width:thin]">
+          <ul className="message-list mt-4 grid grid-cols-1 max-h-[calc(100dvh-24.5rem)] min-h-48 content-start gap-2 overflow-y-auto overscroll-contain [scrollbar-color:#64748b_transparent] [scrollbar-width:thin]">
             {chats?.map((c) => (
               <li key={c.id}>
                 <button
                   type="button"
                   onClick={() => setTarget({ id: c.id, worker: c.worker ?? undefined, name: c.name, about: c.about })}
-                  className={`w-full rounded-xl border px-3.5 py-2 text-left transition hover:bg-white/10 ${c.unread ? "border-sky-300/50 bg-sky-400/10" : "border-white/10 bg-white/5"}`}
+                  className={`message-preview-card w-full rounded-2xl border px-4 py-4 text-left transition hover:bg-white/10 ${c.unread ? "border-sky-300/50 bg-sky-400/10" : "border-white/10 bg-[#14263e]"}`}
                 >
                   <span className="flex items-baseline justify-between gap-3">
                     <span className="min-w-0 truncate font-semibold">{c.name}</span>

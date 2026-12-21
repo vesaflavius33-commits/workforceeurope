@@ -282,3 +282,30 @@
 
 .home-cards, .plan-card-list { width: 100%; max-width: 42rem; margin-inline: auto; grid-template-columns: minmax(0, 1fr); }
 .home-card, .plan-card { width: 100%; min-width: 0; }
+
+/* Parteneriate și lista de conversații urmează lățimea cardurilor din Noutăți. */
+#parteneriate.mobile-surface,
+#mesaje.message-list-section {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.partnership-list,
+.partnership-card,
+.message-list,
+.message-preview-card {
+  width: 100%;
+  max-width: 42rem;
+  min-width: 0;
+  margin-inline: auto;
+}
+.message-preview-card {
+  display: block;
+  min-height: 5.5rem;
+}
+.message-preview-card:hover { background-color: #203650; }
+@media (min-width: 640px) {
+  .message-preview-card { padding: 1.25rem; }
+}

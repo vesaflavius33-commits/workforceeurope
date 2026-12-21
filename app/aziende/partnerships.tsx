@@ -94,7 +94,7 @@ function AdCard({
   const p = PARTNERS[language];
   const industry = industryName(ad.industry, language);
   return (
-    <article className="flex min-w-0 flex-col rounded-2xl border border-sky-200/30 bg-gradient-to-br from-[#2b4468] to-[#1d3050] p-4 shadow-lg shadow-black/40">
+    <article className="partnership-card flex min-w-0 flex-col rounded-2xl border border-sky-200/30 bg-gradient-to-br from-[#2b4468] to-[#1d3050] p-4 shadow-lg shadow-black/40">
       <div className="flex items-start justify-between gap-2">
         {/* Nedeschis, anunțul arată doar domeniul și orașul. */}
         <h3 className="min-w-0 break-words text-base font-semibold leading-snug">{ad.title ?? industry}</h3>
@@ -344,7 +344,7 @@ export function Partnerships({
           </div>
           {usageNote(p.monthSeen(overview.opened, overview.max), hasPlan ? p.monthSeenLimit(overview.max) : p.needPlan, canOpen)}
           {shown.length === 0 && <p className="text-slate-300">{p.noAds}</p>}
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="partnership-list grid grid-cols-1 gap-3">
             {shown.slice(0, visible).map((ad) => (
               <AdCard key={ad.id} ad={ad} company={ad.company} verified>
                 {!ad.opened ? (
@@ -449,7 +449,7 @@ export function Partnerships({
 
           {mine.length > 0 && <h3 className="font-semibold">{p.yourAds}</h3>}
           {mine.map((ad) => (
-            <div key={ad.id} className="grid items-start gap-3 md:grid-cols-2">
+            <div key={ad.id} className="partnership-list grid grid-cols-1 items-start gap-3">
               <AdCard ad={ad} by={ad.by}>
                 {ad.removed ? (
                   <p className="text-sm text-slate-300">{p.removed}</p>
@@ -530,7 +530,7 @@ export function Partnerships({
       )}
 
       {tab === "sent" && (
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
+        <div className="partnership-list mt-5 grid grid-cols-1 gap-3">
           {sent.length === 0 && <p className="text-slate-300">{p.noSent}</p>}
           {sent.map((r) => (
             <AdCard key={r.id} ad={r} by={r.by}>
