@@ -462,7 +462,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
         >
           {(account === "company"
             ? ["/aziende", "/aziende#personal", "/aziende#parteneriate", "/aziende#mesaje"]
-            : ["/muncitor#noutati", "/muncitor#contul-meu", "/muncitor#mesaje", "/muncitor#notificari"]
+            : ["/muncitor#noutati", "/muncitor#contul-meu", "/muncitor#mesaje", "/muncitor#datele-mele"]
           ).map((href) => {
             const item = items.find((entry) => entry.href === href);
             if (!item) return null;
@@ -477,7 +477,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
                 className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-center text-[0.65rem] font-semibold leading-tight lg:text-sm ${active ? "" : ""}`}
               >
                 <span className="relative">
-                  <Icon name={!fragment ? "news" : fragment === "contul-meu" ? "user" : item.icon} />
+                  <Icon name={!fragment ? "news" : item.icon} />
                   {fragment === "mesaje" && unread > 0 && (
                     <span className="absolute -right-1.5 -top-1 size-2.5 rounded-full bg-rose-500"><span className="sr-only">{MESSAGES[language].unread(unread)}</span></span>
                   )}
