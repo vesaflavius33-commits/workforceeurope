@@ -297,7 +297,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
         : [
             { href: link("/"), icon: "home", label: t.homeShort },
             { href: link("/companii"), icon: "building", label: HOME_UI[language].companies },
-            { href: link("/pentru-muncitori"), icon: "user", label: HOME_UI[language].professionals },
+            { href: link("/pentru-muncitori"), icon: "user", label: HOME_UI[language].candidates },
             { href: link("/contact"), icon: "mail", label: t.contactShort },
             { href: link("/login"), icon: "key", label: t.signIn },
           ];
@@ -440,6 +440,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
           })}
         </nav>
 
+        {!installed && (
         <div className="flex flex-col gap-1">
           <button
             type="button"
@@ -457,6 +458,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
             </p>
           )}
         </div>
+        )}
 
         {!compact && (
           <div className="mt-auto border-t border-white/10 pt-4">

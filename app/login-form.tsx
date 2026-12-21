@@ -8,7 +8,7 @@ import type { Message } from "./i18n/ro";
 import { supabase } from "./supabase";
 import { inputClass } from "./ui";
 
-export function LoginForm() {
+export function LoginForm({ styled = false }: { styled?: boolean }) {
   const t = useTexts();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -60,7 +60,7 @@ export function LoginForm() {
 
   if (resetting) {
     return (
-      <form key="reset" onSubmit={resetPassword} className={boxClass}>
+      <form key="reset" onSubmit={resetPassword} className={styled ? "login-styled-form" : boxClass}>
         <h2 className="text-center text-base font-semibold text-slate-100">{t.forgotPassword}</h2>
         {sent ? (
           <p role="status" className="text-center text-sm text-emerald-300">
@@ -81,11 +81,11 @@ export function LoginForm() {
   }
 
   return (
-    <form key="login" onSubmit={signIn} className={boxClass}>
-      <h2 className="text-center text-base font-semibold text-slate-100 app-tiny:sr-only">{t.homeLoginTitle}</h2>
-      <input type="email" required autoComplete="email" placeholder={t.email} aria-label={t.email} value={email} onChange={(e) => setEmail(e.target.value)} className={`${inputClass} app-low:py-2`} />
-      <input type="password" required autoComplete="current-password" placeholder={t.passwordShort} aria-label={t.passwordShort} value={password} onChange={(e) => setPassword(e.target.value)} className={`${inputClass} app-low:py-2`} />
-      <button type="submit" disabled={busy} className="btn btn-ghost w-full border border-white/20 py-2.5 app-low:py-2 font-semibold">{t.signIn}</button>
+    <form key="login" onSubmit={signIn} className={styled ? "login-styled-form" : boxClass}>
+      <h2 className={styled ? "sr-only" : "text-center text-base font-semibold text-slate-100 app-tiny:sr-only"}>{t.homeLoginTitle}</h2>
+      <label className={styled ? "login-field" : undefined}>{styled && <span>{t.email}</span>}<input type="email" required autoComplete="email" placeholder={t.email} aria-label={t.email} value={email} onChange={(e) => setEmail(e.target.value)} className={`${inputClass} app-low:py-2`} /></label>
+      <label className={styled ? "login-field" : undefined}>{styled && <span>{t.passwordShort}</span>}<input type="password" required autoComplete="current-password" placeholder={t.passwordShort} aria-label={t.passwordShort} value={password} onChange={(e) => setPassword(e.target.value)} className={`${inputClass} app-low:py-2`} /></label>
+      <button type="submit" disabled={busy} className={styled ? "btn btn-primary login-submit" : "btn btn-ghost w-full border border-white/20 py-2.5 app-low:py-2 font-semibold"}>{t.signIn}</button>
       <button type="button" onClick={() => showReset(true)} className="text-center text-sm text-sky-200 underline">{t.forgotPassword}</button>
       {status && <p className="text-center text-sm text-rose-300">{t.messages[status]}</p>}
     </form>

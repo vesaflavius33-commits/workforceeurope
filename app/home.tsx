@@ -8,7 +8,7 @@ import { companyPageCopy } from "./company-page-copy";
 import { HOME_UI } from "./home-ui";
 import { useLanguage, usePublicLink } from "./i18n";
 import { LoginForm } from "./login-form";
-import { LaunchOffer } from "./plans";
+import { HomeLaunchOffer } from "./plans";
 import { Icon, PageShell } from "./ui";
 import { workerPageCopy } from "./worker-page-copy";
 
@@ -30,9 +30,7 @@ export function Home() {
   return (
     <PageShell width="max-w-4xl">
       <div className="home-presentation">
-        <LaunchOffer short />
         <section className="home-hero">
-          <span className="home-eyebrow">Fidelis WorkForce</span>
           <h1>{copy.title} <span>{copy.accent}</span></h1>
           <p>{copy.intro}</p>
           <div className="home-actions">
@@ -41,11 +39,12 @@ export function Home() {
           </div>
         </section>
 
+        <HomeLaunchOffer />
         <h2 className="home-section-title">{copy.explore}</h2>
         <div className="home-cards">
           <section className="home-card">
-            <span className="home-icon home-icon-company"><Icon name="building" /></span>
-            <h3>{copy.companies}</h3>
+            <div className="home-card-heading"><span className="home-icon home-icon-company"><Icon name="building" /></span>
+            <h3>{copy.companies}</h3></div>
             <p>{company.intro}</p>
             <ul>
               <li>{company.peoplePoints[0]}</li>
@@ -58,8 +57,8 @@ export function Home() {
             </div>
           </section>
           <section className="home-card">
-            <span className="home-icon home-icon-worker"><Icon name="user" /></span>
-            <h3>{copy.professionals}</h3>
+            <div className="home-card-heading"><span className="home-icon home-icon-worker"><Icon name="user" /></span>
+            <h3>{copy.candidates}</h3></div>
             <p>{worker.benefits[0].body}</p>
             <ul>
               {worker.benefits.slice(1, 4).map((benefit) => <li key={benefit.title}>{benefit.title}</li>)}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLanguage } from "./i18n";
 import { PLANS } from "./i18n/plans";
+import { HOME_OFFER_COPY } from "./home-offer-copy";
 import { PLAN_KEYS, PLAN_PRICES, type Plan } from "./prices";
 import { supabase } from "./supabase";
 
@@ -19,6 +20,32 @@ function useLaunchOffer() {
 export const gold = "bg-gradient-to-br from-[#f6ebcd] via-[#d9c28c] to-[#b3975d]";
 export const goldText = `${gold} bg-clip-text text-transparent`;
 
+// Oferta de pe pagina de pornire, afișată doar când promoția este activă.
+export function HomeLaunchOffer() {
+  const language = useLanguage();
+  const p = PLANS[language];
+  const copy = HOME_OFFER_COPY[language];
+  const offerOpen = useLaunchOffer();
+  const [localPreview, setLocalPreview] = useState(false);
+  useEffect(() => {
+    const local = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+    setLocalPreview(local && new URLSearchParams(window.location.search).get("preview-offer") === "1");
+  }, []);
+  if (!offerOpen && !localPreview) return null;
+
+  return (
+    <aside className="home-offer">
+      <span className="home-offer-icon" aria-hidden>✦</span>
+      <div className="home-offer-copy">
+        <span className="home-offer-badge">{p.offerBadge}</span>
+        <h2>{copy.title}</h2>
+        <p className="home-offer-detail">{copy.detail}</p>
+        <p className="home-offer-terms">{copy.terms(p.perMonth(PLAN_PRICES.premium))}</p>
+      </div>
+      <Link href="/aziende?nou" className="home-offer-link">{copy.action} <span aria-hidden>→</span></Link>
+    </aside>
+  );
+}
 // Cartela ofertei, în auriul butoanelor pentru firme. `step`: la ce pas a ajuns firma (0, 1 sau 2).
 export function OfferCard({ step, children }: { step: number; children?: React.ReactNode }) {
   const p = PLANS[useLanguage()];
