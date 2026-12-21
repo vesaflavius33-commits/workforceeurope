@@ -384,8 +384,6 @@ function Aziende() {
             {t.accountIntro}
           </p>
         </div>
-        <LaunchOffer />
-
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -426,6 +424,10 @@ function Aziende() {
             <p className="text-center text-sm text-rose-300">{t.messages[status]}</p>
           )}
         </form>
+        {/* Reclama stă sub formular, ca firma să vadă întâi câmpurile de completat. */}
+        <div className="mt-5 empty:hidden">
+          <LaunchOffer />
+        </div>
       </PageShell>
     );
   }
