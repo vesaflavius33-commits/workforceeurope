@@ -8,8 +8,8 @@ const ro = {
   title: "Abonamente",
   names: { basic: "Basic", premium: "Premium" } as Record<Plan, string>,
   features: {
-    basic: ["10 contacte de personal din UE pe lună", "5 anunțuri de parteneriat deschise și 5 publicate pe lună", "5 locuri de muncă active deodată", "Lista personalului din afara UE", "1 cont pentru un coleg, pe lângă al tău"],
-    premium: ["Contacte nelimitate ale personalului din UE", "Parteneriate nelimitate", "Locuri de muncă nelimitate", "Lista personalului din afara UE", "5 conturi pentru colegi, pe lângă al tău"],
+    basic: ["10 contacte de personal din UE pe lună", "5 anunțuri de parteneriat deschise și 5 publicate pe lună", "5 locuri de muncă active deodată", "Lista personalului din afara UE", "1 cont pentru un coleg, pe lângă al tău", "Chat direct cu muncitorii contactați și cu firmele partenere"],
+    premium: ["Contacte nelimitate ale personalului din UE", "Parteneriate nelimitate", "Locuri de muncă nelimitate", "Lista personalului din afara UE", "5 conturi pentru colegi, pe lângă al tău", "Chat direct cu muncitorii contactați și cu firmele partenere"],
   } as Record<Plan, string[]>,
   openContact: (left: number) => `Deschide contactul (mai ai ${left})`,
   contactsUsed: (n: number, max: number) => `Luna aceasta ai folosit ${n} din ${max} contacte.`,
@@ -52,8 +52,8 @@ const it: PlanTexts = {
   title: "Abbonamenti",
   names: { basic: "Basic", premium: "Premium" },
   features: {
-    basic: ["10 contatti di personale UE al mese", "5 annunci di partnership aperti e 5 pubblicati al mese", "5 posti di lavoro attivi insieme", "Elenco del personale extracomunitario", "1 account per un collega, oltre al tuo"],
-    premium: ["Contatti illimitati del personale UE", "Partnership illimitate", "Posti di lavoro illimitati", "Elenco del personale extracomunitario", "5 account per i colleghi, oltre al tuo"],
+    basic: ["10 contatti di personale UE al mese", "5 annunci di partnership aperti e 5 pubblicati al mese", "5 posti di lavoro attivi insieme", "Elenco del personale extracomunitario", "1 account per un collega, oltre al tuo", "Chat diretta con i lavoratori contattati e le aziende partner"],
+    premium: ["Contatti illimitati del personale UE", "Partnership illimitate", "Posti di lavoro illimitati", "Elenco del personale extracomunitario", "5 account per i colleghi, oltre al tuo", "Chat diretta con i lavoratori contattati e le aziende partner"],
   },
   openContact: (left) => `Apri il contatto (ne restano ${left})`,
   contactsUsed: (n, max) => `Questo mese hai usato ${n} contatti su ${max}.`,
@@ -95,8 +95,8 @@ const en: PlanTexts = {
   title: "Subscriptions",
   names: { basic: "Basic", premium: "Premium" },
   features: {
-    basic: ["10 contacts of EU staff a month", "5 partnership listings opened and 5 published a month", "5 jobs active at a time", "List of non-EU staff", "1 account for a colleague, besides yours"],
-    premium: ["Unlimited contacts of EU staff", "Unlimited partnerships", "Unlimited jobs", "List of non-EU staff", "5 accounts for colleagues, besides yours"],
+    basic: ["10 contacts of EU staff a month", "5 partnership listings opened and 5 published a month", "5 jobs active at a time", "List of non-EU staff", "1 account for a colleague, besides yours", "Direct chat with contacted workers and partner companies"],
+    premium: ["Unlimited contacts of EU staff", "Unlimited partnerships", "Unlimited jobs", "List of non-EU staff", "5 accounts for colleagues, besides yours", "Direct chat with contacted workers and partner companies"],
   },
   openContact: (left) => `Open contact (${left} left)`,
   contactsUsed: (n, max) => `You have used ${n} of ${max} contacts this month.`,
@@ -138,8 +138,8 @@ const de: PlanTexts = {
   title: "Abos",
   names: { basic: "Basic", premium: "Premium" },
   features: {
-    basic: ["10 Kontakte von Personal aus der EU pro Monat", "5 Partnerschaftsanzeigen öffnen und 5 veröffentlichen pro Monat", "5 gleichzeitig aktive Stellen", "Liste des Personals aus Drittstaaten", "1 Konto für einen Kollegen, zusätzlich zu Ihrem"],
-    premium: ["Unbegrenzte Kontakte von Personal aus der EU", "Unbegrenzte Partnerschaften", "Unbegrenzte Stellen", "Liste des Personals aus Drittstaaten", "5 Konten für Kollegen, zusätzlich zu Ihrem"],
+    basic: ["10 Kontakte von Personal aus der EU pro Monat", "5 Partnerschaftsanzeigen öffnen und 5 veröffentlichen pro Monat", "5 gleichzeitig aktive Stellen", "Liste des Personals aus Drittstaaten", "1 Konto für einen Kollegen, zusätzlich zu Ihrem", "Direkter Chat mit kontaktierten Arbeitskräften und Partnerfirmen"],
+    premium: ["Unbegrenzte Kontakte von Personal aus der EU", "Unbegrenzte Partnerschaften", "Unbegrenzte Stellen", "Liste des Personals aus Drittstaaten", "5 Konten für Kollegen, zusätzlich zu Ihrem", "Direkter Chat mit kontaktierten Arbeitskräften und Partnerfirmen"],
   },
   openContact: (left) => `Kontakt öffnen (noch ${left})`,
   contactsUsed: (n, max) => `Diesen Monat haben Sie ${n} von ${max} Kontakten genutzt.`,

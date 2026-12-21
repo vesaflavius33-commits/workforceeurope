@@ -73,6 +73,7 @@ export function Home() {
               <p>{company.intro}</p>
               <ul>
                 <li>{company.peoplePoints[0]}</li>
+                <li>{company.peoplePoints[3]}</li>
                 <li>{company.partnersBody}</li>
                 <li>{company.nonEuTitle}</li>
               </ul>

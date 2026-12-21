@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Fidelis WorkForce",
     short_name: "Fidelis WorkForce",
-    description: "Găsește personal și locuri de muncă în toată Europa.",
+    description: "Găsește personal și locuri de muncă în toată Europa și vorbește direct prin chat.",
     start_url: "/",
     scope: "/",
     display: "standalone",
