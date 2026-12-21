@@ -309,15 +309,15 @@ details[open] > .section-title::after {
   }
 }
 
-/* Aspectul mobil al contului. Pe desktop rămâne aspectul existent. */
+/* Aspect mobil. Culorile textelor rămân cele ale componentelor pe suprafețe întunecate. */
 .workspace-mobile-header {
   display: none;
 }
 
 @media (max-width: 1023.98px) {
   .mobile-workspace {
-    background: #edf2f7;
-    color: #172d45;
+    background: #0b1728;
+    color: #f1f5f9;
     padding: 0;
     min-height: 100dvh;
   }
@@ -354,17 +354,18 @@ details[open] > .section-title::after {
     padding: calc(0.65rem + env(safe-area-inset-top, 0px)) 1rem 0.65rem;
     background: #10243e;
     color: #fff;
-    box-shadow: 0 2px 8px rgb(16 36 62 / 15%);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
   }
   .mobile-workspace .workspace-menu-button {
     display: grid;
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
+    flex-shrink: 0;
     border: 1px solid #405770;
     border-radius: 0.8rem;
     background: #203650;
-    color: #e4effb;
+    color: #f1f5f9;
   }
   .mobile-workspace .workspace-menu-button svg {
     width: 1.4rem;
@@ -374,6 +375,7 @@ details[open] > .section-title::after {
     display: flex;
     align-items: center;
     gap: 0.55rem;
+    min-width: 0;
     color: #fff;
     font-size: 1.12rem;
     letter-spacing: -0.035em;
@@ -383,6 +385,7 @@ details[open] > .section-title::after {
     place-items: center;
     width: 2.15rem;
     height: 2.15rem;
+    flex-shrink: 0;
     border: 1px solid #dcb875;
     border-radius: 0.65rem;
     background: #214365;
@@ -396,45 +399,49 @@ details[open] > .section-title::after {
   }
   .mobile-workspace .workspace-content {
     width: 100%;
+    min-width: 0;
     padding: 1rem 0.85rem;
   }
+  .mobile-workspace .workspace-content :is(h1, h2, h3, p, li) {
+    overflow-wrap: anywhere;
+  }
+  .mobile-workspace .workspace-content h1 {
+    font-size: clamp(1.45rem, 6.6vw, 2.1rem);
+    line-height: 1.18;
+    max-width: 100%;
+  }
+  .mobile-workspace .workspace-content :is(.grid, .flex) > * {
+    min-width: 0;
+  }
+  .mobile-workspace .workspace-content :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+    max-width: 100%;
+    min-width: 0;
+    color: #f1f5f9;
+    background-color: #1b2c42;
+    border-color: #41556b;
+  }
+  .mobile-workspace .workspace-content :is(input, textarea)::placeholder {
+    color: #a9b9cb;
+  }
   .mobile-workspace .workspace-bottom-nav {
-    background: #fff;
-    color: #52677e;
-    border-color: #d3deea;
+    background: #10243e;
+    color: #c4d2e3;
+    border-color: #405770;
     padding-top: 0.3rem;
-    box-shadow: 0 -3px 14px rgb(23 45 69 / 10%);
+    box-shadow: 0 -3px 14px rgb(0 0 0 / 25%);
   }
   .mobile-workspace .workspace-bottom-nav a {
     min-height: 3.25rem;
   }
   .mobile-workspace .workspace-bottom-nav [aria-current="page"] {
-    background: #e2edfa;
-    color: #155392;
-  }
-  .mobile-workspace :is([class~="text-white"], [class~="text-slate-100"], [class~="text-slate-200"]) {
-    color: #172d45;
-  }
-  .mobile-workspace :is([class~="text-slate-300"], [class~="text-slate-400"], [class~="text-slate-500"]) {
-    color: #51667e;
-  }
-  .mobile-workspace :is([class~="text-sky-100"], [class~="text-sky-200"], [class~="text-sky-300"]) {
-    color: #155392;
-  }
-  .mobile-workspace :is([class~="text-amber-50"], [class~="text-amber-100"], [class~="text-amber-200"]) {
-    color: #775115;
-  }
-  .mobile-workspace :is([class~="text-emerald-100"], [class~="text-emerald-200"]) {
-    color: #17684d;
-  }
-  .mobile-workspace [class~="text-rose-300"] {
-    color: #a51d41;
+    background: #254768;
+    color: #fff;
   }
   .mobile-workspace :is(.mobile-surface, .feed-post) {
-    background: #fff;
-    border: 1px solid #d7e1eb;
+    background: #14263e;
+    border: 1px solid #344a63;
     border-radius: 1rem;
-    box-shadow: 0 2px 7px rgb(23 45 69 / 7%);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
     backdrop-filter: none;
   }
   .mobile-workspace .mobile-surface#noutati {
@@ -446,21 +453,6 @@ details[open] > .section-title::after {
   .mobile-workspace .feed-post {
     padding: 1rem;
   }
-  .mobile-workspace .feed-post :is([class~="bg-gradient-to-br"]) {
-    color: #fff;
-  }
-  .mobile-workspace :is([class~="bg-white/5"], [class~="bg-white/10"], [class~="bg-black/20"], [class~="bg-black/25"]) {
-    background-color: #eaf1f8;
-  }
-  .mobile-workspace :is([class~="bg-slate-950/95"], [class~="bg-slate-950/80"], [class~="bg-slate-950/70"], [class~="bg-slate-900/80"]) {
-    background-color: #fff;
-    color: #172d45;
-  }
-  .mobile-workspace :is(input, textarea, select) {
-    color: #172d45;
-    background-color: #f7f9fc;
-    border-color: #cbd9e7;
-  }
   .mobile-workspace .btn {
     border-radius: 0.75rem;
     box-shadow: none;
@@ -468,7 +460,7 @@ details[open] > .section-title::after {
   .mobile-workspace .btn-primary,
   .mobile-workspace .btn-worker {
     background: #195897;
-    border-color: #195897;
+    border-color: #3475b5;
     color: #fff;
   }
   .mobile-workspace .btn-company {
@@ -476,25 +468,12 @@ details[open] > .section-title::after {
     border-color: #d2ae66;
     color: #302208;
   }
-  .mobile-workspace .btn-ghost,
-  .mobile-workspace .silver {
-    background: #e7eff8;
-    border-color: #cad9e8;
-    color: #23486b;
-  }
-  .mobile-workspace .section-title {
-    color: #172d45;
-  }
-  .mobile-workspace .section-title::before {
-    background: #2774bd;
-  }
-  .mobile-workspace .section-title::after {
-    background-color: #416382;
-  }
-  .mobile-workspace .section-title.no-toggle::after {
-    display: none;
+  .mobile-workspace .btn-ghost {
+    background: #203650;
+    border-color: #405770;
+    color: #f1f5f9;
   }
   .mobile-workspace .worker-scroll {
-    background: #e3ebf4;
+    background: #0e1c30;
   }
 }
