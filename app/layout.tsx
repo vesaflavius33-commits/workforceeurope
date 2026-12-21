@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import { AppIntro } from "./app-intro";
 import "./globals.css";
+import "./mobile-design.css";
 import { SITE } from "./seo";
 import { startupImages } from "./startup-images";
 
