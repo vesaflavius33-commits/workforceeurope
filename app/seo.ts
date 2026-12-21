@@ -53,8 +53,8 @@ export const languageUrls = (page: PublicPage): Record<string, string> => ({
 
 export function publicMetadata(page: PublicPage, language?: Language): Metadata {
   const { title: name, description } = TEXTS[language ?? "ro"][page];
-  // Prima pagină fără limbă arată limba fiecăruia: titlul ei este doar numele.
-  const title = page === "/" && !language ? "Fidelis WorkForce" : `${name} | Fidelis WorkForce`;
+  // Prima pagină fără limbă începe cu numele, dar spune și ce este site-ul, pentru căutări și agenții AI.
+  const title = page === "/" && !language ? `Fidelis WorkForce | ${name}` : `${name} | Fidelis WorkForce`;
   const url = publicUrl(page, language);
   return {
     title,

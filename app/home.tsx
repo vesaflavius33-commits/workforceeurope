@@ -30,7 +30,7 @@ function WelcomeIllustration() {
   );
 }
 
-export function Home() {
+export function Home({ offerOpen }: { offerOpen: boolean }) {
   const language = useLanguage();
   const copy = HOME_UI[language];
   const company = companyPageCopy[language];
@@ -60,7 +60,7 @@ export function Home() {
           <WelcomeIllustration />
         </section>
 
-        <HomeLaunchOffer />
+        <HomeLaunchOffer initial={offerOpen} />
 
         <section className="welcome-explore" aria-labelledby="welcome-explore-title">
           <h2 id="welcome-explore-title" className="home-section-title">{copy.explore}</h2>

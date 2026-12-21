@@ -9,10 +9,14 @@ import { PLAN_KEYS, PLAN_PRICES, type Plan } from "./prices";
 import { supabase } from "./supabase";
 
 // Promoția se pornește și se oprește din Panoul admin.
-function useLaunchOffer() {
-  const [open, setOpen] = useState(false);
+// `initial`: ce știa serverul când a pregătit pagina.
+function useLaunchOffer(initial = false) {
+  const [open, setOpen] = useState(initial);
   useEffect(() => {
-    supabase.rpc("launch_offer_open").then(({ data }) => setOpen(data === true));
+    supabase.rpc("launch_offer_open").then(({ data }) => {
+      // Fără răspuns, rămâne ce știa serverul.
+      if (typeof data === "boolean") setOpen(data);
+    });
   }, []);
   return open;
 }
@@ -21,11 +25,11 @@ export const gold = "bg-gradient-to-br from-[#f6ebcd] via-[#d9c28c] to-[#b3975d]
 export const goldText = `${gold} bg-clip-text text-transparent`;
 
 // Oferta de pe pagina de pornire, afișată doar când promoția este activă.
-export function HomeLaunchOffer() {
+export function HomeLaunchOffer({ initial }: { initial: boolean }) {
   const language = useLanguage();
   const p = PLANS[language];
   const copy = HOME_OFFER_COPY[language];
-  const offerOpen = useLaunchOffer();
+  const offerOpen = useLaunchOffer(initial);
   const [localPreview, setLocalPreview] = useState(false);
   useEffect(() => {
     const local = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
