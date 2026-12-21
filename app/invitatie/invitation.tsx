@@ -58,7 +58,7 @@ export function Invitation() {
   const text = problem && (problem === "failed" ? team.errors.failed : team.join[problem]);
 
   return (
-    <PageShell width="max-w-md">
+    <PageShell width="max-w-md" wide>
       <div className={cardClass}>
         {done ? (
           <div role="status" className="text-center">
@@ -68,7 +68,7 @@ export function Invitation() {
         ) : !invitation ? (
           <p role={problem ? "alert" : "status"} className="text-center text-slate-200">{text || t.loading}</p>
         ) : (
-          <form onSubmit={accept} className="grid gap-4">
+          <form onSubmit={accept} className="wide-form grid gap-4">
             <h1 className="text-center text-2xl font-bold">{team.join.title}</h1>
             <p className="break-words text-center text-slate-200">{team.join.text(invitation.company)}</p>
             <Field label={team.join.email}>

@@ -136,7 +136,7 @@ export default function Inregistrare() {
   }
 
   return (
-    <PageShell width="max-w-md">
+    <PageShell width="max-w-md" wide>
       <div className="mb-8 text-center">
         <h1 className="text-4xl font-bold leading-tight">
           {t.registerTitle}{" "}
@@ -152,7 +152,7 @@ export default function Inregistrare() {
 
       <form
         onSubmit={handleSubmit}
-        className="grid gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur"
+        className="wide-form wide-form-3 grid gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur"
       >
         <p className="text-sm text-slate-300">
           <RequiredMark /> {t.requiredFields}
@@ -236,7 +236,7 @@ export default function Inregistrare() {
             {t.certificatesHelp(MAX_FILES, MAX_FILE_MB)}
           </p>
         </fieldset>
-        <label className="flex items-start gap-3 text-sm text-slate-300">
+        <label className="wide-full flex items-start gap-3 text-sm text-slate-300">
           <input
             name="consent"
             type="checkbox"

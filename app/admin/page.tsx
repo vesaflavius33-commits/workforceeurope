@@ -322,7 +322,7 @@ export default function AdminPage() {
   }, [router]);
 
   return (
-    <PageShell width={step === "panel" ? "max-w-4xl" : "max-w-md"}>
+    <PageShell width={step === "panel" ? "max-w-4xl" : "max-w-md"} wide={step === "login"}>
       {step === "loading" && <p role="status" className="text-center text-slate-300">Se încarcă…</p>}
       {step === "login" && <LoginForm />}
       {step === "code" && <PhoneCode onDone={() => setStep("panel")} />}

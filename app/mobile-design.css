@@ -386,10 +386,11 @@
 }
 
 /* Pe calculator, paginile folosesc toată lățimea ecranului; cartelele stau pe câte coloane încap.
-   Formularele scurte (conectare, înregistrare, contact) rămân înguste, ca să se completeze ușor. */
+   Formularele (conectare, înregistrare, contact) își pun câmpurile unul lângă altul. */
 @media (min-width: 1024px) {
   .side-menu-space { padding-inline: 2rem; }
   .workspace-content.max-w-4xl,
+  .workspace-content.wide-page,
   .home-presentation,
   .mobile-surface:not(#noutati),
   .feed-post,
@@ -411,4 +412,13 @@
   /* Numele câmpului și valoarea stau aproape una de alta. */
   .wide-facts { grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); column-gap: 3rem; }
   .mobile-menu-sheet { max-height: min(92dvh, 48rem); }
+  .wide-form { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; column-gap: 1.5rem; row-gap: 1.25rem; padding: 2rem; }
+  .wide-form-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wide-form > :is(h1, h2, p, button, a, textarea, fieldset, .wide-full) { grid-column: 1 / -1; }
+  .wide-form > :is(.btn) { justify-self: center; width: min(100%, 28rem); }
+  .wide-form > input:only-of-type { grid-column: 1 / -1; justify-self: center; max-width: 36rem; }
+  .login-presentation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 28rem; }
+  .login-presentation-header { display: grid; align-content: center; padding: 3rem; }
+  .login-presentation-form { display: grid; align-content: center; justify-items: center; padding: 3rem; }
+  .login-presentation-form > form { width: 100%; max-width: 32rem; }
 }

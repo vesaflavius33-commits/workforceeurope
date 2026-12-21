@@ -56,7 +56,7 @@ export function LoginForm({ styled = false }: { styled?: boolean }) {
     else setSent(true);
   }
 
-  const boxClass = "grid gap-3 app-low:gap-2 app-low:p-3 app-tiny:gap-1.5 app-tiny:p-2.5 rounded-2xl border border-white/10 bg-slate-950/70 p-4 text-left shadow-xl backdrop-blur";
+  const boxClass = "wide-form grid gap-3 app-low:gap-2 app-low:p-3 app-tiny:gap-1.5 app-tiny:p-2.5 rounded-2xl border border-white/10 bg-slate-950/70 p-4 text-left shadow-xl backdrop-blur";
 
   if (resetting) {
     return (

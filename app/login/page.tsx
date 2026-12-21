@@ -25,7 +25,7 @@ export default function LoginPage() {
   }, [account, admin, router]);
 
   return (
-    <PageShell width="max-w-md" homeLink>
+    <PageShell width="max-w-md" wide homeLink>
       <section className="login-presentation">
         <header className="login-presentation-header">
           <div className="login-presentation-brand">Fidelis WorkForce</div>

@@ -75,7 +75,7 @@ export default function Muncitor() {
 
   if (checking) {
     return (
-      <PageShell width="max-w-md" homeLink>
+      <PageShell width="max-w-md" wide homeLink>
         <p className="text-center text-slate-300">{t.loading}</p>
       </PageShell>
     );
@@ -93,14 +93,14 @@ export default function Muncitor() {
   }
 
   return (
-    <PageShell width="max-w-md" homeLink>
+    <PageShell width="max-w-md" wide homeLink>
       {status && (
         <p role="alert" className="mb-4 rounded-xl border border-amber-200/40 bg-slate-950/80 px-4 py-3 text-center text-sm text-amber-50">
           {t.messages[status]}
         </p>
       )}
       <LoginForm />
-      <Link href="/inregistrare" className={`${secondaryButton} mt-4 block`}>
+      <Link href="/inregistrare" className={`${secondaryButton} mt-4 block lg:mx-auto lg:max-w-md`}>
         {t.noWorkerAccount}
       </Link>
     </PageShell>

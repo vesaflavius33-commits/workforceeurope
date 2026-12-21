@@ -27,7 +27,7 @@ export function ConfirmationCard({
   }, []);
 
   return (
-    <PageShell width="max-w-md">
+    <PageShell width="max-w-md" wide>
       <div
         ref={card}
         tabIndex={-1}
@@ -45,7 +45,7 @@ export function ConfirmationCard({
           </p>
         )}
         <p className="mt-4 text-slate-200">{text}</p>
-        <Link href={href} className={`${secondaryButton} mt-8 block`}>
+        <Link href={href} className={`${secondaryButton} mt-8 block lg:mx-auto lg:max-w-md`}>
           {linkText}
         </Link>
       </div>

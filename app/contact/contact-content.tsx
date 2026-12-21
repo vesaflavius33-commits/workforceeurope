@@ -13,7 +13,7 @@ type State = "idle" | "sending" | "sent" | "invalid" | "too_many" | "error";
 export function ContactContent() {
   const t = useTexts();
   return (
-    <PageShell width="max-w-2xl" homeLink>
+    <PageShell width="max-w-2xl" wide homeLink>
       <div className="mb-8 text-center">
         <h1 className="text-4xl font-bold leading-tight">{t.contactTitle}</h1>
         <p className="mt-3 text-slate-300">{t.contactIntro}</p>
@@ -85,7 +85,7 @@ export function ContactForm({ defaultWho = "" }: { defaultWho?: "" | "firma" | "
             }
             send(e.currentTarget);
           }}
-          className="grid gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur"
+          className={`wide-form ${fixedWho ? "" : "wide-form-3"} grid gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur`}
         >
           <input name="name" required minLength={2} maxLength={100} autoComplete="name" placeholder={t.formName} className={inputClass} />
           <input name="email" type="email" required maxLength={200} autoComplete="email" placeholder={t.formEmail} className={inputClass} />

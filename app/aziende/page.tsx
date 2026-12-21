@@ -359,17 +359,17 @@ function Aziende() {
   if (!loggedIn) {
     if (!creating) {
       return (
-        <PageShell width="max-w-md" homeLink>
+        <PageShell width="max-w-md" wide homeLink>
           {status === "sessionExpired" && (
             <p role="alert" className="mb-4 text-center text-amber-200">{t.messages[status]}</p>
           )}
           <LoginForm />
-          <Link href="/aziende?nou" className={`${secondaryButton} mt-4 block`}>{t.createAccount}</Link>
+          <Link href="/aziende?nou" className={`${secondaryButton} mt-4 block lg:mx-auto lg:max-w-md`}>{t.createAccount}</Link>
         </PageShell>
       );
     }
     return (
-      <PageShell width="max-w-md" homeLink>
+      <PageShell width="max-w-md" wide homeLink>
         <div className="mb-8 text-center">
           <span className="rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1 text-sm text-violet-200">
             {t.forCompanies}
@@ -391,7 +391,7 @@ function Aziende() {
             e.preventDefault();
             signUp();
           }}
-          className="grid gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur"
+          className="wide-form wide-form-3 grid gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur"
         >
           <p className="text-sm text-slate-300">
             <RequiredMark /> {t.requiredFields}

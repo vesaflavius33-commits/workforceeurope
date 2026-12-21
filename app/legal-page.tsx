@@ -59,12 +59,12 @@ export function LegalPage({ page }: { page: "privacy" | "termini" }) {
   return (
     <main className="side-menu-space min-h-screen bg-slate-950 px-4 py-8 text-slate-200">
       <Header />
-      <div className="mx-auto max-w-2xl space-y-4">
+      <div className="mx-auto max-w-2xl space-y-4 lg:max-w-none">
         <Link href={link("/")} className={linkClass}>← {t.back}</Link>
         <h1 className="text-3xl font-bold text-white">{title}</h1>
         <p className="text-sm text-slate-400">{t.legal.updated}: {updated}</p>
         {t.legalNotice && <p className="text-sm text-slate-400">{t.legalNotice}</p>}
-        <dl className="grid gap-x-6 gap-y-3 rounded-2xl border border-white/10 bg-white/5 p-5 sm:grid-cols-2">
+        <dl className="grid gap-x-6 gap-y-3 rounded-2xl border border-white/10 bg-white/5 p-5 sm:grid-cols-2 lg:grid-cols-3">
           {COMPANY_KEYS.map((key) => (
             <div key={key} className="min-w-0">
               <dt className="text-sm text-slate-400">{t.legal.company[key]}</dt>
@@ -75,7 +75,7 @@ export function LegalPage({ page }: { page: "privacy" | "termini" }) {
         <p className="leading-relaxed">{intro}</p>
         <nav aria-label={t.legal.contents} className="rounded-2xl border border-white/10 bg-white/5 p-5">
           <h2 className="font-semibold text-white">{t.legal.contents}</h2>
-          <ol className="mt-3 grid list-inside list-decimal gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
+          <ol className="mt-3 grid list-inside list-decimal gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
             {sections.map((section, i) => (
               <li key={i}>
                 <a href={`#s${i + 1}`} className="hover:text-white hover:underline">{section.heading}</a>
@@ -84,8 +84,10 @@ export function LegalPage({ page }: { page: "privacy" | "termini" }) {
           </ol>
         </nav>
         {sections.map((section, i) => (
-          <section key={i} id={`s${i + 1}`} className="scroll-mt-6 space-y-3 border-t border-white/10 pt-6 leading-relaxed">
+          <section key={i} id={`s${i + 1}`} className="scroll-mt-6 border-t border-white/10 pt-6 leading-relaxed lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-x-10">
             <h2 className="text-xl font-semibold text-white">{i + 1}. {section.heading}</h2>
+            {/* Pe ecrane late textul curge pe două coloane, ca rândurile să nu fie prea lungi. */}
+            <div className="mt-3 lg:mt-0 lg:columns-[34rem] lg:gap-10 [&>*]:mb-3">
             {section.text.map((text, j) =>
               Array.isArray(text) ? (
                 <ul key={j} className="list-disc space-y-1.5 pl-9 marker:text-slate-500">
@@ -101,6 +103,7 @@ export function LegalPage({ page }: { page: "privacy" | "termini" }) {
                 </p>
               ),
             )}
+            </div>
           </section>
         ))}
       </div>

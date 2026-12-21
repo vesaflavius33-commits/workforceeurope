@@ -539,10 +539,13 @@ export function PageShell({
   width = "max-w-4xl",
   homeLink = false,
   fit = false,
+  wide = false,
 }: {
   children: React.ReactNode;
   // În aplicație, pagina încape într-un ecran: conținutul pe mijloc, subsolul jos.
   fit?: boolean;
+  // Pagină cu formular: îngustă pe telefon și tabletă, pe toată lățimea pe calculator.
+  wide?: boolean;
   width?: "max-w-md" | "max-w-2xl" | "max-w-4xl";
   // Butonul de întoarcere pe pagina principală, pe paginile de cont.
   homeLink?: boolean;
@@ -571,7 +574,7 @@ export function PageShell({
         }}
       />
       <Header />
-      <div className={`workspace-content mx-auto ${width} ${fit ? "app:flex app:w-full app:flex-1 app:flex-col" : ""}`}>
+      <div className={`workspace-content mx-auto ${width} ${wide ? "wide-page" : ""} ${fit ? "app:flex app:w-full app:flex-1 app:flex-col" : ""}`}>
         {children}
         {/* Butonul de întoarcere stă jos, sub conținut, ca să nu strice partea de sus. */}
         {showBack && (
