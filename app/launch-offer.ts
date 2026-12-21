@@ -6,8 +6,10 @@ export async function launchOfferOpen(): Promise<boolean> {
   "use cache";
   cacheLife({ stale: 300, revalidate: 300, expire: 86400 });
   try {
-    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-    const res = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/rpc/launch_offer_open`, {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if (!url || !key) return false;
+    const res = await fetch(`${url}/rest/v1/rpc/launch_offer_open`, {
       method: "POST",
       headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: "{}",

@@ -85,7 +85,7 @@ export function ContactForm({ defaultWho = "" }: { defaultWho?: "" | "firma" | "
             }
             send(e.currentTarget);
           }}
-          className={`wide-form ${fixedWho ? "" : "wide-form-3"} grid gap-4 rounded-3xl border border-ink/15 bg-white p-6`}
+          className={`wide-form ${fixedWho ? "" : "wide-form-3"} grid gap-4 rounded-3xl border border-[#a8c6c0] bg-gradient-to-br from-[#f2f8f6] to-[#e1eeea] p-6 shadow-sm shadow-ink/10`}
         >
           <input name="name" required minLength={2} maxLength={100} autoComplete="name" placeholder={t.formName} className={inputClass} />
           <input name="email" type="email" required maxLength={200} autoComplete="email" placeholder={t.formEmail} className={inputClass} />

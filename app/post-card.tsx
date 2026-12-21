@@ -46,32 +46,36 @@ export function PostCard({ industry, who, sub, at, verified = false, tag, fits =
   const ago = useAgo();
   const look = industryLook(industry);
   return (
-    <article className={`feed-post poster flex min-w-0 flex-col rounded-3xl p-5 ${look.bg}`}>
-      <SectorArt art={look.art} />
+    <article className={`feed-post flex min-w-0 flex-col rounded-2xl border p-5 text-ink shadow-sm shadow-ink/10 transition hover:shadow-md hover:shadow-ink/15 ${look.cardBg}`}>
       <div className="flex items-start justify-between gap-3 text-sm">
-        <p className="flex min-w-0 flex-wrap gap-1.5">
-          <span className="rounded-full bg-ink px-3 py-0.5 text-xs font-semibold text-white">{tag}</span>
-          {fits && <span className="rounded-full bg-white/70 px-3 py-0.5 text-xs font-semibold">★ {j.fits}</span>}
-        </p>
-        <span className="shrink-0 text-xs">{ago(at)}</span>
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className={`grid size-9 shrink-0 place-items-center rounded-xl border shadow-xs ${look.iconBg}`}>
+            <SectorArt art={look.art} className="size-4.5" />
+          </span>
+          <p className="flex min-w-0 flex-wrap items-center gap-1.5">
+            <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-semibold text-white">{tag}</span>
+            {fits && <span className="rounded-full border border-[#d4a32c] bg-[#ffc629]/85 px-2.5 py-0.5 text-xs font-semibold text-ink">★ {j.fits}</span>}
+          </p>
+        </div>
+        <span className="shrink-0 pt-1 text-xs font-medium text-ink/70">{ago(at)}</span>
       </div>
-      <h3 className="mt-3 break-words text-2xl font-bold leading-tight sm:text-[1.7rem]">{title}</h3>
-      {price && <p className="mt-1 break-words text-lg font-bold">{price}</p>}
+      <h3 className="mt-3.5 break-words text-xl font-bold leading-snug text-ink sm:text-2xl">{title}</h3>
+      {price && <p className="mt-1 break-words text-lg font-bold text-petrol">{price}</p>}
       {who && (
-        <p className="mt-2 break-words text-sm font-semibold">
+        <p className="mt-2 break-words text-sm font-semibold text-ink">
           {who}
           {verified && (
-            <span role="img" aria-label={j.verified} title={j.verified} className="ml-1.5 inline-grid size-4 place-items-center align-[-0.15em] rounded-full bg-ink text-[0.6rem] font-bold text-white">✓</span>
+            <span role="img" aria-label={j.verified} title={j.verified} className="ml-1.5 inline-grid size-4 place-items-center align-[-0.15em] rounded-full bg-petrol text-[0.6rem] font-bold text-white">✓</span>
           )}
         </p>
       )}
-      <p className={`break-words text-sm ${who ? "" : "mt-1"}`}>{sub}</p>
+      <p className={`break-words text-sm text-ink/75 ${who ? "" : "mt-1"}`}>{sub}</p>
       {facts.length > 0 && (
-        <ul className="mt-3 flex flex-wrap gap-1.5 text-[0.8rem] font-medium">
-          {facts.map((f) => <li key={f} className="max-w-full break-words rounded-full bg-white/55 px-3 py-1">{f}</li>)}
+        <ul className="mt-3.5 flex flex-wrap gap-1.5 text-[0.8rem] font-medium text-ink">
+          {facts.map((f) => <li key={f} className="max-w-full break-words rounded-lg border border-ink/12 bg-white/80 px-2.5 py-1">{f}</li>)}
         </ul>
       )}
-      {text && <p className="mt-3 whitespace-pre-line break-words text-sm">{text}</p>}
+      {text && <p className="mt-3.5 whitespace-pre-line break-words text-sm leading-relaxed text-ink/80">{text}</p>}
       {children && <div className="mt-auto grid gap-2.5 pt-4">{children}</div>}
     </article>
   );

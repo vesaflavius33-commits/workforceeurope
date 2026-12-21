@@ -28,7 +28,7 @@ export const secondaryButton =
   "btn btn-ghost px-5 py-3";
 
 export const cardClass =
-  "mobile-surface rounded-2xl border border-ink/15 bg-white p-5";
+  "mobile-surface rounded-2xl border border-[#b4cbc7] bg-gradient-to-br from-[#f2f8f6] to-[#e1eeea] p-5 shadow-sm shadow-ink/10";
 
 export function Footer() {
   const t = useTexts();
@@ -151,9 +151,9 @@ export function AccountWelcome({
           <a
             key={tile.href}
             href={tile.href}
-            className="edge-card group flex min-h-[5.5rem] items-center gap-4 rounded-xl border border-ink/15 bg-white px-4 py-3 transition hover:border-petrol/40 hover:bg-ink/10"
+            className="edge-card group flex min-h-[5.5rem] items-center gap-4 rounded-2xl border border-[#a8c6c0] bg-gradient-to-br from-[#eef7f4] to-[#dcece7] px-4 py-3.5 shadow-sm shadow-ink/10 transition hover:border-petrol hover:from-[#e4f2ed] hover:to-[#cde4dc] hover:shadow-md hover:shadow-ink/14"
           >
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl silver [&_svg]:size-6">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-ink text-sun shadow-xs [&_svg]:size-5">
               <Icon name={tile.icon} />
             </span>
             <span className="min-w-0 flex-1">

@@ -15,14 +15,12 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-site), Arial, sans-serif;
-  /* Culorile site-ului: verde petrol pentru text și acțiuni, galben de vestă pentru ce este ales,
-     fundal cald și patru culori de afiș pentru domenii. */
+  --font-sans: var(--font-site), system-ui, -apple-system, sans-serif;
   --color-ink: #0d3b3e;
   --color-ink-soft: #45605f;
   --color-petrol: #0f6a68;
   --color-cream: #f5f2ea;
-  --color-sand: #e6dfcd;
+  --color-sand: #d9d3c4;
   --color-sun: #ffc629;
   --color-clay: #fa9468;
   --color-mint: #a9d8c8;
@@ -37,16 +35,11 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-site), Arial, sans-serif;
+  font-family: var(--font-site), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Fontul are spații înguste, iar „î” le acoperă. Pe fiecare element, ca să țină cont de mărimea lui. */
-* {
-  word-spacing: 0.1em;
-}
-
-/* Butoanele site-ului: pastilă rotunjită, în culori pline.
-   În stratul „components”, ca mărimile (px-, py-, w-) puse în cod să le poată schimba. */
+/* Butoanele site-ului. */
 @layer components {
   .btn {
     display: inline-flex;
@@ -56,17 +49,17 @@ body {
     border: 1px solid transparent;
     border-radius: 9999px;
     color: #fff;
-    font-weight: 600;
+    font-weight: 700;
     text-align: center;
     cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease,
-      background-color 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.15s ease, filter 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
   }
   .btn:hover {
     transform: translateY(-1px);
+    filter: brightness(1.04);
   }
   .btn:active {
-    transform: translateY(0) scale(0.98);
+    transform: translateY(0);
   }
   .btn:disabled {
     opacity: 0.55;
@@ -74,47 +67,34 @@ body {
     cursor: not-allowed;
   }
   .btn:focus-visible {
-    outline: 3px solid #0f6a68;
+    outline: 2px solid #0f6a68;
     outline-offset: 2px;
   }
 
-  /* Ce este ales (meniu, liste, iconițe): galben de vestă. */
   .silver {
-    color: #3b2a00;
-    background-color: #ffc629;
+    color: #0d3b3e;
+    background-color: #a9d8c8;
   }
-  /* Acțiunea principală: verde petrol. */
   .btn-primary {
     background-color: #0d3b3e;
   }
-  .btn-primary:hover {
-    background-color: #14565a;
-  }
-  /* Intrarea pe site și publicarea: galben. */
   .btn-worker,
   .btn-company {
-    color: #3b2a00;
+    color: #0d3b3e;
     background-color: #ffc629;
   }
-  .btn-worker:hover,
-  .btn-company:hover {
-    background-color: #ffd561;
-  }
-  /* Acțiuni secundare. */
   .btn-ghost {
     color: #0d3b3e;
     background-color: #fff;
-    border-color: rgb(13 59 62 / 0.35);
+    border-color: rgb(13 59 62 / 0.25);
   }
   .btn-ghost:hover {
-    background-color: #e3efeb;
-    border-color: #0d3b3e;
+    background-color: #f5f2ea;
   }
 }
 
-/* Pe verde petrol, acțiunea principală și conturul de focus sunt galbene. */
 .bg-ink .btn-primary {
-  color: #3b2a00;
+  color: #0d3b3e;
   background-color: #ffc629;
 }
 .bg-ink :focus-visible,
@@ -122,7 +102,6 @@ body {
   outline-color: #ffc629;
 }
 
-/* Anunțul-afiș: fundal în culoarea domeniului, cu desenul lui în colț. */
 .poster {
   position: relative;
   isolation: isolate;
@@ -130,16 +109,10 @@ body {
   color: #0d3b3e;
 }
 .poster-art {
-  position: absolute;
-  z-index: -1;
-  right: -1.25rem;
-  top: 2.25rem;
-  width: 10.5rem;
-  height: 10.5rem;
-  opacity: 0.2;
+  display: none;
 }
 .poster .btn-ghost {
-  background-color: rgb(255 255 255 / 0.55);
+  background-color: rgb(255 255 255 / 0.72);
 }
 .poster .btn-ghost:hover {
   background-color: #fff;
@@ -153,8 +126,7 @@ body {
   background: #fff;
 }
 
-/* Titlurile chenarelor care se deschid (Profilul firmei, Forță de muncă...):
-   o bară colorată în stânga, textul mai mare și o săgeată rotundă în dreapta. */
+/* Titlurile chenarelor care se deschid: o linie galbenă la stânga și o săgeată la dreapta. */
 .section-title {
   display: flex;
   align-items: center;
@@ -163,34 +135,33 @@ body {
   list-style: none;
   font-size: 1.125rem;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.25;
+}
+.section-title::before {
+  content: "";
+  width: 0.35rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: #ffc629;
 }
 .section-title::-webkit-details-marker {
   display: none;
 }
-.section-title::before {
-  content: "";
-  width: 0.3rem;
-  height: 1.6rem;
-  flex-shrink: 0;
-  border-radius: 9999px;
-  background-color: #ffc629;
-}
 .section-title::after {
   content: "";
   margin-left: auto;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2rem;
+  height: 2rem;
   flex-shrink: 0;
   border-radius: 9999px;
-  border: 1px solid rgb(13 59 62 / 0.3);
-  background: #fff
+  background: rgb(13 59 62 / 0.08)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%230d3b3e'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z'/%3E%3C/svg%3E")
-    center / 1.15rem no-repeat;
-  transition: transform 0.3s ease, background-color 0.2s ease;
+    center / 1.1rem no-repeat;
+  transition: transform 0.2s ease, background-color 0.15s ease;
 }
 .section-title:hover::after {
-  background-color: #e3efeb;
+  background-color: rgb(13 59 62 / 0.14);
 }
 details[open] > .section-title::after {
   transform: rotate(180deg);
@@ -198,41 +169,40 @@ details[open] > .section-title::after {
 
 /* Bara de sus stă peste pagină, pe telefon și pe calculator: conținutul începe sub ea. */
 html {
-  scroll-padding-top: calc(4.5rem + env(safe-area-inset-top, 0px));
+  scroll-padding-top: calc(4.75rem + env(safe-area-inset-top, 0px));
 }
 .side-menu-space {
-  padding-top: calc(6rem + env(safe-area-inset-top, 0px));
+  padding-top: calc(5.75rem + env(safe-area-inset-top, 0px));
 }
 .workspace-mobile-nav {
   background: #0d3b3e;
-  color: #cfe0dc;
-  border-color: #0d3b3e;
-  padding-top: calc(0.3rem + env(safe-area-inset-top, 0px));
-  padding-bottom: 0.3rem;
-  box-shadow: 0 3px 14px rgb(0 0 0 / 25%);
+  color: rgb(255 255 255 / 0.8);
+  border-color: rgb(255 255 255 / 0.14);
+  padding-top: calc(0.35rem + env(safe-area-inset-top, 0px));
+  padding-bottom: 0.35rem;
 }
 .workspace-mobile-nav a {
-  min-height: 3.25rem;
+  min-height: 3.1rem;
 }
-/* Pagina deschisă: iconița stă pe o pastilă galbenă. */
 .workspace-mobile-nav svg {
   box-sizing: content-box;
-  padding: 0.15rem 0.75rem;
+  padding: 0.2rem 0.65rem;
   border-radius: 9999px;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 .workspace-mobile-nav [aria-current="page"] {
-  color: #fff;
+  color: #ffc629;
 }
 .workspace-mobile-nav [aria-current="page"] svg {
-  background: #ffc629;
-  color: #3b2a00;
+  background: rgb(255 198 41 / 0.18);
+  color: #ffc629;
 }
 .workspace-mobile-nav :focus-visible {
   outline: 2px solid #ffc629;
 }
 @media (hover: hover) {
   .workspace-mobile-nav :is(a, button):not([aria-current="page"]):hover {
-    background: #14565a;
+    background: rgb(255 255 255 / 0.09);
     color: #fff;
   }
 }
@@ -373,7 +343,7 @@ html {
   .mobile-workspace {
     background: #f5f2ea;
     color: #0d3b3e;
-    padding: calc(5.5rem + env(safe-area-inset-top, 0px)) 0 env(safe-area-inset-bottom, 0px);
+    padding: calc(5.25rem + env(safe-area-inset-top, 0px)) 0 env(safe-area-inset-bottom, 0px);
     min-height: 100dvh;
   }
   .mobile-workspace .workspace-background,
@@ -395,7 +365,7 @@ html {
     padding: calc(0.65rem + env(safe-area-inset-top, 0px)) 1rem 0.65rem;
     background: #0d3b3e;
     color: #fff;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+    box-shadow: 0 2px 8px rgb(13 59 62 / 0.16);
   }
   .mobile-workspace .workspace-menu-button {
     display: grid;
@@ -404,7 +374,7 @@ html {
     height: 2.75rem;
     flex-shrink: 0;
     border: 1px solid #d9d3c4;
-    border-radius: 0.8rem;
+    border-radius: 0.75rem;
     background: #fff;
     color: #0d3b3e;
   }
@@ -419,7 +389,7 @@ html {
     min-width: 0;
     color: #fff;
     font-size: 1.12rem;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.03em;
   }
   .mobile-workspace .workspace-brand > span {
     display: grid;
@@ -428,8 +398,8 @@ html {
     height: 2.15rem;
     flex-shrink: 0;
     border: 1px solid #ffc629;
-    border-radius: 0.65rem;
-    background: #14565a;
+    border-radius: 0.55rem;
+    background: #0f6a68;
     color: #ffc629;
     font-weight: 800;
   }
@@ -447,8 +417,8 @@ html {
     overflow-wrap: anywhere;
   }
   .mobile-workspace .workspace-content h1 {
-    font-size: clamp(1.45rem, 6.6vw, 2.1rem);
-    line-height: 1.18;
+    font-size: clamp(1.5rem, 6vw, 2.25rem);
+    line-height: 1.15;
     max-width: 100%;
   }
   .mobile-workspace .workspace-content :is(.grid, .flex) > * {
@@ -459,19 +429,19 @@ html {
     min-width: 0;
     color: #0d3b3e;
     background-color: #fff;
-    border-color: #8a9d9a;
+    border-color: rgb(13 59 62 / 0.3);
   }
   .mobile-workspace .workspace-content :is(input, textarea)::placeholder {
-    color: #5c6f70;
+    color: #45605f;
   }
   .mobile-workspace :is(.mobile-surface, .feed-post) {
-    border: 1px solid #d9d3c4;
+    border: 1px solid #a8c6c0;
     border-radius: 1rem;
-    box-shadow: none;
+    box-shadow: 0 2px 8px -3px rgb(13 59 62 / 0.12);
     backdrop-filter: none;
   }
   .mobile-workspace .mobile-surface {
-    background: #fff;
+    background: linear-gradient(145deg, #f2f8f6 0%, #e1eeea 100%);
   }
   .mobile-workspace .mobile-surface#noutati {
     background: transparent;

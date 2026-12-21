@@ -371,10 +371,7 @@ function Aziende() {
     return (
       <PageShell width="max-w-md" wide homeLink>
         <div className="mb-8 text-center">
-          <span className="rounded-full border border-petrol/40 bg-mint/40 px-4 py-1 text-sm text-petrol">
-            {t.forCompanies}
-          </span>
-          <h1 className="mt-5 text-4xl font-bold leading-tight">
+          <h1 className="text-4xl font-bold leading-tight">
             {t.accountTitle}{" "}
             <span className="text-petrol">
               {t.accountTitleAccent}

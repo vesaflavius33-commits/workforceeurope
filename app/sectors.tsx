@@ -21,53 +21,60 @@ const ART = {
   star: "M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.4 20.3l1.2-6.3L3 9.6l6.3-.8z",
 } as const;
 
-type Look = { bg: string; art: keyof typeof ART };
+type Look = { bg: string; cardBg: string; iconBg: string; art: keyof typeof ART };
 
 // În ordinea grupelor din app/industries.ts.
 const GROUPS: Look[] = [
-  { bg: "bg-sun", art: "crane" },
-  { bg: "bg-sun", art: "bolt" },
-  { bg: "bg-lilac", art: "factory" },
-  { bg: "bg-mint", art: "truck" },
-  { bg: "bg-mint", art: "wheel" },
-  { bg: "bg-mint", art: "leaf" },
-  { bg: "bg-clay", art: "fork" },
-  { bg: "bg-clay", art: "bag" },
-  { bg: "bg-mint", art: "spark" },
-  { bg: "bg-lilac", art: "case" },
-  { bg: "bg-lilac", art: "screen" },
-  { bg: "bg-sun", art: "ruler" },
-  { bg: "bg-clay", art: "heart" },
+  { bg: "bg-sun", cardBg: "bg-gradient-to-br from-[#fff7e0] to-[#fae6ae] border-[#e2be68]", iconBg: "bg-[#0d3b3e] border-[#0d3b3e] text-[#ffc629]", art: "crane" },
+  { bg: "bg-sun", cardBg: "bg-gradient-to-br from-[#fff7e0] to-[#fae6ae] border-[#e2be68]", iconBg: "bg-[#0d3b3e] border-[#0d3b3e] text-[#ffc629]", art: "bolt" },
+  { bg: "bg-lilac", cardBg: "bg-gradient-to-br from-[#f1edf9] to-[#dfd5f0] border-[#b7a7d6]", iconBg: "bg-[#4f3b78] border-[#4f3b78] text-white", art: "factory" },
+  { bg: "bg-mint", cardBg: "bg-gradient-to-br from-[#e7f6f0] to-[#c7e6da] border-[#82baa5]", iconBg: "bg-[#0f6a68] border-[#0f6a68] text-white", art: "truck" },
+  { bg: "bg-mint", cardBg: "bg-gradient-to-br from-[#e7f6f0] to-[#c7e6da] border-[#82baa5]", iconBg: "bg-[#0f6a68] border-[#0f6a68] text-white", art: "wheel" },
+  { bg: "bg-mint", cardBg: "bg-gradient-to-br from-[#e7f6f0] to-[#c7e6da] border-[#82baa5]", iconBg: "bg-[#0f6a68] border-[#0f6a68] text-white", art: "leaf" },
+  { bg: "bg-clay", cardBg: "bg-gradient-to-br from-[#fff1e9] to-[#f8d7c5] border-[#df9f7d]", iconBg: "bg-[#a84c2a] border-[#a84c2a] text-white", art: "fork" },
+  { bg: "bg-clay", cardBg: "bg-gradient-to-br from-[#fff1e9] to-[#f8d7c5] border-[#df9f7d]", iconBg: "bg-[#a84c2a] border-[#a84c2a] text-white", art: "bag" },
+  { bg: "bg-mint", cardBg: "bg-gradient-to-br from-[#e7f6f0] to-[#c7e6da] border-[#82baa5]", iconBg: "bg-[#0f6a68] border-[#0f6a68] text-white", art: "spark" },
+  { bg: "bg-lilac", cardBg: "bg-gradient-to-br from-[#f1edf9] to-[#dfd5f0] border-[#b7a7d6]", iconBg: "bg-[#4f3b78] border-[#4f3b78] text-white", art: "case" },
+  { bg: "bg-lilac", cardBg: "bg-gradient-to-br from-[#f1edf9] to-[#dfd5f0] border-[#b7a7d6]", iconBg: "bg-[#4f3b78] border-[#4f3b78] text-white", art: "screen" },
+  { bg: "bg-sun", cardBg: "bg-gradient-to-br from-[#fff7e0] to-[#fae6ae] border-[#e2be68]", iconBg: "bg-[#0d3b3e] border-[#0d3b3e] text-[#ffc629]", art: "ruler" },
+  { bg: "bg-clay", cardBg: "bg-gradient-to-br from-[#fff1e9] to-[#f8d7c5] border-[#df9f7d]", iconBg: "bg-[#a84c2a] border-[#a84c2a] text-white", art: "heart" },
 ];
-const OTHER: Look = { bg: "bg-sand", art: "star" };
+const OTHER: Look = { bg: "bg-sand", cardBg: "bg-gradient-to-br from-[#f2eee4] to-[#e4dcc7] border-[#c4b99f]", iconBg: "bg-[#0d3b3e] border-[#0d3b3e] text-white", art: "star" };
 
 export const industryLook = (id: string) => GROUPS[industryGroup(id)] ?? OTHER;
 
-export function SectorArt({ art, className = "poster-art" }: { art: keyof typeof ART; className?: string }) {
+export function SectorArt({ art, className = "size-5" }: { art: keyof typeof ART; className?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
       <path d={ART[art]} />
     </svg>
   );
 }
 
 const SECTORS = [
-  { key: "constructii", bg: "bg-sun", art: "crane" },
-  { key: "transport", bg: "bg-mint", art: "truck" },
-  { key: "servicii", bg: "bg-clay", art: "fork" },
-  { key: "productie", bg: "bg-lilac", art: "factory" },
+  { key: "constructii", cardBg: "border-[#e2be68] bg-gradient-to-br from-[#fff7e0] to-[#fae6ae]", iconBg: "bg-[#0d3b3e] text-[#ffc629]", art: "crane" },
+  { key: "transport", cardBg: "border-[#82baa5] bg-gradient-to-br from-[#e7f6f0] to-[#c7e6da]", iconBg: "bg-[#0f6a68] text-white", art: "truck" },
+  { key: "servicii", cardBg: "border-[#df9f7d] bg-gradient-to-br from-[#fff1e9] to-[#f8d7c5]", iconBg: "bg-[#a84c2a] text-white", art: "fork" },
+  { key: "productie", cardBg: "border-[#b7a7d6] bg-gradient-to-br from-[#f1edf9] to-[#dfd5f0]", iconBg: "bg-[#4f3b78] text-white", art: "factory" },
 ] as const;
 
-// Domeniile, ca patru afișe lipite unul de altul.
+// Domeniile, în cartele colorate curat, cu contrast bun față de bara de meniu și fără desene în fundal.
 export function SectorTiles() {
   const t = useTexts();
   return (
-    <div className="edge-card grid grid-cols-1 overflow-hidden rounded-3xl sm:grid-cols-2 lg:grid-cols-4">
-      {SECTORS.map(({ key, bg, art }) => (
-        <div key={key} className={`poster min-h-36 p-5 ${bg}`}>
-          <SectorArt art={art} />
-          <h3 className="max-w-[80%] text-balance text-xl font-bold leading-tight">{t.categories[key].label}</h3>
-          <p className="mt-2 max-w-[85%] text-sm leading-relaxed">{t.categories[key].examples}</p>
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      {SECTORS.map(({ key, cardBg, iconBg, art }) => (
+        <div
+          key={key}
+          className={`edge-card flex items-start gap-3.5 rounded-2xl border p-4 shadow-sm shadow-ink/10 transition hover:-translate-y-0.5 hover:shadow-md hover:shadow-ink/12 sm:p-5 ${cardBg}`}
+        >
+          <span className={`grid size-10 shrink-0 place-items-center rounded-xl shadow-xs ${iconBg}`}>
+            <SectorArt art={art} className="size-5" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h3 className="text-balance text-base font-bold leading-snug text-ink">{t.categories[key].label}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-ink/80">{t.categories[key].examples}</p>
+          </div>
         </div>
       ))}
     </div>

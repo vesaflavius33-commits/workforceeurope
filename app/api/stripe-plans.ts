@@ -1,7 +1,25 @@
 import Stripe from "stripe";
 import { PLAN_KEYS, PLAN_PRICES, type Plan } from "../prices";
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+let stripeClient: Stripe | null = null;
+function getStripe(): Stripe {
+  if (!stripeClient) {
+    const key = process.env.STRIPE_SECRET_KEY;
+    if (!key) {
+      throw new Error("STRIPE_SECRET_KEY is not configured.");
+    }
+    stripeClient = new Stripe(key);
+  }
+  return stripeClient;
+}
+
+export const stripe: Stripe = new Proxy({} as Stripe, {
+  get(_target, prop) {
+    const client = getStripe();
+    const value = Reflect.get(client, prop, client);
+    return typeof value === "function" ? value.bind(client) : value;
+  },
+});
 
 // Cum apare abonamentul pe pagina de plată și pe factură; la fel în toate limbile.
 const NAMES: Record<Plan, string> = {

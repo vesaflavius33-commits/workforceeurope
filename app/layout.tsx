@@ -7,7 +7,7 @@ import { SITE } from "./seo";
 import { startupImages } from "./startup-images";
 
 // latin-ext conține literele românești (ă, ș, ț).
-const font = Outfit({ subsets: ["latin", "latin-ext"], variable: "--font-site" });
+const font = Outfit({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600", "700"], variable: "--font-site" });
 
 export const metadata: Metadata = {
   title: "Fidelis WorkForce",
