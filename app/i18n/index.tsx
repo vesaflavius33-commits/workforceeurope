@@ -86,7 +86,7 @@ export function categoryLabel(t: Texts, language: Language, key: string) {
 }
 
 // `up`: lista se deschide în sus (în josul meniului lateral).
-export function LanguageSwitcher({ up = false }: { up?: boolean }) {
+export function LanguageSwitcher() {
   const language = useLanguage();
   const route = useContext(RouteLanguageContext);
   const pathname = usePathname();
@@ -122,14 +122,14 @@ export function LanguageSwitcher({ up = false }: { up?: boolean }) {
 
   // Deschisă, lista stă deasupra butonului „Conectat” (z-40).
   return (
-    <div ref={root} className={`relative text-xs ${up ? "w-full" : "w-36"} ${open ? "z-50" : "z-30"}`}>
+    <div ref={root} className={`relative w-44 text-sm ${open ? "z-50" : "z-30"}`}>
       <button
         ref={button}
         type="button"
         aria-label={`${TEXTS[language].language}: ${LANGUAGES[language]}`}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between rounded-full border border-ink/15 bg-cream px-3 py-1.5 text-ink transition hover:bg-ink/10"
+        className="flex w-full items-center justify-between rounded-full border border-ink/30 bg-white px-3 py-2 text-ink transition hover:bg-ink/10"
       >
         <span className="flex items-center gap-2">
           <Flag language={language} />
@@ -144,7 +144,7 @@ export function LanguageSwitcher({ up = false }: { up?: boolean }) {
         </svg>
       </button>
       {open && (
-        <ul className={`absolute left-0 ${up ? "bottom-full mb-2" : "top-full mt-2"} w-full space-y-1 rounded-2xl border border-ink/15 bg-white p-1.5 shadow-2xl`}>
+        <ul className="absolute left-0 top-full mt-2 w-full space-y-1 rounded-2xl border border-ink/15 bg-white p-1.5 shadow-2xl">
           {(Object.keys(LANGUAGES) as Language[]).map((key) => (
             <li key={key}>
               <button

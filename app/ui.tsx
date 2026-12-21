@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
@@ -316,10 +315,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
     return (
       <div className="flex h-full flex-col gap-4 p-4">
         <div className="flex items-center justify-between">
-          <span className="flex items-center gap-2.5 text-sm font-semibold uppercase tracking-[0.2em] text-ink-soft">
-            <Image src="/aplicatie/glob-192.png" alt="" width={28} height={28} className="size-7" />
-            {t.menuOpen}
-          </span>
+          <LanguageSwitcher />
           <button
             type="button"
             onClick={() => setOpen(false)}
@@ -420,9 +416,6 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
         </div>
         )}
 
-        <div className="mt-auto border-t border-ink/15 pt-4">
-          <LanguageSwitcher up />
-        </div>
       </div>
     );
   }
