@@ -318,11 +318,8 @@ details[open] > .section-title::after {
   .mobile-workspace {
     background: #0b1728;
     color: #f1f5f9;
-    padding: env(safe-area-inset-top, 0px) 0 calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    padding: calc(5.5rem + env(safe-area-inset-top, 0px)) 0 env(safe-area-inset-bottom, 0px);
     min-height: 100dvh;
-  }
-  .mobile-workspace.mobile-account {
-    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
   }
   .mobile-workspace .workspace-background,
   .mobile-workspace .workspace-desktop-header,
@@ -351,7 +348,7 @@ details[open] > .section-title::after {
   }
   .mobile-workspace .mobile-menu-sheet {
     max-height: min(85dvh, 42rem);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-top: env(safe-area-inset-top, 0px);
   }
   .mobile-workspace .workspace-mobile-header {
     display: none;
@@ -433,17 +430,18 @@ details[open] > .section-title::after {
   .mobile-workspace .workspace-content :is(input, textarea)::placeholder {
     color: #a9b9cb;
   }
-  .mobile-workspace .workspace-bottom-nav {
+  .mobile-workspace .workspace-mobile-nav {
     background: #10243e;
     color: #c4d2e3;
     border-color: #405770;
-    padding-top: 0.3rem;
-    box-shadow: 0 -3px 14px rgb(0 0 0 / 25%);
+    padding-top: calc(0.3rem + env(safe-area-inset-top, 0px));
+    padding-bottom: 0.3rem;
+    box-shadow: 0 3px 14px rgb(0 0 0 / 25%);
   }
-  .mobile-workspace .workspace-bottom-nav a {
+  .mobile-workspace .workspace-mobile-nav a {
     min-height: 3.25rem;
   }
-  .mobile-workspace .workspace-bottom-nav [aria-current="page"] {
+  .mobile-workspace .workspace-mobile-nav [aria-current="page"] {
     background: #254768;
     color: #fff;
   }

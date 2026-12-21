@@ -301,7 +301,17 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
             { href: link("/login"), icon: "key", label: t.signIn },
           ];
 
-  if (admin) items.unshift({ href: "/admin", icon: "panel", label: "Panou admin" });
+  const adminPanel = admin && pathname === "/admin";
+  const adminItems: MenuItem[] = [
+    { href: "/admin", icon: "home", label: "Acasă" },
+    { href: "/admin#verificari", icon: "panel", label: "Verificări" },
+    { href: "/admin#cereri", icon: "chat", label: "Cereri" },
+    { href: "/admin#firme", icon: "building", label: "Firme" },
+    { href: "/admin#muncitori", icon: "user", label: "Muncitori" },
+    { href: "/admin#siguranta", icon: "key", label: "Siguranță" },
+  ];
+  if (adminPanel) items.splice(0, items.length, ...adminItems);
+  else if (admin) items.unshift({ href: "/admin", icon: "panel", label: "Panou admin" });
 
   async function signOut() {
     // Notificările contului nu mai vin pe acest dispozitiv; fără internet, ieșirea nu așteaptă după ele.
@@ -499,7 +509,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
       )}
 
       {!account && !admin && (
-        <nav aria-label={t.menuOpen} className="workspace-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t px-1 pb-[max(0.35rem,env(safe-area-inset-bottom))] pt-1 lg:hidden">
+        <nav aria-label={t.menuOpen} className="workspace-mobile-nav fixed inset-x-0 top-0 z-40 grid grid-cols-5 border-b px-1 lg:hidden">
           {[...items.slice(0, 3), ...items.slice(4, 5)].map((item) => {
             const active = pathname === item.href;
             return (
@@ -514,10 +524,10 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
         </nav>
       )}
 
-      {account && !admin && (
+      {account && !adminPanel && (
         <nav
           aria-label={t.menuOpen}
-          className="workspace-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-sky-200/20 bg-[#10243e] px-1 pb-[max(0.35rem,env(safe-area-inset-bottom))] pt-1 text-slate-300 shadow-[0_-4px_18px_rgba(2,6,23,0.35)] lg:hidden"
+          className="workspace-mobile-nav fixed inset-x-0 top-0 z-40 grid grid-cols-5 border-b px-1 lg:hidden"
         >
           {(account === "company"
             ? ["/aziende", "/aziende#personal", "/aziende#parteneriate", "/aziende#mesaje"]
@@ -544,7 +554,24 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
         </nav>
       )}
 
-      {/* Telefon: meniul complet se deschide din bara de jos. */}
+      {adminPanel && (
+        <nav aria-label={t.menuOpen} className="workspace-mobile-nav fixed inset-x-0 top-0 z-40 grid grid-cols-5 border-b px-1 lg:hidden">
+          {adminItems.slice(0, 4).map((item) => {
+            const fragment = item.href.split("#")[1] ?? "";
+            const active = fragment === hash || (!fragment && (hash === "acasa" || hash === ""));
+            return (
+              <a key={item.href} href={item.href} aria-current={active ? "page" : undefined}
+                className="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-center text-[0.65rem] font-semibold leading-tight">
+                <Icon name={item.icon} />
+                <span>{item.label}</span>
+              </a>
+            );
+          })}
+          {mobileMenuButton}
+        </nav>
+      )}
+
+      {/* Telefon: meniul complet se deschide din bara de sus. */}
       <div className={`fixed inset-0 z-50 lg:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open} inert={!open}>
         <div
           onClick={() => setOpen(false)}
@@ -552,7 +579,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
         />
         <aside
           role="dialog" aria-modal={open ? true : undefined} aria-label={t.menuOpen}
-          className={`mobile-menu-sheet absolute inset-x-0 bottom-0 overflow-y-auto rounded-t-2xl border border-white/10 bg-slate-950 text-white shadow-2xl transition-transform duration-300 ${open ? "translate-y-0" : "translate-y-full"}`}
+          className={`mobile-menu-sheet absolute inset-x-0 top-0 overflow-y-auto rounded-b-2xl border border-white/10 bg-slate-950 text-white shadow-2xl transition-transform duration-300 ${open ? "translate-y-0" : "-translate-y-full"}`}
         >
           {panel(false, true)}
         </aside>
