@@ -233,18 +233,18 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
       ? "text-red-300"
       : "text-emerald-300";
 
+  const statusText = saved.available
+    ? availabilityText(t, language, saved) ?? t.chooseAvailability
+    : t.profileHidden;
+
   return (
     <>
-      {/* La „Mesaje”, locul este al discuției, ca să încapă pe ecran. */}
-      {section !== "mesaje" && section !== "noutati" && (
-        <>
+      {/* La „Mesaje”, locul este al discuției, ca să încapă pe ecran. În „Contul meu”, numele stă sub titlu. */}
+      {!["mesaje", "noutati", "contul-meu"].includes(section) && (
+        <div className={section === "acasa" ? "lg:hidden" : ""}>
           <h1 className="text-3xl font-bold">{t.hello(saved.full_name)}</h1>
-          <p className={`mb-6 mt-2 font-semibold ${statusColor}`}>
-            {saved.available
-              ? availabilityText(t, language, saved) ?? t.chooseAvailability
-              : t.profileHidden}
-          </p>
-        </>
+          <p className={`mb-6 mt-2 font-semibold ${statusColor}`}>{statusText}</p>
+        </div>
       )}
 
       {/* „grid-cols-1”: coloana nu se lățește după un nume lung, deci pagina rămâne cât telefonul. */}
@@ -253,6 +253,12 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
           <div className={section === "acasa" ? "hidden lg:block" : ""}>
           <AccountWelcome
             title={t.workerWelcomeTitle}
+            subtitle={
+              <div className="relative my-3">
+                <p className="text-xl font-bold [overflow-wrap:anywhere]">{t.hello(saved.full_name)}</p>
+                <p className={`mt-1 font-semibold ${statusColor}`}>{statusText}</p>
+              </div>
+            }
             intro={t.workerWelcomeIntro}
             tiles={[
               { href: "#noutati", icon: "news", label: JOBS[language].menu, text: JOBS[language].tileWorker },
