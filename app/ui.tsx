@@ -500,7 +500,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
 
       {!account && !admin && (
         <nav aria-label={t.menuOpen} className="workspace-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t px-1 pb-[max(0.35rem,env(safe-area-inset-bottom))] pt-1 lg:hidden">
-          {items.slice(0, 4).map((item) => {
+          {[...items.slice(0, 3), ...items.slice(4, 5)].map((item) => {
             const active = pathname === item.href;
             return (
               <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined}

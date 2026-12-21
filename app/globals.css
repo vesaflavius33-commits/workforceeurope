@@ -318,18 +318,20 @@ details[open] > .section-title::after {
   .mobile-workspace {
     background: #0b1728;
     color: #f1f5f9;
-    padding: 0 0 calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    padding: env(safe-area-inset-top, 0px) 0 calc(5.5rem + env(safe-area-inset-bottom, 0px));
     min-height: 100dvh;
   }
   .mobile-workspace.mobile-account {
     padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
   }
   .mobile-workspace .workspace-background,
-  .mobile-workspace .workspace-desktop-header {
+  .mobile-workspace .workspace-desktop-header,
+  .mobile-workspace .workspace-public-header,
+  .mobile-workspace .workspace-mobile-header {
     display: none;
   }
   .mobile-workspace .workspace-public-header {
-    display: flex;
+    display: none;
     justify-content: center;
     margin: 0;
     padding: calc(0.4rem + env(safe-area-inset-top, 0px)) 1rem 0.4rem;
@@ -352,7 +354,7 @@ details[open] > .section-title::after {
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
   .mobile-workspace .workspace-mobile-header {
-    display: flex;
+    display: none;
     position: sticky;
     top: 0;
     z-index: 30;
