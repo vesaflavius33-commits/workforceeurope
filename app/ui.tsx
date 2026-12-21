@@ -298,6 +298,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
             { href: link("/pentru-muncitori"), icon: "user", label: t.workersInfo },
             { href: link("/companii"), icon: "building", label: t.companiesInfo },
             { href: link("/contact"), icon: "mail", label: t.contactShort },
+            { href: link("/login"), icon: "key", label: t.signIn },
           ];
 
   if (admin) items.unshift({ href: "/admin", icon: "panel", label: "Panou admin" });
@@ -455,9 +456,17 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
     );
   }
 
+  const mobileMenuButton = (
+    <button type="button" onClick={() => setOpen(true)} aria-label={t.menuOpen} aria-expanded={open} aria-haspopup="dialog"
+      className="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-center text-[0.65rem] font-semibold leading-tight text-slate-300">
+      <Icon name="panel" />
+      <span>{t.menuOpen}</span>
+    </button>
+  );
+
   return (
     <>
-      {/* Sus pe fiecare pagină: Pământul cu numele, pe mijloc; pe telefon, ☰ în stânga. */}
+      {/* Antetul public afișează marca pe mijloc. */}
       <header className={`-mt-4 mb-3 grid lg:-mt-6 grid-cols-[3rem_1fr_3rem] items-center text-white ${account && !admin ? "workspace-desktop-header" : "workspace-public-header"}`}>
         <button
           type="button"
@@ -482,11 +491,6 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
 
       {account && !admin && (
         <header className="workspace-mobile-header">
-          <button type="button" className="workspace-menu-button" onClick={() => setOpen(true)} aria-label={t.menuOpen} aria-expanded={open}>
-            <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-          </button>
           <div className="workspace-brand"><span aria-hidden>F</span><strong>Fidelis <small>WorkForce</small></strong></div>
           <a className="workspace-menu-button" href={account === "company" ? "/aziende#notificari" : "/muncitor#notificari"} aria-label={PUSH[language].menu}>
             <Icon name="bell" />
@@ -496,10 +500,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
 
       {!account && !admin && (
         <nav aria-label={t.menuOpen} className="workspace-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t px-1 pb-[max(0.35rem,env(safe-area-inset-bottom))] pt-1 lg:hidden">
-          {([
-            ...items,
-            { href: link("/login"), icon: "key", label: t.signIn },
-          ] as MenuItem[]).map((item) => {
+          {items.slice(0, 4).map((item) => {
             const active = pathname === item.href;
             return (
               <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined}
@@ -509,6 +510,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
               </Link>
             );
           })}
+          {mobileMenuButton}
         </nav>
       )}
 
@@ -518,8 +520,8 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
           className="workspace-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-sky-200/20 bg-[#10243e] px-1 pb-[max(0.35rem,env(safe-area-inset-bottom))] pt-1 text-slate-300 shadow-[0_-4px_18px_rgba(2,6,23,0.35)] lg:hidden"
         >
           {(account === "company"
-            ? ["/aziende", "/aziende#personal", "/aziende#parteneriate", "/aziende#mesaje", "/aziende#datele-firmei"]
-            : ["/muncitor", "/muncitor#disponibilitate", "/muncitor#mesaje", "/muncitor#notificari", "/muncitor#datele-mele"]
+            ? ["/aziende", "/aziende#personal", "/aziende#parteneriate", "/aziende#mesaje"]
+            : ["/muncitor", "/muncitor#disponibilitate", "/muncitor#mesaje", "/muncitor#notificari"]
           ).map((href) => {
             const item = items.find((entry) => entry.href === href);
             if (!item) return null;
@@ -538,17 +540,19 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
               </a>
             );
           })}
+          {mobileMenuButton}
         </nav>
       )}
 
-      {/* Telefon: meniul care iese din stânga, peste pagină. */}
-      <div className={`fixed inset-0 z-50 lg:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
+      {/* Telefon: meniul complet se deschide din bara de jos. */}
+      <div className={`fixed inset-0 z-50 lg:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open} inert={!open}>
         <div
           onClick={() => setOpen(false)}
           className={`absolute inset-0 bg-black/60 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
         />
         <aside
-          className={`absolute inset-y-0 left-0 w-72 max-w-[85vw] border-r border-white/10 bg-slate-950/95 text-white shadow-2xl backdrop-blur transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-full"}`}
+          role="dialog" aria-modal={open ? true : undefined} aria-label={t.menuOpen}
+          className={`mobile-menu-sheet absolute inset-x-0 bottom-0 overflow-y-auto rounded-t-2xl border border-white/10 bg-slate-950 text-white shadow-2xl transition-transform duration-300 ${open ? "translate-y-0" : "translate-y-full"}`}
         >
           {panel(false, true)}
         </aside>
