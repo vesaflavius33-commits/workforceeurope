@@ -1,11 +1,11 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useHash } from "./account";
 import { useLanguage, usePublicLink, useTexts } from "./i18n";
 import { PUSH } from "./i18n/push";
-import { askPush, enablePush, pushState } from "./push-client";
+import { enablePush, pushComesBack, pushKey, pushState } from "./push-client";
 
 // Propune notificările după intrarea în cont. Întrebarea telefonului vine abia după apăsarea
 // butonului: iPhone nu o arată altfel, iar un „Blochează” nu se mai poate întoarce de pe site.
@@ -13,6 +13,7 @@ const KEY = "fidelis-push-prompt";
 const AGAIN_AFTER = 7 * 24 * 60 * 60_000;
 
 // De două ori cel mult pe un dispozitiv: la intrare și încă o dată după 7 zile.
+// Se numără când apare, nu când e închisă: și cine o lasă așa a văzut-o.
 function mayAsk() {
   try {
     const { times = 0, at = 0 } = JSON.parse(localStorage.getItem(KEY) ?? "{}");
@@ -43,7 +44,7 @@ export function PushPrompt({ admin }: { admin: boolean }) {
     let left = false;
     // Întâi se vede pagina, apoi întrebarea.
     const timer = setTimeout(async () => {
-      if (!mayAsk()) return;
+      if (!mayAsk() || (await pushComesBack())) return;
       const state = await pushState();
       if (!left && (state === "off" || state === "ios")) setView(state === "off" ? "ask" : "ios");
     }, 1_500);
@@ -60,21 +61,24 @@ export function PushPrompt({ admin }: { admin: boolean }) {
 
   // La „Notificări” se activează din pagină, iar la „Mesaje” ar sta peste locul unde se scrie.
   const here = [link("/"), "/aziende", "/muncitor", "/admin"].includes(pathname) && hash !== "notificari" && hash !== "mesaje";
-  if (view === "hidden" || !here) return null;
+  const shown = view !== "hidden" && here;
+  // O dată pentru fiecare apariție, chiar dacă trece prin alte secțiuni între timp.
+  const counted = useRef(false);
+  useEffect(() => {
+    if (!shown || counted.current) return;
+    counted.current = true;
+    remember();
+  }, [shown]);
+  if (!shown) return null;
 
   async function enable() {
     setBusy(true);
     setFailed(false);
-    const next = await enablePush(language, async () => (await askPush({ action: "key" }))?.key ?? null);
+    const next = await enablePush(language, pushKey);
     setBusy(false);
     if (next === "on") return setView("done");
     if (next === "failed") return setFailed(true);
     // A refuzat sau a închis întrebarea telefonului.
-    remember();
-    setView("hidden");
-  }
-  function close() {
-    remember();
     setView("hidden");
   }
 
@@ -102,7 +106,7 @@ export function PushPrompt({ admin }: { admin: boolean }) {
             {view === "ask" && (
               <button type="button" disabled={busy} onClick={enable} className="btn btn-primary px-4 py-2.5">{busy ? t.loading : p.enable}</button>
             )}
-            <button type="button" disabled={busy} onClick={close} className="btn btn-ghost px-4 py-2.5">{view === "ios" ? p.understood : p.notNow}</button>
+            <button type="button" disabled={busy} onClick={() => setView("hidden")} className="btn btn-ghost px-4 py-2.5">{view === "ios" ? p.understood : p.notNow}</button>
           </div>
         </>
       )}

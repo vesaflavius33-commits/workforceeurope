@@ -47,6 +47,21 @@ export async function pushState(): Promise<PushState> {
   return Notification.permission === "granted" && (await current()) ? "on" : "off";
 }
 
+// Cine avea notificările pornite când a ieșit din cont: la următoarea intrare pornesc singure,
+// fără altă întrebare. Doar pentru același cont, nu pentru altcineva de pe același dispozitiv.
+const BACK = "fidelis-push-back";
+const userId = async () => (await supabase.auth.getSession()).data.session?.user.id;
+export async function pushComesBack() {
+  try {
+    const id = localStorage.getItem(BACK);
+    return !!id && supported() && Notification.permission === "granted" && id === (await userId());
+  } catch {
+    return false;
+  }
+}
+
+export const pushKey = async () => (await askPush({ action: "key" }))?.key ?? null;
+
 const bytes = (key: string) =>
   Uint8Array.from(atob(key.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 
@@ -77,6 +92,9 @@ async function subscribe(language: string, getKey: () => Promise<string | null>)
     return registration.pushManager.subscribe(options);
   });
   if (await save(subscription, language)) {
+    try {
+      localStorage.removeItem(BACK);
+    } catch {}
     changed();
     return "on";
   }
@@ -84,7 +102,15 @@ async function subscribe(language: string, getKey: () => Promise<string | null>)
   return "failed";
 }
 
-// Și la ieșirea din cont, ca notificările să nu ajungă la altcineva pe același telefon.
+// La ieșirea din cont se opresc, ca să nu ajungă la altcineva pe același telefon.
+export async function pausePush() {
+  try {
+    const id = (await current()) && (await userId());
+    if (id) localStorage.setItem(BACK, id);
+  } catch {}
+  return disablePush();
+}
+
 export async function disablePush() {
   try {
     const subscription = await current();
@@ -100,11 +126,17 @@ export async function disablePush() {
   }
 }
 
+let resuming = false;
 // La deschiderea contului: dispozitivul ține de contul conectat și de limba folosită acum.
 export async function syncPush(language: string) {
   try {
     const subscription = await current();
-    if (subscription && Notification.permission === "granted") await save(subscription, language);
+    if (subscription) {
+      if (Notification.permission === "granted") await save(subscription, language);
+    } else if (!resuming && (await pushComesBack())) {
+      resuming = true;
+      await subscribe(language, pushKey).finally(() => (resuming = false));
+    }
   } catch {}
 }
 

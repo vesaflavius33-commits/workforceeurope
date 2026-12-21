@@ -14,7 +14,7 @@ import { JOBS } from "./i18n/jobs";
 import { MESSAGES } from "./i18n/messages";
 import { PUSH } from "./i18n/push";
 import { useBackToAccount } from "./back";
-import { disablePush, syncPush } from "./push-client";
+import { pausePush, syncPush } from "./push-client";
 import { PushPrompt } from "./push-prompt";
 import { useUnread, useUnreadCheck } from "./unread";
 
@@ -277,7 +277,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
 
   async function signOut() {
     // Notificările contului nu mai vin pe acest dispozitiv; fără internet, ieșirea nu așteaptă după ele.
-    await Promise.race([disablePush(), new Promise((done) => setTimeout(done, 3_000))]);
+    await Promise.race([pausePush(), new Promise((done) => setTimeout(done, 3_000))]);
     // Doar pe acest dispozitiv; altfel s-ar închide contul și pe telefon, și pe calculator.
     await supabase.auth.signOut({ scope: "local" });
     // Pagina se reîncarcă, ca să nu rămână date din cont pe ecran.

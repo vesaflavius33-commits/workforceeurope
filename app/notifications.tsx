@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLanguage, useTexts } from "./i18n";
 import { PUSH } from "./i18n/push";
-import { askPush, disablePush, enablePush, PUSH_CHANGED, pushEndpoint, pushState, type PushState } from "./push-client";
+import { askPush, disablePush, enablePush, PUSH_CHANGED, pushEndpoint, pushKey, pushState, type PushState } from "./push-client";
 import { cardClass } from "./ui";
 
 // „Notificări”: se activează pe fiecare telefon sau calculator în parte.
@@ -34,7 +34,7 @@ export function Notifications({ role }: { role: "company" | "worker" | "admin" }
     setBusy(false);
   }
   const enable = () => run(async () => {
-    const next = await enablePush(language, async () => (await askPush({ action: "key" }))?.key ?? null);
+    const next = await enablePush(language, pushKey);
     if (next === "failed") return "failed";
     setState(next);
   });
