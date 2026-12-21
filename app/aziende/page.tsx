@@ -12,7 +12,7 @@ import {
 } from "../availability";
 import { BASIC_CONTACTS, CONTACT_PRICE_EUR } from "../prices";
 import { LaunchOffer } from "../plans";
-import { useHash, useHashTarget } from "../account";
+import { FIRST_PAGE, useHash, useHashTarget } from "../account";
 import { NON_EU } from "../categories";
 import { ChangePassword } from "../change-password";
 import { ConfirmationCard } from "../confirmation-card";
@@ -162,7 +162,8 @@ function Aziende() {
       password,
       options: {
         data: { company, language },
-        emailRedirectTo: `${window.location.origin}/aziende`,
+        // Prima pagină a site-ului duce apoi contul la „Noutăți”; aici nu se poate pune # (vezi login-form.tsx).
+        emailRedirectTo: `${window.location.origin}/`,
       },
     });
     setBusy(false);
@@ -171,6 +172,7 @@ function Aziende() {
     } else if (data.session) {
       setStatus("");
       setLoggedIn(true);
+      openSection("noutati");
       loadWorkers();
     } else {
       setCreating(false);
@@ -259,7 +261,7 @@ function Aziende() {
     supabase.auth.getSession().then(({ data }) => {
       // Aici ajung și muncitorii, din linkul de confirmare primit pe e-mail.
       if (data.session?.user.user_metadata.worker) {
-        router.replace("/muncitor");
+        router.replace(FIRST_PAGE.worker);
       } else if (data.session?.user.app_metadata.company_member === true) {
         openAsMember();
       } else if (data.session) {

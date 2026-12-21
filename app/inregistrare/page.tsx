@@ -18,6 +18,7 @@ import { Dropdown } from "../dropdown";
 import { capitalize, Field, PHONE_PATTERN, RequiredMark, TextInput } from "../field";
 import { FilePicker } from "../file-picker";
 import { shrinkImage } from "../shrink-image";
+import { FIRST_PAGE } from "../account";
 import { supabase } from "../supabase";
 import { ConfirmationCard } from "../confirmation-card";
 import { inputClass, PageShell } from "../ui";
@@ -103,7 +104,8 @@ export default function Inregistrare() {
       password: String(form.get("password")),
       options: {
         data: { worker, language },
-        emailRedirectTo: `${window.location.origin}/muncitor`,
+        // Prima pagină a site-ului duce apoi contul la „Noutăți”; aici nu se poate pune # (vezi login-form.tsx).
+        emailRedirectTo: `${window.location.origin}/`,
       },
     });
     if (error) {
@@ -127,7 +129,7 @@ export default function Inregistrare() {
         title={t.profileCreated}
         notice={created === "confirm" ? t.confirmEmail : undefined}
         text={t.profileCreatedText}
-        href={created === "ready" ? "/muncitor" : "/"}
+        href={created === "ready" ? FIRST_PAGE.worker : "/"}
         linkText={created === "ready" ? t.goToMyPage : t.backHome}
       />
     );

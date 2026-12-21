@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { FIRST_PAGE } from "./account";
 import { authMessage } from "./auth-message";
 import { useTexts } from "./i18n";
 import type { Message } from "./i18n/ro";
@@ -33,10 +34,12 @@ export function LoginForm() {
       setBusy(false);
       return;
     }
-    const page = data.user.app_metadata.admin === true ? "/admin" : data.user.user_metadata.worker ? "/muncitor" : "/aziende";
+    const page = data.user.app_metadata.admin === true ? "/admin" : FIRST_PAGE[data.user.user_metadata.worker ? "worker" : "company"];
+    if (window.location.pathname !== page.split("#")[0]) return window.location.replace(page);
+    // Pe aceeași pagină, schimbarea de după # nu reîncarcă singură.
     // Din e-mailul despre un mesaj nou se ajunge direct la „Mesaje”.
-    if (window.location.hash === "#mesaje" && window.location.pathname === page) window.location.reload();
-    else window.location.replace(page);
+    if (window.location.hash !== "#mesaje") window.history.replaceState(null, "", page);
+    window.location.reload();
   }
 
   async function resetPassword(e: React.FormEvent<HTMLFormElement>) {

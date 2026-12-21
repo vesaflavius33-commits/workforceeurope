@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { useAccountInfo } from "./account";
+import { FIRST_PAGE, useAccountInfo } from "./account";
 import { LoginForm } from "./login-form";
 import { useTexts } from "./i18n";
 import { Offer } from "./offer";
@@ -21,7 +21,7 @@ export function Home() {
 
   // Cine e conectat nu mai vede pagina de prezentare: ajunge direct în contul lui.
   useEffect(() => {
-    if (account) router.replace(admin ? "/admin" : account === "worker" ? "/muncitor" : "/aziende");
+    if (account) router.replace(admin ? "/admin" : FIRST_PAGE[account]);
   }, [account, admin, router]);
 
   return (
@@ -42,7 +42,7 @@ export function Home() {
           {account !== "company" && (
             <div className="grid content-start gap-3">
               <Link
-                href={account ? "/muncitor" : "/inregistrare"}
+                href={account ? FIRST_PAGE.worker : "/inregistrare"}
                 className={`${heroButton} btn-worker`}
               >
                 {account ? t.goToMyPage : t.findJob}
@@ -51,7 +51,7 @@ export function Home() {
           )}
           {account !== "worker" && (
             <div className="grid content-start gap-3">
-              <Link href={account ? "/aziende" : "/aziende?nou"} className={`${heroButton} btn-company`}>
+              <Link href={account ? FIRST_PAGE.company : "/aziende?nou"} className={`${heroButton} btn-company`}>
                 {account ? t.findWorkers : t.registerCompany}
               </Link>
             </div>

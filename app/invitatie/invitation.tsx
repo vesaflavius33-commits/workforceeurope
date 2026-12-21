@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Field } from "../field";
 import { useLanguage, useTexts } from "../i18n";
 import { TEAM } from "../i18n/team";
+import { FIRST_PAGE } from "../account";
 import { supabase } from "../supabase";
 import { cardClass, inputClass, PageShell, primaryButton } from "../ui";
 
@@ -51,7 +52,7 @@ export function Invitation() {
     }
     const { error } = await supabase.auth.signInWithPassword({ email: invitation!.email, password });
     if (error) setDone(true); // contul există; se conectează de pe pagina obișnuită
-    else window.location.replace("/aziende");
+    else window.location.replace(FIRST_PAGE.company);
   }
 
   const text = problem && (problem === "failed" ? team.errors.failed : team.join[problem]);

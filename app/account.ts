@@ -5,6 +5,9 @@ import { supabase } from "./supabase";
 
 export type Account = "worker" | "company" | null;
 
+// Prima pagină după conectare, pentru ambele tipuri de cont: „Noutăți”.
+export const FIRST_PAGE = { worker: "/muncitor#noutati", company: "/aziende#noutati" } as const;
+
 // Contul de admin (app_metadata.admin, pus doar din Supabase) vede ambele părți:
 // în meniu alege „Firmă” sau „Muncitor”, iar alegerea se ține minte în browser.
 const VIEW_KEY = "fidelis-admin-view";
