@@ -120,11 +120,11 @@ export function LaunchOffer({ short = false }: { short?: boolean }) {
 export function PlanCards({ plans = PLAN_KEYS, action }: { plans?: readonly Plan[]; action: (plan: Plan) => React.ReactNode }) {
   const p = PLANS[useLanguage()];
   return (
-    <div className={`grid gap-4 ${plans.length > 1 ? "sm:grid-cols-2" : ""}`}>
+    <div className="plan-card-list grid grid-cols-1 gap-3">
       {plans.map((plan) => (
         <section
           key={plan}
-          className={`flex min-w-0 flex-col rounded-2xl border p-5 ${
+          className={`plan-card flex min-w-0 flex-col rounded-2xl border p-5 ${
             plan === "premium" ? "border-sky-300/40 bg-sky-950/40 shadow-lg shadow-sky-950/30" : "border-white/15 bg-white/5"
           }`}
         >

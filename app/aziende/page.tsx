@@ -511,7 +511,7 @@ function Aziende() {
     return (
       <div
         key={w.id}
-        className="flex h-full min-w-0 flex-col rounded-2xl border border-sky-200/30 bg-gradient-to-br from-[#2b4468] to-[#1d3050] p-4 max-[359px]:p-3 shadow-lg shadow-black/40 transition hover:border-sky-200/60"
+        className="worker-result-card flex h-full min-w-0 flex-col rounded-2xl border border-sky-200/30 bg-gradient-to-br from-[#2b4468] to-[#1d3050] p-4 max-[359px]:p-3 shadow-lg shadow-black/40 transition hover:border-sky-200/60"
       >
         {/* Sus: cine este; dedesubt, pe un rând, datele lui. */}
         <div className="flex items-start gap-2">
@@ -841,7 +841,7 @@ function Aziende() {
               )}
 
               {/* Lista se derulează împreună cu pagina. */}
-              <div className="worker-scroll grid gap-4 md:grid-cols-2">
+              <div className="worker-scroll grid grid-cols-1 gap-3">
                 {onlyChosen && chosenWorkers.length === 0 && <p className="text-slate-300">{t.chosenEmpty}</p>}
                 {!onlyChosen && listReady && shown.length === 0 && (subscribed || !showNonEu) && (
                   <div>
