@@ -9,6 +9,7 @@ import { TEAM, type TeamTexts } from "../i18n/team";
 import type { Plan } from "../prices";
 import { supabase } from "../supabase";
 import { cardClass, inputClass } from "../ui";
+import { MemberActivity } from "./activity";
 
 // Ce întoarce my_team() din supabase/echipa.sql.
 type Member = { id: string; name: string; email: string; partners: boolean; status: keyof TeamTexts["status"] };
@@ -65,6 +66,7 @@ export function TeamSection({ team, reload, post }: { team: OwnerTeam; reload: (
     <div id="echipa" className={`${cardClass} mb-6 scroll-mt-4`}>
       <h2 className="section-title no-toggle">{t.menu}</h2>
       <p className="mt-3 text-sm text-slate-300">{t.intro}</p>
+      <p className="mt-2 text-sm text-slate-300">{t.activity.intro}</p>
 
       {team.plan ? (
         <p className="mt-4 w-fit rounded-full border border-sky-400/40 bg-sky-500/15 px-3 py-1 text-sm font-semibold text-sky-200">
@@ -90,6 +92,10 @@ export function TeamSection({ team, reload, post }: { team: OwnerTeam; reload: (
 
       {team.members.length === 0 && team.plan && <p className="mt-5 text-slate-300">{t.empty}</p>}
       <ul className="mt-5 grid gap-3">
+        <li className="min-w-0 rounded-2xl border border-white/15 bg-white/5 p-4 text-sm">
+          <p className="text-base font-semibold">{t.activity.owner}</p>
+          <MemberActivity who="owner" name={t.activity.owner} />
+        </li>
         {team.members.map((m) => {
           const pending = m.status === "invited" || m.status === "expired";
           return (
@@ -134,6 +140,8 @@ export function TeamSection({ team, reload, post }: { team: OwnerTeam; reload: (
                   </button>
                 </div>
               )}
+              {/* Cine nu a acceptat încă invitația nu are ce activitate să aibă. */}
+              {!pending && <MemberActivity who={m.id} name={m.name} />}
             </li>
           );
         })}

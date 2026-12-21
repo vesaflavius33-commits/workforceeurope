@@ -44,7 +44,7 @@ import { openSection } from "../back";
 import { PUSH } from "../i18n/push";
 import { Notifications } from "../notifications";
 import { Messages, type ChatStart } from "../messages";
-import { Activity } from "./activity";
+import { OthersActivity } from "./activity";
 import { News, type NewPerson } from "./news";
 import { TeamSection, type MyTeam } from "./team";
 import { ContactForm } from "../contact/contact-content";
@@ -910,7 +910,7 @@ function Aziende() {
             team?.role === "owner" ? (
               <>
                 <TeamSection team={team} reload={async () => void (await loadTeam())} post={postAsCompany} />
-                <Activity />
+                <OthersActivity key={team.members.map((m) => m.id).join()} />
               </>
             ) : (
               <div id="echipa" className={`${cardClass} mb-6 scroll-mt-4`}>

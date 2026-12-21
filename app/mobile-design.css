@@ -384,6 +384,8 @@
   .message-preview-card,
   .plan-card-list,
   #personal .worker-scroll { max-width: none; }
+  /* O discuție deschisă rămâne o cartelă obișnuită, pe mijloc, nu cât tot ecranul. */
+  #mesaje.mobile-surface:not(.message-list-section) { max-width: 42rem; }
   .wide-list,
   .partnership-list,
   .message-list,

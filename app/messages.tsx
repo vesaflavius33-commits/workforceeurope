@@ -76,7 +76,7 @@ export function Messages({ post, role, start = null, onLeave, preview = false, c
       id="mesaje"
       className={`${cardClass} ${!target ? "message-list-section" : ""} mb-6 scroll-mt-4 ${
         target && chats
-          ? "flex max-h-[max(19rem,calc(100dvh-19.5rem))] flex-col max-lg:p-3 lg:h-[calc(100dvh-14rem)] lg:max-h-none lg:min-h-80"
+          ? "flex max-h-[max(19rem,calc(100dvh-19.5rem))] flex-col max-lg:p-4 lg:max-h-[max(19rem,calc(100dvh-14rem))] lg:min-h-[min(28rem,calc(100dvh-14rem))]"
           : "max-lg:p-4"
       }`}
     >
@@ -303,7 +303,7 @@ function Conversation({ id, target, post, role, contactAction, onCreated, onBack
           <button type="button" onClick={() => load(chat.messages[0].id)} className={`self-center text-sm ${quiet}`}>{m.older}</button>
         )}
         {chat?.messages.map((x, i, all) => (
-          <div key={x.id} className={`max-w-[82%] lg:max-w-[min(82%,42rem)] shrink-0 rounded-2xl px-3 py-1.5 ${x.mine ? "self-end bg-[#2b4c7e]" : "self-start bg-white/10"}`}>
+          <div key={x.id} className={`max-w-[82%] shrink-0 rounded-2xl px-3 py-1.5 ${x.mine ? "self-end bg-[#2b4c7e]" : "self-start bg-white/10"}`}>
             {/* Mai mulți colegi pot scrie pentru aceeași firmă: numele apare de câte ori se schimbă cine scrie. */}
             {(all[i - 1]?.name !== x.name || all[i - 1].mine !== x.mine) && (
               <p className="break-words text-[0.7rem] font-semibold leading-4 text-sky-200">{x.name}</p>
