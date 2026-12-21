@@ -6,8 +6,6 @@ import { useAccountInfo } from "../account";
 import { Dropdown } from "../dropdown";
 import { Field, PHONE_PATTERN, RequiredMark, TextInput } from "../field";
 import { useLanguage, useTexts } from "../i18n";
-import { HOME_UI } from "../home-ui";
-import { JOBS } from "../i18n/jobs";
 import { PARTNERS, type PartnerTexts } from "../i18n/partners";
 import { PLANS } from "../i18n/plans";
 import { MESSAGES } from "../i18n/messages";
@@ -16,7 +14,7 @@ import type { ChatStart } from "../messages";
 import { IndustryPicker } from "../industry-picker";
 import { industryName } from "../industries";
 import { supabase } from "../supabase";
-import { cardClass, inputClass, Icon } from "../ui";
+import { cardClass, inputClass } from "../ui";
 
 const PAGE = 20;
 
@@ -166,7 +164,6 @@ export function Partnerships({
   const [visible, setVisible] = useState(PAGE);
   const [reported, setReported] = useState<string[]>([]);
 
-  const [composerOpen, setComposerOpen] = useState(false);
   const [adding, setAdding] = useState(false);
   const [newKind, setNewKind] = useState<Kind>("caut");
   const [newIndustry, setNewIndustry] = useState<string[]>([]);
@@ -298,33 +295,6 @@ export function Partnerships({
   return (
     <div id="parteneriate" className={`${cardClass} mb-6 scroll-mt-4`}>
       {heading}
-
-      <div className="mt-4">
-        <div className="feed-composer">
-          <div className="feed-composer-row">
-            <span className="feed-composer-avatar"><Icon name="building" /></span>
-            <button type="button" className="feed-composer-trigger" aria-expanded={composerOpen} onClick={() => setComposerOpen(!composerOpen)}>
-              {HOME_UI[language].publishPrompt}
-            </button>
-          </div>
-          {composerOpen && (
-            <div className="feed-composer-options">
-              <button
-                type="button"
-                className="btn btn-company w-full px-3 py-2.5 text-sm"
-                onClick={() => {
-                  setComposerOpen(false);
-                  setTab("mine");
-                  setAdding(true);
-                  setError("");
-                }}
-              >
-                + {JOBS[language].publishWork}
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
 
       <div className="mt-5 grid grid-cols-3 gap-2">
         {tabs.map(([value, label, count]) => (
