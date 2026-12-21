@@ -310,6 +310,22 @@
   .message-preview-card { padding: 1.25rem; }
 }
 
+/* Discuția deschisă ocupă tot ecranul de sub bara de sus, pe orice dispozitiv. */
+#mesaje.open-chat {
+  max-width: none;
+  margin-bottom: 0;
+  height: max(16rem, calc(var(--screen-height, 100dvh) - 7.25rem - env(safe-area-inset-top, 0px)));
+}
+@media (max-width: 1023.98px) {
+  #mesaje.open-chat {
+    width: calc(100% + 1.7rem);
+    margin: -2.25rem -0.85rem 0;
+    border-inline: 0;
+    border-radius: 0;
+    height: max(16rem, calc(var(--screen-height, 100dvh) - 4.25rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
+  }
+}
+
 /* Pagina de bun venit pentru vizitatori. */
 .welcome-page { display: grid; gap: 1.4rem; width: 100%; }
 .welcome-page .welcome-hero {
@@ -384,8 +400,6 @@
   .message-preview-card,
   .plan-card-list,
   #personal .worker-scroll { max-width: none; }
-  /* O discuție deschisă rămâne o cartelă obișnuită, pe mijloc, nu cât tot ecranul. */
-  #mesaje.mobile-surface:not(.message-list-section) { max-width: 42rem; }
   .wide-list,
   .partnership-list,
   .message-list,

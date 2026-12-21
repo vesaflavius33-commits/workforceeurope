@@ -76,7 +76,7 @@ export function Messages({ post, role, start = null, onLeave, preview = false, c
       id="mesaje"
       className={`${cardClass} ${!target ? "message-list-section" : ""} mb-6 scroll-mt-4 ${
         target && chats
-          ? "flex max-h-[max(19rem,calc(100dvh-19.5rem))] flex-col max-lg:p-4 lg:max-h-[max(19rem,calc(100dvh-14rem))] lg:min-h-[min(28rem,calc(100dvh-14rem))]"
+          ? "open-chat flex flex-col max-lg:p-3"
           : "max-lg:p-4"
       }`}
     >
@@ -183,6 +183,23 @@ function Conversation({ id, target, post, role, contactAction, onCreated, onBack
       leave();
     };
   }, [id, load]);
+
+  // Discuția este cât ecranul; când apare tastatura, se strânge ca locul de scris să rămână la vedere.
+  useEffect(() => {
+    const view = window.visualViewport;
+    const root = document.documentElement;
+    const fit = () => {
+      if (view) root.style.setProperty("--screen-height", `${Math.round(view.height * view.scale)}px`);
+      box.current?.scrollTo({ top: box.current.scrollHeight });
+    };
+    window.scrollTo(0, 0);
+    fit();
+    view?.addEventListener("resize", fit);
+    return () => {
+      view?.removeEventListener("resize", fit);
+      root.style.removeProperty("--screen-height");
+    };
+  }, []);
 
   // La un mesaj nou: jos, la el, și numărul din meniu scade.
   const newest = chat?.messages.at(-1)?.id;
@@ -303,7 +320,7 @@ function Conversation({ id, target, post, role, contactAction, onCreated, onBack
           <button type="button" onClick={() => load(chat.messages[0].id)} className={`self-center text-sm ${quiet}`}>{m.older}</button>
         )}
         {chat?.messages.map((x, i, all) => (
-          <div key={x.id} className={`max-w-[82%] shrink-0 rounded-2xl px-3 py-1.5 ${x.mine ? "self-end bg-[#2b4c7e]" : "self-start bg-white/10"}`}>
+          <div key={x.id} className={`max-w-[min(82%,42rem)] shrink-0 rounded-2xl px-3 py-1.5 ${x.mine ? "self-end bg-[#2b4c7e]" : "self-start bg-white/10"}`}>
             {/* Mai mulți colegi pot scrie pentru aceeași firmă: numele apare de câte ori se schimbă cine scrie. */}
             {(all[i - 1]?.name !== x.name || all[i - 1].mine !== x.mine) && (
               <p className="break-words text-[0.7rem] font-semibold leading-4 text-sky-200">{x.name}</p>
