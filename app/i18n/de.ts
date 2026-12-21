@@ -177,7 +177,7 @@ export const de: Texts = {
   accountIntro:
     "Erstellen Sie ein Konto oder melden Sie sich an, um die Kandidaten zu sehen.",
   email: "E-Mail",
-  password: "Passwort (mindestens 6 Zeichen)",
+  password: "Passwort (mindestens 8 Zeichen)",
   createAccount: "Konto erstellen",
   signIn: "Anmelden",
   haveAccount: "Ich habe schon ein Konto",

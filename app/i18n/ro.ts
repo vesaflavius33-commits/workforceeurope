@@ -177,7 +177,7 @@ export const ro = {
   accountTitleAccent: "de care ai nevoie",
   accountIntro: "Creează un cont sau autentifică-te ca să vezi candidații.",
   email: "E-mail",
-  password: "Parolă (minim 6 caractere)",
+  password: "Parolă (minim 8 caractere)",
   createAccount: "Creează cont",
   signIn: "Autentifică-te",
   haveAccount: "Am deja cont",

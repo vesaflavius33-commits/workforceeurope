@@ -1,6 +1,7 @@
 import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
 import { CONTACT_EMAIL } from "../../contact";
+import { clientIp, limiter } from "../guard";
 import { saveRequest } from "../save-request";
 
 // Formularul de pe pagina Contact: mesajul se păstrează în Panoul admin → Cereri
@@ -10,14 +11,7 @@ import { saveRequest } from "../save-request";
 const WHO = { firma: "o firmă", personal: "cineva care caută de lucru" } as const;
 
 // Cel mult 5 mesaje în 10 minute de la aceeași adresă, împotriva spamului.
-const recent = new Map<string, number[]>();
-function tooMany(ip: string) {
-  const now = Date.now();
-  const times = (recent.get(ip) ?? []).filter((t) => now - t < 10 * 60_000);
-  times.push(now);
-  recent.set(ip, times);
-  return times.length > 5;
-}
+const tooMany = limiter(5);
 
 // Fără rânduri noi în nume, ca să nu se poată strecura alte câmpuri în mail.
 const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").trim();
@@ -41,8 +35,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "invalid" }, { status: 400 });
   }
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
-  if (tooMany(ip)) return NextResponse.json({ error: "too_many" }, { status: 429 });
+  if (tooMany(clientIp(request))) return NextResponse.json({ error: "too_many" }, { status: 429 });
 
   const language = oneLine(String(body.language ?? "")).slice(0, 5);
   const saved = await saveRequest({ kind: "contact", name, email, who, language, message });

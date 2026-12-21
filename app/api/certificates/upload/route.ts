@@ -2,6 +2,10 @@ import { randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { CERTIFICATES_BUCKET, FILE_EXTENSIONS, MAX_FILES } from "../../../certificates";
+import { clientIp, limiter } from "../../guard";
+
+// Se cheamă înainte de a exista contul, deci oricine o poate chema: 10 înscrieri în 10 minute de la o adresă.
+const tooMany = limiter(10);
 
 // Dă câte o adresă de încărcare, valabilă o singură dată, pentru fiecare fișier.
 export async function POST(request: Request) {
@@ -13,6 +17,10 @@ export async function POST(request: Request) {
     !types.every((t) => typeof t === "string" && Object.hasOwn(FILE_EXTENSIONS, t))
   ) {
     return NextResponse.json({ error: "Fișiere invalide" }, { status: 400 });
+  }
+
+  if (tooMany(clientIp(request))) {
+    return NextResponse.json({ error: "Prea multe cereri" }, { status: 429 });
   }
 
   const admin = createClient(

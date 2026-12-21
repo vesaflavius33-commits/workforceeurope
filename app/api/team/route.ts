@@ -139,7 +139,7 @@ export async function POST(request: Request) {
 // deci adresa este deja confirmată.
 async function accept(server: Server, body: Record<string, unknown>, email: string, language: Language) {
   const password = text(body.password);
-  if (password.length < 6 || password.length > 72) return reply("weak");
+  if (password.length < 8 || password.length > 72) return reply("weak");
   const { data, error } = await server.auth.admin.createUser({
     email,
     password,

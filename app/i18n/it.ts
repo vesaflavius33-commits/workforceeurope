@@ -176,7 +176,7 @@ export const it: Texts = {
   accountTitleAccent: "di cui hai bisogno",
   accountIntro: "Crea un account o accedi per vedere i candidati.",
   email: "Email",
-  password: "Password (minimo 6 caratteri)",
+  password: "Password (minimo 8 caratteri)",
   createAccount: "Crea account",
   signIn: "Accedi",
   haveAccount: "Ho già un account",

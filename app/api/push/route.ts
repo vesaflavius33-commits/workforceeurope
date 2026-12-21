@@ -1,19 +1,13 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { PUSH } from "../../i18n/push";
+import { limiter } from "../guard";
 import { pushKeys, sendPush, type Device } from "../push";
 
 // „Notificări” din cont: cheia publică de care are nevoie browserul („key”) și o notificare de
 // probă pe dispozitivul acesta („test”).
 
-const recent = new Map<string, number[]>();
-function tooMany(key: string) {
-  const now = Date.now();
-  const times = (recent.get(key) ?? []).filter((t) => now - t < 10 * 60_000);
-  if (times.length >= 5) return true;
-  recent.set(key, [...times, now]);
-  return false;
-}
+const tooMany = limiter(5);
 
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;

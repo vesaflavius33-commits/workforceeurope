@@ -2,7 +2,10 @@ import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { DEFAULT_LANGUAGE, isLanguage, type Language } from "../../languages";
 import { CONTACT_PRICE_EUR, freeUntil, isPlan } from "../../prices";
+import { limiter, returnOrigin } from "../guard";
 import { planPrices, stripe } from "../stripe-plans";
+
+const tooMany = limiter(20);
 
 // Numele contactului, așa cum apare pe pagina de plată Stripe.
 const CONTACT_NAME: Record<Language, string> = {
@@ -13,7 +16,10 @@ const CONTACT_NAME: Record<Language, string> = {
 };
 
 export async function POST(request: Request) {
-  const { workerId, plan, trial: wantsTrial, accessToken, language } = await request.json();
+  const { workerId, plan, trial: wantsTrial, accessToken, language } = await request.json().catch(() => ({}));
+  if (typeof accessToken !== "string" || (workerId != null && typeof workerId !== "string")) {
+    return NextResponse.json({ error: "Cerere invalidă" }, { status: 400 });
+  }
   const trial = wantsTrial === true;
   const locale = isLanguage(language) ? language : DEFAULT_LANGUAGE;
 
@@ -30,8 +36,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Doar contul principal al firmei poate plăti." }, { status: 403 });
   }
   const companyId = userData.user.id;
+  if (tooMany(companyId)) return NextResponse.json({ error: "Prea multe cereri" }, { status: 429 });
 
-  const origin = request.headers.get("origin") ?? "http://localhost:3000";
+  const origin = returnOrigin(request);
 
   if (isPlan(plan)) {
     const admin = createClient(

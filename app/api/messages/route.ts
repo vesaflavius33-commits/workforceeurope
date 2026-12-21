@@ -4,12 +4,16 @@ import { NextResponse } from "next/server";
 import { CONTACT_EMAIL } from "../../contact";
 import { MESSAGES } from "../../i18n/messages";
 import { DEFAULT_LANGUAGE, isLanguage } from "../../languages";
+import { limiter } from "../guard";
 import { siteEmail } from "../email";
 import { PUSH } from "../../i18n/push";
 import { notifyAdmin, notifyPhones } from "../push";
 
 // „Mesaje”: trimiterea și raportarea trec pe aici pentru că pleacă și un e-mail.
 // Cine cui poate scrie hotărăște baza de date (supabase/mesaje.sql), chemată în numele contului.
+
+// Fiecare mesaj poate trimite un e-mail: destul pentru o discuție, prea puțin pentru spam.
+const tooMany = limiter(100);
 
 const SITE = "https://www.fidelisworkforce.com";
 const oneLine = (v: unknown) => String(v ?? "").replace(/[\r\n]+/g, " ").trim();
@@ -29,6 +33,8 @@ export async function POST(request: Request) {
   });
   const { data: user, error: userError } = await asUser.auth.getUser(body.accessToken);
   if (userError || !user.user) return NextResponse.json({ result: "failed" }, { status: 401 });
+
+  if (tooMany(user.user.id)) return NextResponse.json({ result: "too_many" }, { status: 429 });
 
   const { data, error } =
     body.action === "send" && id(body.job) && !id(body.chat)

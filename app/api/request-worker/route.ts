@@ -6,6 +6,7 @@ import { countryName } from "../../vat";
 import { industryName } from "../../industries";
 import { ro } from "../../i18n/ro";
 import { siteEmail } from "../email";
+import { limiter } from "../guard";
 import { saveRequest } from "../save-request";
 
 // O firmă abonată cere o persoană extracomunitară: păstrăm cererea în Panoul admin → Cereri
@@ -25,14 +26,7 @@ type Worker = {
 };
 
 // Cel mult 10 cereri în 10 minute de la aceeași firmă.
-const recent = new Map<string, number[]>();
-function tooMany(key: string) {
-  const now = Date.now();
-  const times = (recent.get(key) ?? []).filter((t) => now - t < 10 * 60_000);
-  times.push(now);
-  recent.set(key, times);
-  return times.length > 10;
-}
+const tooMany = limiter(10);
 
 // „1 an”, „5 ani”, „34 de ani”.
 const years = (n: number) => (n === 1 ? "1 an" : n % 100 >= 1 && n % 100 < 20 || n === 0 ? `${n} ani` : `${n} de ani`);

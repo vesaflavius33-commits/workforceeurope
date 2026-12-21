@@ -75,7 +75,7 @@ export function Invitation() {
               <input type="email" name="email" readOnly autoComplete="username" value={invitation.email} className={`${inputClass} opacity-80`} />
             </Field>
             <Field label={t.password} required>
-              <input type="password" name="password" required minLength={6} maxLength={72} autoComplete="new-password" className={inputClass} />
+              <input type="password" name="password" required minLength={8} maxLength={72} autoComplete="new-password" className={inputClass} />
             </Field>
             {text && <p role="alert" className="text-center text-sm text-rose-800">{text}</p>}
             <button type="submit" disabled={busy} className={primaryButton}>{busy ? team.join.busy : team.join.button}</button>

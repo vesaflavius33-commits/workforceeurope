@@ -53,7 +53,7 @@ async function syncSubscription(subscriptionId: string) {
 
 export async function POST(request: Request) {
   const body = await request.text();
-  const signature = request.headers.get("stripe-signature")!;
+  const signature = request.headers.get("stripe-signature") ?? "";
 
   let event: Stripe.Event;
   try {
@@ -82,7 +82,6 @@ export async function POST(request: Request) {
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
     const { workerId, companyId } = session.metadata ?? {};
-    console.log("Webhook primit:", session.payment_status, workerId, companyId);
 
     if (session.payment_status === "paid" && workerId && companyId) {
       const supabase = createClient(
@@ -99,7 +98,6 @@ export async function POST(request: Request) {
         console.error("Unlock error:", error.message);
         return NextResponse.json({ error: "Eroare la salvare" }, { status: 500 });
       }
-      console.log("Unlock salvat");
     }
   }
 

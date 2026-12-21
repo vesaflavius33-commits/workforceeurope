@@ -183,7 +183,7 @@ export default function Inregistrare() {
           <input name="phone" type="tel" required pattern={PHONE_PATTERN} title={t.phoneHint} maxLength={40} autoComplete="tel" className={inputClass} />
         </Field>
         <Field label={t.password} required>
-          <input name="password" type="password" required minLength={6} autoComplete="new-password" className={inputClass} />
+          <input name="password" type="password" required minLength={8} autoComplete="new-password" className={inputClass} />
         </Field>
         <Field label={t.city} required>
           <TextInput caps="words" name="city" required minLength={2} maxLength={100} pattern=".*\S.*\S.*" title={t.minTwoCharacters} />

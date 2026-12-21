@@ -2,12 +2,16 @@ import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { DEFAULT_LANGUAGE, isLanguage } from "../../languages";
 import { isPlan } from "../../prices";
+import { limiter, returnOrigin } from "../guard";
 import { planPrices, stripe, switchConfiguration } from "../stripe-plans";
+
+const tooMany = limiter(20);
 
 // Deschide portalul Stripe, unde firma își schimbă cardul sau anulează abonamentul.
 // Cu `plan`, deschide direct pagina pe care confirmă trecerea la Premium; înapoi la Basic nu se trece.
 export async function POST(request: Request) {
-  const { accessToken, language, plan } = await request.json();
+  const { accessToken, language, plan } = await request.json().catch(() => ({}));
+  if (typeof accessToken !== "string") return NextResponse.json({ error: "Neautentificat" }, { status: 401 });
 
   const admin = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -17,6 +21,7 @@ export async function POST(request: Request) {
   if (error || !userData.user) {
     return NextResponse.json({ error: "Neautentificat" }, { status: 401 });
   }
+  if (tooMany(userData.user.id)) return NextResponse.json({ error: "Prea multe cereri" }, { status: 429 });
   // Un coleg nu schimbă abonamentul firmei.
   if (userData.user.app_metadata.company_member === true) {
     return NextResponse.json({ error: "Doar contul principal al firmei poate schimba abonamentul." }, { status: 403 });
@@ -31,7 +36,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Nu ai un abonament." }, { status: 404 });
   }
 
-  const origin = request.headers.get("origin") ?? "http://localhost:3000";
+  const origin = returnOrigin(request);
   let change = {};
   if (isPlan(plan)) {
     if (plan !== "premium") {
