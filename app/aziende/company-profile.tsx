@@ -187,7 +187,7 @@ function CompanyDetails({ profile, post }: { profile: SavedProfile; post: Post }
   const labels = useLabels();
   return (
     <div className="mt-4 rounded-xl border border-white/10 bg-black/20 p-4 text-sm">
-      <dl className="grid gap-2">
+      <dl className="wide-facts grid gap-2">
         {KEYS.map((key) => (
           <div key={key} className="flex flex-wrap justify-between gap-x-4">
             <dt className="text-slate-400">{labels[key]}</dt>

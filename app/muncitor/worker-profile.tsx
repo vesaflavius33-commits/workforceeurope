@@ -435,7 +435,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
                     editing ? "border-violet-400/40 bg-violet-500/5" : "border-white/10 bg-black/20"
                   }`}
                 >
-                  <dl className="grid gap-2">
+                  <dl className="wide-facts grid gap-2">
                     <DetailRow label={t.fullName} value={saved.full_name} />
                     {saved.birth_date && (
                       <DetailRow

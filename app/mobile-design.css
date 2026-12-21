@@ -368,3 +368,31 @@
   .welcome-page .home-actions { flex-direction: column; }
   .welcome-page .home-card-actions .home-join { width: 100%; }
 }
+
+/* Pe calculator, paginile folosesc toată lățimea ecranului; cartelele stau pe câte coloane încap.
+   Formularele scurte (conectare, înregistrare, contact) rămân înguste, ca să se completeze ușor. */
+@media (min-width: 1024px) {
+  .side-menu-space { padding-inline: 2rem; }
+  .workspace-content.max-w-4xl,
+  .home-presentation,
+  .mobile-surface:not(#noutati),
+  .feed-post,
+  .worker-result-card,
+  .partnership-list,
+  .partnership-card,
+  .message-list,
+  .message-preview-card,
+  .plan-card-list,
+  #personal .worker-scroll { max-width: none; }
+  .wide-list,
+  .partnership-list,
+  .message-list,
+  #personal .worker-scroll {
+    max-width: none;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  }
+  .plan-card-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  /* Numele câmpului și valoarea stau aproape una de alta. */
+  .wide-facts { grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); column-gap: 3rem; }
+  .mobile-menu-sheet { max-height: min(92dvh, 48rem); }
+}

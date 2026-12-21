@@ -144,7 +144,7 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
       {view === "feed" && feed && (
         <>
           {list.length === 0 && <p className="mt-4 text-slate-300">{j.emptyFeed}</p>}
-          <div className="mx-auto mt-3 grid max-w-2xl grid-cols-1 gap-3">
+          <div className="wide-list mx-auto mt-3 grid max-w-2xl grid-cols-1 gap-3">
             {list.slice(0, shown).map((x) =>
               x.type === "work" ? (
                 <PostCard

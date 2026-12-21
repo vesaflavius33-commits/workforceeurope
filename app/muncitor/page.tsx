@@ -85,7 +85,7 @@ export default function Muncitor() {
     return (
       <PageShell
         homeLink
-        width="max-w-2xl"
+        width="max-w-4xl"
       >
         <WorkerProfile initial={worker} preview={preview} />
       </PageShell>

@@ -84,7 +84,7 @@ export function JobFeed({ post, onWrite, preview = false }: {
       {feed && list.length === 0 && (
         <p className="mt-4 text-slate-300">{!jobs.length ? j.emptyJobs : tab === "picked" ? j.emptyPicked : j.emptyFits}</p>
       )}
-      <div className="mt-3 grid grid-cols-1 gap-3">
+      <div className="wide-list mt-3 grid grid-cols-1 gap-3">
         {list.slice(0, shown).map((x) => (
           <PostCard
             key={x.id}
