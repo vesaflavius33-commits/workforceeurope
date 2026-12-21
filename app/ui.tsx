@@ -28,7 +28,7 @@ export const secondaryButton =
   "btn btn-ghost px-5 py-3";
 
 export const cardClass =
-  "rounded-2xl border border-white/10 bg-slate-950/70 p-5 shadow-xl backdrop-blur";
+  "mobile-surface rounded-2xl border border-white/10 bg-slate-950/70 p-5 shadow-xl backdrop-blur";
 
 export function Logo() {
   const link = usePublicLink();
@@ -458,7 +458,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
   return (
     <>
       {/* Sus pe fiecare pagină: Pământul cu numele, pe mijloc; pe telefon, ☰ în stânga. */}
-      <header className="-mt-4 mb-3 grid lg:-mt-6 grid-cols-[3rem_1fr_3rem] items-center text-white">
+      <header className={`-mt-4 mb-3 grid lg:-mt-6 grid-cols-[3rem_1fr_3rem] items-center text-white ${account && !admin ? "workspace-desktop-header" : "workspace-public-header"}`}>
         <button
           type="button"
           onClick={() => setOpen(true)}
@@ -481,18 +481,32 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
       </header>
 
       {account && !admin && (
+        <header className="workspace-mobile-header">
+          <button type="button" className="workspace-menu-button" onClick={() => setOpen(true)} aria-label={t.menuOpen} aria-expanded={open}>
+            <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+          <div className="workspace-brand"><span aria-hidden>F</span><strong>Fidelis <small>WorkForce</small></strong></div>
+          <a className="workspace-menu-button" href={account === "company" ? "/aziende#notificari" : "/muncitor#notificari"} aria-label={PUSH[language].menu}>
+            <Icon name="bell" />
+          </a>
+        </header>
+      )}
+
+      {account && !admin && (
         <nav
           aria-label={t.menuOpen}
-          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-sky-200/20 bg-[#10243e] px-1 pb-[max(0.35rem,env(safe-area-inset-bottom))] pt-1 text-slate-300 shadow-[0_-4px_18px_rgba(2,6,23,0.35)] lg:hidden"
+          className="workspace-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-sky-200/20 bg-[#10243e] px-1 pb-[max(0.35rem,env(safe-area-inset-bottom))] pt-1 text-slate-300 shadow-[0_-4px_18px_rgba(2,6,23,0.35)] lg:hidden"
         >
           {(account === "company"
-            ? ["/aziende", "/aziende#noutati", "/aziende#parteneriate", "/aziende#mesaje", "/aziende#datele-firmei"]
-            : ["/muncitor", "/muncitor#noutati", "/muncitor#mesaje", "/muncitor#notificari", "/muncitor#datele-mele"]
+            ? ["/aziende", "/aziende#personal", "/aziende#parteneriate", "/aziende#mesaje", "/aziende#datele-firmei"]
+            : ["/muncitor", "/muncitor#disponibilitate", "/muncitor#mesaje", "/muncitor#notificari", "/muncitor#datele-mele"]
           ).map((href) => {
             const item = items.find((entry) => entry.href === href);
             if (!item) return null;
             const [path, fragment] = href.split("#");
-            const active = pathname === path && (fragment ?? "") === hash;
+            const active = pathname === path && ((fragment ?? "") === hash || (!fragment && hash === "noutati"));
             return (
               <a
                 key={href}
@@ -501,8 +515,8 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
                 title={item.label}
                 className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-center text-[0.65rem] font-semibold leading-tight ${active ? "bg-sky-400/15 text-sky-200" : "text-slate-300"}`}
               >
-                <Icon name={item.icon} />
-                <span className="max-w-full truncate">{item.label}</span>
+                <Icon name={!fragment ? "news" : item.icon} />
+                <span className="max-w-full truncate">{!fragment ? JOBS[language].menu : item.label}</span>
               </a>
             );
           })}
@@ -564,21 +578,21 @@ export function PageShell({
   const showBack = homeLink && pathname !== accountPage;
   return (
     <main
-      className={`side-menu-space isolate min-h-screen px-4 py-8 text-white ${account ? "max-lg:pb-24" : ""} ${
+      className={`side-menu-space mobile-workspace isolate min-h-screen px-4 py-8 text-white ${account ? "mobile-account max-lg:pb-24" : ""} ${
         fit ? "app:flex app:min-h-dvh app:flex-col app:pb-3 app:[&_footer]:mt-3 app-tiny:[&_footer]:mt-1 app-tiny:[&_footer]:text-xs" : ""
       }`}
     >
       {/* Fundalul stă pe loc, pe stratul lui: cu „bg-fixed”, telefonul îl redesena la fiecare derulare. */}
       <div
         aria-hidden
-        className="fixed inset-x-0 top-0 -z-10 h-lvh bg-cover bg-center"
+        className="workspace-background fixed inset-x-0 top-0 -z-10 h-lvh bg-cover bg-center"
         style={{
           backgroundImage:
             "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('/sfondo.webp')",
         }}
       />
       <Header />
-      <div className={`mx-auto ${width} ${fit ? "app:flex app:w-full app:flex-1 app:flex-col" : ""}`}>
+      <div className={`workspace-content mx-auto ${width} ${fit ? "app:flex app:w-full app:flex-1 app:flex-col" : ""}`}>
         {children}
         {/* Butonul de întoarcere stă jos, sub conținut, ca să nu strice partea de sus. */}
         {showBack && (

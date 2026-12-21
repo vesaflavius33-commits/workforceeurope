@@ -50,7 +50,7 @@ export function PostCard({ tone, who, sub, at, verified = false, tag, fits = fal
   const ago = useAgo();
   const look = TONES[tone];
   return (
-    <article className="flex min-w-0 flex-col rounded-2xl border border-sky-200/20 bg-[#14263e] p-4 shadow-md shadow-black/25 sm:p-5">
+    <article className="feed-post flex min-w-0 flex-col rounded-2xl border border-sky-200/20 bg-[#14263e] p-4 shadow-md shadow-black/25 sm:p-5">
       <div className="flex items-center gap-3">
         <span className={`grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br text-white shadow-sm shadow-black/30 ${look.avatar}`}>
           <Icon name={look.icon} />
