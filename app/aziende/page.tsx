@@ -774,16 +774,9 @@ function Aziende() {
           {section === "personal" && (
           <div id="personal" className={`${cardClass} mb-6 scroll-mt-4`}>
             <div>
-              <h2 className="section-title no-toggle">
-                {t.findStaffSection}
-                {/* Totalul celor înscriși pe site, UE și extracomunitari, la vedere ca bulina abonamentului. */}
-                {counts && (
-                  <span className="inline-block rounded-full border border-petrol/40 bg-mint/40 px-3 py-1 align-middle text-xs font-semibold text-petrol">
-                    {t.staffTotal(counts.eu + counts.nonEu)}
-                  </span>
-                )}
-              </h2>
-              <div className="mt-5">
+              {/* Fără titlu: numele secțiunii este în bara de navigare, iar câți oameni sunt se vede pe butoane. */}
+              <h2 className="sr-only">{t.findStaffSection}</h2>
+              <div>
               {/* Aceeași secțiune: toți oamenii, pe cele două liste, și cei aleși de firmă. */}
               <div className={`mb-3 grid gap-2 sm:mb-5 ${chosen ? "grid-cols-3" : "grid-cols-2"}`}>
                 {views.map((v) => (

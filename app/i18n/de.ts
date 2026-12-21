@@ -210,7 +210,6 @@ export const de: Texts = {
 
   availableWorkers: "Verfügbare Arbeitskräfte",
   findStaffSection: "Personal",
-  staffTotal: (n: number) => `${n} registriert`,
   contactSection: "Kontaktieren Sie uns",
   chooseWorker: "+ Merken",
   chosenWorker: "✓ Gemerkt",
