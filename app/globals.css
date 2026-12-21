@@ -334,22 +334,8 @@ html {
     min-height: 100dvh;
   }
   .mobile-workspace .workspace-background,
-  .mobile-workspace .workspace-desktop-header,
-  .mobile-workspace .workspace-public-header,
   .mobile-workspace .workspace-mobile-header {
     display: none;
-  }
-  .mobile-workspace .workspace-public-header {
-    display: none;
-    justify-content: center;
-    margin: 0;
-    padding: calc(0.4rem + env(safe-area-inset-top, 0px)) 1rem 0.4rem;
-    background: #10243e;
-    color: #fff;
-  }
-  .mobile-workspace .workspace-public-header > div > a {
-    width: 4.75rem;
-    height: 4.75rem;
   }
   .mobile-workspace .workspace-mobile-header > a {
     position: absolute;

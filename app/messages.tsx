@@ -76,7 +76,7 @@ export function Messages({ post, role, start = null, onLeave, preview = false, c
       id="mesaje"
       className={`${cardClass} ${!target ? "message-list-section" : ""} mb-6 scroll-mt-4 ${
         target && chats
-          ? "flex max-h-[max(19rem,calc(100dvh-19.5rem))] flex-col max-lg:p-3 lg:h-[calc(100dvh-21rem)] lg:max-h-none lg:min-h-80"
+          ? "flex max-h-[max(19rem,calc(100dvh-19.5rem))] flex-col max-lg:p-3 lg:h-[calc(100dvh-14rem)] lg:max-h-none lg:min-h-80"
           : "max-lg:p-4"
       }`}
     >
@@ -105,7 +105,7 @@ export function Messages({ post, role, start = null, onLeave, preview = false, c
             </div>
           )}
           {chats?.length === 0 && <p className="mt-4 text-slate-300">{role === "worker" ? m.emptyWorker : m.emptyCompany}</p>}
-          <ul className="message-list mt-4 grid grid-cols-1 max-h-[calc(100dvh-24.5rem)] lg:max-h-[calc(100dvh-28.5rem)] min-h-48 content-start gap-2 overflow-y-auto overscroll-contain [scrollbar-color:#64748b_transparent] [scrollbar-width:thin]">
+          <ul className="message-list mt-4 grid grid-cols-1 max-h-[calc(100dvh-24.5rem)] lg:max-h-[calc(100dvh-21.5rem)] min-h-48 content-start gap-2 overflow-y-auto overscroll-contain [scrollbar-color:#64748b_transparent] [scrollbar-width:thin]">
             {chats?.map((c) => (
               <li key={c.id}>
                 <button

@@ -31,25 +31,6 @@ export const secondaryButton =
 export const cardClass =
   "mobile-surface rounded-2xl border border-white/10 bg-slate-950/70 p-5 shadow-xl backdrop-blur";
 
-export function Logo() {
-  const link = usePublicLink();
-  return (
-    // Bannerul firmei: globul cu numele pe el. Marginile imaginii sunt transparente și se
-    // pierd în fundalul paginii, de aceea imaginea iese puțin din locul ei.
-    <Link href={link("/")} className="relative isolate block size-[9.25rem] lg:size-[7.75rem]" aria-label="Fidelis WorkForce">
-      <Image
-        src="/banner-fidelis-workforce.webp"
-        alt=""
-        width={960}
-        height={750}
-        sizes="320px"
-        priority
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[133%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2"
-      />
-    </Link>
-  );
-}
-
 export function Footer() {
   const t = useTexts();
   const link = usePublicLink();
@@ -451,11 +432,6 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
 
   return (
     <>
-      {/* Antetul public afișează marca pe mijloc. */}
-      <header className={`-mt-4 mb-3 flex justify-center text-white lg:-mt-6 ${account && !admin ? "workspace-desktop-header" : "workspace-public-header"}`}>
-        <Logo />
-      </header>
-
       {account && !admin && (
         <header className="workspace-mobile-header">
           <div className="workspace-brand"><span aria-hidden>F</span><strong>Fidelis <small>WorkForce</small></strong></div>
