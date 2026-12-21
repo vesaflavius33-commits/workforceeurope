@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#030a14",
+    background_color: "#0d3b3e",
     theme_color: "#0d3b3e",
     // Logoul întreg (Pământul cu numele): Android îl arată la pornirea aplicației.
     icons: [

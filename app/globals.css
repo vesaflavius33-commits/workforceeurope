@@ -266,7 +266,7 @@ html {
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: #030a14 url("/aplicatie/deschidere.webp") center / cover no-repeat;
+    background: #0d3b3e url("/aplicatie/deschidere.webp") center / cover no-repeat;
     /* Dacă imaginea nu se încarcă, ecranul se stinge oricum. */
     animation: app-intro-fallback 0.5s ease 9s forwards;
   }
@@ -301,7 +301,7 @@ html {
   padding-inline: 1.5rem;
   text-align: center;
   text-wrap: balance;
-  text-shadow: 0 0 4px #020617, 0 2px 12px #020617;
+  text-shadow: 0 0 4px #0d3b3e, 0 2px 12px #0d3b3e;
   opacity: 0;
   animation: app-intro-in 0.8s ease 0.4s forwards;
 }
@@ -314,7 +314,7 @@ html {
   margin-top: 0.8rem;
   font-size: clamp(1rem, 4.5vw, 1.7rem);
   line-height: 1.35;
-  color: #ffa347;
+  color: #ffc629;
 }
 /* Telefonul culcat: globul umple ecranul, deci mesajul stă jos, pe o umbră. */
 @media (orientation: landscape) {
@@ -322,7 +322,7 @@ html {
     top: auto;
     bottom: 0;
     padding-block: 2.5rem 0.9rem;
-    background: linear-gradient(transparent, rgb(2 6 23 / 0.9) 45%);
+    background: linear-gradient(transparent, rgb(13 59 62 / 0.92) 45%);
   }
   .app-intro-title {
     font-size: clamp(1.2rem, 3vw, 2.5rem);
