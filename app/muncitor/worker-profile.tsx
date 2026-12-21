@@ -142,7 +142,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
   const [editingAvailability, setEditingAvailability] = useState(false);
   // Din meniul din stânga se alege ce parte a contului se vede; fără alegere, „Disponibilitate”.
   const hash = useHash();
-  const section = ["noutati", "mesaje", "notificari", "disponibilitate", "datele-mele", "parola"].includes(hash) ? hash : "acasa";
+  const section = ["contul-meu", "noutati", "mesaje", "notificari", "disponibilitate", "datele-mele", "parola"].includes(hash) ? hash : "acasa";
   useHashTarget(true);
   const post = useAccountPost();
   const [chatStart, setChatStart] = useState<ChatStart | null>(null); // firma căreia îi scrie dintr-un anunț
@@ -249,8 +249,8 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
 
       {/* „grid-cols-1”: coloana nu se lățește după un nume lung, deci pagina rămâne cât telefonul. */}
       <div className="grid grid-cols-1 gap-6">
-        {section === "acasa" && (
-          <div className="hidden lg:block">
+        {(section === "acasa" || section === "contul-meu") && (
+          <div className={section === "acasa" ? "hidden lg:block" : ""}>
           <AccountWelcome
             title={t.workerWelcomeTitle}
             intro={t.workerWelcomeIntro}

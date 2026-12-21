@@ -197,6 +197,8 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
   const [open, setOpen] = useState(false);
   // Pe telefon, prima pagină a contului este chiar „Noutăți”; pe calculator are pagina ei.
   const mobile = useSyncExternalStore(subscribeMobile, isMobile, () => false);
+  // La muncitor, „Contul meu” are adresa lui, ca să se deschidă și pe telefon.
+  const current = hash || (account === "worker" && pathname === "/muncitor" ? (mobile ? "noutati" : "contul-meu") : "");
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
   const [installHelp, setInstallHelp] = useState(false);
   const [installedDuringSession, setInstalledDuringSession] = useState(false);
@@ -251,7 +253,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
         ]
       : account === "worker"
         ? [
-            { href: "/muncitor", icon: "home", label: t.accountHome },
+            { href: "/muncitor#contul-meu", icon: "home", label: t.accountHome },
             { href: "/muncitor#noutati", icon: "news", label: JOBS[language].menu },
             { href: "/muncitor#mesaje", icon: "chat", label: MESSAGES[language].menu },
             { href: "/muncitor#notificari", icon: "bell", label: PUSH[language].menu },
@@ -374,7 +376,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
         <nav className="flex flex-col gap-1">
           {items.map((item) => {
             const [path, itemHash] = item.href.split("#");
-            const active = pathname === path && (path === "/admin" || (itemHash ?? "") === hash);
+            const active = pathname === path && (path === "/admin" || (itemHash ?? "") === current);
             const cls = `${itemClass} ${active ? "silver font-semibold" : "text-slate-200 hover:bg-white/10"}`;
             const inner = (
               <>
@@ -464,12 +466,12 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
         >
           {(account === "company"
             ? ["/aziende", "/aziende#personal", "/aziende#parteneriate", "/aziende#mesaje"]
-            : ["/muncitor", "/muncitor#disponibilitate", "/muncitor#mesaje", "/muncitor#notificari"]
+            : ["/muncitor#noutati", "/muncitor#contul-meu", "/muncitor#mesaje", "/muncitor#notificari"]
           ).map((href) => {
             const item = items.find((entry) => entry.href === href);
             if (!item) return null;
             const [path, fragment] = href.split("#");
-            const active = pathname === path && (fragment ? fragment === hash : hash === "noutati" || (mobile && !hash));
+            const active = pathname === path && (fragment ? fragment === current : hash === "noutati" || (mobile && !hash));
             return (
               <a
                 key={href}
@@ -479,7 +481,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
                 className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-center text-[0.65rem] font-semibold leading-tight lg:text-sm ${active ? "bg-sky-400/15 text-sky-200" : "text-slate-300"}`}
               >
                 <span className="relative">
-                  <Icon name={!fragment ? "news" : item.icon} />
+                  <Icon name={!fragment ? "news" : fragment === "contul-meu" ? "user" : item.icon} />
                   {fragment === "mesaje" && unread > 0 && (
                     <span className="absolute -right-1.5 -top-1 size-2.5 rounded-full bg-rose-500"><span className="sr-only">{MESSAGES[language].unread(unread)}</span></span>
                   )}
