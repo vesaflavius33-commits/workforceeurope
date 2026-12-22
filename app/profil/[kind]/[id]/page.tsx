@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { use, useEffect, useState } from "react";
-import { availabilityText, type Availability } from "../../../availability";
+import { availabilityColor, availabilityText, type Availability } from "../../../availability";
+import { AvailabilityDot } from "../../../availability-dot";
 import { CompanyLogo } from "../../../company-logo";
 import { companyLogoUrl } from "../../../company-website";
 import { industryName } from "../../../industries";
@@ -55,6 +56,7 @@ export default function PublicProfilePage({ params }: { params: Promise<{ kind: 
   const [attempt, setAttempt] = useState(0);
   const workerRoute = kind === "angajat";
   const companyRoute = kind === "firma";
+  const workerAvailabilityColor = worker ? availabilityColor(worker) : null;
 
   useEffect(() => {
     let active = true;
@@ -207,7 +209,10 @@ export default function PublicProfilePage({ params }: { params: Promise<{ kind: 
               {worker.age != null && <div><dt className="text-ink-soft">{copy.age}</dt><dd className="font-semibold">{worker.age}</dd></div>}
               <div>
                 <dt className="text-ink-soft">{copy.availability}</dt>
-                <dd className="font-semibold">{availabilityText(t, language, worker) ?? t.chooseAvailability}</dd>
+                <dd className="flex items-center gap-2 font-semibold">
+                  {workerAvailabilityColor && <AvailabilityDot color={workerAvailabilityColor} />}
+                  {availabilityText(t, language, worker) ?? t.chooseAvailability}
+                </dd>
               </div>
               {worker.certificates && (
                 <div className="sm:col-span-2">

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { availabilityText, birthDateLimits, today, type Availability } from "../availability";
+import { availabilityColor, availabilityText, birthDateLimits, today, type Availability } from "../availability";
+import { AvailabilityDot } from "../availability-dot";
 import { useHash, useHashTarget } from "../account";
 import { ChangePassword } from "../change-password";
 import { ChangeRequest, useAccountPost } from "../change-request";
@@ -270,6 +271,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
   const statusText = saved.available
     ? availabilityText(t, language, saved) ?? t.chooseAvailability
     : t.profileHidden;
+  const statusAvailability = saved.available ? availabilityColor(saved) : null;
 
   return (
     <>
@@ -277,7 +279,10 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
       {!["mesaje", "noutati", "notificari", "contul-meu"].includes(section) && (
         <div className={section === "acasa" ? "lg:hidden" : ""}>
           <h1 className="text-3xl font-bold">{t.hello(saved.full_name)}</h1>
-          <p className={`mb-6 mt-2 font-semibold ${statusColor}`}>{statusText}</p>
+          <p className={`mb-6 mt-2 flex items-center gap-2 font-semibold ${statusColor} max-lg:text-cream`}>
+            {statusAvailability && <AvailabilityDot color={statusAvailability} label={statusText} />}
+            {statusText}
+          </p>
         </div>
       )}
 
@@ -339,7 +344,8 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
             <div className="grid gap-4 pt-4">
               {/* Situația de acum, într-un chenar. */}
               <div className="grid gap-2 rounded-xl border border-ink/15 bg-cream p-4 text-sm">
-                <p className={`font-semibold ${statusColor}`}>
+                <p className={`flex items-center gap-2 font-semibold ${statusColor}`}>
+                  {statusAvailability && <AvailabilityDot color={statusAvailability} label={statusText} />}
                   {saved.available
                     ? availabilityText(t, language, saved) ?? t.chooseAvailability
                     : t.profileHidden}
