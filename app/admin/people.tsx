@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { availabilityText, birthDateLimits, type Availability } from "../availability";
+import { availabilityColor, availabilityText, birthDateLimits, type Availability } from "../availability";
+import { AvailabilityDot } from "../availability-dot";
 import { Dropdown } from "../dropdown";
 import { capitalize, Field, PHONE_PATTERN, TextInput } from "../field";
 import { ro } from "../i18n/ro";
@@ -257,6 +258,7 @@ function Card({ kind, id, onBack, onChanged }: { kind: Kind; id: string; onBack:
 
   const company = kind === "company" ? (card as Company) : null;
   const worker = kind === "worker" ? (card as Worker) : null;
+  const workerAvailabilityColor = worker ? availabilityColor(worker) : null;
   const name = company?.name ?? worker!.full_name;
   const keys = company
     ? ["vat", "country", "address", "postal_code", "city", "contact_person", "phone"]
@@ -321,7 +323,12 @@ function Card({ kind, id, onBack, onChanged }: { kind: Kind; id: string; onBack:
             {details.map(([label, value]) => (
               <div key={label} className="flex flex-wrap justify-between gap-x-4">
                 <dt className="text-ink-soft">{label}</dt>
-                <dd className="min-w-0 break-words font-semibold">{value}</dd>
+                <dd className="flex min-w-0 items-center gap-2 break-words font-semibold">
+                  {label === "Disponibilitate" && workerAvailabilityColor && (
+                    <AvailabilityDot color={workerAvailabilityColor} />
+                  )}
+                  {value}
+                </dd>
               </div>
             ))}
           </dl>
