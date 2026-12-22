@@ -188,16 +188,27 @@ main.mobile-workspace:has(.feed-controls) .workspace-content,
 #noutati:has(.feed-controls) {
   padding-top: 0;
 }
+#noutati:has(.feed-controls) {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
 .feed-controls {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
   display: grid;
   gap: .5rem;
-  padding-bottom: .5rem;
+  padding: 0 0 .5rem;
   background: #0d3b3e;
+}
+@media (min-width: 1024px) {
+  .feed-controls {
+    position: sticky;
+    top: var(--workspace-nav-height, 4.75rem);
+    z-index: 30;
+  }
 }
 @media (max-width: 1023.98px) {
   .feed-controls {
-    width: 100vw;
-    margin-inline: calc(50% - 50vw);
     padding-inline: .5rem;
   }
 }
