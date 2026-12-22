@@ -77,6 +77,7 @@ export function JobFeed({ post, onWrite, preview = false }: {
           setShown(PAGE);
         }}
         tabs={[["all", j.all], ["fits", j.forYou], ["picked", j.picked]]}
+        className={feed && (feed.non_eu || !feed.visible) ? "mt-4" : ""}
       />
       {!feed && !failed && <p role="status" className="mt-4 text-ink-soft">{t.loading}</p>}
       {failed && (
@@ -88,7 +89,7 @@ export function JobFeed({ post, onWrite, preview = false }: {
       {feed && list.length === 0 && (
         <p className="mt-4 text-ink-soft">{!jobs.length ? j.emptyJobs : tab === "picked" ? j.emptyPicked : j.emptyFits}</p>
       )}
-      <div className="wide-list mt-3 grid grid-cols-1 gap-3">
+      <div className="wide-list mt-5 grid grid-cols-1 gap-3">
         {list.slice(0, shown).map((x) => (
           <PostCard
             key={x.id}
@@ -126,7 +127,7 @@ export function JobFeed({ post, onWrite, preview = false }: {
             {!feed!.non_eu && (
               <div className={`grid gap-2 ${x.interested ? "" : "min-[360px]:grid-cols-2"}`}>
                 {!x.interested && (
-                  <button type="button" disabled={busy === x.id || preview || !feed!.visible} onClick={() => act(x.id, server("interest", x.id))} className="btn btn-primary min-h-11 min-w-0 px-2 py-2.5 text-sm leading-tight [overflow-wrap:anywhere]">
+                  <button type="button" disabled={busy === x.id || preview || !feed!.visible} onClick={() => act(x.id, server("interest", x.id))} className="btn btn-primary min-h-10 min-w-0 px-3 py-2 text-sm leading-tight whitespace-nowrap">
                     {j.interested}
                   </button>
                 )}
@@ -134,7 +135,7 @@ export function JobFeed({ post, onWrite, preview = false }: {
                   type="button"
                   disabled={preview || (!feed!.visible && !x.chat)}
                   onClick={() => onWrite({ job: x.id, chat: x.chat ?? undefined, name: x.company, about: x.title })}
-                  className="btn btn-ghost min-h-11 min-w-0 px-2 py-2.5 text-sm leading-tight [overflow-wrap:anywhere]"
+                  className="btn btn-ghost min-h-10 min-w-0 px-3 py-2 text-sm leading-tight whitespace-nowrap"
                 >
                   {j.write}
                 </button>
