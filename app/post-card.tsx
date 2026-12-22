@@ -3,6 +3,8 @@
 import { useLanguage } from "./i18n";
 import { JOBS, type JobTexts } from "./i18n/jobs";
 import { industryLook, SectorArt } from "./sectors";
+import { CompanyLogo } from "./company-logo";
+import { companyLogoUrl } from "./company-website";
 
 // Cartela din „Noutăți”, aceeași la firmă și la muncitor.
 export type Job = {
@@ -28,9 +30,10 @@ export function jobFacts(job: Job, j: JobTexts) {
 }
 
 // Afișul: culoarea și desenul vin de la domeniu, meseria și salariul se citesc de departe.
-export function PostCard({ industry, who, sub, at, verified = false, tag, fits = false, title, price, facts = [], text, children }: {
+export function PostCard({ industry, who, companyWebsite, sub, at, verified = false, tag, fits = false, title, price, facts = [], text, children }: {
   industry: string;
   who?: string;
+  companyWebsite?: string | null;
   sub: string;
   at: string;
   verified?: boolean;
@@ -45,12 +48,17 @@ export function PostCard({ industry, who, sub, at, verified = false, tag, fits =
   const j = JOBS[useLanguage()];
   const ago = useAgo();
   const look = industryLook(industry);
+  const logo = companyLogoUrl(companyWebsite);
   return (
     <article className={`feed-post flex min-w-0 flex-col rounded-2xl border p-5 text-ink shadow-sm shadow-ink/10 transition hover:shadow-md hover:shadow-ink/15 ${look.cardBg}`}>
       <div className="flex items-start justify-between gap-3 text-sm">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className={`grid size-9 shrink-0 place-items-center rounded-xl border shadow-xs ${look.iconBg}`}>
-            <SectorArt art={look.art} className="size-4.5" />
+            <CompanyLogo
+              key={logo ?? "fallback"}
+              src={logo}
+              fallback={<SectorArt art={look.art} className="size-4.5" />}
+            />
           </span>
           <p className="flex min-w-0 flex-wrap items-center gap-1.5">
             <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-semibold text-white">{tag}</span>

@@ -11,7 +11,7 @@ import { supabase } from "../supabase";
 import { cardClass } from "../ui";
 
 // „Noutăți” la muncitor. Ce se vede și cine poate răspunde hotărăște baza de date (supabase/locuri-de-munca.sql).
-type FeedJob = Job & { company: string; fits: boolean; interested: boolean; reported: boolean; chat: string | null };
+type FeedJob = Job & { company: string; website?: string | null; fits: boolean; interested: boolean; reported: boolean; chat: string | null };
 type Feed = { visible: boolean; non_eu: boolean; jobs: FeedJob[] };
 type Tab = "fits" | "all" | "picked";
 const PAGE = 20;
@@ -90,6 +90,7 @@ export function JobFeed({ post, onWrite, preview = false }: {
             key={x.id}
             industry={x.industry}
             who={x.company}
+            companyWebsite={x.website}
             sub={[x.city, industryName(x.industry, language)].join(" · ")}
             at={x.at}
             verified

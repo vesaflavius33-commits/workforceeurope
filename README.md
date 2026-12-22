@@ -49,6 +49,7 @@ npm run check:env
 ## Supabase
 
 Aplicarea fișierelor din `supabase/` se face în ordinea impusă de proiectul curent. Nu rula scripturile într-un proiect de producție înainte de audit și backup.
+Pentru câmpul de site și iconurile firmelor, aplică `supabase/site-companii-logo.sql` după schema de bază și înainte de publicarea codului aferent.
 
 Funcționalitățile autentificate depind de utilizatorii Supabase, de metadatele contului și de funcțiile SQL/RLS incluse în acest director.
 

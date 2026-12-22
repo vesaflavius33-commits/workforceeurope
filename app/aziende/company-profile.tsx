@@ -13,9 +13,11 @@ import { industryName } from "../industries";
 import { supabase } from "../supabase";
 import { cardClass, inputClass, primaryButton } from "../ui";
 import { cleanVat, COUNTRIES, countryName, validVat } from "../vat";
+import { normalizeCompanyWebsite } from "../company-website";
 
 const emptyTexts = {
   name: "",
+  website: "",
   country: "",
   vat: "",
   address: "",
@@ -45,16 +47,20 @@ const TEXT_FIELDS = {
 } as const;
 
 function isComplete(p: Profile) {
-  return KEYS.every((key) => p[key].trim()) && p.fields.length > 0 && validVat(p.vat, p.country);
+  return KEYS.filter((key) => key !== "website").every((key) => p[key].trim()) &&
+    p.fields.length > 0 && validVat(p.vat, p.country);
 }
 
 // Datele firmei se scriu o singură dată. Apoi baza de date nu mai lasă firma să le schimbe
 // (vezi supabase/firma-partita-iva.sql); le schimbă administratorul, când acceptă cererea ei.
 async function saveProfile(p: Profile) {
+  const website = normalizeCompanyWebsite(p.website);
+  if (website === null) return false;
   const { data } = await supabase.auth.getSession();
   const { error } = await supabase.from("companies").insert({
     company_id: data.session?.user.id,
     name: capitalize(p.name.trim(), "first"),
+    website,
     country: p.country,
     vat: cleanVat(p.vat, p.country),
     address: capitalize(p.address.trim(), "words"),
@@ -73,6 +79,7 @@ function useLabels(): Record<TextKey, string> {
   const t = useTexts();
   return {
     name: t.companyName,
+    website: t.companyWebsite,
     country: t.companyCountry,
     vat: t.companyVat,
     address: t.companyAddress,
@@ -93,7 +100,9 @@ export function CompanyFields({ profile, onChange, current }: {
   const t = useTexts();
   const language = useLanguage();
   const labels = useLabels();
-  const needed = (key: TextKey) => !current || ["name", "city", "phone"].includes(key) || !!current[key];
+  const needed = (key: TextKey) => key === "website"
+    ? !!current?.website
+    : !current || ["name", "city", "phone"].includes(key) || !!current[key];
   const countryNeeded = needed("country") || !!profile.vat;
   const text = (key: keyof typeof TEXT_FIELDS) => {
     const { caps, max, autoComplete } = TEXT_FIELDS[key];
@@ -117,6 +126,27 @@ export function CompanyFields({ profile, onChange, current }: {
   return (
     <>
       {text("name")}
+      <Field label={labels.website} required={needed("website")}>
+        <>
+          <input
+            type="url"
+            name="website"
+            required={needed("website")}
+            maxLength={300}
+            autoComplete="url"
+            inputMode="url"
+            placeholder="https://firma.ro"
+            value={profile.website}
+            onChange={(e) => onChange({ ...profile, website: e.target.value })}
+            onBlur={(e) => {
+              const website = normalizeCompanyWebsite(e.currentTarget.value);
+              if (website !== null) onChange({ ...profile, website });
+            }}
+            className={inputClass}
+          />
+          <span className="text-xs text-ink-soft">{t.companyWebsiteHint}</span>
+        </>
+      </Field>
       <Field label={labels.country} required={countryNeeded} group>
         <Dropdown
           name="country"

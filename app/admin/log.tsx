@@ -30,6 +30,7 @@ const ACTIONS: Record<LogEntry["action"], string> = {
 
 export const LABELS: Record<string, string> = {
   name: "Numele firmei",
+  website: "Site web",
   country: "Țara",
   vat: "Partita IVA / CUI",
   address: "Adresa",
