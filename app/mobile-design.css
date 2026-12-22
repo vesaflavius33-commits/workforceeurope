@@ -190,6 +190,13 @@
   padding-block: .5rem;
   background: #0d3b3e;
 }
+@media (max-width: 1023.98px) {
+  .feed-controls {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    padding-inline: .5rem;
+  }
+}
 
 .feed-avatar-initials { display: none; }
 @media (max-width: 1023.98px) {
