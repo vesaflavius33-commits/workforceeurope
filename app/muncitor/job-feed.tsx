@@ -66,6 +66,7 @@ export function JobFeed({ post, onWrite, preview = false }: {
         </div>
       )}
       <PostTabs
+        groupLabel={j.menu}
         value={tab}
         onChange={(next) => {
           setTab(next);
