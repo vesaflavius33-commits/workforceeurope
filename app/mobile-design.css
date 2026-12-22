@@ -894,6 +894,171 @@
   }
 }
 
+/* Keep shared page surfaces and their text consistent across every workspace route. */
+body {
+  background: #0d3b3e;
+  color: #fff;
+}
+main.mobile-workspace {
+  background: #0d3b3e;
+  color: #fff;
+  accent-color: #ffc629;
+}
+main.mobile-workspace .workspace-content {
+  color: #fff;
+}
+main.mobile-workspace .workspace-content :is(h1, h2, h3, h4, p, li, dt, dd, label) {
+  color: #fff;
+}
+main.mobile-workspace .workspace-content :is(.text-ink, .text-ink-soft, .text-petrol) {
+  color: #fff;
+}
+main.mobile-workspace .workspace-content .text-ink-soft,
+main.mobile-workspace .workspace-content [class~="text-ink/80"] {
+  color: rgb(255 255 255 / 0.76);
+}
+main.mobile-workspace .workspace-content .text-petrol,
+main.mobile-workspace .workspace-content .text-sun {
+  color: #ffc629;
+}
+main.mobile-workspace .workspace-content .text-amber-950 {
+  color: #ffc629;
+}
+main.mobile-workspace .workspace-content [class~="bg-sun/25"] {
+  background: #17484b;
+  border-color: rgb(255 198 41 / 0.45);
+}
+main.mobile-workspace .workspace-content .text-emerald-800 {
+  color: #a9d8c8;
+}
+main.mobile-workspace .workspace-content .text-rose-800 {
+  color: #fecaca;
+}
+main.mobile-workspace .workspace-content :is(input, textarea, select).text-ink {
+  color: #0d3b3e;
+}
+main.mobile-workspace .workspace-content :is(input, textarea, select)::placeholder {
+  color: #45605f;
+}
+main.mobile-workspace .workspace-content .bg-cream,
+main.mobile-workspace .workspace-content [class~="bg-cream/70"] {
+  background: #0d3b3e;
+  color: #fff;
+  border-color: rgb(255 198 41 / 0.3);
+}
+main.mobile-workspace .workspace-content :not(input, textarea, select, button, img).bg-white,
+main.mobile-workspace .workspace-content [class~="bg-white/75"],
+main.mobile-workspace .workspace-content [class~="bg-white/80"] {
+  background: #12484b;
+  color: #fff;
+  border-color: rgb(255 198 41 / 0.3);
+}
+main.mobile-workspace .workspace-content .ring-2.bg-white {
+  background: #fff;
+}
+main.mobile-workspace .workspace-content button.bg-white.text-ink {
+  color: #0d3b3e;
+}
+main.mobile-workspace .workspace-content [class*="bg-gradient-to"] {
+  background: linear-gradient(145deg, #12484b 0%, #0d3b3e 100%);
+  color: #fff;
+  border-color: rgb(255 198 41 / 0.3);
+}
+main.mobile-workspace .workspace-content :is(
+  .mobile-surface,
+  .edge-card,
+  .feed-post,
+  .feed-composer,
+  .worker-result-card,
+  .wide-form,
+  .plan-card,
+  .partnership-card,
+  .message-list,
+  .message-preview-card,
+  .home-card,
+  .home-login,
+  .home-offer,
+  .offer-card > div,
+  .login-presentation,
+  .mobile-menu-sheet
+) {
+  background: linear-gradient(145deg, #12484b 0%, #0d3b3e 100%);
+  color: #fff;
+  border-color: rgb(255 198 41 / 0.3);
+}
+main.mobile-workspace #personal .worker-scroll {
+  background: #12484b;
+  color: #fff;
+  border-color: rgb(255 198 41 / 0.3);
+}
+main.mobile-workspace .workspace-content [class*="border-ink/"] {
+  border-color: rgb(255 198 41 / 0.3);
+}
+main.mobile-workspace .workspace-content .home-presentation {
+  color: #fff;
+}
+main.mobile-workspace .workspace-content :is(.home-section-title, .home-card h3, .home-login h2) {
+  color: #ffc629;
+}
+main.mobile-workspace .workspace-content :is(.home-card p, .home-card li, .home-login > p, .home-offer-detail, .home-offer-terms) {
+  color: rgb(255 255 255 / 0.86);
+}
+main.mobile-workspace .workspace-content .home-card li::before {
+  color: #ffc629;
+}
+main.mobile-workspace .workspace-content .home-company {
+  background: #ffc629;
+  color: #0d3b3e;
+  border-color: #ffc629;
+}
+main.mobile-workspace .workspace-content .home-more {
+  color: #ffc629;
+}
+main.mobile-workspace .workspace-content .home-offer h2 {
+  color: #ffc629;
+}
+main.mobile-workspace .workspace-content .home-offer-link,
+main.mobile-workspace .workspace-content .btn-primary {
+  background: #ffc629;
+  color: #0d3b3e;
+  border-color: #ffc629;
+}
+main.mobile-workspace .workspace-content .feed-composer-options {
+  border-color: rgb(255 198 41 / 0.3);
+}
+main.mobile-workspace .workspace-content .feed-composer-trigger {
+  background: #fff;
+  color: #0d3b3e;
+}
+main.mobile-workspace .workspace-content .sector-ticker {
+  background: #0d3b3e;
+}
+main.mobile-workspace .workspace-content [role="log"] > .bg-mint {
+  background: #0f6a68;
+  color: #fff;
+}
+main.mobile-workspace .workspace-content [role="log"] > .bg-mint .text-petrol {
+  color: #ffc629;
+}
+main.mobile-workspace .workspace-content :is(input, textarea, select):focus-visible {
+  outline-color: #ffc629;
+}
+main.mobile-workspace .workspace-content :focus-visible {
+  outline-color: #ffc629;
+}
+
+@media (orientation: landscape) and (max-width: 1023.98px) {
+  main.mobile-workspace:has(.workspace-mobile-nav) {
+    padding-top: calc(3.75rem + env(safe-area-inset-top, 0px)) !important;
+  }
+  main.mobile-workspace:has(.workspace-mobile-nav) .workspace-content {
+    padding-top: 0 !important;
+  }
+  main.mobile-workspace:has(.workspace-mobile-nav) .workspace-mobile-nav {
+    border-bottom: 0 !important;
+  }
+}
+
 /* Pe telefon și tabletă, chenarele merg dintr-o margine în alta a ecranului: fără spațiu lateral,
    fără colțuri rotunjite. Cele aflate în interiorul altui chenar rămân cum sunt. „edge-card” = un
    chenar care nu are deja o clasă a lui. */
