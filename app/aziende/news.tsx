@@ -18,17 +18,20 @@ import type { ChatStart } from "../messages";
 import type { Plan } from "../prices";
 import { supabase } from "../supabase";
 import { cardClass, inputClass } from "../ui";
+import { PUBLIC_PROFILE } from "../i18n/public-profile";
+import { publicProfileHref } from "../public-profile";
 import { Partnerships } from "./partnerships";
 
 // „Noutăți” la firmă: ce au pus alte firme, oamenii nou-veniți și locurile de muncă ale firmei.
 // Regulile și limitele stau în baza de date (supabase/locuri-de-munca.sql).
 type Work = {
   type: "work"; id: string; kind: "caut" | "ofer"; industry: string; city: string; at: string; fits: boolean | null;
+  company_profile_id?: string | null;
   opened: boolean; title?: string; period?: string; details?: string; company?: string | null; website?: string | null;
 };
 export type NewPerson = {
   type: "person"; id: string; field: string; city: string; years: number; industry: string; at: string;
-  non_eu: boolean; fits: boolean | null;
+  non_eu: boolean; fits: boolean | null; public_profile?: boolean;
 };
 type MyJob = Job & {
   live: boolean; by: string | null; count: number;
@@ -52,6 +55,7 @@ export function News({ post, member, partners, opened, contactAction, onPerson, 
   const t = useTexts();
   const language = useLanguage();
   const j = JOBS[language];
+  const profileCopy = PUBLIC_PROFILE[language];
   const ago = useAgo();
   const [view, setView] = useState<"feed" | "mine">("feed");
   const [mineTab, setMineTab] = useState<"jobs" | "partners">("jobs");
@@ -174,7 +178,13 @@ export function News({ post, member, partners, opened, contactAction, onPerson, 
                   text={x.details}
                 >
                   {mine && !mine.plan && <p className="text-sm text-amber-950">{j.locked}</p>}
-                  <button type="button" onClick={() => openSection("parteneriate")} className="btn btn-ghost w-full px-3 py-2.5 text-sm">{j.seeWork}</button>
+                  {x.company_profile_id ? (
+                    <Link href={publicProfileHref("firma", x.company_profile_id)} className="btn btn-ghost w-full px-3 py-2.5 text-sm">
+                      {profileCopy.companyLink}
+                    </Link>
+                  ) : (
+                    <button type="button" onClick={() => openSection("parteneriate")} className="btn btn-ghost w-full px-3 py-2.5 text-sm">{j.seeWork}</button>
+                  )}
                 </PostCard>
               ) : (
                 <PostCard
@@ -187,7 +197,13 @@ export function News({ post, member, partners, opened, contactAction, onPerson, 
                   fits={!!x.fits}
                   facts={[industryName(x.industry, language)]}
                 >
-                  <button type="button" onClick={() => onPerson(x)} className="btn btn-ghost w-full px-3 py-2.5 text-sm">{j.seePerson}</button>
+                  {x.public_profile ? (
+                    <Link href={publicProfileHref("angajat", x.id)} className="btn btn-ghost w-full px-3 py-2.5 text-sm">
+                      {profileCopy.workerLink}
+                    </Link>
+                  ) : (
+                    <button type="button" onClick={() => onPerson(x)} className="btn btn-ghost w-full px-3 py-2.5 text-sm">{j.seePerson}</button>
+                  )}
                 </PostCard>
               )
             )}
@@ -207,12 +223,12 @@ export function News({ post, member, partners, opened, contactAction, onPerson, 
               onClick={() => setMineTab("jobs")}
               className={`min-w-0 rounded-2xl border-2 p-3 text-left text-sm font-bold transition sm:p-4 ${
                 activeMineTab === "jobs"
-                  ? "border-mint-border bg-gradient-to-br from-mint to-mint-deep text-emerald-950 shadow-sm"
-                  : "border-slate-200 bg-white text-ink hover:border-mint-border"
+                  ? "border-[#d9a632] bg-[#ffc629] text-ink shadow-sm"
+                  : "border-ink/55 bg-white text-ink hover:border-ink hover:bg-cream"
               }`}
             >
               {j.minePersonal}
-              {mine && <span className="ml-2 rounded-full bg-white/80 px-2 py-0.5 text-xs">{mine.active}</span>}
+              {mine && <span className={`ml-2 rounded-full px-2 py-0.5 text-xs ${activeMineTab === "jobs" ? "bg-white/80" : "bg-cream"}`}>{mine.active}</span>}
             </button>
             {partners && (
               <button
@@ -221,8 +237,8 @@ export function News({ post, member, partners, opened, contactAction, onPerson, 
                 onClick={() => setMineTab("partners")}
                 className={`min-w-0 rounded-2xl border-2 p-3 text-left text-sm font-bold transition sm:p-4 ${
                   activeMineTab === "partners"
-                    ? "border-sun-border bg-gradient-to-br from-sun-light to-sun text-amber-950 shadow-sm"
-                    : "border-slate-200 bg-white text-ink hover:border-sun-border"
+                    ? "border-[#d9a632] bg-[#ffc629] text-ink shadow-sm"
+                    : "border-ink/55 bg-white text-ink hover:border-ink hover:bg-cream"
                 }`}
               >
                 {j.mineB2b}

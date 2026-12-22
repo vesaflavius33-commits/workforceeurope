@@ -18,6 +18,8 @@ import { Messages, type ChatStart } from "../messages";
 import { supabase } from "../supabase";
 import { AccountWelcome, MobileOnly, cardClass, inputClass, primaryButton } from "../ui";
 import { JobFeed } from "./job-feed";
+import { PUBLIC_PROFILE } from "../i18n/public-profile";
+import { PublicProfileToggle } from "../public-profile-toggle";
 
 export type MyWorker = Availability & {
   full_name: string;
@@ -132,6 +134,7 @@ function Collapse({ open, children }: { open: boolean; children: React.ReactNode
 export function WorkerProfile({ initial, preview = false }: { initial: MyWorker; preview?: boolean }) {
   const t = useTexts();
   const language = useLanguage();
+  const publicCopy = PUBLIC_PROFILE[language];
   const [saved, setSaved] = useState(initial);
   const [form, setForm] = useState(initial);
   const [saving, setSaving] = useState<Part | null>(null);
@@ -146,10 +149,28 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
   useHashTarget(true);
   const post = useAccountPost();
   const [chatStart, setChatStart] = useState<ChatStart | null>(null); // firma căreia îi scrie dintr-un anunț
+  const [publicProfile, setPublicProfile] = useState(false);
+  const [publicProfileReady, setPublicProfileReady] = useState(preview);
+  const [publicProfileBusy, setPublicProfileBusy] = useState(false);
+  const [publicProfileMessage, setPublicProfileMessage] = useState("");
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setEmail(data.session?.user.email ?? ""));
   }, []);
+
+  useEffect(() => {
+    if (preview) return;
+    let active = true;
+    supabase.rpc("my_worker_public_profile").then(({ data, error }) => {
+      if (!active) return;
+      if (error) setPublicProfileMessage(publicCopy.loadFailed);
+      else setPublicProfile(data === true);
+      setPublicProfileReady(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, [preview, publicCopy.loadFailed]);
 
   function change(changes: Partial<MyWorker>) {
     setForm({ ...form, ...changes });
@@ -225,6 +246,19 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
         {saving === part ? t.saving : t.saveChanges}
       </button>
     );
+  }
+
+  async function setPublicVisibility(visible: boolean) {
+    setPublicProfileBusy(true);
+    setPublicProfileMessage("");
+    const { data, error } = await supabase.rpc("set_worker_public_profile", { p_visible: visible });
+    setPublicProfileBusy(false);
+    if (error || data !== true) {
+      setPublicProfileMessage(publicCopy.saveFailed);
+      return;
+    }
+    setPublicProfile(visible);
+    setPublicProfileMessage(visible ? publicCopy.publicOn : publicCopy.publicOff);
   }
 
   const statusColor = !saved.available
@@ -526,6 +560,20 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
               <PersonalChange saved={saved} preview={preview} />
               {!saved.birth_date && (
                 <AddBirthDate onSaved={(birth_date) => setSaved({ ...saved, birth_date })} />
+              )}
+              {!preview && (
+                <div className="grid gap-2">
+                  <PublicProfileToggle
+                    checked={publicProfile}
+                    disabled={!publicProfileReady || publicProfileBusy}
+                    onChange={setPublicVisibility}
+                    label={publicCopy.publicSetting}
+                    description={publicCopy.publicSettingHint}
+                  />
+                  {!publicProfileReady && <p role="status" className="text-sm text-ink-soft">{t.loading}</p>}
+                  {publicProfileBusy && <p role="status" className="text-sm text-ink-soft">{t.saving}</p>}
+                  {publicProfileMessage && <p role="status" className="text-sm text-ink-soft">{publicProfileMessage}</p>}
+                </div>
               )}
             </div>
           </div>

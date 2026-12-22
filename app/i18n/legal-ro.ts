@@ -77,11 +77,12 @@ export const ro: LegalTexts = {
       {
         heading: "Cine are acces la datele candidaților",
         text: [
-          "Public este afișat numai numărul total al persoanelor înscrise. Profilurile candidaților nu pot fi consultate de vizitatorii fără cont.",
+          "Pentru vizitatorii fără cont este afișat numai numărul total al persoanelor înscrise. Profilurile candidaților nu pot fi consultate fără autentificare.",
+          "Candidatul poate activa sau dezactiva oricând profilul public din cont. Cât timp este activ, utilizatorii autentificați pot vedea numele complet, orașul, meseria, experiența, disponibilitatea, vârsta și rezumatul atestatelor. Telefonul și fișierele atestatelor nu apar în profilul public și rămân protejate prin regulile de deblocare a contactului.",
           "Accesul firmelor la date se face în două etape:",
           [
             "**Înainte de deblocarea contactului,** firmele cu cont pot vedea domeniile de activitate, meseria, orașul, vârsta, experiența, disponibilitatea, atestatele declarate și dacă sunteți cetățean din UE sau din afara UE. Data nașterii nu este afișată;",
-            "**După deblocarea contactului,** prin contactele gratuite ale firmelor aprobate de Operator, prin plată individuală sau printr-un abonament activ, firma poate vedea numele, numărul de telefon și fișierele atestatelor.",
+            "**După deblocarea contactului,** prin contactele gratuite ale firmelor aprobate de Operator, prin plată individuală sau printr-un abonament activ, firma poate vedea numărul de telefon și fișierele atestatelor; numele este afișat dacă nu este deja vizibil prin profilul public activat de candidat.",
           ],
           "Firma care vă poate vedea contactul vă poate scrie în secțiunea „Mesaje”. Vedeți denumirea firmei și numele persoanei care v-a scris. Puteți răspunde gratuit și puteți bloca sau raporta discuția.",
           "Când apăsați „Mă interesează” la un loc de muncă sau îi scrieți firmei, aceasta află meseria, orașul și experiența dumneavoastră. Numele, telefonul și mesajul le vede numai dacă are acces la contactul dumneavoastră printr-un contact gratuit, prin abonament sau prin deblocare. Puteți renunța oricând la interesul arătat, din secțiunea „Noutăți”.",
@@ -93,7 +94,7 @@ export const ro: LegalTexts = {
         heading: "Cine are acces la datele firmelor",
         text: [
           "Locurile de muncă publicate de firmă sunt vizibile candidaților cu cont, împreună cu denumirea firmei.",
-          "Public este afișat numai numărul total al firmelor înscrise.",
+          "Pentru vizitatorii fără cont este afișat numai numărul total al firmelor înscrise. O firmă verificată poate activa sau dezactiva oricând un profil vizibil utilizatorilor autentificați, care afișează denumirea, logo-ul, orașul și domeniile de activitate. Telefonul, persoana de contact, adresa și datele fiscale nu sunt incluse.",
           "În secțiunea „Parteneriate”, celelalte firme cu cont pot vedea domeniul, orașul și mențiunea „Firmă verificată”. Firmele cu abonament pot vedea și textul anunțului, precum și denumirea firmei, dacă și aceasta are abonament activ. Persoana de contact, telefonul și adresa de e-mail, iar în celelalte cazuri și denumirea, sunt dezvăluite numai după ce legătura a fost acceptată, reciproc între cele două firme.",
           "Firma cu abonament activ poate crea conturi pentru colegii săi. Aceștia văd contactele deblocate de firmă și, dacă firma le permite, anunțurile și cererile de parteneriat. Titularul contului principal vede numele, adresa de e-mail și starea conturilor colegilor, precum și acțiunile făcute de aceștia în numele firmei. La parteneriate, după acceptarea legăturii, cealaltă firmă vede numele și adresa de e-mail ale colegului care se ocupă de colaborare.",
           "Mesajele unei discuții sunt vizibile părților acesteia. Din partea firmei, discuțiile cu candidații pot fi citite de titularul contului principal și de colegii cu acces, iar discuțiile cu alte firme, de titular și de colegii cu acces la „Parteneriate”. Operatorul consultă numai discuțiile raportate, pentru soluționarea raportării.",

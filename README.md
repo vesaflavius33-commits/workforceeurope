@@ -50,6 +50,7 @@ npm run check:env
 
 Aplicarea fișierelor din `supabase/` se face în ordinea impusă de proiectul curent. Nu rula scripturile într-un proiect de producție înainte de audit și backup.
 Pentru câmpul de site și iconurile firmelor, aplică `supabase/site-companii-logo.sql` după schema de bază și înainte de publicarea codului aferent.
+Pentru profilurile publice ale angajaților și firmelor, aplică `supabase/profiluri-publice.sql` după migrațiile de conturi/profiluri, certificate, data nașterii, conturi blocate, parteneriate, locuri de muncă și `supabase/site-companii-logo.sql`, înainte de publicarea codului aferent. Profilurile sunt vizibile doar utilizatorilor autentificați și rămân ascunse până când titularul le activează.
 
 Funcționalitățile autentificate depind de utilizatorii Supabase, de metadatele contului și de funcțiile SQL/RLS incluse în acest director.
 

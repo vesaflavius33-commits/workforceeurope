@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { Post } from "../change-request";
 import { useLanguage, useTexts } from "../i18n";
@@ -9,9 +10,11 @@ import type { ChatStart } from "../messages";
 import { jobFacts, PostCard, PostTabs, type Job } from "../post-card";
 import { supabase } from "../supabase";
 import { cardClass } from "../ui";
+import { PUBLIC_PROFILE } from "../i18n/public-profile";
+import { publicProfileHref } from "../public-profile";
 
 // „Noutăți” la muncitor. Ce se vede și cine poate răspunde hotărăște baza de date (supabase/locuri-de-munca.sql).
-type FeedJob = Job & { company: string; website?: string | null; fits: boolean; interested: boolean; reported: boolean; chat: string | null };
+type FeedJob = Job & { company: string; website?: string | null; company_profile_id?: string | null; fits: boolean; interested: boolean; reported: boolean; chat: string | null };
 type Feed = { visible: boolean; non_eu: boolean; jobs: FeedJob[] };
 type Tab = "fits" | "all" | "picked";
 const PAGE = 20;
@@ -24,6 +27,7 @@ export function JobFeed({ post, onWrite, preview = false }: {
   const t = useTexts();
   const language = useLanguage();
   const j = JOBS[language];
+  const profileCopy = PUBLIC_PROFILE[language];
   const [feed, setFeed] = useState<Feed | null>(null);
   const [failed, setFailed] = useState(false);
   const [tab, setTab] = useState<Tab>("all");
@@ -101,6 +105,11 @@ export function JobFeed({ post, onWrite, preview = false }: {
             facts={jobFacts(x, j)}
             text={x.details}
           >
+            {x.company_profile_id && (
+              <Link href={publicProfileHref("firma", x.company_profile_id)} className="btn btn-ghost w-full px-2 py-2.5 text-sm">
+                {profileCopy.companyLink}
+              </Link>
+            )}
             {x.interested && (
               <p role="status" className="flex flex-wrap items-center justify-center gap-x-3 rounded-xl border border-emerald-700/30 bg-emerald-600/10 px-3 py-2 text-center text-sm font-medium text-emerald-800">
                 ✓ {j.interestedDone}
