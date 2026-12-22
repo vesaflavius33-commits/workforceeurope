@@ -766,6 +766,7 @@ function Aziende() {
                 opened={Object.keys(contacts).length}
                 contactAction={contactAction}
                 onPerson={showPerson}
+                onWrite={openChat}
               />
             </MobileOnly>
           )}
@@ -884,6 +885,7 @@ function Aziende() {
               opened={Object.keys(contacts).length}
               contactAction={contactAction}
               onPerson={showPerson}
+              onWrite={openChat}
             />
           )}
 
