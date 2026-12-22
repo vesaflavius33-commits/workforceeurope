@@ -672,9 +672,35 @@
 }
 @media (max-width: 900px) and (max-height: 500px) {
   .welcome-page .welcome-hero {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
-    padding: .9rem 1.1rem;
+    padding: .7rem .9rem;
+  }
+  .welcome-hero-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(8rem, 28%);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 1rem;
+  }
+  .welcome-page .welcome-hero-copy > :is(h1, p) {
+    grid-column: 1;
+  }
+  .welcome-page .welcome-hero-copy .home-actions {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .4rem;
+    margin-top: 0;
+  }
+  .welcome-page .welcome-hero-copy .home-join {
+    min-width: 0;
+    min-height: 2.2rem;
+    padding: .45rem .5rem;
+    font-size: clamp(.72rem, 1.8vw, .84rem);
+    line-height: 1.15;
+    text-align: center;
   }
   .welcome-hero-showcase {
     aspect-ratio: 4 / 3;
