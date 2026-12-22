@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { setAdminView, useAccount, useAccountInfo, useHash, type Account } from "./account";
 import { supabase } from "./supabase";
 import { LanguageSwitcher, useLanguage, usePublicLink, useTexts } from "./i18n";
@@ -177,6 +177,7 @@ export function Header() {
 }
 
 export function SideMenu({ account, admin = false, member = false }: { account: Account; admin?: boolean; member?: boolean }) {
+  const navRef = useRef<HTMLElement>(null);
   const t = useTexts();
   const language = useLanguage();
   const pathname = usePathname();
@@ -273,6 +274,19 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
           ];
 
   const adminPanel = admin && pathname === "/admin";
+  useEffect(() => {
+    const nav = navRef.current;
+    const main = nav?.closest("main");
+    if (!nav || !main) return;
+    const update = () => main.style.setProperty("--workspace-nav-height", `${nav.getBoundingClientRect().height}px`);
+    const observer = new ResizeObserver(update);
+    observer.observe(nav, { box: "border-box" });
+    update();
+    return () => {
+      observer.disconnect();
+      main.style.removeProperty("--workspace-nav-height");
+    };
+  }, [account, admin, adminPanel]);
   const adminItems: MenuItem[] = [
     { href: "/admin", icon: "home", label: "Acasă" },
     { href: "/admin#verificari", icon: "panel", label: "Verificări" },
@@ -440,7 +454,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
       )}
 
       {!account && !admin && (
-        <nav aria-label={t.menuOpen} className="workspace-mobile-nav fixed inset-x-0 top-0 z-40 grid grid-cols-5 border-b px-1 lg:gap-2 lg:px-8">
+        <nav ref={navRef} aria-label={t.menuOpen} className="workspace-mobile-nav fixed inset-x-0 top-0 z-40 grid grid-cols-5 border-b px-1 lg:gap-2 lg:px-8">
           {[...items.slice(0, 3), ...items.slice(4, 5)].map((item) => {
             const active = pathname === item.href;
             return (
@@ -457,6 +471,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
 
       {account && !adminPanel && (
         <nav
+          ref={navRef}
           aria-label={t.menuOpen}
           className="workspace-mobile-nav fixed inset-x-0 top-0 z-40 grid grid-cols-5 border-b px-1 lg:gap-2 lg:px-8"
         >
@@ -491,7 +506,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
       )}
 
       {adminPanel && (
-        <nav aria-label={t.menuOpen} className="workspace-mobile-nav fixed inset-x-0 top-0 z-40 grid grid-cols-5 border-b px-1 lg:gap-2 lg:px-8">
+        <nav ref={navRef} aria-label={t.menuOpen} className="workspace-mobile-nav fixed inset-x-0 top-0 z-40 grid grid-cols-5 border-b px-1 lg:gap-2 lg:px-8">
           {adminItems.slice(0, 4).map((item) => {
             const fragment = item.href.split("#")[1] ?? "";
             const active = fragment === hash || (!fragment && (hash === "acasa" || hash === ""));

@@ -181,13 +181,20 @@
   .home-offer-link { grid-column: 2; justify-self: start; }
 }
 
+main.mobile-workspace:has(.workspace-mobile-nav):has(.feed-controls) {
+  padding-top: var(--workspace-nav-height, calc(4.75rem + env(safe-area-inset-top, 0px))) !important;
+}
+main.mobile-workspace:has(.feed-controls) .workspace-content,
+#noutati:has(.feed-controls) {
+  padding-top: 0;
+}
 .feed-controls {
   position: sticky;
-  top: calc(4.75rem + env(safe-area-inset-top, 0px));
+  top: var(--workspace-nav-height, calc(4.75rem + env(safe-area-inset-top, 0px)));
   z-index: 30;
   display: grid;
   gap: .5rem;
-  padding-block: .5rem;
+  padding-bottom: .5rem;
   background: #0d3b3e;
 }
 @media (max-width: 1023.98px) {
