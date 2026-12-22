@@ -184,6 +184,8 @@ export const de: Texts = {
   signOut: "Abmelden",
 
   companyName: "Name der Firma",
+  companyWebsite: "Website (optional)",
+  companyWebsiteHint: "Wenn Ihre Website ein öffentliches Symbol hat, zeigen wir es auf Firmenkarten; andernfalls bleibt das Standardsymbol.",
   companyPhone: "Telefon der Firma (sehen nur wir)",
   companyField: "Branchen der Firma",
   industriesChosen: (n: number) => n === 1 ? "1 Branche gewählt" : `${n} Branchen gewählt`,
@@ -201,7 +203,7 @@ export const de: Texts = {
   companyContactPerson: "Ansprechperson (Vor- und Nachname)",
   vatHint: "Prüfen Sie die Nummer: Sie scheint für das gewählte Land nicht zu stimmen.",
   publicNotice:
-    "Die Daten der Firma sind nicht öffentlich. Auf der Website ist nur die Anzahl der registrierten Firmen zu sehen.",
+    "Ihre Firmendaten sind nicht öffentlich. Wenn Sie eine Website angeben, verwenden wir deren öffentliches Symbol auf Firmenkarten; die Adresse selbst wird nicht angezeigt.",
   completeProfile:
     "Füllen Sie das Firmenprofil aus, um die Arbeitskräfte zu sehen",
   companyProfile: "Firmenprofil",

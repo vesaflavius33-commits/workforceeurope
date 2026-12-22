@@ -183,6 +183,8 @@ export const it: Texts = {
   signOut: "Esci",
 
   companyName: "Nome dell'azienda",
+  companyWebsite: "Sito web (facoltativo)",
+  companyWebsiteHint: "Se il sito ha un'icona pubblica, la mostriamo nelle schede dell'azienda; altrimenti resta l'icona standard.",
   companyPhone: "Telefono dell’azienda (lo vediamo solo noi)",
   companyField: "Settori dell'azienda",
   industriesChosen: (n: number) => n === 1 ? "1 settore scelto" : `${n} settori scelti`,
@@ -200,7 +202,7 @@ export const it: Texts = {
   companyContactPerson: "Persona di contatto (nome e cognome)",
   vatHint: "Controlla il numero: non sembra corretto per il paese scelto.",
   publicNotice:
-    "I dati dell'azienda non sono pubblici. Sul sito si vede solo il numero delle aziende registrate.",
+    "I dati dell'azienda non sono pubblici. Se aggiungi un sito, useremo la sua icona pubblica nelle schede; l'indirizzo non verrà mostrato.",
   completeProfile: "Completa il profilo dell'azienda per vedere i lavoratori",
   companyProfile: "Profilo dell'azienda",
   saving: "Salvataggio...",

@@ -184,6 +184,8 @@ export const ro = {
   signOut: "Ieși din cont",
 
   companyName: "Numele firmei",
+  companyWebsite: "Site web (opțional)",
+  companyWebsiteHint: "Dacă site-ul are un icon public, îl afișăm pe cardurile firmei; altfel rămâne iconul standard.",
   companyPhone: "Telefonul firmei (îl vedem doar noi)",
   companyField: "Domeniile firmei",
   industriesChosen: (n: number) => n === 1 ? "1 domeniu ales" : `${n}${n % 100 === 0 || n % 100 > 19 ? " de" : ""} domenii alese`,
@@ -201,7 +203,7 @@ export const ro = {
   companyContactPerson: "Persoana de contact (nume și prenume)",
   vatHint: "Verifică numărul: nu pare corect pentru țara aleasă.",
   publicNotice:
-    "Datele firmei nu apar public. Pe site se vede doar numărul firmelor înregistrate.",
+    "Datele firmei nu apar public. Dacă adaugi site-ul, folosim iconul lui public pe cardurile firmei; adresa nu este afișată.",
   completeProfile: "Completează profilul firmei ca să vezi personalul",
   companyProfile: "Profilul firmei",
   saving: "Se salvează...",

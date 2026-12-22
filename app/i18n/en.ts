@@ -183,6 +183,8 @@ export const en: Texts = {
   signOut: "Sign out",
 
   companyName: "Company name",
+  companyWebsite: "Website (optional)",
+  companyWebsiteHint: "If your site has a public icon, we show it on company cards; otherwise the standard icon remains.",
   companyPhone: "Company phone (only we see it)",
   companyField: "Company industries",
   industriesChosen: (n: number) => n === 1 ? "1 industry chosen" : `${n} industries chosen`,
@@ -200,7 +202,7 @@ export const en: Texts = {
   companyContactPerson: "Contact person (full name)",
   vatHint: "Check the number: it does not look right for the chosen country.",
   publicNotice:
-    "Your company's details are not public. The site shows only the number of registered companies.",
+    "Your company details are not public. If you add a website, we use its public icon on company cards; the address itself is not shown.",
   completeProfile: "Complete the company profile to see the workers",
   companyProfile: "Company profile",
   saving: "Saving...",

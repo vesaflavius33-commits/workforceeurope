@@ -24,7 +24,7 @@ import { Partnerships } from "./partnerships";
 // Regulile și limitele stau în baza de date (supabase/locuri-de-munca.sql).
 type Work = {
   type: "work"; id: string; kind: "caut" | "ofer"; industry: string; city: string; at: string; fits: boolean | null;
-  opened: boolean; title?: string; period?: string; details?: string; company?: string | null;
+  opened: boolean; title?: string; period?: string; details?: string; company?: string | null; website?: string | null;
 };
 export type NewPerson = {
   type: "person"; id: string; field: string; city: string; years: number; industry: string; at: string;
@@ -163,6 +163,7 @@ export function News({ post, member, partners, opened, contactAction, onPerson, 
                   key={x.id}
                   industry={x.industry}
                   who={x.company ?? j.verified}
+                  companyWebsite={x.website}
                   sub={[x.city, industryName(x.industry, language)].join(" · ")}
                   at={x.at}
                   verified
