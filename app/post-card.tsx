@@ -81,23 +81,28 @@ export function PostCard({ industry, who, sub, at, verified = false, tag, fits =
   );
 }
 
-// Filtrele de deasupra listei: pe telefon se trage cu degetul, pagina nu se lățește.
-export function PostTabs<T extends string>({ value, onChange, tabs }: {
+// Filtrele se așază pe mai multe rânduri pe ecranele înguste, fără derulare laterală.
+export function PostTabs<T extends string>({ groupLabel, value, onChange, tabs }: {
+  groupLabel: string;
   value: T;
   onChange: (value: T) => void;
   tabs: readonly (readonly [value: T, label: string])[];
 }) {
   return (
-    <div className="feed-filters mt-4 flex gap-1.5 sm:gap-2 overflow-x-auto pb-2 [scrollbar-width:none]">
-      {tabs.map(([key, label]) => (
+    <div role="group" aria-label={groupLabel} className="feed-filters mt-4 flex flex-wrap gap-2">
+      {tabs.map(([key, filterLabel]) => (
         <button
           key={key}
           type="button"
           aria-pressed={value === key}
           onClick={() => onChange(key)}
-          className={`shrink-0 whitespace-nowrap rounded-full border px-2.5 py-2 sm:px-3.5 text-sm font-semibold transition ${value === key ? "border-ink bg-ink text-white" : "border-ink/30 bg-white text-ink hover:bg-mint/40"}`}
+          className={`min-h-10 rounded-full border px-3 py-2 text-sm font-semibold transition ${
+            value === key
+              ? "border-[#d9a632] bg-[#ffc629] text-ink shadow-sm"
+              : "border-ink/30 bg-white text-ink hover:border-ink/55 hover:bg-mint/40"
+          }`}
         >
-          {label}
+          {filterLabel}
         </button>
       ))}
     </div>

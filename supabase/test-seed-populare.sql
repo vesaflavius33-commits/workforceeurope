@@ -1,11 +1,15 @@
 -- ============================================================================
 -- POPULARE BAZA DE DATE CU DATE FICTIVE DE TEST (FIDELIS WORKFORCE)
--- Rulează o singură dată în Supabase -> SQL Editor.
+-- Rulează NUMAI într-un proiect Supabase izolat de TEST, niciodată în producție.
+-- Datele vor apărea pe site; trigger-ele de producție (de ex. fondatori) se pot activa.
+-- Conturi: worker-0001@fidelis-test.invalid sau company-0001@fidelis-test.invalid
+-- Parola tuturor conturilor: TestFidelis!2026
+-- Numerele de telefon sunt valori neapelabile de test.
 --
 -- Ce adaugă:
 --   • 1.200 muncitori (auth.users + public.workers)
---   • 1.050 firme (auth.users + public.companies; 600 verificate + abonament activ)
---   • 1.200 locuri de muncă (public.jobs) + 1.200 interesări (public.job_interests)
+--   • 1.050 firme (auth.users + public.companies; 900 verificate, 600 cu abonament activ)
+--   • 1.200 locuri de muncă (public.jobs) + peste 1.000 interesări (public.job_interests)
 --   • 1.100 anunțuri de parteneriat (public.partner_ads) + 1.050 cereri (public.partner_requests)
 --   • 1.100 conversații (public.chats) + 3.300 mesaje (public.chat_messages)
 --
@@ -17,6 +21,34 @@
 -- ============================================================================
 
 begin;
+
+-- Verifică mai întâi că schema site-ului a fost instalată. Dacă lipsește ceva,
+-- tranzacția se oprește înainte să introducă date.
+do $$
+declare
+  missing text;
+begin
+  select string_agg(t.table_name, ', ')
+    into missing
+    from (values
+      ('auth.users'),
+      ('public.workers'),
+      ('public.companies'),
+      ('public.subscriptions'),
+      ('public.jobs'),
+      ('public.job_interests'),
+      ('public.partner_ads'),
+      ('public.partner_requests'),
+      ('public.chats'),
+      ('public.chat_messages')
+    ) as t(table_name)
+    where to_regclass(t.table_name) is null;
+
+  if missing is not null then
+    raise exception 'Lipsesc tabelele necesare: %. Aplică mai întâi schema completă a site-ului.', missing;
+  end if;
+end
+$$;
 
 -- ----------------------------------------------------------------------------
 -- 1. Conturi fictive în auth.users (1.200 muncitori + 1.050 firme)
@@ -44,11 +76,33 @@ select
   w.created_at,
   '', '', '', '',
   jsonb_build_object('provider', 'email', 'providers', jsonb_build_array('email'), 'fidelis_seed', true, 'seed_type', 'worker'),
-  jsonb_build_object('language', (array['ro','it','en','de'])[1 + (w.i % 4)], 'fidelis_seed', true),
+  jsonb_build_object(
+    'worker', jsonb_build_object(
+      'full_name', 'Worker [TEST ' || w.i || ']',
+      'phone', '+0000000000',
+      'city', 'Test',
+      'non_eu', w.i % 7 = 0,
+      'category', case
+        when w.i % 20 in (8, 17, 19) then 'productie'
+        when w.i % 20 in (9, 10, 11) then 'transport'
+        when w.i % 20 in (15, 16, 18) then 'servicii'
+        else 'constructii'
+      end,
+      'field', 'Worker test',
+      'experience_years', 1 + (w.i % 24),
+      'certificates', '',
+      'certificate_paths', '[]'::jsonb
+    ),
+    'language', (array['ro','it','en','de'])[1 + (w.i % 4)],
+    'fidelis_seed', true
+  ),
   w.created_at,
   w.created_at
 from worker_seed w
-on conflict (id) do nothing;
+on conflict (id) do update
+set raw_user_meta_data = excluded.raw_user_meta_data
+where auth.users.email like '%@fidelis-test.invalid'
+  and (auth.users.raw_app_meta_data ->> 'fidelis_seed') = 'true';
 
 with company_seed as (
   select
@@ -100,10 +154,15 @@ select
   md5('fidelis-seed-worker-' || i)::uuid,
   refs.last_names[1 + ((i * 7) % array_length(refs.last_names, 1))] || ' ' ||
     refs.first_names[1 + ((i * 11) % array_length(refs.first_names, 1))] || ' [TEST ' || i || ']',
-  '+4072' || lpad((1000000 + i)::text, 7, '0'),
+  '+0000000000',
   refs.cities[1 + ((i * 3) % array_length(refs.cities, 1))],
   (i % 7 = 0), -- ~14% extracomunitari
-  refs.cats[1 + (i % array_length(refs.cats, 1))],
+  case
+    when i % 20 in (8, 17, 19) then 'productie'
+    when i % 20 in (9, 10, 11) then 'transport'
+    when i % 20 in (15, 16, 18) then 'servicii'
+    else 'constructii'
+  end,
   refs.fields[1 + (i % array_length(refs.fields, 1))],
   1 + (i % 24),
   case when i % 3 = 0 then 'Calificare profesională, Curs SSM' else '' end,
@@ -113,7 +172,7 @@ select
   (i % 12 <> 0), -- ~92% disponibili
   (i % 4 = 0),
   case
-    when i % 10 = 0 then 'unavailable'
+    when i % 10 = 0 then null
     when i % 4 = 0 then 'notice'
     when i % 5 = 0 then 'date'
     else 'now'
@@ -151,7 +210,7 @@ select
   lpad((10000 + (i % 89999))::text, 5, '0'),
   refs.cities[1 + ((i * 3) % array_length(refs.cities, 1))],
   refs.persons[1 + (i % array_length(refs.persons, 1))],
-  '+4031' || lpad((1000000 + i)::text, 7, '0'),
+  '+0000000000',
   array[lower(refs.cats[1 + (i % array_length(refs.cats, 1))])],
   lower(refs.cats[1 + (i % array_length(refs.cats, 1))]),
   array[refs.hcats[1 + (i % array_length(refs.hcats, 1))]],
@@ -252,7 +311,7 @@ select
   refs.cities[1 + ((i * 3) % array_length(refs.cities, 1))],
   refs.periods[1 + (i % array_length(refs.periods, 1))],
   'Proiect fictiv de test pentru verificarea listei de parteneriate între firme.',
-  '+4031' || lpad((2000000 + i)::text, 7, '0'),
+  '+0000000000',
   format('partner-%s@fidelis-test.invalid', lpad(i::text, 4, '0')),
   refs.langs[1 + (i % 4)],
   now() - ((i % 45) || ' days')::interval - ((i % 24) || ' hours')::interval
@@ -394,6 +453,12 @@ select 'muncitori_test' as categorie, count(*) as total
 from public.workers w join auth.users u on u.id = w.user_id
 where u.email like '%@fidelis-test.invalid' and (u.raw_app_meta_data ->> 'fidelis_seed') = 'true'
 union all
+select 'conturi_muncitor_test_cu_rol_corect', count(*)
+from auth.users
+where email like 'worker-%@fidelis-test.invalid'
+  and (raw_app_meta_data ->> 'fidelis_seed') = 'true'
+  and jsonb_typeof(raw_user_meta_data -> 'worker') = 'object'
+union all
 select 'firme_test', count(*)
 from public.companies c join auth.users u on u.id = c.company_id
 where u.email like '%@fidelis-test.invalid' and (u.raw_app_meta_data ->> 'fidelis_seed') = 'true'
@@ -401,6 +466,17 @@ union all
 select 'locuri_de_munca_test', count(*)
 from public.jobs j join auth.users u on u.id = j.company_id
 where u.email like '%@fidelis-test.invalid' and (u.raw_app_meta_data ->> 'fidelis_seed') = 'true'
+union all
+select 'interesari_test', count(*)
+from public.job_interests i
+join public.jobs j on j.id = i.job_id
+join auth.users cu on cu.id = j.company_id
+join public.workers w on w.id = i.worker_id
+join auth.users wu on wu.id = w.user_id
+where cu.email like '%@fidelis-test.invalid'
+  and (cu.raw_app_meta_data ->> 'fidelis_seed') = 'true'
+  and wu.email like '%@fidelis-test.invalid'
+  and (wu.raw_app_meta_data ->> 'fidelis_seed') = 'true'
 union all
 select 'anunturi_parteneriat_test', count(*)
 from public.partner_ads a join auth.users u on u.id = a.company_id

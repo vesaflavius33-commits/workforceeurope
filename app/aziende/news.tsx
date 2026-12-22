@@ -53,7 +53,7 @@ export function News({ post, member, partners, opened, contactAction, onPerson, 
   const language = useLanguage();
   const j = JOBS[language];
   const ago = useAgo();
-  const [view, setView] = useState<"feed" | "mine">("mine");
+  const [view, setView] = useState<"feed" | "mine">("feed");
   const [mineTab, setMineTab] = useState<"jobs" | "partners">("jobs");
   const [tab, setTab] = useState<Tab>("all");
   const [shown, setShown] = useState(PAGE);
@@ -114,7 +114,7 @@ export function News({ post, member, partners, opened, contactAction, onPerson, 
       {/* Numele secțiunii se vede în bara de navigare; titlul rămâne doar pentru cititoarele de ecran. */}
       <h2 className="sr-only">{j.menu}</h2>
 
-      <div className="grid grid-cols-2 gap-2">
+      <div role="group" aria-label={j.menu} className="grid grid-cols-2 gap-1 rounded-2xl border border-[#a8c6c0] bg-[#eaf4f1] p-1.5">
         {(["feed", "mine"] as const).map((key) => (
           <button key={key} type="button" aria-pressed={view === key} onClick={() => setView(key)} className={`btn min-w-0 px-2 py-2.5 text-sm leading-tight ${view === key ? "btn-primary" : "btn-ghost"}`}>
             {key === "feed" ? j.feed : j.mine}
@@ -122,33 +122,36 @@ export function News({ post, member, partners, opened, contactAction, onPerson, 
         ))}
       </div>
 
-      <div className="mt-4">
-        <FeedComposer
-          partners={partners}
-          onJob={() => {
-            setView("mine");
-            setMineTab("jobs");
-            setAdding(true);
-          }}
-          onPartner={() => {
-            setView("mine");
-            setMineTab("partners");
-          }}
-        />
-      </div>
+      {view === "mine" && (
+        <div className="mt-4">
+          <FeedComposer
+            partners={partners}
+            onJob={() => {
+              setView("mine");
+              setMineTab("jobs");
+              setAdding(true);
+            }}
+            onPartner={() => {
+              setView("mine");
+              setMineTab("partners");
+            }}
+          />
+        </div>
+      )}
 
       {error && <p role="alert" className="mt-4 text-sm text-rose-800">{j.errors[error]}</p>}
       {!feed && !error && <p role="status" className="mt-4 text-ink-soft">{t.loading}</p>}
 
       {view === "feed" && (
-          <PostTabs
-            value={tab}
-            onChange={(next) => {
-              setTab(next);
-              setShown(PAGE);
-            }}
-            tabs={[["all", j.all], ["fits", j.forYou], ...(partners ? ([["work", j.works]] as const) : []), ["person", j.people]]}
-          />
+        <PostTabs
+          groupLabel={j.feed}
+          value={tab}
+          onChange={(next) => {
+            setTab(next);
+            setShown(PAGE);
+          }}
+          tabs={[["all", j.all], ["fits", j.forYou], ...(partners ? ([["work", j.works]] as const) : []), ["person", j.people]]}
+        />
       )}
       {view === "feed" && feed && (
         <>
