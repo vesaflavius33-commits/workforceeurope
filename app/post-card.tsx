@@ -97,16 +97,14 @@ export function PostTabs<T extends string>({ groupLabel, value, onChange, tabs }
   tabs: readonly (readonly [value: T, label: string])[];
 }) {
   return (
-    <div role="group" aria-label={groupLabel} className="feed-filters grid grid-cols-2 gap-2 rounded-2xl border border-[#a8c6c0] bg-[#eaf4f1] p-1.5 sm:flex">
-      {tabs.map(([key, filterLabel], index) => (
+    <div role="group" aria-label={groupLabel} className="feed-filters flex gap-1 rounded-2xl border border-[#a8c6c0] bg-[#eaf4f1] p-1.5 sm:gap-2">
+      {tabs.map(([key, filterLabel]) => (
         <button
           key={key}
           type="button"
           aria-pressed={value === key}
           onClick={() => onChange(key)}
-          className={`min-h-11 min-w-0 rounded-xl border px-3 py-2 text-center text-sm font-semibold leading-tight [overflow-wrap:anywhere] transition sm:flex-1 ${
-            tabs.length % 2 !== 0 && index === tabs.length - 1 ? "col-span-2" : ""
-          } ${
+          className={`min-h-11 min-w-0 flex-1 rounded-xl border px-1 py-2 text-center text-xs font-semibold leading-tight [overflow-wrap:anywhere] transition sm:px-3 sm:text-sm ${
             value === key
               ? "border-[#d9a632] bg-[#ffc629] text-ink shadow-sm"
               : "border-ink/30 bg-white text-ink hover:border-ink/55 hover:bg-mint/40"
