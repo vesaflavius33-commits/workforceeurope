@@ -30,6 +30,14 @@ type CompanyProfileData = {
   fields: string[];
 };
 
+type ProfileContactRequest = {
+  direction: "incoming" | "outgoing";
+  status: "pending" | "accepted" | "declined";
+  profile_id: string;
+  phone: string | null;
+  created_at: string;
+};
+
 export default function PublicProfilePage({ params }: { params: Promise<{ kind: string; id: string }> }) {
   const { kind, id } = use(params);
   const t = useTexts();
@@ -38,7 +46,12 @@ export default function PublicProfilePage({ params }: { params: Promise<{ kind: 
   const [status, setStatus] = useState<"loading" | "signedOut" | "missing" | "failed" | "ready">("loading");
   const [worker, setWorker] = useState<WorkerProfileData | null>(null);
   const [company, setCompany] = useState<CompanyProfileData | null>(null);
-  const [canContactWorker, setCanContactWorker] = useState(false);
+  const [canRequestContact, setCanRequestContact] = useState(false);
+  const [contactRequest, setContactRequest] = useState<ProfileContactRequest | null>(null);
+  const [contactRequestLoading, setContactRequestLoading] = useState(false);
+  const [contactRequestFailed, setContactRequestFailed] = useState(false);
+  const [contactRequestBusy, setContactRequestBusy] = useState(false);
+  const [contactRequestError, setContactRequestError] = useState("");
   const [attempt, setAttempt] = useState(0);
   const workerRoute = kind === "angajat";
   const companyRoute = kind === "firma";
@@ -49,6 +62,11 @@ export default function PublicProfilePage({ params }: { params: Promise<{ kind: 
       setStatus("loading");
       setWorker(null);
       setCompany(null);
+      setCanRequestContact(false);
+      setContactRequest(null);
+      setContactRequestLoading(false);
+      setContactRequestFailed(false);
+      setContactRequestError("");
       if ((!workerRoute && !companyRoute) || !isUuid(id)) {
         setStatus("missing");
         return;
@@ -59,12 +77,12 @@ export default function PublicProfilePage({ params }: { params: Promise<{ kind: 
         if (active) setStatus("signedOut");
         return;
       }
+      const user = session.session.user;
+      const isCompany = !!user.user_metadata.company || user.app_metadata.company_member === true;
+      const isWorker = !!user.user_metadata.worker;
+      const mayRequest = workerRoute ? isCompany : isWorker;
       if (active) {
-        const user = session.session.user;
-        setCanContactWorker(
-          workerRoute && !user.user_metadata.worker &&
-          (!!user.user_metadata.company || user.app_metadata.company_member === true)
-        );
+        setCanRequestContact(mayRequest);
       }
       const result = workerRoute
         ? await supabase.rpc("public_worker_profile", { p_worker: id })
@@ -78,6 +96,21 @@ export default function PublicProfilePage({ params }: { params: Promise<{ kind: 
         if (workerRoute) setWorker(result.data as WorkerProfileData);
         else setCompany(result.data as CompanyProfileData);
         setStatus("ready");
+        if (mayRequest) {
+          setContactRequestLoading(true);
+          const requests = await supabase.rpc("my_profile_contact_requests", {
+            p_kind: workerRoute ? "worker" : "company",
+            p_profile: id,
+          });
+          if (!active) return;
+          if (requests.error) {
+            setContactRequestFailed(true);
+          } else {
+            const rows = (requests.data ?? []) as ProfileContactRequest[];
+            setContactRequest(rows.find((item) => item.direction === "outgoing" && item.profile_id === id) ?? null);
+          }
+          setContactRequestLoading(false);
+        }
       }
     }
     load();
@@ -88,6 +121,49 @@ export default function PublicProfilePage({ params }: { params: Promise<{ kind: 
 
   const backHref = workerRoute ? "/aziende#noutati" : "/muncitor#noutati";
   const title = workerRoute ? copy.workerTitle : copy.companyTitle;
+
+  async function sendContactRequest() {
+    if (contactRequestBusy) return;
+    setContactRequestBusy(true);
+    setContactRequestError("");
+    const { data, error } = workerRoute
+      ? await supabase.rpc("staff_contact_request", { p_worker: id })
+      : await supabase.rpc("profile_contact_request", { p_kind: "company", p_profile: id });
+    if (error) {
+      setContactRequestError(copy.requestFailed);
+    } else if (data === "ok") {
+      setContactRequest({
+        direction: "outgoing",
+        status: "pending",
+        profile_id: id,
+        phone: null,
+        created_at: new Date().toISOString(),
+      });
+    } else if (data === "already") {
+      const requests = await supabase.rpc("my_profile_contact_requests", {
+        p_kind: workerRoute ? "worker" : "company",
+        p_profile: id,
+      });
+      if (requests.error) setContactRequestError(copy.requestFailed);
+      else {
+        const rows = (requests.data ?? []) as ProfileContactRequest[];
+        setContactRequest(rows.find((item) => item.direction === "outgoing" && item.profile_id === id) ?? null);
+      }
+    } else if (data === "no_contact") {
+      setContactRequestError(copy.requestNoContact);
+    } else if (data === "too_many") {
+      setContactRequestError(copy.requestTooMany);
+    } else if (data === "recently_declined") {
+      setContactRequestError(copy.requestRecentlyDeclined);
+    } else if (data === "wrong_role") {
+      setContactRequestError(copy.requestWrongRole);
+    } else if (data === "gone" || data === "blocked") {
+      setContactRequestError(copy.requestUnavailable);
+    } else {
+      setContactRequestError(copy.requestFailed);
+    }
+    setContactRequestBusy(false);
+  }
 
   return (
     <PageShell homeLink width="max-w-4xl">
@@ -142,15 +218,49 @@ export default function PublicProfilePage({ params }: { params: Promise<{ kind: 
             </dl>
             {worker.employed && <p className="text-sm text-ink-soft">✓ {t.employedNow}</p>}
           </article>
-          {canContactWorker && (
-            <Link href={`/aziende?worker=${encodeURIComponent(id)}#personal`} className="btn btn-primary justify-self-start px-5 py-2.5">
-              {copy.contactWorker}
-            </Link>
+          {canRequestContact && (
+            <section className={`${cardClass} grid gap-3`}>
+              {contactRequestLoading && <p role="status" className="text-ink-soft">{t.loading}</p>}
+              {contactRequestFailed && (
+                <div role="alert" className="grid gap-2 text-sm text-rose-800">
+                  <p>{copy.requestsLoadFailed}</p>
+                  <button type="button" onClick={() => setAttempt((value) => value + 1)} className="btn btn-ghost justify-self-start px-4 py-2">
+                    {copy.retry}
+                  </button>
+                </div>
+              )}
+              {contactRequest?.status === "pending" && <p role="status" className="text-ink-soft">{copy.requestSent}</p>}
+              {contactRequest?.status === "accepted" && (
+                <>
+                  <p role="status" className="font-semibold text-emerald-800">{copy.requestAccepted}</p>
+                  {contactRequest.phone && (
+                    <a href={`tel:${contactRequest.phone.replace(/[^\d+]/g, "")}`} className="btn btn-primary justify-self-start px-5 py-2.5">
+                      {copy.contactPhone}: {contactRequest.phone}
+                    </a>
+                  )}
+                  {!contactRequest.phone && (
+                    <Link href={`/aziende?worker=${encodeURIComponent(id)}#personal`} className="btn btn-primary justify-self-start px-5 py-2.5">
+                      {copy.openWorkerContact}
+                    </Link>
+                  )}
+                </>
+              )}
+              {contactRequest?.status === "declined" && <p role="status" className="text-ink-soft">{copy.requestDeclined}</p>}
+              {!contactRequestLoading && !contactRequestFailed && (!contactRequest || contactRequest.status === "declined") && (
+                <div className="grid justify-items-start gap-2">
+                  <button type="button" onClick={sendContactRequest} disabled={contactRequestBusy} className="btn btn-primary px-5 py-2.5">
+                    {contactRequestBusy ? copy.sendingRequest : copy.requestContact}
+                  </button>
+                  {contactRequestError && <p role="alert" className="text-sm text-rose-800">{contactRequestError}</p>}
+                </div>
+              )}
+            </section>
           )}
           </>
         )}
 
         {company && (
+          <>
           <article className="grid gap-4 rounded-2xl border border-[#e2be68] bg-gradient-to-br from-[#fff7e0] to-[#fae7b3] p-5">
             <div className="flex items-center gap-3">
               <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-ink/15 bg-white shadow-xs">
@@ -171,6 +281,40 @@ export default function PublicProfilePage({ params }: { params: Promise<{ kind: 
               </div>
             </dl>
           </article>
+          {canRequestContact && (
+            <section className={`${cardClass} grid gap-3`}>
+              {contactRequestLoading && <p role="status" className="text-ink-soft">{t.loading}</p>}
+              {contactRequestFailed && (
+                <div role="alert" className="grid gap-2 text-sm text-rose-800">
+                  <p>{copy.requestsLoadFailed}</p>
+                  <button type="button" onClick={() => setAttempt((value) => value + 1)} className="btn btn-ghost justify-self-start px-4 py-2">
+                    {copy.retry}
+                  </button>
+                </div>
+              )}
+              {contactRequest?.status === "pending" && <p role="status" className="text-ink-soft">{copy.requestSent}</p>}
+              {contactRequest?.status === "accepted" && (
+                <>
+                  <p role="status" className="font-semibold text-emerald-800">{copy.requestAccepted}</p>
+                  {contactRequest.phone ? (
+                    <a href={`tel:${contactRequest.phone.replace(/[^\d+]/g, "")}`} className="btn btn-primary justify-self-start px-5 py-2.5">
+                      {copy.contactPhone}: {contactRequest.phone}
+                    </a>
+                  ) : <p className="text-sm text-ink-soft">{copy.requestNoContact}</p>}
+                </>
+              )}
+              {contactRequest?.status === "declined" && <p role="status" className="text-ink-soft">{copy.requestDeclined}</p>}
+              {!contactRequestLoading && !contactRequestFailed && (!contactRequest || contactRequest.status === "declined") && (
+                <div className="grid justify-items-start gap-2">
+                  <button type="button" onClick={sendContactRequest} disabled={contactRequestBusy} className="btn btn-primary px-5 py-2.5">
+                    {contactRequestBusy ? copy.sendingRequest : copy.requestContact}
+                  </button>
+                  {contactRequestError && <p role="alert" className="text-sm text-rose-800">{contactRequestError}</p>}
+                </div>
+              )}
+            </section>
+          )}
+          </>
         )}
       </section>
     </PageShell>

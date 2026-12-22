@@ -41,7 +41,7 @@ export const en: LegalTexts = {
           [
             "**Company data:** name, tax or VAT number, registered address, industry;",
             "**Contact data:** contact person, phone number, email address;",
-            "**Service data:** unlocked contacts, subscription status, billing details, partnership listings and requests;",
+            "**Service data:** unlocked contacts, subscription status, billing details, partnership listings and requests, and contact requests from profiles;",
             "**Colleague data:** the name, email address and access rights of the people for whom the company creates additional accounts.",
           ],
           "For all users and visitors:",
@@ -76,11 +76,11 @@ export const en: LegalTexts = {
         heading: "Who has access to candidates' data",
         text: [
           "Visitors without an account can see only the total number of registered people. Candidate profiles cannot be viewed without signing in.",
-          "Candidates can turn their public profile on or off at any time from their account. While it is on, signed-in users can see their full name, city, trade, experience, availability, age and certificate summary. The phone number and certificate files are not part of the public profile and remain protected by the contact-unlock rules.",
+          "Candidates can turn their public profile on or off at any time from their account. While it is on, signed-in users can see their full name, city, trade, experience, availability, age and certificate summary. For a contact request, a company sees the candidate's phone only after the candidate accepts the request and the contact is unlocked under the existing rules; a candidate sees a company's phone only after the company accepts their request.",
           "Companies access the data in two stages:",
           [
             "**Before the contact is unlocked,** companies with an account can see the fields of work, trade, city, age, experience, availability, declared certificates and whether you are an EU or non-EU citizen. The date of birth is not shown;",
-            "**After the contact is unlocked,** through the free contacts of companies approved by the Operator, a one-time payment or an active subscription, the company can see the phone number and certificate files; the name is shown if it is not already visible through the candidate's active public profile.",
+            "**After the request is accepted and the contact is unlocked,** through the free contacts of companies approved by the Operator, a one-time payment or an active subscription, the company can see the phone number; certificate files are not included in consent to share the phone.",
           ],
           "A company that can see your contact can write to you in the “Messages” section. You see the company name and the name of the person who wrote to you. You can reply for free, and you can block or report the conversation.",
           "When you press “I'm interested” on a job or write to the company, it learns your trade, city and experience. It sees your name, phone number and message only if it has access to your contact through a free contact, a subscription or an unlock. You can withdraw your interest at any time in the “News” section.",

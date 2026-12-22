@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Post } from "./change-request";
 import { useLanguage, useTexts } from "./i18n";
 import { MESSAGES } from "./i18n/messages";
+import { PUBLIC_PROFILE } from "./i18n/public-profile";
 import { supabase } from "./supabase";
 import { cardClass, inputClass } from "./ui";
 import { refreshUnread } from "./unread";
@@ -15,6 +16,18 @@ type Chat = {
   locked?: boolean; // un muncitor a scris primul, iar firma încă nu îi vede contactul
 };
 type ChatMessage = { id: number; mine: boolean; name: string; text: string; at: string };
+type ProfileContactRequest = {
+  id: string;
+  direction: "incoming" | "outgoing";
+  status: "pending" | "accepted" | "declined";
+  profile_kind: "worker" | "company";
+  profile_id: string;
+  name: string;
+  field: string;
+  city: string;
+  phone: string | null;
+  created_at: string;
+};
 type Opened = {
   name: string; about: string; messages: ChatMessage[]; more: boolean;
   state: "ok" | "blocked" | "closed" | "plan" | "contact"; reported: boolean;
@@ -44,17 +57,29 @@ export function Messages({ post, role, start = null, onLeave, preview = false, c
   contactAction?: (id: string, field: string) => React.ReactNode; // cum deschide firma contactul cuiva
 }) {
   const t = useTexts();
-  const m = MESSAGES[useLanguage()];
+  const language = useLanguage();
+  const m = MESSAGES[language];
+  const profileCopy = PUBLIC_PROFILE[language];
   const time = useTime();
   const [chats, setChats] = useState<Chat[] | null>(preview ? [] : null);
   const [failed, setFailed] = useState(false);
   const [target, setTarget] = useState<Target | null>(start);
+  const [profileRequests, setProfileRequests] = useState<ProfileContactRequest[] | null>(preview ? [] : null);
+  const [requestsFailed, setRequestsFailed] = useState(false);
+  const [answeringRequest, setAnsweringRequest] = useState("");
+  const [answerFailed, setAnswerFailed] = useState(false);
 
   const load = useCallback(async () => {
-    const { data } = await supabase.rpc("my_chats");
-    setFailed(!data);
-    if (data) setChats(data as Chat[]);
-  }, []);
+    if (preview) return;
+    const [chatsResult, requestsResult] = await Promise.all([
+      supabase.rpc("my_chats"),
+      supabase.rpc("my_profile_contact_requests"),
+    ]);
+    setFailed(!!chatsResult.error || !chatsResult.data);
+    if (chatsResult.data) setChats(chatsResult.data as Chat[]);
+    setRequestsFailed(!!requestsResult.error);
+    if (!requestsResult.error) setProfileRequests((requestsResult.data ?? []) as ProfileContactRequest[]);
+  }, [preview]);
   // Lista se împrospătează singură cât este pe ecran.
   useEffect(() => {
     if (preview || target?.id) return;
@@ -65,6 +90,22 @@ export function Messages({ post, role, start = null, onLeave, preview = false, c
   }, [load, preview, target?.id]);
   // La plecare se uită cu cine voia să înceapă: din meniu se deschide lista.
   useEffect(() => () => onLeave?.(), []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  async function answerRequest(id: string, accept: boolean) {
+    if (answeringRequest) return;
+    setAnsweringRequest(id);
+    setAnswerFailed(false);
+    const { data, error } = await supabase.rpc("profile_contact_answer", {
+      p_request: id,
+      p_accept: accept,
+    });
+    if (error || data !== "ok") {
+      setAnswerFailed(true);
+    } else {
+      await load();
+    }
+    setAnsweringRequest("");
+  }
 
   // Dacă au mai vorbit, se continuă discuția veche.
   const existing = target && chats?.find((c) =>
@@ -97,6 +138,81 @@ export function Messages({ post, role, start = null, onLeave, preview = false, c
       ) : (
         <>
           <h2 className="sr-only">{m.menu}</h2>
+          {!preview && (
+            <section className="mb-5 rounded-2xl border border-[#b4cbc7] bg-[#eef5f3] p-4">
+              <h3 className="text-base font-bold">{profileCopy.requestsTitle}</h3>
+              {requestsFailed ? (
+                <div role="alert" className="mt-3 grid gap-2 text-sm text-rose-800">
+                  <p>{profileCopy.requestsLoadFailed}</p>
+                  <button type="button" onClick={() => void load()} className="btn btn-ghost justify-self-start px-4 py-2">
+                    {profileCopy.retry}
+                  </button>
+                </div>
+              ) : profileRequests === null ? (
+                <p role="status" className="mt-3 text-sm text-ink-soft">{t.loading}</p>
+              ) : profileRequests.length === 0 ? (
+                <p className="mt-3 text-sm text-ink-soft">{profileCopy.requestsEmpty}</p>
+              ) : (
+                <ul className="mt-3 grid gap-2">
+                  {profileRequests.map((request) => (
+                    <li key={request.id} className="rounded-xl border border-ink/15 bg-white p-3">
+                      <p className="break-words font-semibold">{request.name}</p>
+                      {(request.field || request.city) && (
+                        <p className="mt-0.5 text-sm text-ink-soft">{[request.field, request.city].filter(Boolean).join(" · ")}</p>
+                      )}
+                      <p className="mt-2 text-sm text-ink-soft">
+                        {request.direction === "incoming" && request.status === "pending"
+                          ? profileCopy.incomingRequest
+                          : request.status === "pending"
+                            ? profileCopy.requestSent
+                            : request.status === "accepted"
+                              ? profileCopy.requestAccepted
+                              : profileCopy.requestDeclined}
+                      </p>
+                      {request.direction === "incoming" && request.status === "pending" && (
+                        <>
+                        <p className="mt-2 text-sm text-ink-soft">
+                          {role === "worker" ? profileCopy.acceptWorkerPhone : profileCopy.acceptCompanyPhone}
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            disabled={!!answeringRequest}
+                            onClick={() => void answerRequest(request.id, true)}
+                            className="btn btn-primary px-4 py-2"
+                          >
+                            {answeringRequest === request.id ? profileCopy.responding : profileCopy.acceptRequest}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={!!answeringRequest}
+                            onClick={() => void answerRequest(request.id, false)}
+                            className="btn btn-ghost px-4 py-2"
+                          >
+                            {answeringRequest === request.id ? profileCopy.responding : profileCopy.declineRequest}
+                          </button>
+                        </div>
+                        </>
+                      )}
+                      {request.direction === "outgoing" && request.status === "accepted" && request.phone && (
+                        <a
+                          href={`tel:${request.phone.replace(/[^\d+]/g, "")}`}
+                          className="mt-3 block rounded-xl border border-emerald-700/30 bg-emerald-600/10 px-4 py-2.5 text-center font-semibold text-emerald-800"
+                        >
+                          {profileCopy.contactPhone}: {request.phone}
+                        </a>
+                      )}
+                      {request.direction === "outgoing" && request.status === "accepted" && role === "company"
+                        && request.profile_kind === "worker" && !request.phone && contactAction && (
+                          <div className="mt-3">{contactAction(request.profile_id, request.field)}</div>
+                        )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {answerFailed && <p role="alert" className="mt-3 text-sm text-rose-800">{profileCopy.responseFailed}</p>}
+            </section>
+          )}
           {!chats && !failed && <p role="status" className="mt-4 text-ink-soft">{t.loading}</p>}
           {failed && (
             <div role="alert" className="mt-4 text-sm text-rose-800">
