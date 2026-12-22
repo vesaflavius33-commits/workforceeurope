@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
+import { headers } from "next/headers";
+import { connection } from "next/server";
 import { AppIntro } from "./app-intro";
 import "./globals.css";
 import "./mobile-design.css";
@@ -28,15 +30,17 @@ export const viewport = {
   themeColor: "#0d3b3e",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  await connection();
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html lang="ro" className={font.variable} suppressHydrationWarning>
       <body>
-        <AppIntro />
+        <AppIntro nonce={nonce} />
         {children}
       </body>
     </html>

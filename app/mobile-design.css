@@ -195,11 +195,11 @@
 
 .login-presentation {
   overflow: hidden;
-  border: 1px solid #a8c6c0;
-  border-radius: 1.5rem;
-  background: linear-gradient(145deg, #f2f8f6 0%, #e1eeea 100%);
-  color: #0d3b3e;
-  box-shadow: 0 4px 14px -6px rgb(13 59 62 / 0.14);
+  border: 0;
+  border-radius: 0;
+  background: #0d3b3e;
+  color: #fff;
+  box-shadow: none;
 }
 .login-presentation-header {
   position: relative;
@@ -233,9 +233,13 @@
 .login-presentation-brand span { display: block; }
 .login-presentation-header h1 { margin: .35rem 0; color: #fff; font-size: clamp(1.65rem, 4.5vw, 2.2rem); font-weight: 700; line-height: 1.15; }
 .login-presentation-header p { color: rgb(255 255 255 / 0.8); font-size: .95rem; line-height: 1.55; }
-.login-presentation-form { padding: clamp(1.5rem, 5vw, 2.5rem); }
+.login-presentation-form {
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  background: #0d3b3e;
+  color: #fff;
+}
 .login-styled-form { display: grid; gap: 1rem; text-align: center; }
-.login-field { display: grid; gap: .4rem; color: #0d3b3e; font-size: .875rem; font-weight: 600; }
+.login-field { display: grid; gap: .4rem; color: #fff; font-size: .875rem; font-weight: 600; }
 .login-styled-form input {
   width: 100%;
   min-height: 2.9rem;
@@ -249,12 +253,45 @@
 .login-styled-form input::placeholder { color: #45605f; }
 .login-styled-form input:focus { outline: 2px solid #0f6a68; outline-offset: 2px; }
 .login-styled-form .login-submit { width: 100%; min-height: 2.9rem; margin-top: .25rem; }
-.login-styled-form button[type="button"] { justify-self: center; padding: .3rem; text-underline-offset: .2em; }
-.login-styled-form > h2:not(.sr-only) { color: #0d3b3e; font-size: 1.25rem; font-weight: 700; }
+.login-styled-form button[type="button"] { justify-self: center; padding: .3rem; color: #ffc629; text-underline-offset: .2em; }
+.login-styled-form button[type="submit"] { background: #ffc629; color: #0d3b3e; }
+.login-styled-form > h2:not(.sr-only) { color: #fff; font-size: 1.25rem; font-weight: 700; }
+.login-presentation-form .login-styled-form p { color: rgb(255 255 255 / .85); }
+.login-presentation-form .login-styled-form [role="alert"] { color: #fecaca; }
+.login-presentation-form .login-styled-form [role="status"] { color: rgb(255 255 255 / .9); }
+.login-presentation .login-styled-form input:focus,
+.welcome-page .welcome-login .login-styled-form input:focus { outline-color: #ffc629; }
 
 .login-presentation, .login-styled-form, .login-field { text-align: center; }
 .login-styled-form input { text-align: center; }
 .login-styled-form > button { justify-self: center; }
+
+.mobile-workspace:has(.registration-page) {
+  background: #0d3b3e;
+  color: #fff;
+}
+.registration-page {
+  padding-top: 1rem;
+  color: #fff;
+}
+.registration-page :is(h1, h2) { color: #fff; }
+.registration-page :not(input, textarea, select, button).text-ink { color: #fff; }
+.registration-page .text-ink-soft { color: rgb(255 255 255 / .82); }
+.registration-page :is(.text-petrol, a:not(.btn)) { color: #ffc629; }
+.registration-page .text-rose-800 { color: #fecaca; }
+.registration-page .text-emerald-800 { color: #ffc629; }
+.registration-page :is(.wide-form, .mobile-surface, .edge-card) {
+  border-color: transparent;
+  background: #0d3b3e;
+  color: #fff;
+  box-shadow: none;
+}
+.registration-page .btn-primary { background: #ffc629; color: #0d3b3e; }
+.registration-page .btn-ghost {
+  border-color: #ffc629;
+  background: transparent;
+  color: #ffc629;
+}
 
 /* Aceeași lățime ca în Noutăți pentru cardurile de conținut. */
 .mobile-surface:not(#noutati),
@@ -336,65 +373,158 @@
 }
 
 /* Pagina de bun venit pentru vizitatori. */
-.welcome-page { display: grid; gap: 1.5rem; width: 100%; }
+.welcome-page { --welcome-page-gap: 1.5rem; display: grid; gap: var(--welcome-page-gap); width: 100%; }
 .welcome-page .welcome-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: clamp(1.25rem, 3vw, 2.5rem);
+  width: 100vw;
+  max-width: 100vw;
+  margin-inline: calc(50% - 50vw);
   padding: clamp(1.5rem, 3.5vw, 2.75rem);
-  border-radius: 1.75rem;
+  border-radius: 0;
 }
 .welcome-page .home-hero h1 { margin: 0 0 .9rem; font-size: clamp(min(9.5vw, 2.2rem), 4.6vw, 3.6rem); line-height: 1.04; letter-spacing: -.03em; }
 .welcome-hero-copy { align-self: center; }
 .welcome-page .home-hero p { max-width: 34rem; font-size: 1.02rem; }
-.welcome-hero-photo {
+.welcome-hero-showcase {
   position: relative;
   overflow: hidden;
-  border-radius: 1.15rem;
-  border: 1px solid rgb(255 198 41 / 0.28);
+  width: 100vw;
+  max-width: 100vw;
+  margin: -1.5rem calc(50% - 50vw) 0;
+  border-inline-width: 0;
+  border-radius: 0;
   background: linear-gradient(135deg, #0f6a68 0%, #0d3b3e 100%);
-  aspect-ratio: 4 / 3;
-  width: 100%;
+  aspect-ratio: 21 / 9;
+  max-height: min(32rem, 60dvh);
   box-shadow: 0 18px 36px -18px rgb(0 0 0 / 0.45);
+  isolation: isolate;
 }
-.welcome-hero-photo img {
-  display: block;
-  width: 100%;
+.hero-ticker {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-ticker-track {
+  display: flex;
+  width: 1200%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
+  animation: hero-ticker 120s linear infinite;
+  will-change: transform;
 }
+.hero-ticker-slide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex: 0 0 8.333333%;
+  height: 100%;
+  overflow: hidden;
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+  background: #0d3b3e;
+  color: #fff;
+}
+.hero-ticker-photo {
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(.82) contrast(.96);
+  transition: transform .6s ease;
+}
+.hero-ticker-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(13 59 62 / 0.12) 5%, rgb(13 59 62 / 0.15) 32%, rgb(13 59 62 / .94) 100%);
+  pointer-events: none;
+}
+.hero-ticker-slide span {
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+  margin-bottom: .8rem;
+  padding: .32rem .65rem;
+  border-radius: 999px;
+  background: #ffc629;
+  color: #0d3b3e;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .055em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.hero-ticker-slide strong {
+  position: relative;
+  z-index: 2;
+  max-width: 17ch;
+  font-size: clamp(1.25rem, 2vw, 1.8rem);
+  line-height: 1.08;
+  letter-spacing: -.025em;
+}
+.hero-ticker-slide p {
+  position: relative;
+  z-index: 2;
+  max-width: 38ch;
+  margin: .65rem 0 0;
+  color: rgb(255 255 255 / .9);
+  font-size: clamp(.85rem, 1.1vw, 1rem);
+  line-height: 1.45;
+}
+.sector-ticker {
+  overflow: hidden;
+  width: 100%;
+}
+.welcome-page .sector-ticker {
+  width: 100vw;
+  max-width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+.side-menu-space:has(.welcome-page) {
+  padding-top: calc(4.25rem + env(safe-area-inset-top, 0px));
+}
+.side-menu-space:has(.welcome-page > .sector-ticker) {
+  padding-top: calc(5.75rem + env(safe-area-inset-top, 0px));
+}
+.sector-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: sector-ticker-reverse 104s linear infinite;
+  will-change: transform;
+}
+.sector-ticker-group {
+  display: flex;
+  flex: 0 0 auto;
+}
+.sector-ticker-card {
+  flex: 0 0 clamp(16rem, 35vw, 22rem);
+  min-height: 6rem;
+  border-radius: 0;
+}
+@keyframes sector-ticker-reverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.sector-ticker { cursor: grab; touch-action: pan-y; user-select: none; }
+.sector-ticker.is-dragging { cursor: grabbing; }
+.sector-ticker:focus-visible { outline: 3px solid #ffc629; outline-offset: -3px; }
+.workers-page > .worker-edge-panel {
+  width: 100vw;
+  max-width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  border-inline-width: 0;
+  border-radius: 0;
+}
+@keyframes hero-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.welcome-hero-showcase { cursor: grab; touch-action: pan-y; user-select: none; }
+.welcome-hero-showcase.is-dragging { cursor: grabbing; }
+.welcome-hero-showcase:focus-visible { outline: 3px solid #ffc629; outline-offset: -3px; }
 .welcome-page .home-actions { margin-top: 1.6rem; gap: .75rem; }
 .welcome-page .home-join { min-height: 2.8rem; padding: .75rem 1.3rem; }
 .welcome-page .home-offer { margin-top: 0; }
-.welcome-page .home-section-title { margin: 0 0 1rem; }
-.welcome-page .home-cards {
-  width: 100%;
-  max-width: none;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
-}
-.welcome-page .home-card {
-  width: 100%;
-  max-width: none;
-  padding: clamp(1.25rem, 2.5vw, 1.75rem);
-  border-radius: 1.5rem;
-}
-.welcome-page .home-card-heading { margin-bottom: .75rem; }
-.welcome-page .home-card-heading .home-icon { margin: 0; }
-.welcome-page .home-card ul { margin: .85rem 0 1.25rem; width: 100%; }
-.welcome-page .home-card li { align-items: baseline; }
-.welcome-page .home-card-actions { width: 100%; padding-top: 1rem; border-top: 1px solid rgb(13 59 62 / 0.14); }
-@media (min-width: 761px) {
-  .welcome-page .home-card ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .45rem 1.75rem;
-  }
-  .welcome-page .home-card li { margin: 0; }
-}
 .welcome-page .welcome-login {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -404,11 +534,113 @@
   max-width: none;
   margin: 0;
   padding: clamp(1.4rem, 3vw, 2.25rem);
-  border-radius: 1.5rem;
+  border: 0;
+  border-radius: 0;
+  background: #0d3b3e;
+  color: #fff;
+  box-shadow: none;
 }
+.welcome-page .welcome-login h2 { color: #fff; }
+.welcome-page .welcome-login p { color: rgb(255 255 255 / .85); }
+.welcome-page .welcome-login .login-field { color: #fff; }
+.welcome-page .welcome-login .login-styled-form > h2:not(.sr-only) { color: #fff; }
+.welcome-page .welcome-login .login-styled-form p { color: rgb(255 255 255 / .85); }
+.welcome-page .welcome-login .login-styled-form [role="alert"] { color: #fecaca; }
+.welcome-page .welcome-login .login-styled-form button[type="button"] { color: #ffc629; }
+.welcome-page .welcome-login .login-styled-form button[type="submit"] { background: #ffc629; color: #0d3b3e; }
 .welcome-login .login-styled-form { margin: 0; }
+@media (display-mode: browser) and (min-width: 1024px) {
+  .side-menu-space:has(.welcome-page) {
+    display: flex;
+    flex-direction: column;
+  }
+  .workspace-content:has(.welcome-page) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+  }
+  .side-menu-space:has(.welcome-page) > footer { margin-top: auto; }
+  .welcome-page { --welcome-page-gap: .65rem; gap: var(--welcome-page-gap); }
+  .welcome-page .sector-ticker {
+    margin-top: -1.5rem;
+    margin-bottom: -.65rem;
+    background: #ffc629;
+  }
+  .sector-ticker-card {
+    flex-basis: clamp(16rem, 35vw, 22rem);
+    min-height: 3.25rem;
+    padding-block: .3rem;
+    padding-inline: .85rem;
+  }
+  .sector-ticker-card > span:first-child { width: 2rem; height: 2rem; }
+  .sector-ticker-card > span:first-child svg { width: 1rem; height: 1rem; }
+  .sector-ticker-card h3 { font-size: .86rem; line-height: 1.15; }
+  .welcome-page .welcome-hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(20rem, .9fr);
+    padding-block: .7rem;
+  }
+  .welcome-hero-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, 28%);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: clamp(1rem, 2vw, 2rem);
+  }
+  .welcome-page .welcome-hero-copy > :is(h1, p) {
+    grid-column: 1;
+  }
+  .welcome-page .welcome-hero-copy .home-actions {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .75rem;
+    margin-top: 0;
+  }
+  .welcome-page .welcome-hero-copy .home-join {
+    min-width: 0;
+    padding-inline: .8rem;
+    text-align: center;
+  }
+  .welcome-page .welcome-hero-showcase {
+    aspect-ratio: auto;
+    height: clamp(10rem, 27vh, 16rem);
+    max-height: none;
+    margin-top: -.65rem;
+  }
+  .welcome-page .welcome-login-hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: .65rem;
+    width: min(100%, 28rem);
+    max-width: 28rem;
+    justify-self: end;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .welcome-login-hero > div { text-align: center; }
+  .welcome-login-hero h2 { color: #fff; font-size: 1.15rem; }
+  .welcome-login-hero p { color: rgb(255 255 255 / .82); font-size: .88rem; line-height: 1.35; }
+  .welcome-login-hero .login-styled-form { gap: .35rem; }
+  .welcome-login-hero .login-field { gap: .12rem; color: #fff; }
+  .welcome-login-hero .login-styled-form input { min-height: 2.2rem; padding: .3rem .7rem; }
+  .welcome-login-hero .login-styled-form .login-submit {
+    min-height: 2.25rem;
+    margin-top: 0;
+    background: #ffc629;
+    color: #0d3b3e;
+  }
+  .welcome-login-hero .login-styled-form button[type="button"] { padding: .1rem; color: #ffc629; }
+}
 @media (max-width: 760px) {
-  .welcome-page { gap: .9rem; }
+  .welcome-page { --welcome-page-gap: .9rem; gap: var(--welcome-page-gap); }
+  .welcome-page .sector-ticker { margin-block: calc(0px - var(--welcome-page-gap)); }
   .welcome-page .welcome-hero {
     grid-template-columns: minmax(0, 1fr);
     gap: .85rem;
@@ -434,39 +666,111 @@
     font-size: .85rem;
     line-height: 1.2;
   }
-  .welcome-hero-photo {
+  .welcome-hero-showcase {
     aspect-ratio: 16 / 9;
-    max-width: 24rem;
-    max-height: min(12.5rem, 30dvh);
-    justify-self: center;
-    border-radius: .95rem;
+    max-height: none;
+    margin-top: -.9rem;
   }
-  .welcome-hero-photo img {
-    object-position: center 18%;
+  .hero-ticker-slide {
+    padding: 1rem;
   }
-  .welcome-page .home-cards { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
-  .welcome-page .home-card-actions .home-join { width: auto; }
+  .hero-ticker-slide span {
+    margin-bottom: .55rem;
+    font-size: .62rem;
+  }
+  .hero-ticker-slide strong {
+    max-width: 18ch;
+    font-size: clamp(1.15rem, 5.2vw, 1.5rem);
+  }
+  .hero-ticker-slide p {
+    max-width: 34ch;
+    margin-top: .45rem;
+    font-size: .78rem;
+    line-height: 1.35;
+  }
 }
 @media (max-width: 420px) {
   .welcome-page .home-actions { flex-direction: row; flex-wrap: nowrap; }
   .welcome-page .home-actions .home-join { flex: 1; min-width: 0; padding: .55rem .5rem; font-size: .82rem; }
-  .welcome-page .home-card-actions .home-join { width: 100%; }
 }
 @media (max-width: 900px) and (max-height: 500px) {
   .welcome-page .welcome-hero {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
-    padding: .9rem 1.1rem;
+    padding: .7rem .9rem;
   }
-  .welcome-hero-photo {
+  .welcome-hero-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(8rem, 28%);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 1rem;
+  }
+  .welcome-page .welcome-hero-copy > :is(h1, p) {
+    grid-column: 1;
+  }
+  .welcome-page .welcome-hero-copy .home-actions {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .4rem;
+    margin-top: 0;
+  }
+  .welcome-page .welcome-hero-copy .home-join {
+    min-width: 0;
+    min-height: 2.2rem;
+    padding: .45rem .5rem;
+    font-size: clamp(.72rem, 1.8vw, .84rem);
+    line-height: 1.15;
+    text-align: center;
+  }
+  .welcome-hero-showcase {
     aspect-ratio: 4 / 3;
     max-height: 12rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-ticker-track {
+    animation: none;
+  }
+  .hero-ticker {
+    overflow: auto hidden;
+  }
+  .welcome-hero-showcase {
+    touch-action: auto;
+  }
+  .sector-ticker {
+    touch-action: auto;
+  }
+  .sector-ticker-track {
+    animation: none;
+  }
+  .sector-ticker {
+    overflow-x: auto;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .mobile-workspace:has(.welcome-page) .workspace-mobile-nav {
+    border-bottom: 0 !important;
+  }
+  .welcome-page .sector-ticker {
+    margin-block: calc(0px - var(--welcome-page-gap));
+    background: transparent;
+  }
+  .welcome-page .sector-ticker .sector-ticker-card {
+    border-color: transparent !important;
   }
 }
 
 /* Pe calculator, paginile folosesc toată lățimea ecranului; cartelele stau pe câte coloane încap.
    Formularele (conectare, înregistrare, contact) își pun câmpurile unul lângă altul. */
 @media (min-width: 1024px) {
+  .mobile-workspace > .site-footer {
+    width: calc(100% + 4rem);
+    margin-left: -2rem;
+  }
   .side-menu-space { padding-inline: 2rem; }
   .workspace-content.max-w-4xl,
   .workspace-content.wide-page,
@@ -502,11 +806,123 @@
   .login-presentation-form > form { width: 100%; max-width: 32rem; }
 }
 
+@media (min-width: 1024px) {
+  .workspace-content:has(.login-presentation) {
+    width: 100%;
+    max-width: 64rem;
+  }
+  .login-presentation {
+    width: 100vw;
+    max-width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    margin-top: 0;
+    min-height: 29rem;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    border: 0;
+    border-radius: 0;
+    background: #0d3b3e;
+    box-shadow: 0 24px 60px -36px rgb(13 59 62 / .48);
+  }
+  .login-presentation-header {
+    padding: clamp(2.5rem, 4vw, 3.75rem);
+    background: #0d3b3e;
+    text-align: left;
+  }
+  .login-presentation-header::after { display: none; }
+  .login-presentation-header::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: .35rem;
+    background: #ffc629;
+  }
+  .login-presentation-brand {
+    display: flex;
+    justify-content: flex-start;
+    gap: .28em;
+    margin: 0 0 1.4rem;
+    font-size: clamp(2rem, 3.2vw, 2.7rem);
+    white-space: nowrap;
+  }
+  .login-presentation-brand span { display: inline; }
+  .login-presentation-header h1 {
+    margin: 0 0 .45rem;
+    font-size: clamp(1.8rem, 2.6vw, 2.25rem);
+  }
+  .login-presentation-header p {
+    max-width: 34ch;
+    margin-inline: 0;
+    font-size: .95rem;
+    line-height: 1.5;
+  }
+  .login-presentation-form {
+    padding: clamp(2.25rem, 4vw, 3.5rem);
+    background: #0d3b3e;
+  }
+  .login-presentation-form > form {
+    max-width: 26rem;
+    gap: 1.1rem;
+    text-align: left;
+  }
+  .login-presentation-form .login-field {
+    gap: .45rem;
+    color: #fff;
+    text-align: center;
+  }
+  .login-presentation-form .login-styled-form input {
+    min-height: 3.15rem;
+    padding-inline: 1rem;
+    border-color: #b7cec8;
+    border-radius: .85rem;
+    text-align: center;
+  }
+  .login-presentation-form .login-styled-form input:focus {
+    outline-color: #0f6a68;
+    box-shadow: 0 0 0 4px rgb(15 106 104 / .1);
+  }
+  .login-presentation-form .login-styled-form .login-submit {
+    min-height: 3.15rem;
+    margin-top: .2rem;
+    border-radius: 999px;
+    background: #ffc629;
+    color: #0d3b3e;
+    box-shadow: 0 7px 16px -8px rgb(13 59 62 / .55);
+  }
+  .login-presentation-form .login-styled-form button[type="button"] {
+    justify-self: center;
+    color: #ffc629;
+  }
+}
+
 /* Pe telefon și tabletă, chenarele merg dintr-o margine în alta a ecranului: fără spațiu lateral,
    fără colțuri rotunjite. Cele aflate în interiorul altui chenar rămân cum sunt. „edge-card” = un
    chenar care nu are deja o clasă a lui. */
 @media (max-width: 1023.98px) {
   .side-menu-space { overflow-x: clip; }
+  .mobile-workspace:has(.login-presentation) {
+    background: #0d3b3e;
+    color: #fff;
+  }
+  .mobile-workspace:has(.login-presentation) .workspace-content {
+    background: #0d3b3e;
+  }
+  .mobile-workspace:has(.login-presentation) .workspace-content > div.mt-8 .btn {
+    border-color: transparent;
+    background: transparent;
+    color: #ffc629;
+    box-shadow: none;
+  }
+  .mobile-workspace:has(.login-presentation) footer { color: #ffc629; }
+  .mobile-workspace:has(.login-presentation) footer a { color: #ffc629; }
+  .mobile-workspace:has(.welcome-page) {
+    padding-top: calc(3.75rem + env(safe-area-inset-top, 0px));
+  }
+  .side-menu-space:has(.welcome-page > .sector-ticker) {
+    padding-top: calc(3.75rem + env(safe-area-inset-top, 0px));
+  }
+  .mobile-workspace:has(.welcome-page) .workspace-mobile-nav {
+    border-bottom: 0 !important;
+  }
   .welcome-page .home-cards { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
   .side-menu-space :is(
     .mobile-surface:not(:where(#noutati, #personal, #parteneriate, #mesaje, .mobile-surface .mobile-surface)),
@@ -523,6 +939,14 @@
     .home-hero, .home-offer, .home-card, .home-login, .login-presentation, .offer-card:not(:where(.mobile-surface .offer-card, .edge-card .offer-card))
   ) {
     border-inline-width: 0 !important;
+    border-radius: 0 !important;
+  }
+  .welcome-page .sector-ticker .sector-ticker-card {
+    width: clamp(16rem, 35vw, 22rem) !important;
+    max-width: clamp(16rem, 35vw, 22rem) !important;
+    margin-inline: 0 !important;
+    border-inline-width: 1px !important;
+    border-color: transparent !important;
     border-radius: 0 !important;
   }
   .side-menu-space :is(.message-preview-card, .worker-result-card) { max-width: none; }
@@ -546,7 +970,7 @@
     display: flex;
     flex-direction: column;
     min-height: 100dvh;
-    padding-top: calc(4.15rem + env(safe-area-inset-top, 0px));
+    padding-top: calc(4.4rem + env(safe-area-inset-top, 0px));
     padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
   }
   .mobile-workspace:has(.login-presentation) .workspace-content {
@@ -617,7 +1041,7 @@
     display: flex;
     flex-direction: column;
     min-height: 100dvh;
-    padding-top: calc(3.85rem + env(safe-area-inset-top, 0px));
+    padding-top: calc(4.5rem + env(safe-area-inset-top, 0px));
     padding-bottom: max(0.35rem, env(safe-area-inset-bottom, 0px));
   }
   .mobile-workspace:has(.login-presentation) .workspace-content {
@@ -684,5 +1108,39 @@
   .mobile-workspace:has(.login-presentation) footer {
     margin-top: 0.3rem;
     font-size: 0.68rem;
+  }
+}
+
+@media (display-mode: standalone) and (orientation: landscape) {
+  .side-menu-space:has(.welcome-page > .sector-ticker) {
+    padding-top: calc(3.75rem + env(safe-area-inset-top, 0px));
+  }
+  .mobile-workspace:has(.welcome-page) .workspace-mobile-nav {
+    border-bottom: 0 !important;
+  }
+  .welcome-page .sector-ticker {
+    margin-block: calc(0px - var(--welcome-page-gap));
+    background: transparent;
+  }
+  .welcome-page .sector-ticker .sector-ticker-card {
+    border-color: transparent !important;
+  }
+}
+
+@media (display-mode: standalone) and (orientation: landscape) and (min-width: 1024px) {
+  .side-menu-space:has(.welcome-page > .sector-ticker) {
+    padding-top: calc(4.25rem + env(safe-area-inset-top, 0px));
+  }
+}
+
+@media (orientation: landscape) and (max-width: 1023.98px), (display-mode: standalone) and (orientation: landscape) {
+  .mobile-workspace:has(.welcome-page) .workspace-mobile-nav {
+    border-bottom: 0 !important;
+  }
+  .mobile-workspace:has(.welcome-page) .workspace-content {
+    padding-top: 0;
+  }
+  .welcome-page .welcome-hero {
+    padding-top: 0.5rem;
   }
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLanguage, useTexts } from "./i18n";
-import { INDUSTRIES, industryName } from "./industries";
+import { industriesInAlphabeticalOrder, industryName } from "./industries";
 import { inputClass } from "./ui";
 
 // Fără diacritice și litere mari: „curatenie” găsește „Curățenie”.
@@ -38,7 +38,7 @@ export function IndustryPicker({
   const button = useRef<HTMLButtonElement>(null);
 
   const words = plain(query).split(/\s+/).filter(Boolean);
-  const groups = INDUSTRIES.map(({ group, items }) => ({
+  const groups = industriesInAlphabeticalOrder(language).map(({ group, items }) => ({
     group: group[language],
     items: items.filter(({ names }) => {
       const text = plain(`${names[language]} ${group[language]}`);
@@ -133,7 +133,7 @@ export function IndustryPicker({
             <div role="listbox" aria-multiselectable={!single} aria-label={label} className="scheme-dark max-h-64 overflow-y-auto p-1.5">
               {groups.map(({ group, items }) => (
                 <div key={group || "alt"} role="group" aria-label={group || undefined} className="mb-1">
-                  {group && <p aria-hidden className="px-3 pb-1 pt-2 text-xs font-semibold text-ink-soft">{group}</p>}
+                  {group && <p aria-hidden className="px-3 pb-1 pt-2 text-xs font-bold text-ink-soft">{group}</p>}
                   {items.map(({ id, names }) => (
                     <button
                       key={id}
@@ -142,7 +142,7 @@ export function IndustryPicker({
                       aria-selected={value.includes(id)}
                       disabled={full && !value.includes(id)}
                       onClick={() => toggle(id)}
-                      className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-ink transition hover:bg-ink/10 focus:bg-ink/10 focus:outline-none disabled:opacity-40"
+                      className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left font-normal text-ink transition hover:bg-ink/10 focus:bg-ink/10 focus:outline-none disabled:opacity-40"
                     >
                       <span
                         aria-hidden

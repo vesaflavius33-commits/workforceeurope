@@ -1,10 +1,6 @@
-import { cacheLife } from "next/cache";
-
 // Spune paginii, încă de la pregătirea ei pe server, dacă promoția e pornită. Așa reclama vine odată
-// cu pagina și nu mai împinge conținutul în jos. Se reîmprospătează la 5 minute; browserul verifică oricum.
+// cu pagina și nu mai împinge conținutul în jos. Browserul verifică oricum starea curentă.
 export async function launchOfferOpen(): Promise<boolean> {
-  "use cache";
-  cacheLife({ stale: 300, revalidate: 300, expire: 86400 });
   try {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;

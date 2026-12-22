@@ -370,24 +370,25 @@ function Aziende() {
     }
     return (
       <PageShell width="max-w-md" wide homeLink>
-        <div className="mb-8 text-center">
-          <h1 className="text-4xl font-bold leading-tight">
-            {t.accountTitle}{" "}
-            <span className="text-petrol">
-              {t.accountTitleAccent}
-            </span>
-          </h1>
-          <p className="mt-3 text-ink-soft">
-            {t.accountIntro}
-          </p>
-        </div>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            signUp();
-          }}
-          className="wide-form wide-form-3 grid gap-4 rounded-3xl border border-[#a8c6c0] bg-gradient-to-br from-[#f2f8f6] to-[#e1eeea] p-6 shadow-sm shadow-ink/10"
-        >
+        <div className="registration-page">
+          <div className="mb-8 text-center">
+            <h1 className="text-4xl font-bold leading-tight">
+              {t.accountTitle}{" "}
+              <span className="text-petrol">
+                {t.accountTitleAccent}
+              </span>
+            </h1>
+            <p className="mt-3 text-ink-soft">
+              {t.accountIntro}
+            </p>
+          </div>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              signUp();
+            }}
+            className="wide-form wide-form-3 grid gap-4 rounded-3xl border border-[#a8c6c0] bg-gradient-to-br from-[#f2f8f6] to-[#e1eeea] p-6 shadow-sm shadow-ink/10"
+          >
           <p className="text-sm text-ink-soft">
             <RequiredMark /> {t.requiredFields}
           </p>
@@ -420,7 +421,8 @@ function Aziende() {
           {status && (
             <p className="text-center text-sm text-rose-800">{t.messages[status]}</p>
           )}
-        </form>
+          </form>
+        </div>
         {/* Reclama stă sub formular, ca firma să vadă întâi câmpurile de completat. */}
         <div className="mt-5 empty:hidden">
           <LaunchOffer />

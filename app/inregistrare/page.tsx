@@ -137,23 +137,24 @@ export default function Inregistrare() {
 
   return (
     <PageShell width="max-w-md" wide>
-      <div className="mb-8 text-center">
-        <h1 className="text-4xl font-bold leading-tight">
-          {t.registerTitle}{" "}
-          <span className="inline-block text-petrol">
-            {t.registerTitleAccent}
-          </span>
-        </h1>
-        <p className="mt-3 text-ink-soft">{t.registerIntro}</p>
-        <Link href="/login" className="mt-3 inline-block text-sm text-petrol underline">
-          {t.homeLoginTitle}
-        </Link>
-      </div>
+      <div className="registration-page">
+        <div className="mb-8 text-center">
+          <h1 className="text-4xl font-bold leading-tight">
+            {t.registerTitle}{" "}
+            <span className="inline-block text-petrol">
+              {t.registerTitleAccent}
+            </span>
+          </h1>
+          <p className="mt-3 text-ink-soft">{t.registerIntro}</p>
+          <Link href="/login" className="mt-3 inline-block text-sm text-petrol underline">
+            {t.homeLoginTitle}
+          </Link>
+        </div>
 
-      <form
-        onSubmit={handleSubmit}
-        className="wide-form wide-form-3 grid gap-4 rounded-3xl border border-[#a8c6c0] bg-gradient-to-br from-[#f2f8f6] to-[#e1eeea] p-6 shadow-sm shadow-ink/10"
-      >
+        <form
+          onSubmit={handleSubmit}
+          className="wide-form wide-form-3 grid gap-4 rounded-3xl border border-[#a8c6c0] bg-gradient-to-br from-[#f2f8f6] to-[#e1eeea] p-6 shadow-sm shadow-ink/10"
+        >
         <p className="text-sm text-ink-soft">
           <RequiredMark /> {t.requiredFields}
         </p>
@@ -261,7 +262,8 @@ export default function Inregistrare() {
         {status && (
           <p className="text-center text-rose-800">{t.messages[status]}</p>
         )}
-      </form>
+        </form>
+      </div>
     </PageShell>
   );
 }
