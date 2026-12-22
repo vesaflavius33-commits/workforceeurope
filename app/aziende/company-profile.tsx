@@ -168,6 +168,7 @@ export function CompanyFields({ profile, onChange, current }: {
       <Field label={t.companyField} required={!current || current.fields.length > 0} group>
         <IndustryPicker
           required={!current || current.fields.length > 0}
+          registration={!current}
           label={t.companyField}
           value={profile.fields}
           onChange={(fields) => onChange({ ...profile, fields })}
