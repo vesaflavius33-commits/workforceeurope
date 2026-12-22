@@ -363,12 +363,18 @@
   height: max(16rem, calc(var(--screen-height, 100dvh) - 7.25rem - env(safe-area-inset-top, 0px)));
 }
 @media (max-width: 1023.98px) {
+  main.mobile-workspace:has(.workspace-mobile-nav):has(#mesaje.open-chat) {
+    padding-top: calc(4.75rem + env(safe-area-inset-top, 0px)) !important;
+  }
+  main.mobile-workspace:has(#mesaje.open-chat) .workspace-content {
+    padding-top: 0;
+  }
   #mesaje.open-chat {
     width: calc(100% + 1.7rem);
-    margin: -2.25rem -0.85rem 0;
+    margin: 0 -0.85rem;
     border-inline: 0;
     border-radius: 0;
-    height: max(16rem, calc(var(--screen-height, 100dvh) - 4.25rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
+    height: max(16rem, calc(var(--screen-height, 100dvh) - 4.75rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
   }
 }
 
