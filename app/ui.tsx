@@ -34,7 +34,7 @@ export function Footer() {
   const t = useTexts();
   const link = usePublicLink();
   return (
-    <footer className="mt-10 text-center text-sm text-ink-soft">
+    <footer className="site-footer mt-4 w-full bg-ink px-4 py-4 text-center text-sm text-sun">
       © Fidelis WorkForce ·{" "}
       <Link href={link("/privacy")} className="underline">{t.privacyShort}</Link> ·{" "}
       <Link href={link("/termini")} className="underline">{t.termsShort}</Link> ·{" "}
@@ -553,12 +553,12 @@ export function PageShell({
   const showBack = homeLink && pathname !== accountPage;
   return (
     <main
-      className={`side-menu-space mobile-workspace isolate min-h-screen bg-cream px-4 py-8 text-ink ${account ? "mobile-account max-lg:pb-24" : ""} ${
-        fit ? "app:flex app:min-h-dvh app:flex-col app:pb-3 app:[&_footer]:mt-3 app-tiny:[&_footer]:mt-1 app-tiny:[&_footer]:text-xs" : ""
+      className={`side-menu-space mobile-workspace isolate flex min-h-screen flex-col bg-cream px-4 pt-8 pb-0 text-ink ${account ? "mobile-account max-lg:pb-24" : ""} ${
+        fit ? "app:min-h-dvh app:pb-3 app:[&_footer]:mt-3 app-tiny:[&_footer]:mt-1 app-tiny:[&_footer]:text-xs" : ""
       }`}
     >
       <Header />
-      <div className={`workspace-content mx-auto ${width} ${wide ? "wide-page" : ""} ${fit ? "app:flex app:w-full app:flex-1 app:flex-col" : ""}`}>
+      <div className={`workspace-content mx-auto w-full flex-1 ${width} ${wide ? "wide-page" : ""} ${fit ? "app:flex app:flex-col" : ""}`}>
         {children}
         {/* Butonul de întoarcere stă jos, sub conținut, ca să nu strice partea de sus. */}
         {showBack && (
@@ -568,8 +568,8 @@ export function PageShell({
             </Link>
           </div>
         )}
-        <Footer />
       </div>
+      <Footer />
     </main>
   );
 }

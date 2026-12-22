@@ -172,7 +172,7 @@ html {
   scroll-padding-top: calc(4.75rem + env(safe-area-inset-top, 0px));
 }
 .side-menu-space {
-  padding-top: calc(5.75rem + env(safe-area-inset-top, 0px));
+  padding-top: calc(4.75rem + env(safe-area-inset-top, 0px));
 }
 .workspace-mobile-nav {
   background: #0d3b3e;
@@ -343,7 +343,7 @@ html {
   .mobile-workspace {
     background: #f5f2ea;
     color: #0d3b3e;
-    padding: calc(5.25rem + env(safe-area-inset-top, 0px)) 0 env(safe-area-inset-bottom, 0px);
+    padding: calc(3.75rem + env(safe-area-inset-top, 0px)) 0 env(safe-area-inset-bottom, 0px);
     min-height: 100dvh;
   }
   .mobile-workspace .workspace-background,

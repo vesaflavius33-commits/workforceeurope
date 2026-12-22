@@ -43,7 +43,7 @@ var i=new Image();i.onload=function(){if(!d.dataset.intro)d.dataset.intro="gata"
 i.src=matchMedia("(orientation: landscape)").matches?"/aplicatie/deschidere-lat.webp":"/aplicatie/deschidere.webp";
 })()`;
 
-export function AppIntro() {
+export function AppIntro({ nonce }: { nonce?: string }) {
   return (
     <>
       <div className="app-intro" aria-hidden>
@@ -52,7 +52,7 @@ export function AppIntro() {
           <p suppressHydrationWarning className="app-intro-text" dangerouslySetInnerHTML={{ __html: "" }} />
         </div>
       </div>
-      <script dangerouslySetInnerHTML={{ __html: script }} />
+      <script nonce={nonce} dangerouslySetInnerHTML={{ __html: script }} />
     </>
   );
 }

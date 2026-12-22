@@ -1,45 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fidelis WorkForce
 
-## Aplicație pentru Android și iOS
+Aplicația este construită cu Next.js 16, React 19, TypeScript și Tailwind CSS 4. Folosește Supabase pentru autentificare, date, RPC-uri și storage; Stripe pentru abonamente; Nodemailer pentru e-mailuri; și Web Push pentru notificări.
 
-Site-ul poate fi instalat ca aplicație web (PWA), fără a înlocui versiunea web. După publicarea site-ului pe un domeniu cu HTTPS:
+## Structura principală
 
-- **Android:** deschide site-ul în Chrome și alege „Instalează aplicația” sau „Adaugă la ecranul de pornire”.
-- **iPhone/iPad:** deschide site-ul în Safari, apasă „Partajează”, apoi „Adaugă la ecranul principal”.
+- `app/` — pagini, componente, API-uri și configurare Next.js.
+- `app/[lang]/` — variantele publice în română, engleză, italiană și germană.
+- `app/api/` — endpointuri server pentru plăți, e-mailuri, mesaje, abonamente și notificări.
+- `app/aziende/` — contul și interfața pentru firme.
+- `app/muncitor/` — contul, profilul și fluxurile pentru muncitori.
+- `app/admin/` — panoul de administrare.
+- `app/i18n/` — traduceri și selecția limbii.
+- `supabase/` — scripturi SQL pentru scheme, reguli și funcții RPC.
+- `public/` — manifest PWA, service worker și imagini.
 
-Aplicația folosește același site și backend; modificările publicate pe site devin disponibile și în aplicația instalată. Acest PWA nu creează de unul singur pachete pentru Google Play sau Apple App Store.
+## Cerințe
 
-## Getting Started
+- Node.js 20 sau mai nou.
+- Un proiect Supabase.
+- Un proiect Stripe pentru testarea abonamentelor.
+- Un cont SMTP pentru formularul de contact și notificările prin e-mail.
 
-First, run the development server:
+## Configurare locală
+
+1. Copiază `.env.example` în `.env.local`.
+2. Completează valorile Supabase, Stripe și SMTP.
+3. Instalează dependențele și pornește aplicația:
 
 ```bash
+npm install
+npm run check:env
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Aplicația rulează la `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`NEXT_PUBLIC_*` sunt disponibile în browser și nu trebuie să conțină secrete. Cheile `SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_*` și `SMTP_PASSWORD` trebuie păstrate exclusiv pe server.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Comenzi
 
-## Learn More
+```bash
+npm run lint
+npm run test
+npm run build
+npm run check:env
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Supabase
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Aplicarea fișierelor din `supabase/` se face în ordinea impusă de proiectul curent. Nu rula scripturile într-un proiect de producție înainte de audit și backup.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Funcționalitățile autentificate depind de utilizatorii Supabase, de metadatele contului și de funcțiile SQL/RLS incluse în acest director.
 
-## Deploy on Vercel
+## Stripe
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Configură webhook-ul Stripe către:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+/api/webhook
+```
+
+Folosește `STRIPE_WEBHOOK_SECRET` pentru semnătura evenimentelor.
+
+## PWA
+
+După publicarea pe HTTPS, utilizatorii Android și iPhone/iPad pot instala site-ul ca aplicație. PWA folosește același backend și aceleași sesiuni ca versiunea web; nu generează pachete native pentru Apple App Store sau Google Play.

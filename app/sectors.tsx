@@ -1,7 +1,8 @@
 "use client";
 
-import { useTexts } from "./i18n";
-import { industryGroup } from "./industries";
+import type { KeyboardEventHandler, PointerEventHandler } from "react";
+import { useLanguage, useTexts } from "./i18n";
+import { INDUSTRIES, industryGroup } from "./industries";
 
 // Culorile și desenele domeniilor, aceleași pe afișe și pe paginile de prezentare.
 const ART = {
@@ -59,8 +60,76 @@ const SECTORS = [
 ] as const;
 
 // Domeniile, în cartele colorate curat, cu contrast bun față de bara de meniu și fără desene în fundal.
-export function SectorTiles() {
+export function SectorTiles({
+  ticker = false,
+  onPointerDown,
+  onPointerMove,
+  onPointerUp,
+  onPointerCancel,
+  onKeyDown,
+}: {
+  ticker?: boolean;
+  onPointerDown?: PointerEventHandler<HTMLDivElement>;
+  onPointerMove?: PointerEventHandler<HTMLDivElement>;
+  onPointerUp?: PointerEventHandler<HTMLDivElement>;
+  onPointerCancel?: PointerEventHandler<HTMLDivElement>;
+  onKeyDown?: KeyboardEventHandler<HTMLDivElement>;
+}) {
   const t = useTexts();
+  const language = useLanguage();
+
+  if (ticker) {
+    const tones = [
+      { cardBg: "border-[#d7bd72] bg-gradient-to-br from-[#fffaf0] to-[#f4e8c7]", iconBg: "bg-[#0d3b3e] text-[#ffc629]" },
+      { cardBg: "border-[#9cbab5] bg-gradient-to-br from-[#f0f6f4] to-[#dcebe7]", iconBg: "bg-[#0f6a68] text-white" },
+      { cardBg: "border-[#b8c9c4] bg-gradient-to-br from-[#e7f1ed] to-[#d4e4de]", iconBg: "bg-[#0d3b3e] text-white" },
+      { cardBg: "border-[#e2be68] bg-gradient-to-br from-[#fff7e0] to-[#fae6ae]", iconBg: "bg-[#ffc629] text-[#0d3b3e]" },
+    ] as const;
+    const categories = INDUSTRIES.filter(({ items }) => items[0]?.id !== "alt").map(({ group, items }, index) => {
+      const first = items[0];
+      const label = group[language] || first.names[language];
+      const { art } = industryLook(first.id);
+      return { label, art, ...tones[index % tones.length] };
+    });
+
+    const renderGroup = (duplicate = false) => (
+      <div className="sector-ticker-group" aria-hidden={duplicate || undefined}>
+        {categories.map(({ label, cardBg, iconBg, art }) => (
+          <div
+            key={`${label}-${duplicate ? "copy" : "main"}`}
+            className={`edge-card sector-ticker-card flex items-center gap-3.5 border p-4 sm:p-5 ${cardBg}`}
+          >
+            <span className={`grid size-10 shrink-0 place-items-center rounded-xl shadow-xs ${iconBg}`}>
+              <SectorArt art={art} className="size-5" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <h3 className="text-balance text-base font-bold leading-snug text-ink">{label}</h3>
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+
+    return (
+      <div
+        className="sector-ticker"
+        role="region"
+        aria-label={categories.map(({ label }) => label).join(", ")}
+        tabIndex={0}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerCancel}
+        onKeyDown={onKeyDown}
+      >
+        <div className="sector-ticker-track ticker-track" data-slide-count={categories.length} data-drag-direction="right">
+          {renderGroup()}
+          {renderGroup(true)}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       {SECTORS.map(({ key, cardBg, iconBg, art }) => (
