@@ -85,7 +85,7 @@ export function LoginForm({ styled = false }: { styled?: boolean }) {
       <h2 className={styled ? "sr-only" : "text-center text-base font-semibold text-ink app-tiny:sr-only"}>{t.homeLoginTitle}</h2>
       <label className={styled ? "login-field" : undefined}>{styled && <span>{t.email}</span>}<input type="email" required autoComplete="email" placeholder={t.email} aria-label={t.email} value={email} onChange={(e) => setEmail(e.target.value)} className={`${inputClass} app-low:py-2`} /></label>
       <label className={styled ? "login-field" : undefined}>{styled && <span>{t.passwordShort}</span>}<input type="password" required autoComplete="current-password" placeholder={t.passwordShort} aria-label={t.passwordShort} value={password} onChange={(e) => setPassword(e.target.value)} className={`${inputClass} app-low:py-2`} /></label>
-      <button type="submit" disabled={busy} className={styled ? "btn btn-primary login-submit" : "btn btn-ghost w-full border border-ink/15 py-2.5 app-low:py-2 font-semibold"}>{t.signIn}</button>
+      <button type="submit" disabled={busy} className={styled ? "btn btn-primary login-submit" : "btn btn-ghost w-full py-2.5 app-low:py-2 font-semibold"}>{t.signIn}</button>
       <button type="button" onClick={() => showReset(true)} className="text-center text-sm text-petrol underline">{t.forgotPassword}</button>
       {status && <p className="text-center text-sm text-rose-800">{t.messages[status]}</p>}
     </form>

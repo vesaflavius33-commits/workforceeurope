@@ -376,7 +376,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
           {items.map((item) => {
             const [path, itemHash] = item.href.split("#");
             const active = pathname === path && (path === "/admin" || (itemHash ?? "") === current);
-            const cls = `${itemClass} ${active ? "silver font-semibold" : "text-ink hover:bg-ink/10"}`;
+            const cls = `${itemClass} ${active ? "menu-current font-bold" : "text-ink hover:bg-ink/10"}`;
             const inner = (
               <>
                 <Icon name={item.icon} />
@@ -386,11 +386,11 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
             );
             // Legăturile cu # schimbă doar secțiunea pe aceeași pagină.
             return item.href.includes("#") ? (
-              <a key={item.href} href={item.href} onClick={() => setOpen(false)} className={cls}>
+              <a key={item.href} href={item.href} onClick={() => setOpen(false)} aria-current={active ? "page" : undefined} className={cls}>
                 {inner}
               </a>
             ) : (
-              <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className={cls}>
+              <Link key={item.href} href={item.href} onClick={() => setOpen(false)} aria-current={active ? "page" : undefined} className={cls}>
                 {inner}
               </Link>
             );
@@ -474,7 +474,7 @@ export function SideMenu({ account, admin = false, member = false }: { account: 
                 href={fragment || mobile ? href : `${href}#noutati`}
                 aria-current={active ? "page" : undefined}
                 title={item.label}
-                className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-center text-[0.65rem] font-semibold leading-tight lg:text-sm ${active ? "" : ""}`}
+                className="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-center text-[0.65rem] font-semibold leading-tight lg:text-sm"
               >
                 <span className="relative">
                   <Icon name={!fragment ? "news" : item.icon} />

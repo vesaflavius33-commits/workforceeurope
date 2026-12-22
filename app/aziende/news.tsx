@@ -14,9 +14,11 @@ import { TEAM } from "../i18n/team";
 import { industryName } from "../industries";
 import { IndustryPicker } from "../industry-picker";
 import { jobFacts, PostCard, PostTabs, useAgo, type Job } from "../post-card";
+import type { ChatStart } from "../messages";
 import type { Plan } from "../prices";
 import { supabase } from "../supabase";
 import { cardClass, inputClass } from "../ui";
+import { Partnerships } from "./partnerships";
 
 // „Noutăți” la firmă: ce au pus alte firme, oamenii nou-veniți și locurile de muncă ale firmei.
 // Regulile și limitele stau în baza de date (supabase/locuri-de-munca.sql).
@@ -38,19 +40,21 @@ type Tab = "fits" | "all" | "work" | "person";
 const PAGE = 20;
 const note = "rounded-xl border border-amber-600/40 bg-sun/25 px-4 py-3 text-sm text-amber-950";
 
-export function News({ post, member, partners, opened, contactAction, onPerson }: {
+export function News({ post, member, partners, opened, contactAction, onPerson, onWrite }: {
   post: Post;
   member: boolean; // un coleg: abonamentul îl alege doar contul principal
   partners: boolean; // are voie la Parteneriate
   opened: number; // câte contacte vede firma: când se schimbă, apar și numele celor interesați
   contactAction: (id: string, field: string) => React.ReactNode; // telefonul și „Scrie”, sau deschiderea contactului
   onPerson: (person: NewPerson) => void;
+  onWrite: (start: ChatStart) => void;
 }) {
   const t = useTexts();
   const language = useLanguage();
   const j = JOBS[language];
   const ago = useAgo();
-  const [view, setView] = useState<"feed" | "mine">("feed");
+  const [view, setView] = useState<"feed" | "mine">("mine");
+  const [mineTab, setMineTab] = useState<"jobs" | "partners">("jobs");
   const [tab, setTab] = useState<Tab>("all");
   const [shown, setShown] = useState(PAGE);
   const [feed, setFeed] = useState<(Work | NewPerson)[] | null>(null);
@@ -103,6 +107,7 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
   const posts = feed ?? [];
   const list = posts.filter((x) => (tab === "fits" ? x.fits : tab === "all" || x.type === tab));
   const full = !!mine && mine.active >= mine.max;
+  const activeMineTab = partners ? mineTab : "jobs";
 
   return (
     <div id="noutati" className={`${cardClass} mb-6 scroll-mt-4 max-sm:p-4`}>
@@ -122,9 +127,13 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
           partners={partners}
           onJob={() => {
             setView("mine");
+            setMineTab("jobs");
             setAdding(true);
           }}
-          onPartner={() => openSection("parteneriate")}
+          onPartner={() => {
+            setView("mine");
+            setMineTab("partners");
+          }}
         />
       </div>
 
@@ -185,8 +194,42 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
         </>
       )}
 
-      {view === "mine" && mine && (
-        <div className="mt-4 grid grid-cols-1 gap-4">
+      {view === "mine" && (
+        <>
+          <div role="group" aria-label={j.mine} className={`mt-4 grid gap-3 ${partners ? "grid-cols-2" : "grid-cols-1"}`}>
+            <button
+              type="button"
+              aria-pressed={activeMineTab === "jobs"}
+              onClick={() => setMineTab("jobs")}
+              className={`min-w-0 rounded-2xl border-2 p-3 text-left text-sm font-bold transition sm:p-4 ${
+                activeMineTab === "jobs"
+                  ? "border-mint-border bg-gradient-to-br from-mint to-mint-deep text-emerald-950 shadow-sm"
+                  : "border-slate-200 bg-white text-ink hover:border-mint-border"
+              }`}
+            >
+              {j.minePersonal}
+              {mine && <span className="ml-2 rounded-full bg-white/80 px-2 py-0.5 text-xs">{mine.active}</span>}
+            </button>
+            {partners && (
+              <button
+                type="button"
+                aria-pressed={activeMineTab === "partners"}
+                onClick={() => setMineTab("partners")}
+                className={`min-w-0 rounded-2xl border-2 p-3 text-left text-sm font-bold transition sm:p-4 ${
+                  activeMineTab === "partners"
+                    ? "border-sun-border bg-gradient-to-br from-sun-light to-sun text-amber-950 shadow-sm"
+                    : "border-slate-200 bg-white text-ink hover:border-sun-border"
+                }`}
+              >
+                {j.mineB2b}
+              </button>
+            )}
+          </div>
+
+          {activeMineTab === "partners" ? (
+            <Partnerships post={post} member={member} onWrite={onWrite} embedded />
+          ) : mine ? (
+            <div className="mt-4 grid grid-cols-1 gap-4">
           {mine.plan !== "premium" && (full ? (
             <div className={note}>
               <p>{member ? TEAM[language].limitReached : j.limit(mine.max)}</p>
@@ -278,7 +321,9 @@ export function News({ post, member, partners, opened, contactAction, onPerson }
               </div>
             </div>
           ))}
-        </div>
+            </div>
+          ) : null}
+        </>
       )}
     </div>
   );

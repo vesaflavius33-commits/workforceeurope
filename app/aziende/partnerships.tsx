@@ -139,9 +139,11 @@ export function Partnerships({
   post,
   member = false,
   onWrite,
+  embedded = false,
 }: {
   onWrite: (start: ChatStart) => void;
   member?: boolean; // un coleg: abonamentul îl alege doar contul principal
+  embedded?: boolean; // afișează doar anunțurile proprii în pagina „Noutăți”
   // Trimite un pas către server, în numele firmei; null dacă sesiunea a expirat.
   post: (path: string, body: Record<string, unknown>) => Promise<Response | null>;
 }) {
@@ -149,7 +151,7 @@ export function Partnerships({
   const language = useLanguage();
   const p = PARTNERS[language];
   const { admin } = useAccountInfo();
-  const [tab, setTab] = useState<"ads" | "mine" | "sent">("ads");
+  const [tab, setTab] = useState<"ads" | "mine" | "sent">(embedded ? "mine" : "ads");
   const [overview, setOverview] = useState<Overview | null>(null); // null și pentru un cont fără firmă
   const [loaded, setLoaded] = useState(false);
   const [ads, setAds] = useState<Ad[]>([]);
@@ -236,11 +238,13 @@ export function Partnerships({
     }
   }
 
-  const heading = <h2 className="sr-only">{p.title}</h2>;
+  const rootId = embedded ? undefined : "parteneriate";
+  const rootClass = embedded ? "grid gap-4" : `${cardClass} mb-6 scroll-mt-4`;
+  const heading = embedded ? null : <h2 className="sr-only">{p.title}</h2>;
   // Administratorul fără firmă nu are anunțuri; verificările lui sunt în panou.
   if (!overview && loaded && admin) {
     return (
-      <div id="parteneriate" className={`${cardClass} mb-6 scroll-mt-4`}>
+      <div id={rootId} className={rootClass}>
         {heading}
         <p className="text-ink-soft">
           Contul de administrator nu are o firmă. Verificările sunt în{" "}
@@ -251,7 +255,7 @@ export function Partnerships({
   }
   if (!overview) {
     return (
-      <div id="parteneriate" className={`${cardClass} mb-6 scroll-mt-4`}>
+      <div id={rootId} className={rootClass}>
         {heading}
         <p role="status" className="text-ink-soft">{error || loaded ? p.errors[error || "failed"] : t.loading}</p>
       </div>
@@ -288,26 +292,28 @@ export function Partnerships({
     );
 
   return (
-    <div id="parteneriate" className={`${cardClass} mb-6 scroll-mt-4`}>
+    <div id={rootId} className={rootClass}>
       {heading}
 
-      <div className="grid grid-cols-3 gap-2">
-        {tabs.map(([value, label, count]) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={tab === value}
-            onClick={() => {
-              setTab(value);
-              setError("");
-            }}
-            className={`btn min-w-0 gap-1.5 px-2 py-2.5 text-sm leading-tight max-[359px]:text-xs ${tab === value ? "btn-primary" : "btn-ghost"}`}
-          >
-            {label}
-            {count > 0 && <span className="rounded-full bg-rose-700 px-2 py-0.5 text-xs font-bold text-white">{count}</span>}
-          </button>
-        ))}
-      </div>
+      {!embedded && (
+        <div className="grid grid-cols-3 gap-2">
+          {tabs.map(([value, label, count]) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={tab === value}
+              onClick={() => {
+                setTab(value);
+                setError("");
+              }}
+              className={`btn min-w-0 gap-1.5 px-2 py-2.5 text-sm leading-tight max-[359px]:text-xs ${tab === value ? "btn-primary" : "btn-ghost"}`}
+            >
+              {label}
+              {count > 0 && <span className="rounded-full bg-rose-700 px-2 py-0.5 text-xs font-bold text-white">{count}</span>}
+            </button>
+          ))}
+        </div>
+      )}
 
       {error && <p role="alert" className="mt-4 text-sm text-rose-800">{p.errors[error]}</p>}
 
