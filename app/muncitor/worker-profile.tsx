@@ -295,7 +295,10 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
             subtitle={
               <div className="relative my-3">
                 <p className="text-xl font-bold [overflow-wrap:anywhere]">{t.hello(saved.full_name)}</p>
-                <p className={`mt-1 font-semibold ${statusColor}`}>{statusText}</p>
+                <p className={`mt-1 flex items-center justify-center gap-2 font-semibold ${statusColor} max-lg:text-cream`}>
+                  {statusAvailability && <AvailabilityDot color={statusAvailability} label={statusText} />}
+                  {statusText}
+                </p>
               </div>
             }
             intro={section === "acasa" ? t.workerWelcomeIntro : undefined}
