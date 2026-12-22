@@ -126,23 +126,6 @@ export function News({ post, member, partners, opened, contactAction, onPerson, 
         ))}
       </div>
 
-      {view === "mine" && (
-        <div className="mt-4">
-          <FeedComposer
-            partners={partners}
-            onJob={() => {
-              setView("mine");
-              setMineTab("jobs");
-              setAdding(true);
-            }}
-            onPartner={() => {
-              setView("mine");
-              setMineTab("partners");
-            }}
-          />
-        </div>
-      )}
-
       {error && <p role="alert" className="mt-4 text-sm text-rose-800">{j.errors[error]}</p>}
       {!feed && !error && <p role="status" className="mt-4 text-ink-soft">{t.loading}</p>}
 
@@ -216,12 +199,12 @@ export function News({ post, member, partners, opened, contactAction, onPerson, 
 
       {view === "mine" && (
         <>
-          <div role="group" aria-label={j.mine} className={`mt-4 grid gap-3 ${partners ? "grid-cols-2" : "grid-cols-1"}`}>
+          <div role="group" aria-label={j.mine} className={`mt-4 grid gap-2 rounded-2xl border border-[#a8c6c0] bg-[#eaf4f1] p-1.5 ${partners ? "grid-cols-2" : "grid-cols-1"}`}>
             <button
               type="button"
               aria-pressed={activeMineTab === "jobs"}
               onClick={() => setMineTab("jobs")}
-              className={`min-w-0 rounded-2xl border-2 p-3 text-left text-sm font-bold transition sm:p-4 ${
+              className={`min-h-11 min-w-0 rounded-xl border p-3 text-center text-sm font-bold leading-tight [overflow-wrap:anywhere] transition ${
                 activeMineTab === "jobs"
                   ? "border-[#d9a632] bg-[#ffc629] text-ink shadow-sm"
                   : "border-ink/55 bg-white text-ink hover:border-ink hover:bg-cream"
@@ -235,7 +218,7 @@ export function News({ post, member, partners, opened, contactAction, onPerson, 
                 type="button"
                 aria-pressed={activeMineTab === "partners"}
                 onClick={() => setMineTab("partners")}
-                className={`min-w-0 rounded-2xl border-2 p-3 text-left text-sm font-bold transition sm:p-4 ${
+                className={`min-h-11 min-w-0 rounded-xl border p-3 text-center text-sm font-bold leading-tight [overflow-wrap:anywhere] transition ${
                   activeMineTab === "partners"
                     ? "border-[#d9a632] bg-[#ffc629] text-ink shadow-sm"
                     : "border-ink/55 bg-white text-ink hover:border-ink hover:bg-cream"
@@ -244,6 +227,21 @@ export function News({ post, member, partners, opened, contactAction, onPerson, 
                 {j.mineB2b}
               </button>
             )}
+          </div>
+
+          <div className="mt-4">
+            <FeedComposer
+              partners={partners}
+              onJob={() => {
+                setView("mine");
+                setMineTab("jobs");
+                setAdding(true);
+              }}
+              onPartner={() => {
+                setView("mine");
+                setMineTab("partners");
+              }}
+            />
           </div>
 
           {activeMineTab === "partners" ? (

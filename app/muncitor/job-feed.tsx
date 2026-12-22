@@ -124,9 +124,9 @@ export function JobFeed({ post, onWrite, preview = false }: {
               </p>
             )}
             {!feed!.non_eu && (
-              <div className={`grid gap-2 ${x.interested ? "" : "grid-cols-2"}`}>
+              <div className={`grid gap-2 ${x.interested ? "" : "min-[360px]:grid-cols-2"}`}>
                 {!x.interested && (
-                  <button type="button" disabled={busy === x.id || preview || !feed!.visible} onClick={() => act(x.id, server("interest", x.id))} className="btn btn-primary px-2 py-2.5 text-sm">
+                  <button type="button" disabled={busy === x.id || preview || !feed!.visible} onClick={() => act(x.id, server("interest", x.id))} className="btn btn-primary min-h-11 min-w-0 px-2 py-2.5 text-sm leading-tight [overflow-wrap:anywhere]">
                     {j.interested}
                   </button>
                 )}
@@ -134,7 +134,7 @@ export function JobFeed({ post, onWrite, preview = false }: {
                   type="button"
                   disabled={preview || (!feed!.visible && !x.chat)}
                   onClick={() => onWrite({ job: x.id, chat: x.chat ?? undefined, name: x.company, about: x.title })}
-                  className="btn btn-ghost px-2 py-2.5 text-sm"
+                  className="btn btn-ghost min-h-11 min-w-0 px-2 py-2.5 text-sm leading-tight [overflow-wrap:anywhere]"
                 >
                   {j.write}
                 </button>

@@ -89,7 +89,7 @@ export function PostCard({ industry, who, companyWebsite, sub, at, verified = fa
   );
 }
 
-// Filtrele se așază pe mai multe rânduri pe ecranele înguste, fără derulare laterală.
+// Filtrele rămân aliniate și pe ecranele înguste, fără derulare laterală.
 export function PostTabs<T extends string>({ groupLabel, value, onChange, tabs }: {
   groupLabel: string;
   value: T;
@@ -97,14 +97,16 @@ export function PostTabs<T extends string>({ groupLabel, value, onChange, tabs }
   tabs: readonly (readonly [value: T, label: string])[];
 }) {
   return (
-    <div role="group" aria-label={groupLabel} className="feed-filters mt-4 flex flex-wrap gap-2">
-      {tabs.map(([key, filterLabel]) => (
+    <div role="group" aria-label={groupLabel} className="feed-filters mt-4 grid grid-cols-2 gap-2 rounded-2xl border border-[#a8c6c0] bg-[#eaf4f1] p-1.5 sm:flex">
+      {tabs.map(([key, filterLabel], index) => (
         <button
           key={key}
           type="button"
           aria-pressed={value === key}
           onClick={() => onChange(key)}
-          className={`min-h-10 rounded-full border px-3 py-2 text-sm font-semibold transition ${
+          className={`min-h-11 min-w-0 rounded-xl border px-3 py-2 text-center text-sm font-semibold leading-tight [overflow-wrap:anywhere] transition sm:flex-1 ${
+            tabs.length % 2 !== 0 && index === tabs.length - 1 ? "col-span-2" : ""
+          } ${
             value === key
               ? "border-[#d9a632] bg-[#ffc629] text-ink shadow-sm"
               : "border-ink/30 bg-white text-ink hover:border-ink/55 hover:bg-mint/40"
