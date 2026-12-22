@@ -74,7 +74,7 @@ function AvailabilityDot({ color, label }: { color: AvailabilityColor; label?: s
       aria-label={label}
       aria-hidden={label ? undefined : true}
       title={label}
-      className={`inline-block size-3.5 shrink-0 rounded-full shadow-[0_0_8px] ${DOT_COLORS[color]}`}
+      className={`inline-block size-3.5 shrink-0 rounded-full border-2 border-cream shadow-[0_0_8px] ring-1 ring-ink/40 ${DOT_COLORS[color]}`}
     />
   );
 }
@@ -936,7 +936,7 @@ function Aziende() {
               </div>
 
               {/* Ce înseamnă bulinele de pe cartele. */}
-              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-soft sm:justify-center">
+              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-soft max-lg:text-cream sm:justify-center">
                 <li className="flex items-center gap-2">
                   <AvailabilityDot color="green" /> {t.availableNow}
                 </li>
