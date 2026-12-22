@@ -344,7 +344,7 @@ export function WorkerProfile({ initial, preview = false }: { initial: MyWorker;
             <div className="grid gap-4 pt-4">
               {/* Situația de acum, într-un chenar. */}
               <div className="grid gap-2 rounded-xl border border-ink/15 bg-cream p-4 text-sm">
-                <p className={`flex items-center gap-2 font-semibold ${statusColor}`}>
+                <p className="flex items-center gap-2 rounded-lg bg-ink px-3 py-2 font-semibold text-cream">
                   {statusAvailability && <AvailabilityDot color={statusAvailability} label={statusText} />}
                   {saved.available
                     ? availabilityText(t, language, saved) ?? t.chooseAvailability
