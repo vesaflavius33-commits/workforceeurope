@@ -189,9 +189,6 @@ main.mobile-workspace:has(.feed-controls) .workspace-content,
   padding-top: 0;
 }
 .feed-controls {
-  position: sticky;
-  top: var(--workspace-nav-height, calc(4.75rem + env(safe-area-inset-top, 0px)));
-  z-index: 30;
   display: grid;
   gap: .5rem;
   padding-bottom: .5rem;
