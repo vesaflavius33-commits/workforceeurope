@@ -97,7 +97,7 @@ export function PostTabs<T extends string>({ groupLabel, value, onChange, tabs }
   tabs: readonly (readonly [value: T, label: string])[];
 }) {
   return (
-    <div role="group" aria-label={groupLabel} className="feed-filters mt-4 grid grid-cols-2 gap-2 rounded-2xl border border-[#a8c6c0] bg-[#eaf4f1] p-1.5 sm:flex">
+    <div role="group" aria-label={groupLabel} className="feed-filters grid grid-cols-2 gap-2 rounded-2xl border border-[#a8c6c0] bg-[#eaf4f1] p-1.5 sm:flex">
       {tabs.map(([key, filterLabel], index) => (
         <button
           key={key}

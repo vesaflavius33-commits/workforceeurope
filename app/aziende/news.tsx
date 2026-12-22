@@ -118,28 +118,62 @@ export function News({ post, member, partners, opened, contactAction, onPerson, 
       {/* Numele secțiunii se vede în bara de navigare; titlul rămâne doar pentru cititoarele de ecran. */}
       <h2 className="sr-only">{j.menu}</h2>
 
-      <div role="group" aria-label={j.menu} className="grid grid-cols-2 gap-1 rounded-2xl border border-[#a8c6c0] bg-[#eaf4f1] p-1.5">
-        {(["feed", "mine"] as const).map((key) => (
-          <button key={key} type="button" aria-pressed={view === key} onClick={() => setView(key)} className={`btn min-w-0 px-2 py-2.5 text-sm leading-tight ${view === key ? "btn-primary" : "btn-ghost"}`}>
-            {key === "feed" ? j.feed : j.mine}
-          </button>
-        ))}
+      <div className="feed-controls">
+        <div role="group" aria-label={j.menu} className="grid grid-cols-2 gap-1 rounded-2xl border border-[#a8c6c0] bg-[#eaf4f1] p-1.5">
+          {(["feed", "mine"] as const).map((key) => (
+            <button key={key} type="button" aria-pressed={view === key} onClick={() => setView(key)} className={`btn min-w-0 px-2 py-2.5 text-sm leading-tight ${view === key ? "btn-primary" : "btn-ghost"}`}>
+              {key === "feed" ? j.feed : j.mine}
+            </button>
+          ))}
+        </div>
+
+        {view === "feed" && (
+          <PostTabs
+            groupLabel={j.feed}
+            value={tab}
+            onChange={(next) => {
+              setTab(next);
+              setShown(PAGE);
+            }}
+            tabs={[["all", j.all], ["fits", j.forYou], ...(partners ? ([["work", j.works]] as const) : []), ["person", j.people]]}
+          />
+        )}
+        {view === "mine" && (
+          <div role="group" aria-label={j.mine} className={`grid gap-2 rounded-2xl border border-[#a8c6c0] bg-[#eaf4f1] p-1.5 ${partners ? "grid-cols-2" : "grid-cols-1"}`}>
+            <button
+              type="button"
+              aria-pressed={activeMineTab === "jobs"}
+              onClick={() => setMineTab("jobs")}
+              className={`min-h-11 min-w-0 rounded-xl border p-3 text-center text-sm font-bold leading-tight [overflow-wrap:anywhere] transition ${
+                activeMineTab === "jobs"
+                  ? "border-[#d9a632] bg-[#ffc629] text-ink shadow-sm"
+                  : "border-ink/55 bg-white text-ink hover:border-ink hover:bg-cream"
+              }`}
+            >
+              {j.minePersonal}
+              {mine && <span className={`ml-2 rounded-full px-2 py-0.5 text-xs ${activeMineTab === "jobs" ? "bg-white/80" : "bg-cream"}`}>{mine.active}</span>}
+            </button>
+            {partners && (
+              <button
+                type="button"
+                aria-pressed={activeMineTab === "partners"}
+                onClick={() => setMineTab("partners")}
+                className={`min-h-11 min-w-0 rounded-xl border p-3 text-center text-sm font-bold leading-tight [overflow-wrap:anywhere] transition ${
+                  activeMineTab === "partners"
+                    ? "border-[#d9a632] bg-[#ffc629] text-ink shadow-sm"
+                    : "border-ink/55 bg-white text-ink hover:border-ink hover:bg-cream"
+                }`}
+              >
+                {j.mineB2b}
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {error && <p role="alert" className="mt-4 text-sm text-rose-800">{j.errors[error]}</p>}
       {!feed && !error && <p role="status" className="mt-4 text-ink-soft">{t.loading}</p>}
 
-      {view === "feed" && (
-        <PostTabs
-          groupLabel={j.feed}
-          value={tab}
-          onChange={(next) => {
-            setTab(next);
-            setShown(PAGE);
-          }}
-          tabs={[["all", j.all], ["fits", j.forYou], ...(partners ? ([["work", j.works]] as const) : []), ["person", j.people]]}
-        />
-      )}
       {view === "feed" && feed && (
         <>
           {list.length === 0 && <p className="mt-4 text-ink-soft">{j.emptyFeed}</p>}
@@ -199,36 +233,6 @@ export function News({ post, member, partners, opened, contactAction, onPerson, 
 
       {view === "mine" && (
         <>
-          <div role="group" aria-label={j.mine} className={`mt-4 grid gap-2 rounded-2xl border border-[#a8c6c0] bg-[#eaf4f1] p-1.5 ${partners ? "grid-cols-2" : "grid-cols-1"}`}>
-            <button
-              type="button"
-              aria-pressed={activeMineTab === "jobs"}
-              onClick={() => setMineTab("jobs")}
-              className={`min-h-11 min-w-0 rounded-xl border p-3 text-center text-sm font-bold leading-tight [overflow-wrap:anywhere] transition ${
-                activeMineTab === "jobs"
-                  ? "border-[#d9a632] bg-[#ffc629] text-ink shadow-sm"
-                  : "border-ink/55 bg-white text-ink hover:border-ink hover:bg-cream"
-              }`}
-            >
-              {j.minePersonal}
-              {mine && <span className={`ml-2 rounded-full px-2 py-0.5 text-xs ${activeMineTab === "jobs" ? "bg-white/80" : "bg-cream"}`}>{mine.active}</span>}
-            </button>
-            {partners && (
-              <button
-                type="button"
-                aria-pressed={activeMineTab === "partners"}
-                onClick={() => setMineTab("partners")}
-                className={`min-h-11 min-w-0 rounded-xl border p-3 text-center text-sm font-bold leading-tight [overflow-wrap:anywhere] transition ${
-                  activeMineTab === "partners"
-                    ? "border-[#d9a632] bg-[#ffc629] text-ink shadow-sm"
-                    : "border-ink/55 bg-white text-ink hover:border-ink hover:bg-cream"
-                }`}
-              >
-                {j.mineB2b}
-              </button>
-            )}
-          </div>
-
           <div className="mt-4">
             <FeedComposer
               partners={partners}

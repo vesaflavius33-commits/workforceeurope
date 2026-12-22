@@ -181,6 +181,16 @@
   .home-offer-link { grid-column: 2; justify-self: start; }
 }
 
+.feed-controls {
+  position: sticky;
+  top: calc(4.75rem + env(safe-area-inset-top, 0px));
+  z-index: 30;
+  display: grid;
+  gap: .5rem;
+  padding-block: .5rem;
+  background: #0d3b3e;
+}
+
 .feed-avatar-initials { display: none; }
 @media (max-width: 1023.98px) {
   .feed-avatar-icon { display: none; }
