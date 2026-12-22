@@ -62,6 +62,17 @@ export function JobFeed({ post, onWrite, preview = false }: {
   return (
     <section id="noutati" className={`${cardClass} scroll-mt-4 max-sm:p-4`}>
       <h2 className="sr-only">{j.menu}</h2>
+      <div className="feed-controls">
+        <PostTabs
+          groupLabel={j.menu}
+          value={tab}
+          onChange={(next) => {
+            setTab(next);
+            setShown(PAGE);
+          }}
+          tabs={[["all", j.all], ["fits", j.forYou], ["picked", j.picked]]}
+        />
+      </div>
       {feed?.non_eu && <p className="mt-4 rounded-xl border border-amber-600/40 bg-sun/25 px-4 py-3 text-sm text-amber-950">{j.nonEu}</p>}
       {feed && !feed.visible && (
         <div className="mt-4 rounded-xl border border-amber-600/40 bg-sun/25 px-4 py-3 text-sm text-amber-950">
@@ -69,15 +80,6 @@ export function JobFeed({ post, onWrite, preview = false }: {
           <a href="#disponibilitate" className="btn btn-primary mt-3 px-4 py-2">{j.toAvailability}</a>
         </div>
       )}
-      <PostTabs
-        groupLabel={j.menu}
-        value={tab}
-        onChange={(next) => {
-          setTab(next);
-          setShown(PAGE);
-        }}
-        tabs={[["all", j.all], ["fits", j.forYou], ["picked", j.picked]]}
-      />
       {!feed && !failed && <p role="status" className="mt-4 text-ink-soft">{t.loading}</p>}
       {failed && (
         <div role="alert" className="mt-4 text-sm text-rose-800">
