@@ -89,32 +89,37 @@ export function PostCard({ industry, who, companyWebsite, sub, at, verified = fa
   );
 }
 
-// Filtrele rămân aliniate și pe ecranele înguste, fără derulare laterală.
-export function PostTabs<T extends string>({ groupLabel, value, onChange, tabs }: {
+// Filtrele se întind exact pe lățimea ecranului pe mobil și stau ca pastile naturale pe ecran mare.
+export function PostTabs<T extends string>({ groupLabel, value, onChange, tabs, className = "" }: {
   groupLabel: string;
   value: T;
   onChange: (value: T) => void;
   tabs: readonly (readonly [value: T, label: string])[];
+  className?: string;
 }) {
   return (
-    <div role="group" aria-label={groupLabel} className="feed-filters mt-4 grid grid-cols-2 gap-2 rounded-2xl border border-[#a8c6c0] bg-[#eaf4f1] p-1.5 sm:flex">
-      {tabs.map(([key, filterLabel], index) => (
-        <button
-          key={key}
-          type="button"
-          aria-pressed={value === key}
-          onClick={() => onChange(key)}
-          className={`min-h-11 min-w-0 rounded-xl border px-3 py-2 text-center text-sm font-semibold leading-tight [overflow-wrap:anywhere] transition sm:flex-1 ${
-            tabs.length % 2 !== 0 && index === tabs.length - 1 ? "col-span-2" : ""
-          } ${
-            value === key
-              ? "border-[#d9a632] bg-[#ffc629] text-ink shadow-sm"
-              : "border-ink/30 bg-white text-ink hover:border-ink/55 hover:bg-mint/40"
-          }`}
-        >
-          {filterLabel}
-        </button>
-      ))}
+    <div
+      role="group"
+      aria-label={groupLabel}
+      className={`feed-filters overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-sm:mx-[calc(50%-50vw)] max-sm:w-screen max-sm:max-w-none sm:w-auto sm:overflow-visible sm:pb-0 ${className}`}
+    >
+      <div className="flex w-full min-w-max items-center gap-1.5 px-1 sm:w-auto sm:min-w-0 sm:flex-wrap sm:justify-center sm:gap-2 sm:px-0">
+        {tabs.map(([key, filterLabel]) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={value === key}
+            onClick={() => onChange(key)}
+            className={`inline-flex min-h-9 flex-auto shrink-0 items-center justify-center rounded-full border px-3 py-1.5 text-center text-[13px] font-semibold leading-snug whitespace-nowrap transition sm:flex-none sm:px-4 sm:text-sm ${
+              value === key
+                ? "border-[#d9a632] bg-[#ffc629] text-ink shadow-sm"
+                : "border-ink/25 bg-white text-ink hover:border-ink/55 hover:bg-mint/40"
+            }`}
+          >
+            {filterLabel}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
