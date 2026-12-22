@@ -19,6 +19,7 @@ export function IndustryPicker({
   max = Infinity,
   single = false,
   required = false,
+  registration = false,
 }: {
   value: string[];
   onChange: (value: string[]) => void;
@@ -29,6 +30,7 @@ export function IndustryPicker({
   max?: number; // câte se pot alege cel mult
   single?: boolean; // o singură alegere: lista se închide singură
   required?: boolean;
+  registration?: boolean; // ordinea alfabetică și titlurile îngroșate doar la înregistrare
 }) {
   const t = useTexts();
   const language = useLanguage();
@@ -38,18 +40,20 @@ export function IndustryPicker({
   const button = useRef<HTMLButtonElement>(null);
 
   const words = plain(query).split(/\s+/).filter(Boolean);
-  const locale = { ro: "ro", it: "it", en: "en", de: "de" }[language];
   const groups = INDUSTRIES.map(({ group, items }) => ({
     group: group[language],
-    items: items
-      .filter(({ names }) => {
-        const text = plain(`${names[language]} ${group[language]}`);
-        return words.every((w) => text.includes(w));
-      })
-      .sort((a, b) => a.names[language].localeCompare(b.names[language], locale, { sensitivity: "base" })),
-  }))
-    .filter(({ items }) => items.length > 0)
-    .sort((a, b) => a.group.localeCompare(b.group, locale, { sensitivity: "base" }));
+    items: items.filter(({ names }) => {
+      const text = plain(`${names[language]} ${group[language]}`);
+      return words.every((w) => text.includes(w));
+    }),
+  })).filter(({ items }) => items.length > 0);
+  if (registration) {
+    const locale = { ro: "ro", it: "it", en: "en", de: "de" }[language];
+    groups.forEach(({ items }) => {
+      items.sort((a, b) => a.names[language].localeCompare(b.names[language], locale, { sensitivity: "base" }));
+    });
+    groups.sort((a, b) => a.group.localeCompare(b.group, locale, { sensitivity: "base" }));
+  }
 
   function toggle(id: string) {
     if (single) {
@@ -138,7 +142,14 @@ export function IndustryPicker({
             <div role="listbox" aria-multiselectable={!single} aria-label={label} className="scheme-dark max-h-64 overflow-y-auto p-1.5">
               {groups.map(({ group, items }) => (
                 <div key={group || "alt"} role="group" aria-label={group || undefined} className="mb-1">
-                  {group && <p aria-hidden className="px-3 pb-1 pt-2 text-sm font-bold text-ink">{group}</p>}
+                  {group && (
+                    <p
+                      aria-hidden
+                      className={`px-3 pb-1 pt-2 ${registration ? "text-sm font-bold text-ink" : "text-xs font-semibold text-ink-soft"}`}
+                    >
+                      {group}
+                    </p>
+                  )}
                   {items.map(({ id, names }) => (
                     <button
                       key={id}

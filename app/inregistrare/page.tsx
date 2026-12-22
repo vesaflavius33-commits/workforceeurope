@@ -205,6 +205,7 @@ export default function Inregistrare() {
             max={MAX_WORKER_INDUSTRIES}
             name="category"
             required
+            registration
             label={t.category}
             value={category}
             onChange={setCategory}
