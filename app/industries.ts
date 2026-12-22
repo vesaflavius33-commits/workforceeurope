@@ -164,6 +164,18 @@ for (const line of TABLE.trim().split("\n")) {
   else INDUSTRIES[INDUSTRIES.length - 1].items.push({ id, names: { ro, it, en, de } });
 }
 
+export function industriesInAlphabeticalOrder(language: Language) {
+  const collator = new Intl.Collator(language, { sensitivity: "base" });
+  return INDUSTRIES.map(({ group, items }) => ({
+    group,
+    items: [...items].sort((a, b) => collator.compare(a.names[language], b.names[language])),
+  })).sort((a, b) => {
+    if (!a.group[language]) return b.group[language] ? 1 : 0;
+    if (!b.group[language]) return -1;
+    return collator.compare(a.group[language], b.group[language]);
+  });
+}
+
 const byId = new Map(INDUSTRIES.flatMap((g) => g.items).map((i) => [i.id, i.names]));
 
 // Domeniile unui muncitor stau într-un singur text, despărțite prin virgulă (supabase/categorii-mai-multe.sql).
