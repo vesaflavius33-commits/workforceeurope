@@ -102,6 +102,7 @@ function Aziende() {
   // De pe prima pagină, „Personal pentru firma ta” vine cu ?nou și deschide direct înregistrarea.
   const searchParams = useSearchParams();
   const wantsNew = searchParams.has("nou");
+  const requestedWorker = searchParams.get("worker");
   // Din meniul din stânga se alege ce parte a contului se vede.
   const hash = useHash();
   // Un coleg invitat de o firmă: folosește contul ei, fără plată, echipă și datele firmei.
@@ -136,12 +137,14 @@ function Aziende() {
   const [requestCode, setRequestCode] = useState("");
   const [requests, setRequests] = useState<Record<string, "sending" | "sent" | "failed">>({});
   const [filter, setFilter] = useState("");
+  const [focusWorkerId, setFocusWorkerId] = useState<string | null>(() => requestedWorker);
   const [picked, setPicked] = useState<string[]>([]); // categoriile alese la filtru
   const [categories, setCategories] = useState<Record<string, string>>({});
   const [nonEuIds, setNonEuIds] = useState<Set<string>>(new Set());
   // Ce se vede în „Personal”: lista din UE, cea din afara UE sau oamenii aleși de firmă.
   const [view, setView] = useState<"eu" | "nonEu" | "chosen">("eu");
-  const showNonEu = view === "nonEu";
+  const showNonEu = focusWorkerId ? nonEuIds.has(focusWorkerId) : view === "nonEu";
+  const activeView = focusWorkerId ? (showNonEu ? "nonEu" : "eu") : view;
   const [certificates, setCertificates] = useState<Record<string, Certificates>>({});
   const [certificateUrls, setCertificateUrls] = useState<Record<string, string[]>>({});
   const [listReady, setListReady] = useState(false);
@@ -272,6 +275,11 @@ function Aziende() {
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- o singură dată, la deschiderea paginii
   }, [router]);
+
+  useEffect(() => {
+    if (!focusWorkerId || !listReady || section !== "personal") return;
+    document.getElementById(`worker-profile-${focusWorkerId}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [focusWorkerId, listReady, nonEuIds, section, workers]);
 
   // Trimite o cerere către server în numele firmei. Dacă sesiunea nu mai este valabilă,
   // o reînnoiește și încearcă încă o dată; dacă nu se poate, cere conectarea din nou.
@@ -494,6 +502,7 @@ function Aziende() {
 
   // Din „Noutăți”: lista de oameni, filtrată după meseria celui ales.
   function showPerson(person: NewPerson) {
+    setFocusWorkerId(person.id);
     setPicked([]);
     setFilter(person.field);
     setView(person.non_eu ? "nonEu" : "eu");
@@ -511,8 +520,11 @@ function Aziende() {
     );
     return (
       <div
+        id={focusWorkerId === w.id ? `worker-profile-${w.id}` : undefined}
         key={w.id}
-        className="worker-result-card flex h-full min-w-0 flex-col rounded-2xl border border-[#82baa5] bg-gradient-to-br from-[#eaf6f1] to-[#d0e9de] p-4 max-[359px]:p-3 shadow-sm shadow-ink/10 transition hover:border-petrol hover:shadow-md hover:shadow-ink/15"
+        className={`worker-result-card flex h-full min-w-0 flex-col rounded-2xl border bg-gradient-to-br from-[#eaf6f1] to-[#d0e9de] p-4 max-[359px]:p-3 shadow-sm shadow-ink/10 transition hover:border-petrol hover:shadow-md hover:shadow-ink/15 ${
+          focusWorkerId === w.id ? "border-2 border-[#d9a632] ring-2 ring-[#ffc629]/40" : "border-[#82baa5]"
+        }`}
       >
         {/* Sus: cine este; dedesubt, pe un rând, datele lui. */}
         <div className="flex items-start gap-2">
@@ -656,10 +668,11 @@ function Aziende() {
 
   const shown = workers.filter(
     (w) =>
+      (!focusWorkerId || w.id === focusWorkerId) &&
       nonEuIds.has(w.id) === showNonEu &&
       (subscribed || !showNonEu) &&
-      w.field.toLowerCase().includes(filter.toLowerCase()) &&
-      (picked.length === 0 || industriesOf(w).some((id) => picked.includes(id)))
+      (focusWorkerId || w.field.toLowerCase().includes(filter.toLowerCase())) &&
+      (focusWorkerId || picked.length === 0 || industriesOf(w).some((id) => picked.includes(id)))
   );
 
   return (
@@ -782,11 +795,14 @@ function Aziende() {
                 {views.map((v) => (
                   <button
                     key={v.key}
-                    aria-pressed={view === v.key}
-                    onClick={() => setView(v.key)}
+                    aria-pressed={activeView === v.key}
+                    onClick={() => {
+                      setFocusWorkerId(null);
+                      setView(v.key);
+                    }}
                     aria-label={v.label}
                     className={`btn whitespace-nowrap px-1.5 py-2 text-sm max-sm:flex-col max-sm:gap-0.5 max-sm:rounded-2xl sm:px-4 sm:py-3 sm:text-base ${
-                      view === v.key ? "btn-primary" : "btn-ghost"
+                      activeView === v.key ? "btn-primary" : "btn-ghost"
                     }`}
                   >
                     <span className="xl:hidden">{v.short}</span>
@@ -808,7 +824,10 @@ function Aziende() {
                   label={t.category}
                   placeholder={`${t.allCategories} (${inList.length})`}
                   value={picked}
-                  onChange={setPicked}
+                  onChange={(value) => {
+                    setFocusWorkerId(null);
+                    setPicked(value);
+                  }}
                   count={perCategory}
                 />
               </div>
@@ -816,7 +835,10 @@ function Aziende() {
               <input
                 placeholder={t.searchTrade}
                 value={filter}
-                onChange={(e) => setFilter(e.target.value)}
+                onChange={(e) => {
+                  setFocusWorkerId(null);
+                  setFilter(e.target.value);
+                }}
                 className={inputClass + " mb-3"}
               />
               </>
@@ -843,9 +865,10 @@ function Aziende() {
                 {!onlyChosen && listReady && shown.length === 0 && (subscribed || !showNonEu) && (
                   <div>
                     <p className="text-ink-soft">{t.noWorkers}</p>
-                    {(picked.length > 0 || filter) && (
+                    {(picked.length > 0 || filter || focusWorkerId) && (
                       <button
                         onClick={() => {
+                          setFocusWorkerId(null);
                           setPicked([]);
                           setFilter("");
                         }}

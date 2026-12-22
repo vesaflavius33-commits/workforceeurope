@@ -75,11 +75,12 @@ export const en: LegalTexts = {
       {
         heading: "Who has access to candidates' data",
         text: [
-          "Only the total number of registered people is shown publicly. Candidate profiles cannot be viewed by visitors without an account.",
+          "Visitors without an account can see only the total number of registered people. Candidate profiles cannot be viewed without signing in.",
+          "Candidates can turn their public profile on or off at any time from their account. While it is on, signed-in users can see their full name, city, trade, experience, availability, age and certificate summary. The phone number and certificate files are not part of the public profile and remain protected by the contact-unlock rules.",
           "Companies access the data in two stages:",
           [
             "**Before the contact is unlocked,** companies with an account can see the fields of work, trade, city, age, experience, availability, declared certificates and whether you are an EU or non-EU citizen. The date of birth is not shown;",
-            "**After the contact is unlocked,** through the free contacts of companies approved by the Operator, a one-time payment or an active subscription, the company can see the name, phone number and certificate files.",
+            "**After the contact is unlocked,** through the free contacts of companies approved by the Operator, a one-time payment or an active subscription, the company can see the phone number and certificate files; the name is shown if it is not already visible through the candidate's active public profile.",
           ],
           "A company that can see your contact can write to you in the “Messages” section. You see the company name and the name of the person who wrote to you. You can reply for free, and you can block or report the conversation.",
           "When you press “I'm interested” on a job or write to the company, it learns your trade, city and experience. It sees your name, phone number and message only if it has access to your contact through a free contact, a subscription or an unlock. You can withdraw your interest at any time in the “News” section.",
@@ -91,7 +92,7 @@ export const en: LegalTexts = {
         heading: "Who has access to companies' data",
         text: [
           "Jobs posted by a company are visible to candidates with an account, together with the company name.",
-          "Only the total number of registered companies is shown publicly.",
+          "Visitors without an account can see only the total number of registered companies. A verified company can turn a profile visible to signed-in users on or off at any time; it shows the company name, logo, city and industries. Phone, contact person, address and tax details are not included.",
           "In the “Partnerships” section, other companies with an account can see the industry, city and the label “Verified company”. Companies with a subscription can also see the text of the listing and the company name, if that company has an active subscription too. The contact person, phone number and email address, and in all other cases the name as well, are disclosed only after the connection has been accepted, mutually between the two companies.",
           "A company with an active subscription can create accounts for its colleagues. They see the contacts unlocked by the company and, if the company allows it, partnership listings and requests. The holder of the main account sees the name, email address and status of the colleagues' accounts, as well as the actions they take on behalf of the company. In partnerships, once the connection has been accepted, the other company sees the name and email address of the colleague handling the collaboration.",
           "The messages in a conversation are visible to its parties. On the company side, conversations with candidates can be read by the holder of the main account and by colleagues with access, and conversations with other companies by the holder and by colleagues with access to “Partnerships”. The Operator consults only reported conversations, in order to resolve the report.",

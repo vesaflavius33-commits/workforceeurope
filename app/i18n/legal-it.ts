@@ -75,11 +75,12 @@ export const it: LegalTexts = {
       {
         heading: "Chi ha accesso ai dati dei candidati",
         text: [
-          "Pubblicamente è visibile soltanto il numero totale delle persone iscritte. I profili dei candidati non possono essere consultati dai visitatori senza account.",
+          "I visitatori senza account possono vedere soltanto il numero totale delle persone iscritte. I profili dei candidati non sono consultabili senza effettuare l'accesso.",
+          "Il candidato può attivare o disattivare in qualsiasi momento il profilo pubblico dal proprio account. Quando è attivo, gli utenti connessi possono vedere nome e cognome, città, professione, esperienza, disponibilità, età e riepilogo dei certificati. Il telefono e i file dei certificati non fanno parte del profilo pubblico e restano protetti dalle regole di sblocco del contatto.",
           "L'accesso delle aziende ai dati avviene in due fasi:",
           [
             "**Prima dello sblocco del contatto,** le aziende con un account possono vedere i settori di attività, il mestiere, la città, l'età, l'esperienza, la disponibilità, gli attestati dichiarati e se è cittadino UE o extracomunitario. La data di nascita non viene mostrata;",
-            "**Dopo lo sblocco del contatto,** tramite i contatti gratuiti delle aziende approvate dal Gestore, pagamento singolo o abbonamento attivo, l'azienda può vedere il nome, il numero di telefono e i file degli attestati.",
+            "**Dopo lo sblocco del contatto,** tramite i contatti gratuiti delle aziende approvate dal Gestore, pagamento singolo o abbonamento attivo, l'azienda può vedere il numero di telefono e i file degli attestati; il nome viene mostrato se non è già visibile tramite il profilo pubblico attivato dal candidato.",
           ],
           "L'azienda che può vedere il Suo contatto può scriverLe nella sezione «Messaggi». Lei vede la denominazione dell'azienda e il nome della persona che Le ha scritto. Può rispondere gratuitamente e può bloccare o segnalare la conversazione.",
           "Quando preme «Mi interessa» su un posto di lavoro o scrive all'azienda, questa viene a sapere il Suo mestiere, la città e l'esperienza. Il nome, il telefono e il messaggio li vede solo se ha accesso al Suo contatto tramite un contatto gratuito, un abbonamento o uno sblocco. Può ritirare in qualsiasi momento l'interesse mostrato, dalla sezione «Novità».",
@@ -91,7 +92,7 @@ export const it: LegalTexts = {
         heading: "Chi ha accesso ai dati delle aziende",
         text: [
           "I posti di lavoro pubblicati dall'azienda sono visibili ai candidati con un account, insieme alla denominazione dell'azienda.",
-          "Pubblicamente è visibile soltanto il numero totale delle aziende iscritte.",
+          "I visitatori senza account possono vedere soltanto il numero totale delle aziende iscritte. Un'azienda verificata può attivare o disattivare in qualsiasi momento un profilo visibile agli utenti connessi, che mostra denominazione, logo, città e settori. Telefono, persona di contatto, indirizzo e dati fiscali non sono inclusi.",
           "Nella sezione «Partnership», le altre aziende con un account possono vedere il settore, la città e la dicitura «Azienda verificata». Le aziende abbonate possono vedere anche il testo dell'annuncio e la denominazione dell'azienda, se anche questa ha un abbonamento attivo. La persona di contatto, il telefono e l'indirizzo email, e negli altri casi anche la denominazione, vengono comunicati soltanto dopo l'accettazione del contatto, reciprocamente tra le due aziende.",
           "L'azienda con abbonamento attivo può creare account per i propri colleghi. Questi vedono i contatti sbloccati dall'azienda e, se l'azienda lo permette, gli annunci e le richieste di partnership. Il titolare dell'account principale vede nome, indirizzo email e stato degli account dei colleghi, oltre alle azioni da loro svolte a nome dell'azienda. Nelle partnership, dopo l'accettazione del contatto, l'altra azienda vede il nome e l'indirizzo email del collega che segue la collaborazione.",
           "I messaggi di una conversazione sono visibili alle parti che vi partecipano. Per l'azienda, le conversazioni con i candidati possono essere lette dal titolare dell'account principale e dai colleghi con accesso, mentre quelle con altre aziende dal titolare e dai colleghi con accesso a «Partnership». Il Gestore consulta solo le conversazioni segnalate, per gestire la segnalazione.",

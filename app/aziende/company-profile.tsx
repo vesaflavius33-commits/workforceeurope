@@ -14,6 +14,8 @@ import { supabase } from "../supabase";
 import { cardClass, inputClass, primaryButton } from "../ui";
 import { cleanVat, COUNTRIES, countryName, validVat } from "../vat";
 import { normalizeCompanyWebsite } from "../company-website";
+import { PUBLIC_PROFILE } from "../i18n/public-profile";
+import { PublicProfileToggle } from "../public-profile-toggle";
 
 const emptyTexts = {
   name: "",
@@ -272,17 +274,23 @@ export function CompanyProfile({
   children?: React.ReactNode; // doar când e deschis
 }) {
   const t = useTexts();
+  const language = useLanguage();
+  const publicCopy = PUBLIC_PROFILE[language];
   const [profile, setProfile] = useState(emptyProfile);
   const [state, setState] = useState<"loading" | "missing" | "admin" | "saved">("loading");
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<Message | "">("");
+  const [publicProfile, setPublicProfile] = useState(false);
+  const [verified, setVerified] = useState(false);
+  const [publicProfileBusy, setPublicProfileBusy] = useState(false);
+  const [publicProfileMessage, setPublicProfileMessage] = useState("");
 
   useEffect(() => {
     async function load() {
       const { data, error } = await supabase
         .from("companies")
-        .select([...KEYS, "fields", "field"].join(", "))
-        .returns<Profile[]>()
+        .select([...KEYS, "fields", "field", "public_profile", "verified_at"].join(", "))
+        .returns<(Profile & { public_profile: boolean; verified_at: string | null })[]>()
         .maybeSingle();
       if (error) {
         setMessage("profileLoadFailed");
@@ -291,6 +299,8 @@ export function CompanyProfile({
       }
       if (data) {
         setProfile(data);
+        setPublicProfile(data.public_profile);
+        setVerified(!!data.verified_at);
         setState("saved");
         onReady();
         return;
@@ -331,6 +341,19 @@ export function CompanyProfile({
     }
   }
 
+  async function setPublicVisibility(visible: boolean) {
+    setPublicProfileBusy(true);
+    setPublicProfileMessage("");
+    const { data, error } = await supabase.rpc("set_company_public_profile", { p_visible: visible });
+    setPublicProfileBusy(false);
+    if (error || data !== true) {
+      setPublicProfileMessage(publicCopy.saveFailed);
+      return;
+    }
+    setPublicProfile(visible);
+    setPublicProfileMessage(visible ? publicCopy.publicOn : publicCopy.publicOff);
+  }
+
   const form = (
     <form onSubmit={handleSubmit} className="mt-4 grid gap-4">
       <p className="text-sm text-ink-soft">
@@ -369,6 +392,18 @@ export function CompanyProfile({
         <>
           <h2 className="section-title no-toggle">{t.companyProfile}</h2>
           <CompanyDetails profile={profile} post={post} />
+          <div className="mt-4 grid gap-2">
+            <PublicProfileToggle
+              checked={publicProfile}
+              disabled={publicProfileBusy || (!verified && !publicProfile)}
+              onChange={setPublicVisibility}
+              label={publicCopy.publicSetting}
+              description={publicCopy.publicSettingHint}
+            />
+            {!verified && <p className="text-sm text-ink-soft">{publicCopy.verifiedRequired}</p>}
+            {publicProfileBusy && <p role="status" className="text-sm text-ink-soft">{t.saving}</p>}
+            {publicProfileMessage && <p role="status" className="text-sm text-ink-soft">{publicProfileMessage}</p>}
+          </div>
           {/* Parola, sub datele firmei. */}
           {children && <div className="mt-6 border-t border-ink/15 pt-4">{children}</div>}
         </>

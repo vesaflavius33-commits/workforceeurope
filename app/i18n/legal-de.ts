@@ -75,11 +75,12 @@ export const de: LegalTexts = {
       {
         heading: "Wer Zugang zu den Daten der Kandidaten hat",
         text: [
-          "Öffentlich wird nur die Gesamtzahl der registrierten Personen angezeigt. Besucher ohne Konto können die Profile der Kandidaten nicht einsehen.",
+          "Besucher ohne Konto sehen nur die Gesamtzahl der registrierten Personen. Kandidatenprofile sind nur nach der Anmeldung einsehbar.",
+          "Kandidaten können ihr öffentliches Profil jederzeit in ihrem Konto aktivieren oder deaktivieren. Solange es aktiv ist, sehen angemeldete Nutzer den vollständigen Namen, die Stadt, den Beruf, die Erfahrung, die Verfügbarkeit, das Alter und eine Zusammenfassung der Nachweise. Telefonnummer und Nachweisdateien gehören nicht zum öffentlichen Profil und bleiben durch die Kontaktfreigabe geschützt.",
           "Firmen erhalten in zwei Stufen Zugang zu den Daten:",
           [
             "**Vor der Freischaltung des Kontakts** sehen Firmen mit Konto die Arbeitsbereiche, den Beruf, die Stadt, das Alter, die Erfahrung, die Verfügbarkeit, die angegebenen Nachweise und ob Sie aus der EU oder einem Drittstaat kommen. Das Geburtsdatum wird nicht angezeigt;",
-            "**Nach der Freischaltung des Kontakts** über die kostenlosen Kontakte der vom Betreiber freigegebenen Firmen, durch Einzelzahlung oder mit einem aktiven Abo sieht die Firma den Namen, die Telefonnummer und die Dateien der Nachweise.",
+            "**Nach der Freischaltung des Kontakts** über die kostenlosen Kontakte der vom Betreiber freigegebenen Firmen, durch Einzelzahlung oder mit einem aktiven Abo sieht die Firma die Telefonnummer und die Dateien der Nachweise; der Name wird angezeigt, falls er nicht bereits durch das aktive öffentliche Profil des Kandidaten sichtbar ist.",
           ],
           "Eine Firma, die Ihren Kontakt sehen kann, kann Ihnen im Bereich „Nachrichten“ schreiben. Sie sehen den Firmennamen und den Namen der Person, die Ihnen geschrieben hat. Sie können kostenlos antworten und das Gespräch blockieren oder melden.",
           "Wenn Sie bei einer Stelle „Interessiert mich“ drücken oder der Firma schreiben, erfährt diese Ihren Beruf, Ihre Stadt und Ihre Erfahrung. Name, Telefonnummer und Nachricht sieht sie nur, wenn sie über einen kostenlosen Kontakt, ein Abo oder eine Freischaltung Zugang zu Ihrem Kontakt hat. Sie können Ihr Interesse jederzeit im Bereich „Neuigkeiten“ zurücknehmen.",
@@ -91,7 +92,7 @@ export const de: LegalTexts = {
         heading: "Wer Zugang zu den Daten der Firmen hat",
         text: [
           "Von der Firma veröffentlichte Stellen sind für Bewerber mit Konto zusammen mit dem Firmennamen sichtbar.",
-          "Öffentlich wird nur die Gesamtzahl der registrierten Firmen angezeigt.",
+          "Besucher ohne Konto sehen nur die Gesamtzahl der registrierten Firmen. Eine geprüfte Firma kann jederzeit ein Profil aktivieren oder deaktivieren, das für angemeldete Nutzer sichtbar ist und Firmenname, Logo, Stadt und Branchen zeigt. Telefon, Ansprechperson, Adresse und Steuerdaten sind nicht enthalten.",
           "Im Bereich „Partnerschaften“ sehen andere Firmen mit Konto die Branche, die Stadt und den Hinweis „Geprüfte Firma“. Firmen mit Abo sehen außerdem den Text der Anzeige und den Firmennamen, wenn auch diese Firma ein aktives Abo hat. Ansprechperson, Telefonnummer und E-Mail-Adresse, in allen anderen Fällen auch der Firmenname, werden erst nach Annahme des Kontakts gegenseitig zwischen den beiden Firmen offengelegt.",
           "Eine Firma mit aktivem Abo kann Konten für ihre Kollegen anlegen. Diese sehen die von der Firma freigeschalteten Kontakte und, wenn die Firma es erlaubt, die Partnerschaftsanzeigen und Anfragen. Der Inhaber des Hauptkontos sieht Name, E-Mail-Adresse und Status der Konten der Kollegen sowie die Aktionen, die sie im Namen der Firma ausführen. Bei Partnerschaften sieht die andere Firma nach Annahme des Kontakts den Namen und die E-Mail-Adresse des Kollegen, der die Zusammenarbeit betreut.",
           "Die Nachrichten eines Gesprächs sind für die Beteiligten sichtbar. Aufseiten der Firma können Gespräche mit Bewerbern vom Inhaber des Hauptkontos und von Kollegen mit Zugang gelesen werden, Gespräche mit anderen Firmen vom Inhaber und von Kollegen mit Zugang zu „Partnerschaften“. Der Betreiber sieht nur gemeldete Gespräche ein, um die Meldung zu bearbeiten.",
