@@ -114,10 +114,18 @@ export async function POST(request: Request) {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     { global: { headers: { Authorization: `Bearer ${accessToken}` } } }
   );
-  const [{ data: nonEu, error: nonEuError }, { data: listed, error: listError }] = await Promise.all([
+  const [{ data: nonEu, error: nonEuError }, { data: listed, error: listError }, consent] = await Promise.all([
     asCompany.rpc("non_eu_workers").eq("worker_id", workerId),
     asCompany.rpc("list_workers").eq("id", workerId),
+    asCompany.rpc("my_worker_contact_consent", { p_worker: workerId }),
   ]);
+  if (consent.error) {
+    console.error("Contact consent lookup error:", consent.error.message);
+    return NextResponse.json({ error: "Eroare internă" }, { status: 500 });
+  }
+  if (consent.data !== true) {
+    return NextResponse.json({ error: "Muncitorul nu a acceptat cererea de contact." }, { status: 403 });
+  }
   if (nonEuError) {
     console.error("Non-EU lookup error:", nonEuError.message);
     return NextResponse.json({ error: "Eroare internă" }, { status: 500 });

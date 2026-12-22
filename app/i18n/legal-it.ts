@@ -41,7 +41,7 @@ export const it: LegalTexts = {
           [
             "**Dati dell'azienda:** denominazione, codice fiscale o Partita IVA, indirizzo della sede, settore di attività;",
             "**Dati di contatto:** persona di contatto, numero di telefono, indirizzo email;",
-            "**Dati relativi ai servizi:** contatti sbloccati, stato dell'abbonamento, dati di fatturazione, annunci e richieste di partnership;",
+            "**Dati relativi ai servizi:** contatti sbloccati, stato dell'abbonamento, dati di fatturazione, annunci, richieste di partnership e richieste di contatto dai profili;",
             "**Dati dei colleghi:** nome, indirizzo email e diritti di accesso delle persone per cui l'azienda crea account aggiuntivi.",
           ],
           "Per tutti gli utenti e i visitatori:",
@@ -76,11 +76,11 @@ export const it: LegalTexts = {
         heading: "Chi ha accesso ai dati dei candidati",
         text: [
           "I visitatori senza account possono vedere soltanto il numero totale delle persone iscritte. I profili dei candidati non sono consultabili senza effettuare l'accesso.",
-          "Il candidato può attivare o disattivare in qualsiasi momento il profilo pubblico dal proprio account. Quando è attivo, gli utenti connessi possono vedere nome e cognome, città, professione, esperienza, disponibilità, età e riepilogo dei certificati. Il telefono e i file dei certificati non fanno parte del profilo pubblico e restano protetti dalle regole di sblocco del contatto.",
+          "Il candidato può attivare o disattivare in qualsiasi momento il profilo pubblico dal proprio account. Quando è attivo, gli utenti connessi possono vedere nome e cognome, città, professione, esperienza, disponibilità, età e riepilogo dei certificati. L'azienda vede il telefono del candidato solo dopo che il candidato ha accettato la richiesta e il contatto è stato sbloccato secondo le regole esistenti; il candidato vede il telefono dell'azienda solo dopo che l'azienda accetta la sua richiesta.",
           "L'accesso delle aziende ai dati avviene in due fasi:",
           [
             "**Prima dello sblocco del contatto,** le aziende con un account possono vedere i settori di attività, il mestiere, la città, l'età, l'esperienza, la disponibilità, gli attestati dichiarati e se è cittadino UE o extracomunitario. La data di nascita non viene mostrata;",
-            "**Dopo lo sblocco del contatto,** tramite i contatti gratuiti delle aziende approvate dal Gestore, pagamento singolo o abbonamento attivo, l'azienda può vedere il numero di telefono e i file degli attestati; il nome viene mostrato se non è già visibile tramite il profilo pubblico attivato dal candidato.",
+            "**Dopo l'accettazione della richiesta e lo sblocco del contatto,** tramite i contatti gratuiti delle aziende approvate dal Gestore, pagamento singolo o abbonamento attivo, l'azienda può vedere il numero di telefono; i file degli attestati non sono inclusi nel consenso per il telefono.",
           ],
           "L'azienda che può vedere il Suo contatto può scriverLe nella sezione «Messaggi». Lei vede la denominazione dell'azienda e il nome della persona che Le ha scritto. Può rispondere gratuitamente e può bloccare o segnalare la conversazione.",
           "Quando preme «Mi interessa» su un posto di lavoro o scrive all'azienda, questa viene a sapere il Suo mestiere, la città e l'esperienza. Il nome, il telefono e il messaggio li vede solo se ha accesso al Suo contatto tramite un contatto gratuito, un abbonamento o uno sblocco. Può ritirare in qualsiasi momento l'interesse mostrato, dalla sezione «Novità».",

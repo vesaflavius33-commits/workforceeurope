@@ -43,7 +43,7 @@ export const ro: LegalTexts = {
           [
             "**Date despre firmă:** denumire, cod fiscal sau cod de TVA, adresa sediului, domeniu de activitate;",
             "**Date de contact:** persoana de contact, număr de telefon, adresă de e-mail;",
-            "**Date privind serviciile:** contactele deblocate, starea abonamentului, datele de facturare, anunțurile și cererile de parteneriat;",
+            "**Date privind serviciile:** contactele deblocate, starea abonamentului, datele de facturare, anunțurile, cererile de parteneriat și cererile de contact de pe profiluri;",
             "**Date despre colegi:** numele, adresa de e-mail și drepturile de acces ale persoanelor pentru care firma creează conturi suplimentare.",
           ],
           "Pentru toți utilizatorii și vizitatorii:",
@@ -78,11 +78,11 @@ export const ro: LegalTexts = {
         heading: "Cine are acces la datele candidaților",
         text: [
           "Pentru vizitatorii fără cont este afișat numai numărul total al persoanelor înscrise. Profilurile candidaților nu pot fi consultate fără autentificare.",
-          "Candidatul poate activa sau dezactiva oricând profilul public din cont. Cât timp este activ, utilizatorii autentificați pot vedea numele complet, orașul, meseria, experiența, disponibilitatea, vârsta și rezumatul atestatelor. Telefonul și fișierele atestatelor nu apar în profilul public și rămân protejate prin regulile de deblocare a contactului.",
+          "Candidatul poate activa sau dezactiva oricând profilul public din cont. Cât timp este activ, utilizatorii autentificați pot vedea numele complet, orașul, meseria, experiența, disponibilitatea, vârsta și rezumatul atestatelor. Telefonul și fișierele atestatelor nu apar în profilul public și rămân protejate prin regulile de deblocare a contactului. Pentru o cerere trimisă de pe profil, firma vede telefonul candidatului numai după acceptarea cererii și deblocarea conform regulilor existente; candidatul vede telefonul firmei numai după ce firma acceptă cererea lui.",
           "Accesul firmelor la date se face în două etape:",
           [
             "**Înainte de deblocarea contactului,** firmele cu cont pot vedea domeniile de activitate, meseria, orașul, vârsta, experiența, disponibilitatea, atestatele declarate și dacă sunteți cetățean din UE sau din afara UE. Data nașterii nu este afișată;",
-            "**După deblocarea contactului,** prin contactele gratuite ale firmelor aprobate de Operator, prin plată individuală sau printr-un abonament activ, firma poate vedea numărul de telefon și fișierele atestatelor; numele este afișat dacă nu este deja vizibil prin profilul public activat de candidat.",
+            "**După acceptarea cererii și deblocarea contactului,** prin contactele gratuite ale firmelor aprobate de Operator, prin plată individuală sau printr-un abonament activ, firma poate vedea numărul de telefon; fișierele atestatelor nu sunt incluse în acordul pentru telefon.",
           ],
           "Firma care vă poate vedea contactul vă poate scrie în secțiunea „Mesaje”. Vedeți denumirea firmei și numele persoanei care v-a scris. Puteți răspunde gratuit și puteți bloca sau raporta discuția.",
           "Când apăsați „Mă interesează” la un loc de muncă sau îi scrieți firmei, aceasta află meseria, orașul și experiența dumneavoastră. Numele, telefonul și mesajul le vede numai dacă are acces la contactul dumneavoastră printr-un contact gratuit, prin abonament sau prin deblocare. Puteți renunța oricând la interesul arătat, din secțiunea „Noutăți”.",

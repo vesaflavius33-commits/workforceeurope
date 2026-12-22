@@ -41,7 +41,7 @@ export const de: LegalTexts = {
           [
             "**Firmendaten:** Name, Steuernummer oder USt-IdNr., Firmenadresse, Branche;",
             "**Kontaktdaten:** Ansprechperson, Telefonnummer, E-Mail-Adresse;",
-            "**Daten zu den Leistungen:** freigeschaltete Kontakte, Status des Abos, Rechnungsdaten, Partnerschaftsanzeigen und Anfragen;",
+            "**Daten zu den Leistungen:** freigeschaltete Kontakte, Status des Abos, Rechnungsdaten, Partnerschaftsanzeigen und -anfragen sowie Kontaktanfragen von Profilen;",
             "**Daten von Kollegen:** Name, E-Mail-Adresse und Zugriffsrechte der Personen, für die die Firma zusätzliche Konten anlegt.",
           ],
           "Bei allen Nutzern und Besuchern:",
@@ -76,11 +76,11 @@ export const de: LegalTexts = {
         heading: "Wer Zugang zu den Daten der Kandidaten hat",
         text: [
           "Besucher ohne Konto sehen nur die Gesamtzahl der registrierten Personen. Kandidatenprofile sind nur nach der Anmeldung einsehbar.",
-          "Kandidaten können ihr öffentliches Profil jederzeit in ihrem Konto aktivieren oder deaktivieren. Solange es aktiv ist, sehen angemeldete Nutzer den vollständigen Namen, die Stadt, den Beruf, die Erfahrung, die Verfügbarkeit, das Alter und eine Zusammenfassung der Nachweise. Telefonnummer und Nachweisdateien gehören nicht zum öffentlichen Profil und bleiben durch die Kontaktfreigabe geschützt.",
+          "Kandidaten können ihr öffentliches Profil jederzeit in ihrem Konto aktivieren oder deaktivieren. Solange es aktiv ist, sehen angemeldete Nutzer den vollständigen Namen, die Stadt, den Beruf, die Erfahrung, die Verfügbarkeit, das Alter und eine Zusammenfassung der Nachweise. Telefonnummer und Nachweisdateien gehören nicht zum öffentlichen Profil und bleiben durch die Kontaktfreigabe geschützt. Bei einer Anfrage über ein Profil sieht die Firma die Telefonnummer des Kandidaten erst nach Annahme der Anfrage und Freischaltung gemäß den bestehenden Regeln; der Kandidat sieht die Telefonnummer der Firma erst, nachdem diese seine Anfrage angenommen hat.",
           "Firmen erhalten in zwei Stufen Zugang zu den Daten:",
           [
             "**Vor der Freischaltung des Kontakts** sehen Firmen mit Konto die Arbeitsbereiche, den Beruf, die Stadt, das Alter, die Erfahrung, die Verfügbarkeit, die angegebenen Nachweise und ob Sie aus der EU oder einem Drittstaat kommen. Das Geburtsdatum wird nicht angezeigt;",
-            "**Nach der Freischaltung des Kontakts** über die kostenlosen Kontakte der vom Betreiber freigegebenen Firmen, durch Einzelzahlung oder mit einem aktiven Abo sieht die Firma die Telefonnummer und die Dateien der Nachweise; der Name wird angezeigt, falls er nicht bereits durch das aktive öffentliche Profil des Kandidaten sichtbar ist.",
+            "**Nach Annahme der Anfrage und Freischaltung des Kontakts** über kostenlose Kontakte der vom Betreiber freigegebenen Firmen, durch Einzelzahlung oder mit einem aktiven Abo sieht die Firma die Telefonnummer; Nachweisdateien sind von der Einwilligung zur Telefonnummer nicht umfasst.",
           ],
           "Eine Firma, die Ihren Kontakt sehen kann, kann Ihnen im Bereich „Nachrichten“ schreiben. Sie sehen den Firmennamen und den Namen der Person, die Ihnen geschrieben hat. Sie können kostenlos antworten und das Gespräch blockieren oder melden.",
           "Wenn Sie bei einer Stelle „Interessiert mich“ drücken oder der Firma schreiben, erfährt diese Ihren Beruf, Ihre Stadt und Ihre Erfahrung. Name, Telefonnummer und Nachricht sieht sie nur, wenn sie über einen kostenlosen Kontakt, ein Abo oder eine Freischaltung Zugang zu Ihrem Kontakt hat. Sie können Ihr Interesse jederzeit im Bereich „Neuigkeiten“ zurücknehmen.",

@@ -40,6 +40,7 @@ import { PARTNERS } from "../i18n/partners";
 import { PLANS } from "../i18n/plans";
 import { TEAM } from "../i18n/team";
 import { MESSAGES } from "../i18n/messages";
+import { PUBLIC_PROFILE } from "../i18n/public-profile";
 import { openSection } from "../back";
 import { PUSH } from "../i18n/push";
 import { Notifications } from "../notifications";
@@ -81,6 +82,12 @@ function AvailabilityDot({ color, label }: { color: AvailabilityColor; label?: s
 type Certificates = { worker_id: string; certificates: string; files: number };
 
 type Contact = { worker_id: string; full_name: string; phone: string };
+type WorkerContactRequest = {
+  direction: "incoming" | "outgoing";
+  profile_kind: "worker" | "company";
+  profile_id: string;
+  status: "pending" | "accepted" | "declined";
+};
 
 // useSearchParams cere o graniță Suspense, altfel pagina nu se poate pregăti dinainte.
 export default function AziendePage() {
@@ -94,6 +101,7 @@ export default function AziendePage() {
 function Aziende() {
   const t = useTexts();
   const language = useLanguage();
+  const contactCopy = PUBLIC_PROFILE[language];
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -134,6 +142,9 @@ function Aziende() {
   useHashTarget(profileReady);
   const [workers, setWorkers] = useState<Worker[]>([]);
   const [contacts, setContacts] = useState<Record<string, Contact>>({});
+  const [contactRequests, setContactRequests] = useState<Record<string, WorkerContactRequest["status"]> | null>(null);
+  const [contactRequestBusy, setContactRequestBusy] = useState("");
+  const [contactRequestError, setContactRequestError] = useState<Record<string, string>>({});
   const [requestCode, setRequestCode] = useState("");
   const [requests, setRequests] = useState<Record<string, "sending" | "sent" | "failed">>({});
   const [filter, setFilter] = useState("");
@@ -146,7 +157,6 @@ function Aziende() {
   const showNonEu = focusWorkerId ? nonEuIds.has(focusWorkerId) : view === "nonEu";
   const activeView = focusWorkerId ? (showNonEu ? "nonEu" : "eu") : view;
   const [certificates, setCertificates] = useState<Record<string, Certificates>>({});
-  const [certificateUrls, setCertificateUrls] = useState<Record<string, string[]>>({});
   const [listReady, setListReady] = useState(false);
   const [subscription, setSubscription] = useState<Subscription | null>(null);
   const [opening, setOpening] = useState("");
@@ -281,6 +291,36 @@ function Aziende() {
     document.getElementById(`worker-profile-${focusWorkerId}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, [focusWorkerId, listReady, nonEuIds, section, workers]);
 
+  useEffect(() => {
+    if (!loggedIn) return;
+    let active = true;
+    async function refresh() {
+      const [requestsResult, contactsResult] = await Promise.all([
+        supabase.rpc("my_profile_contact_requests"),
+        supabase.rpc("list_contacts"),
+      ]);
+      if (!active) return;
+      if (requestsResult.error || !Array.isArray(requestsResult.data)) {
+        setContactRequests(null);
+      } else {
+        const rows = requestsResult.data as WorkerContactRequest[];
+        setContactRequests(Object.fromEntries(rows
+          .filter((r) => r.direction === "outgoing" && r.profile_kind === "worker")
+          .map((r) => [r.profile_id, r.status])));
+      }
+      if (contactsResult.error || !Array.isArray(contactsResult.data)) {
+        setContacts({});
+      } else {
+        setContacts(Object.fromEntries((contactsResult.data as Contact[]).map((c) => [c.worker_id, c])));
+      }
+    }
+    void refresh();
+    const timer = setInterval(() => {
+      if (document.visibilityState === "visible") void refresh();
+    }, 20_000);
+    return () => { active = false; clearInterval(timer); };
+  }, [loggedIn]);
+
   // Trimite o cerere către server în numele firmei. Dacă sesiunea nu mai este valabilă,
   // o reînnoiește și încearcă încă o dată; dacă nu se poate, cere conectarea din nou.
   async function postAsCompany(path: string, body: Record<string, unknown>) {
@@ -323,8 +363,32 @@ function Aziende() {
     if (list) setContacts(Object.fromEntries((list as Contact[]).map((c) => [c.worker_id, c])));
     await loadSubscription();
     // La limită, butonul se schimbă singur în plata pentru un contact.
-    if (error || data === "gone") setStatus("contactsFailed");
+    if (error || !["ok", "limit", "no_plan"].includes(data)) setStatus("contactsFailed");
     setOpening("");
+  }
+
+  async function sendWorkerContactRequest(id: string) {
+    if (contactRequestBusy) return;
+    setContactRequestBusy(id);
+    setContactRequestError((old) => ({ ...old, [id]: "" }));
+    const { data, error } = await supabase.rpc("staff_contact_request", { p_worker: id });
+    if (!error && (data === "ok" || data === "already")) {
+      const result = await supabase.rpc("my_profile_contact_requests", { p_kind: "worker", p_profile: id });
+      if (!result.error && Array.isArray(result.data)) {
+        const request = (result.data as WorkerContactRequest[]).find((r) => r.direction === "outgoing");
+        if (request) setContactRequests((old) => ({ ...old, [id]: request.status }));
+        else setContactRequestError((old) => ({ ...old, [id]: contactCopy.requestFailed }));
+      } else setContactRequestError((old) => ({ ...old, [id]: contactCopy.requestsLoadFailed }));
+    } else {
+      const text = error ? contactCopy.requestFailed
+        : data === "recently_declined" ? contactCopy.requestRecentlyDeclined
+          : data === "too_many" ? contactCopy.requestTooMany
+            : data === "no_contact" ? contactCopy.requestNoContact
+              : data === "gone" || data === "blocked" ? contactCopy.requestUnavailable
+                : contactCopy.requestFailed;
+      setContactRequestError((old) => ({ ...old, [id]: text }));
+    }
+    setContactRequestBusy("");
   }
 
   function openChat(start: ChatStart) {
@@ -342,14 +406,6 @@ function Aziende() {
     } else {
       setStatus(res.status === 409 ? "alreadySubscribed" : "paymentFailed");
     }
-  }
-
-  async function showCertificates(id: string) {
-    const res = await postAsCompany("/api/certificates", { workerId: id });
-    if (!res) return setStatus((s) => s || "certificatesFailed");
-    const json = await res.json().catch(() => ({}));
-    if (json.urls) setCertificateUrls((all) => ({ ...all, [id]: json.urls }));
-    else setStatus("certificatesFailed");
   }
 
   if (!loggedIn && created) {
@@ -464,6 +520,27 @@ function Aziende() {
 
   // Telefonul și „Scrie un mesaj” sau, cât contactul nu se vede, cum îl poate deschide firma.
   function contactAction(id: string, field: string) {
+    if (!contactRequests) {
+      return <p role="status" className="text-sm text-ink-soft">{contactCopy.requestsLoadFailed}</p>;
+    }
+    const request = contactRequests[id];
+    if (request !== "accepted") {
+      return (
+        <div className="grid gap-2">
+          {request === "pending" ? (
+            <p role="status" className="text-sm text-ink-soft">{contactCopy.requestSent}</p>
+          ) : (
+            <>
+              {request === "declined" && <p className="text-sm text-ink-soft">{contactCopy.requestDeclined}</p>}
+              <button type="button" disabled={!!contactRequestBusy} onClick={() => void sendWorkerContactRequest(id)} className="btn btn-primary w-full px-3 py-2.5">
+                {contactRequestBusy === id ? contactCopy.sendingRequest : contactCopy.requestContact}
+              </button>
+              {contactRequestError[id] && <p role="alert" className="text-sm text-rose-800">{contactRequestError[id]}</p>}
+            </>
+          )}
+        </div>
+      );
+    }
     return contacts[id] ? (
       <div className="grid gap-2">
         <a
@@ -601,30 +678,6 @@ function Aziende() {
               {certificates[w.id].certificates || t.seeFiles}
               {certificates[w.id].files > 0 && ` · ${t.fileCount(certificates[w.id].files)}`}
             </p>
-            {certificates[w.id].files > 0 &&
-              contacts[w.id] &&
-              (certificateUrls[w.id] ? (
-                <p className="mt-2 flex flex-wrap gap-3">
-                  {certificateUrls[w.id].map((url, i) => (
-                    <a
-                      key={url}
-                      href={url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-petrol underline"
-                    >
-                      {t.certificate} {i + 1}
-                    </a>
-                  ))}
-                </p>
-              ) : (
-                <button
-                  onClick={() => showCertificates(w.id)}
-                  className="btn btn-ghost mt-2 px-4 py-2"
-                >
-                  {t.viewCertificates}
-                </button>
-              ))}
           </div>
         )}
         <div className="mt-auto pt-4">
