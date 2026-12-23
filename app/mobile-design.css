@@ -372,6 +372,8 @@ main.mobile-workspace:has(.feed-controls) .workspace-content,
 }
 .partnership-list,
 .partnership-card,
+.messages-tabs,
+.messages-sidebar,
 .message-list,
 .message-preview-card {
   width: 100%;
@@ -381,19 +383,14 @@ main.mobile-workspace:has(.feed-controls) .workspace-content,
 }
 .message-preview-card {
   display: block;
-  min-height: 5.5rem;
+  min-height: 5.25rem;
 }
 .message-preview-card:hover { background-color: #f5f2ea; }
-@media (min-width: 640px) {
+@media (min-width: 640px) and (max-width: 1023.98px) {
   .message-preview-card { padding: 1.25rem; }
 }
 
-/* Discuția deschisă ocupă tot ecranul de sub bara de sus, pe orice dispozitiv. */
-#mesaje.open-chat {
-  max-width: none;
-  margin-bottom: 0;
-  height: max(16rem, calc(var(--screen-height, 100dvh) - 7.25rem - env(safe-area-inset-top, 0px)));
-}
+/* Pe telefon și tabletă, discuția deschisă ocupă tot ecranul de sub bara de sus; pe calculator stă în coloana din dreapta. */
 @media (max-width: 1023.98px) {
   main.mobile-workspace:has(.workspace-mobile-nav):has(#mesaje.open-chat) {
     padding-top: calc(4.75rem + env(safe-area-inset-top, 0px)) !important;
@@ -402,11 +399,59 @@ main.mobile-workspace:has(.feed-controls) .workspace-content,
     padding-top: 0;
   }
   #mesaje.open-chat {
+    max-width: none;
     width: calc(100% + 1.7rem);
     margin: 0 -0.85rem;
     border-inline: 0;
     border-radius: 0;
     height: max(16rem, calc(var(--screen-height, 100dvh) - 4.75rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
+  }
+}
+
+@media (min-width: 1024px) {
+  #mesaje.messages-shell {
+    max-width: none;
+    height: auto;
+    margin-bottom: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .messages-tabs {
+    max-width: 36rem;
+    margin-inline: 0;
+  }
+  .messages-split {
+    display: grid;
+    grid-template-columns: minmax(20rem, 24rem) minmax(0, 1fr);
+    gap: 1rem;
+    height: max(26rem, calc(100dvh - 11.25rem - env(safe-area-inset-top, 0px)));
+  }
+  .messages-sidebar,
+  .messages-main {
+    display: flex;
+    flex-direction: column;
+    max-width: none;
+    margin-inline: 0;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    border: 1px solid #b4cbc7;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #f2f8f6 0%, #e1eeea 100%);
+    box-shadow: 0 4px 14px -6px rgb(13 59 62 / 0.14);
+  }
+  .messages-sidebar {
+    padding: 0.875rem;
+  }
+  .messages-main {
+    padding: 1rem 1.125rem;
+  }
+  .messages-sidebar .message-preview-card {
+    min-height: 0;
+    padding: 0.9rem 1rem;
   }
 }
 
@@ -818,13 +863,14 @@ main.mobile-workspace:has(.feed-controls) .workspace-content,
   .worker-result-card,
   .partnership-list,
   .partnership-card,
+  .messages-sidebar,
+  .messages-main,
   .message-list,
   .message-preview-card,
   .plan-card-list,
   #personal .worker-scroll { max-width: none; }
   .wide-list,
   .partnership-list,
-  .message-list,
   #personal .worker-scroll {
     max-width: none;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
@@ -956,6 +1002,8 @@ main.mobile-workspace .workspace-content :is(
   .feed-post,
   .worker-result-card,
   .partnership-card,
+  .messages-sidebar,
+  .messages-main,
   .message-list,
   .message-preview-card,
   .wide-form
